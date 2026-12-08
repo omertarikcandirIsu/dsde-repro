@@ -1,0 +1,120 @@
+"""PlatEMO problem wrapper, ported from Ca*_TW.m (e.g. Ca1_23_15_TW.m).
+
+Evaluation() reproduces the problem-file logic used when
+Problem.data.algorithm == 'DSDE':
+  * sigmoid schedule ratio / y / beta / eta,
+  * dynamic time-window relaxation  [start*(1-y), end*(1+y)], y = 0 after 0.8*maxFE,
+  * elite guidance (random trend for round(N*eta) rows, attraction for the rest),
+  * row-wise min-max normalisation of the decision vectors,
+  * PopCon = [c1 c2 c3 c4 c5] exactly as upstream (c5 = c1+c2+c3+c4).
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from .config import BaselineConfig
+from .decoder import aim_fcn6
+from .instance import Instance
+from .routing import EvalContext
+
+
+class Solution:
+    """Mutable like PlatEMO's handle-class SOLUTION (cons may be edited in place)."""
+
+    __slots__ = ("dec", "obj", "con", "add")
+
+    def __init__(self, dec, obj, con, add=None):
+        self.dec = np.asarray(dec, dtype=float)
+        self.obj = np.asarray(obj, dtype=float)
+        self.con = np.asarray(con, dtype=float)
+        self.add = add
+
+    def __repr__(self):  # pragma: no cover
+        return f"Solution(obj={self.obj}, con={self.con})"
+
+
+def decs(pop):
+    return np.array([s.dec for s in pop])
+
+
+def objs(pop):
+    return np.array([s.obj for s in pop]).reshape(len(pop), -1)
+
+
+def cons(pop):
+    return np.array([s.con for s in pop]).reshape(len(pop), -1)
+
+
+def matlab_round(v: float) -> int:
+    return int(math.floor(v + 0.5)) if v >= 0 else -int(math.floor(-v + 0.5))
+
+
+class TwoEVRPLDTWProblem:
+    def __init__(self, inst: Instance, cfg: BaselineConfig, rng: np.random.Generator):
+        self.inst = inst
+        self.cfg = cfg
+        self.rng = rng
+        self.N = cfg.N
+        self.M = cfg.M
+        self.D = cfg.D
+        self.max_fe = cfg.max_fe
+        self.fe = 0
+        self.lower = np.zeros(self.D)
+        self.upper = np.ones(self.D)
+        self.algorithm = cfg.algorithm_name
+        self.start_time = inst.windows[:, 0].copy()
+        self.end_time = inst.windows[:, 1].copy()
+        self.windows = inst.windows.copy()
+        self.elite = 0.5 * np.ones(self.D)
+        self.optimum = np.array([30.0, 4.0])  # GetOptimum
+
+    # PROBLEM.Initialization (real encoding): uniform in [lower, upper]
+    def initialization(self, N: int | None = None):
+        N = self.N if N is None else N
+        pop_dec = self.rng.random((N, self.D)) * (self.upper - self.lower) + self.lower
+        return self.evaluation(pop_dec)
+
+    def schedule(self):
+        ratio = 1 + math.exp(-15 * ((self.fe / (0.8 * self.max_fe)) - 0.5))
+        y = 0.5 - 0.5 / ratio
+        beta = 1 - y
+        eta = 1 - 1 / ratio
+        if self.fe > 0.8 * self.max_fe:
+            y = 0.0
+        return y, beta, eta
+
+    def evaluation(self, pop_dec):
+        pop_dec = np.array(pop_dec, dtype=float, copy=True)
+        y, beta, eta = self.schedule()
+        if self.algorithm in ("TEST", "DSDE"):
+            self.windows = np.column_stack(
+                [self.start_time * (1 - y), self.end_time * (1 + y)])
+            n = pop_dec.shape[0]
+            n1 = matlab_round(n * eta)
+            idx = self.rng.permutation(n)
+            idx1, idx2 = idx[:n1], idx[n1:]
+            if len(idx1):
+                r = self.rng.random((len(idx1), self.D)) - 0.5
+                pop_dec[idx1] = pop_dec[idx1] + eta * r * (self.elite - 0.5)
+            if len(idx2):
+                diff = self.elite - pop_dec[idx2]
+                pop_dec[idx2] = pop_dec[idx2] + beta * np.abs(diff) * diff
+            mn = pop_dec.min(axis=1, keepdims=True)
+            mx = pop_dec.max(axis=1, keepdims=True)
+            rng_ = mx - mn
+            rng_[rng_ == 0] = 1
+            pop_dec = (pop_dec - mn) / rng_
+            pop_dec[np.isnan(pop_dec)] = 0
+        ctx = EvalContext(self.inst, self.windows, self.cfg.theta, self.cfg.t1_row_fix)
+        pop = []
+        for row in pop_dec:
+            res = aim_fcn6(row, ctx)
+            pop.append(Solution(row, res.objs, res.cons,
+                                {"seq_sat": res.seq_sat, "route2": res.route2,
+                                 "end_sat": res.end_sat}))
+        sums = objs(pop).sum(axis=1)
+        self.elite = pop_dec[int(np.argmin(sums))].copy()
+        self.fe += len(pop)
+        return pop
