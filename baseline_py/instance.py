@@ -6,10 +6,11 @@ Node numbering follows the upstream MATLAB code (1-based ids):
     customer i -> num_sat+i
 Arrays are 0-based numpy arrays; index with ``id - 1``.
 
-Open point (not verified, MATLAB unavailable): extractdata.m calls
-``readtable(filename,'HeaderLines',1)``. Depending on the MATLAB version this
-may consume the first depot row as variable names. This loader reads every
-data row (2 depots for "Ca1-2,3,15", which matches the instance name).
+extractdata.m calls ``readtable(filename,'HeaderLines',1)``. Verified with
+MATLAB R2026b (tests/test_instance_parity.py): only the header line is
+skipped, the first depot row is kept, and all 240 instances match this loader
+exactly. Pre-R2020a releases (ReadVariableNames on by default) may instead
+consume the first depot row; that was not tested.
 """
 from __future__ import annotations
 

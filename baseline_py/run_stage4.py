@@ -2,8 +2,13 @@
 
 Settings: DEFAULT_CONFIG (aligned with the MATLAB source: N=20, maxFE=2000,
 theta=5, CR/F/proM/disM drawn from U(0,1) each generation).
-Usage (from dsde-repro):  python3 -m baseline_py.run_stage4 [runs]
-Writes baseline_py/results_stage4_summary.json and .md.
+Usage (from dsde-repro):
+    python3 -m baseline_py.run_stage4 [runs]                      # Ca1-2,3,{15,30}
+    python3 -m baseline_py.run_stage4 --instances ca1-23-large --runs 8 \
+        --workers 8 --out results_stage4_summary_50_100
+Writes baseline_py/<out>.json and .md (default results_stage4_summary).
+Each (instance, seed) run owns its RNG (default_rng(seed)), so --workers > 1
+gives exactly the same results as a sequential run.
 
 CV columns:
   cv_upstream = sum(max(0, cons)) over the 5 PopCon columns (c5 counted twice,
@@ -12,10 +17,12 @@ CV columns:
 """
 from __future__ import annotations
 
+import argparse
 import json
-import sys
+import math
 import time
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +32,13 @@ from .sorting import nd_sort
 
 OUT = Path(__file__).resolve().parent
 INSTANCES = ["Ca1-2,3,15", "Ca1-2,3,30"]
+_CA = [f"Ca{i}-{s}" for i in range(1, 6) for s in ("2,3", "3,5", "6,4")]
+GROUPS = {
+    "default": INSTANCES,
+    "ca1-23-large": ["Ca1-2,3,50", "Ca1-2,3,100"],
+    "ca50": [f"{c},50" for c in _CA],
+    "ca100": [f"{c},100" for c in _CA],
+}
 
 
 def sol_record(s):
@@ -35,6 +49,11 @@ def sol_record(s):
         "cv_upstream": round(float(np.maximum(0, s.con).sum()), 6),
         "cons": [round(float(c), 6) for c in s.con],
     }
+
+
+def _num(v):
+    v = float(v)
+    return None if math.isnan(v) else round(v, 10)
 
 
 def unique_points(recs):
@@ -79,6 +98,13 @@ def one_run(inst, seed):
             "f2_min": min((r["f2"] for r in arch), default=None),
             "points": arch,
         },
+        "hv": {  # metrics.py; DSDE.m:35-48, HV.m, Wilcoxon_6.m:63
+            "optimum": None if res.optimum is None else [float(v) for v in res.optimum],
+            "metric_hv": _num(res.metric_hv),
+            "table_hv": _num(res.table_hv),
+            "hv_log": [_num(v) for v in res.hv_log],
+            "cv_log": [_num(v) for v in res.cv_log],
+        },
         "dynamics": {
             "branch_counts": dict(Counter(h["branch"] for h in res.history)),
             "epsilon_nonzero_gens": sum(1 for h in res.history if h["epsilon"] > 0),
@@ -86,6 +112,16 @@ def one_run(inst, seed):
             "sigma": cov["sigma"] if cov else 0,
         },
     }
+
+
+def _mean(vals):
+    vals = [v for v in vals if v is not None]
+    return float(np.mean(vals)) if vals else None
+
+
+def _std(vals):
+    vals = [v for v in vals if v is not None]
+    return float(np.std(vals, ddof=1)) if len(vals) > 1 else None
 
 
 def aggregate(runs):
@@ -112,7 +148,22 @@ def aggregate(runs):
         "pop_feasible_mean": float(np.mean([r["population"]["n_feasible"] for r in runs])),
         "pop_cv_mean": float(np.mean([r["population"]["cv_mean"] for r in runs])),
         "union_archive_nd": union_nd,
+        # NaN (no feasible solution, HV.m) runs are left out of mean/std and counted
+        "metric_hv_mean": _mean([r["hv"]["metric_hv"] for r in runs]),
+        "metric_hv_std": _std([r["hv"]["metric_hv"] for r in runs]),
+        "metric_hv_valid_runs": sum(1 for r in runs if r["hv"]["metric_hv"] is not None),
+        "table_hv_mean": _mean([r["hv"]["table_hv"] for r in runs]),
+        "table_hv_std": _std([r["hv"]["table_hv"] for r in runs]),
+        "runs_with_feasible_population": sum(1 for r in runs if r["population"]["n_feasible"] > 0),
     }
+
+
+def _fmt(v):
+    return "NaN" if v is None else f"{v:.4f}"
+
+
+def _pm(m, sd):
+    return "NaN" if m is None else f"{m:.4f}" + ("" if sd is None else f" ± {sd:.4f}")
 
 
 def write_md(summary, path):
@@ -125,6 +176,21 @@ def write_md(summary, path):
              f"t1_row_fix={s['t1_row_fix']}, seeds={s['seeds']}.")
     L.append("CV = c1+c2+c3+c4 (each violation once); CV_up = sum of all 5 PopCon "
              "columns (upstream, c5 double counted).")
+    L.append("HV log = DSDE.m I1: HV(P0) twice, then the population before each "
+             "selection; the final population is only in metric HV. NaN = no feasible "
+             "solution (HV.m).")
+    L.append("metric HV mean/sd use only runs whose HV is not NaN; 'valid' counts them.")
+    L += ["", "## Summary", "",
+          "| instance | customers | optimum | runs | mean time (s) | runs with feasible pop. | "
+          "metric HV (mean ± sd) | valid | table HV (mean ± sd) |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for name, block in summary["instances"].items():
+        a = block["aggregate"]
+        L.append(f"| {name} | {block['num_customers']} | {block['runs'][0]['hv']['optimum']} | "
+                 f"{a['runs']} | {a['runtime_s_mean']} | {a['runs_with_feasible_population']}/{a['runs']} | "
+                 f"{_pm(a['metric_hv_mean'], a['metric_hv_std'])} | "
+                 f"{a['metric_hv_valid_runs']}/{a['runs']} | "
+                 f"{_pm(a['table_hv_mean'], a['table_hv_std'])} |")
     L.append("")
     for name, block in summary["instances"].items():
         a = block["aggregate"]
@@ -133,24 +199,36 @@ def write_md(summary, path):
               f"- Runs with a non-empty feasible archive: {a['runs_with_feasible_archive']}/{a['runs']}",
               f"- Best archive f1 / f2: {a['archive_f1_min']['best']} / {a['archive_f2_min']['best']}",
               f"- Mean final-population feasible count: {a['pop_feasible_mean']:.2f}/20, "
-              f"mean CV: {a['pop_cv_mean']:.4f}", "",
+              f"mean CV: {a['pop_cv_mean']:.4f}",
+              f"- Mean HV (PlatEMO metric.HV, feasible ND of final population, optimum "
+              f"{block['runs'][0]['hv']['optimum']}): {_fmt(a['metric_hv_mean'])}; "
+              f"mean paper-table HV (Wilcoxon_6.m, all final objectives): "
+              f"{_fmt(a['table_hv_mean'])}", "",
               "| seed | time (s) | pop feasible | pop f1 min | pop f2 min | pop CV mean | "
-              "archive size | archive points (f1, f2) | branches | sigma trigger FE |",
-              "|---|---|---|---|---|---|---|---|---|---|"]
+              "archive size | archive points (f1, f2) | branches | sigma trigger FE | metric HV | "
+              "HV log (first, last) |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for r in block["runs"]:
             pts = "; ".join(f"({p['f1']:.2f}, {p['f2']:.4f})" for p in r["archive"]["points"])
             br = ", ".join(f"{k}:{v}" for k, v in r["dynamics"]["branch_counts"].items())
             L.append(f"| {r['seed']} | {r['runtime_s']} | {r['population']['n_feasible']} | "
                      f"{r['population']['f1_min']:.2f} | {r['population']['f2_min']:.4f} | "
                      f"{r['population']['cv_mean']:.4f} | {r['archive']['size']} | {pts} | "
-                     f"{br} | {r['dynamics']['sigma_trigger_fe']} |")
+                     f"{br} | {r['dynamics']['sigma_trigger_fe']} | "
+                     f"{_fmt(r['hv']['metric_hv'])} | "
+                     f"{_fmt(r['hv']['hv_log'][0])}, {_fmt(r['hv']['hv_log'][-1])} |")
         L += ["", "Union of all archives, non-dominated (f1, f2, CV):", ""]
         L += [f"- ({p['f1']:.2f}, {p['f2']:.4f}, {p['cv']})" for p in a["union_archive_nd"]]
         L.append("")
     path.write_text("\n".join(L))
 
 
-def main(n_runs=8):
+def _job(args):
+    name, seed = args
+    return name, seed, one_run(load_instance(name), seed)
+
+
+def main(instances=INSTANCES, n_runs=8, workers=1, out="results_stage4_summary"):
     cfg = DEFAULT_CONFIG
     seeds = list(range(1, n_runs + 1))
     summary = {
@@ -158,22 +236,49 @@ def main(n_runs=8):
                      "CR": cfg.CR, "F": cfg.F,
                      "theta": cfg.theta, "proM": cfg.proM, "disM": cfg.disM,
                      "epsilon_condition": cfg.epsilon_condition,
-                     "t1_row_fix": cfg.t1_row_fix, "seeds": seeds},
+                     "t1_row_fix": cfg.t1_row_fix, "seeds": seeds, "workers": workers},
         "instances": {},
     }
-    for name in INSTANCES:
-        inst = load_instance(name)
-        runs = []
-        for seed in seeds:
-            r = one_run(inst, seed)
-            runs.append(r)
-            print(f"{name} seed={seed} t={r['runtime_s']}s feas={r['population']['n_feasible']} "
-                  f"arch={r['archive']['size']}", flush=True)
-        summary["instances"][name] = {"num_customers": inst.num_cus, "runs": runs,
-                                      "aggregate": aggregate(runs)}
-        (OUT / "results_stage4_summary.json").write_text(json.dumps(summary, indent=2))
-    write_md(summary, OUT / "results_stage4_summary.md")
+    jobs = [(name, seed) for name in instances for seed in seeds]
+    done = {name: {} for name in instances}
+    json_path, md_path = OUT / f"{out}.json", OUT / f"{out}.md"
+
+    def collect(name, seed, r):
+        done[name][seed] = r
+        print(f"{name} seed={seed} t={r['runtime_s']}s feas={r['population']['n_feasible']} "
+              f"arch={r['archive']['size']} hv={_fmt(r['hv']['metric_hv'])}", flush=True)
+        if len(done[name]) == len(seeds):  # instance complete -> save
+            runs = [done[name][s] for s in seeds]
+            summary["instances"][name] = {"num_customers": load_instance(name).num_cus,
+                                          "runs": runs, "aggregate": aggregate(runs)}
+            summary["instances"] = {n: summary["instances"][n] for n in instances
+                                    if n in summary["instances"]}
+            json_path.write_text(json.dumps(summary, indent=2))
+
+    if workers > 1:
+        with ProcessPoolExecutor(max_workers=workers) as ex:
+            for name, seed, r in ex.map(_job, jobs):
+                collect(name, seed, r)
+    else:
+        for job in jobs:
+            collect(*_job(job))
+    write_md(summary, md_path)
+    return summary
+
+
+def cli(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("runs_pos", nargs="?", type=int, help="number of seeds (old positional form)")
+    ap.add_argument("--runs", type=int, default=None, help="seeds 1..runs (default 8)")
+    ap.add_argument("--instances", nargs="+", default=["default"],
+                    help=f"instance names or groups {sorted(GROUPS)}")
+    ap.add_argument("--workers", type=int, default=1, help="parallel processes (default 1)")
+    ap.add_argument("--out", default="results_stage4_summary", help="output stem in baseline_py/")
+    a = ap.parse_args(argv)
+    names = [n for x in a.instances for n in GROUPS.get(x, [x])]
+    runs = a.runs or a.runs_pos or 8
+    return main(names, runs, a.workers, a.out)
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 8)
+    cli()

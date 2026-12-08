@@ -1,8 +1,9 @@
 """Main DSDE loop, ported from DSDE.m.
 
-Not ported: the per-generation HV log and the final save to the hard-coded
-Windows path F:\\Onedrive\\...\\Cov (discrepancy row 2). A CV-sum history is
-kept instead. PlatEMO's NotTerminated outputs the *population*; the archive is
+HV/CV logs (DSDE.m:35-48) are kept in memory as ``hv_log`` / ``cv_log``
+with the source's timing; the final save to the hard-coded Windows path
+F:\\Onedrive\\...\\Cov (DSDE.m:49-55, discrepancy row 2) is not ported. HV definitions: metrics.py.
+PlatEMO's NotTerminated outputs the *population*; the archive is
 returned separately (discrepancy row 7).
 """
 from __future__ import annotations
@@ -16,6 +17,7 @@ from .config import BaselineConfig, DEFAULT_CONFIG
 from .instance import Instance
 from .operators import neighbor_sort, operator_de, tournament_selection, uniform_point
 from .problem import TwoEVRPLDTWProblem, cons, decs, objs
+from .metrics import cv_sum, hv, hv_out, source_optimum, table_nadir
 from .selection import archive_update, environmental_selection_m
 from .sorting import nd_sort
 
@@ -68,10 +70,30 @@ class DSDEResult:
     archive: list
     fe: int
     history: list = field(default_factory=list)
+    # DSDE.m:35-48. hv_log = I1, cv_log = c (empty when no optimum is known)
+    hv_log: list = field(default_factory=list)
+    cv_log: list = field(default_factory=list)
+    optimum: np.ndarray | None = None
+    # PlatEMO metric.HV: HV.m on the final population (ALGORITHM.m:191-195)
+    metric_hv: float = math.nan
+    # Paper HV table: HV_out(final population objs, nadir) (Wilcoxon_6.m:63)
+    table_hv: float = math.nan
 
 
-def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None) -> DSDEResult:
+def _resolve_optimum(inst: Instance, optimum):
+    if optimum is not None:
+        return np.asarray(optimum, dtype=float)
+    try:
+        return source_optimum(inst.name)
+    except KeyError:
+        return None  # e.g. synthetic test instances: no HV log
+
+
+def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None,
+             optimum=None) -> DSDEResult:
+    """optimum: Problem.optimum for HV; default = the upstream problem file's."""
     rng = np.random.default_rng(seed)
+    optimum = _resolve_optimum(inst, optimum)
     problem = TwoEVRPLDTWProblem(inst, cfg, rng)
     p_pre, roc_p = 1.0, 1.0  # ParameterSet(1,1)
     is_cov = False
@@ -86,10 +108,18 @@ def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None) ->
     eps0 = float(overall_cv(cons(pop)).max())
     Tc = cfg.tc_ratio * math.ceil(problem.max_fe / N)
     history = []
+    # DSDE.m:35-40 (HV is deterministic for M = 2: no RNG draws)
+    hv_log = [hv(pop, optimum)] if optimum is not None else []
+    cv_log = [cv_sum(pop)]
+    pop_ori = pop
 
     while problem.fe < problem.max_fe:  # NotTerminated
         gen = math.ceil(problem.fe / N)
         cv_sum_prev = float(cons(pop).sum())
+        if problem.fe % N == 0:  # DSDE.m:44-48: logged before selection
+            if optimum is not None:
+                hv_log.append(hv(pop, optimum))
+            cv_log.append(cv_sum(pop_ori))  # Population_ori lags (DSDE.m:47,69)
         epsilon = epsilon_schedule(cfg, gen, eps0, Tc, problem.max_fe)
 
         pool = tournament_selection(2, N, np.maximum(0, cons(pop)).sum(axis=1), rng)
@@ -102,6 +132,7 @@ def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None) ->
         off = problem.evaluation(off_dec)
         zmin = np.minimum(zmin, objs(off).min(axis=0))
         R = niche_radius(problem.D, problem.fe / N, mu, sigma)
+        pop_ori = pop  # DSDE.m:69
 
         pop, branch = environmental_selection_m(
             pop + off, N, W, zmin, R, epsilon, problem.fe, problem.max_fe, problem.D, rng)
@@ -121,4 +152,10 @@ def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None) ->
                         "cv_sum_prev": cv_sum_prev, "archive_size": len(archive),
                         "de": de})
 
-    return DSDEResult(pop, archive, problem.fe, history)
+    metric_hv = hv(pop, optimum) if optimum is not None else math.nan
+    try:
+        t_hv = hv_out(objs(pop), table_nadir(inst.num_cus))
+    except KeyError:
+        t_hv = math.nan
+    return DSDEResult(pop, archive, problem.fe, history, hv_log, cv_log, optimum,
+                      metric_hv, t_hv)
