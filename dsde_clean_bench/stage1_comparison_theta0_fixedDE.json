@@ -1,0 +1,522 @@
+{
+  "settings": {
+    "N": 20,
+    "max_fe": 2000,
+    "CR": 1.0,
+    "F": 0.5,
+    "theta": 0.0,
+    "seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "instances": {
+    "Ca1-2,3,15": {
+      "baseline": [
+        {
+          "seed": 1,
+          "runtime_s": 3.268,
+          "output": {
+            "size": 20,
+            "unique_objective_vectors": 16,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 231.3291334635738,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": [],
+            "hv": 0.0
+          },
+          "archive": {
+            "size": 20,
+            "unique_objective_vectors": 2,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 915.9665998850205,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": []
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 50,
+            "epsilon_radius": 29,
+            "constrained": 20
+          }
+        },
+        {
+          "seed": 2,
+          "runtime_s": 3.134,
+          "output": {
+            "size": 20,
+            "unique_objective_vectors": 12,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 106.58624072474053,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": [],
+            "hv": 0.0
+          },
+          "archive": {
+            "size": 20,
+            "unique_objective_vectors": 2,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 590.6531506130729,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": []
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 56,
+            "epsilon_radius": 23,
+            "constrained": 20
+          }
+        },
+        {
+          "seed": 3,
+          "runtime_s": 3.932,
+          "output": {
+            "size": 20,
+            "unique_objective_vectors": 16,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 166.94423681922834,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": [],
+            "hv": 0.0
+          },
+          "archive": {
+            "size": 20,
+            "unique_objective_vectors": 2,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 900.9714833676608,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": []
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 50,
+            "epsilon_radius": 29,
+            "constrained": 20
+          }
+        }
+      ],
+      "clean": [
+        {
+          "seed": 1,
+          "runtime_s": 3.649,
+          "output": {
+            "size": 1,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 1,
+            "true_feasible": 1,
+            "true_cv_mean": 0.0,
+            "f1_min": 25.94,
+            "f2_min": 1.608903,
+            "nd_points": [
+              [
+                25.94,
+                1.608903
+              ]
+            ],
+            "hv": 0.4173494382000006
+          },
+          "archive": {
+            "size": 1,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 1,
+            "true_feasible": 1,
+            "true_cv_mean": 0.0,
+            "f1_min": 25.94,
+            "f2_min": 1.608903,
+            "nd_points": [
+              [
+                25.94,
+                1.608903
+              ]
+            ]
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 79,
+            "constrained": 20
+          }
+        },
+        {
+          "seed": 2,
+          "runtime_s": 3.68,
+          "output": {
+            "size": 1,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 1,
+            "true_feasible": 1,
+            "true_cv_mean": 0.0,
+            "f1_min": 25.94,
+            "f2_min": 1.608903,
+            "nd_points": [
+              [
+                25.94,
+                1.608903
+              ]
+            ],
+            "hv": 0.4173494382000006
+          },
+          "archive": {
+            "size": 1,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 1,
+            "true_feasible": 1,
+            "true_cv_mean": 0.0,
+            "f1_min": 25.94,
+            "f2_min": 1.608903,
+            "nd_points": [
+              [
+                25.94,
+                1.608903
+              ]
+            ]
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 79,
+            "constrained": 20
+          }
+        },
+        {
+          "seed": 3,
+          "runtime_s": 3.946,
+          "output": {
+            "size": 1,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 1,
+            "true_feasible": 1,
+            "true_cv_mean": 0.0,
+            "f1_min": 25.94,
+            "f2_min": 1.608903,
+            "nd_points": [
+              [
+                25.94,
+                1.608903
+              ]
+            ],
+            "hv": 0.4173494382000006
+          },
+          "archive": {
+            "size": 1,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 1,
+            "true_feasible": 1,
+            "true_cv_mean": 0.0,
+            "f1_min": 25.94,
+            "f2_min": 1.608903,
+            "nd_points": [
+              [
+                25.94,
+                1.608903
+              ]
+            ]
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 79,
+            "constrained": 20
+          }
+        }
+      ],
+      "hv_reference": [
+        28.534000000000002,
+        1.7697933000000001
+      ]
+    },
+    "Ca1-2,3,30": {
+      "baseline": [
+        {
+          "seed": 1,
+          "runtime_s": 27.589,
+          "output": {
+            "size": 20,
+            "unique_objective_vectors": 8,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 1548.5870279605317,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": [],
+            "hv": 0.0
+          },
+          "archive": {
+            "size": 20,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 1278.0604222419288,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": []
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 1,
+          "branches": {
+            "unconstrained": 78,
+            "epsilon_radius": 1,
+            "constrained": 20
+          }
+        },
+        {
+          "seed": 2,
+          "runtime_s": 19.97,
+          "output": {
+            "size": 20,
+            "unique_objective_vectors": 7,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 1545.5047549504407,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": [],
+            "hv": 0.0
+          },
+          "archive": {
+            "size": 20,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 1572.4292871151908,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": []
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 1,
+          "branches": {
+            "unconstrained": 78,
+            "epsilon_radius": 1,
+            "constrained": 20
+          }
+        },
+        {
+          "seed": 3,
+          "runtime_s": 27.256,
+          "output": {
+            "size": 20,
+            "unique_objective_vectors": 10,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 1612.1355469661614,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": [],
+            "hv": 0.0
+          },
+          "archive": {
+            "size": 20,
+            "unique_objective_vectors": 1,
+            "reported_feasible": 20,
+            "true_feasible": 0,
+            "true_cv_mean": 1572.4292871151908,
+            "f1_min": null,
+            "f2_min": null,
+            "nd_points": []
+          },
+          "eps_nonzero_gens": 0,
+          "nan_R_gens": 1,
+          "branches": {
+            "unconstrained": 78,
+            "epsilon_radius": 1,
+            "constrained": 20
+          }
+        }
+      ],
+      "clean": [
+        {
+          "seed": 1,
+          "runtime_s": 36.123,
+          "output": {
+            "size": 3,
+            "unique_objective_vectors": 3,
+            "reported_feasible": 3,
+            "true_feasible": 3,
+            "true_cv_mean": 0.0,
+            "f1_min": 36.02,
+            "f2_min": 2.387806,
+            "nd_points": [
+              [
+                36.02,
+                2.736374
+              ],
+              [
+                39.38,
+                2.428386
+              ],
+              [
+                42.74,
+                2.387806
+              ]
+            ],
+            "hv": 12.740062711000002
+          },
+          "archive": {
+            "size": 3,
+            "unique_objective_vectors": 3,
+            "reported_feasible": 3,
+            "true_feasible": 3,
+            "true_cv_mean": 0.0,
+            "f1_min": 36.02,
+            "f2_min": 2.387806,
+            "nd_points": [
+              [
+                36.02,
+                2.736374
+              ],
+              [
+                39.38,
+                2.428386
+              ],
+              [
+                42.74,
+                2.387806
+              ]
+            ]
+          },
+          "eps_nonzero_gens": 79,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 79,
+            "constrained": 20
+          }
+        },
+        {
+          "seed": 2,
+          "runtime_s": 32.8,
+          "output": {
+            "size": 3,
+            "unique_objective_vectors": 3,
+            "reported_feasible": 3,
+            "true_feasible": 3,
+            "true_cv_mean": 0.0,
+            "f1_min": 32.66,
+            "f2_min": 2.49035,
+            "nd_points": [
+              [
+                32.66,
+                3.009828
+              ],
+              [
+                36.02,
+                2.648517
+              ],
+              [
+                39.38,
+                2.49035
+              ]
+            ],
+            "hv": 14.592041255000007
+          },
+          "archive": {
+            "size": 3,
+            "unique_objective_vectors": 3,
+            "reported_feasible": 3,
+            "true_feasible": 3,
+            "true_cv_mean": 0.0,
+            "f1_min": 32.66,
+            "f2_min": 2.49035,
+            "nd_points": [
+              [
+                32.66,
+                3.009828
+              ],
+              [
+                36.02,
+                2.648517
+              ],
+              [
+                39.38,
+                2.49035
+              ]
+            ]
+          },
+          "eps_nonzero_gens": 79,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 79,
+            "constrained": 20
+          }
+        },
+        {
+          "seed": 3,
+          "runtime_s": 26.794,
+          "output": {
+            "size": 3,
+            "unique_objective_vectors": 3,
+            "reported_feasible": 3,
+            "true_feasible": 3,
+            "true_cv_mean": 0.0,
+            "f1_min": 36.02,
+            "f2_min": 2.387806,
+            "nd_points": [
+              [
+                36.02,
+                3.332325
+              ],
+              [
+                39.38,
+                2.428758
+              ],
+              [
+                42.74,
+                2.387806
+              ]
+            ],
+            "hv": 10.736417431000003
+          },
+          "archive": {
+            "size": 3,
+            "unique_objective_vectors": 3,
+            "reported_feasible": 3,
+            "true_feasible": 3,
+            "true_cv_mean": 0.0,
+            "f1_min": 36.02,
+            "f2_min": 2.387806,
+            "nd_points": [
+              [
+                36.02,
+                3.332325
+              ],
+              [
+                39.38,
+                2.428758
+              ],
+              [
+                42.74,
+                2.387806
+              ]
+            ]
+          },
+          "eps_nonzero_gens": 79,
+          "nan_R_gens": 0,
+          "branches": {
+            "unconstrained": 79,
+            "constrained": 20
+          }
+        }
+      ],
+      "hv_reference": [
+        47.014,
+        3.6655575000000002
+      ]
+    }
+  }
+}

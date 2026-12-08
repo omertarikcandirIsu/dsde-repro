@@ -2,9 +2,10 @@
   "settings": {
     "N": 20,
     "max_fe": 2000,
+    "de_params": "random",
     "CR": 1.0,
     "F": 0.5,
-    "theta": 0.0,
+    "theta": 5.0,
     "proM": 1.0,
     "disM": 20.0,
     "epsilon_condition": "source",
@@ -26,13 +27,183 @@
       "runs": [
         {
           "seed": 1,
-          "runtime_s": 3.293,
+          "runtime_s": 3.893,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 19.22,
-            "f2_min": 1.4028322682394418,
+            "f2_min": 1.3981153637613715,
+            "cv_mean": 0.0,
+            "cv_max": 0.0,
+            "nd_front": [
+              {
+                "f1": 19.22,
+                "f2": 1.50185,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "f1": 22.58,
+                "f2": 1.398115,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "archive": {
+            "size": 20,
+            "n_unique_points": 2,
+            "f1_min": 19.22,
+            "f2_min": 1.398115,
+            "points": [
+              {
+                "f1": 19.22,
+                "f2": 1.50185,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "f1": 22.58,
+                "f2": 1.398115,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "dynamics": {
+            "branch_counts": {
+              "unconstrained": 78,
+              "epsilon_radius": 1,
+              "constrained": 20
+            },
+            "epsilon_nonzero_gens": 0,
+            "sigma_trigger_fe": null,
+            "sigma": 0
+          }
+        },
+        {
+          "seed": 2,
+          "runtime_s": 3.72,
+          "fe": 2000,
+          "population": {
+            "size": 20,
+            "n_feasible": 20,
+            "f1_min": 19.22,
+            "f2_min": 1.40712949794405,
+            "cv_mean": 0.0,
+            "cv_max": 0.0,
+            "nd_front": [
+              {
+                "f1": 19.22,
+                "f2": 1.50185,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "f1": 22.58,
+                "f2": 1.407129,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "archive": {
+            "size": 20,
+            "n_unique_points": 2,
+            "f1_min": 19.22,
+            "f2_min": 1.407129,
+            "points": [
+              {
+                "f1": 19.22,
+                "f2": 1.50185,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "f1": 22.58,
+                "f2": 1.407129,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          "dynamics": {
+            "branch_counts": {
+              "unconstrained": 78,
+              "epsilon_radius": 1,
+              "constrained": 20
+            },
+            "epsilon_nonzero_gens": 0,
+            "sigma_trigger_fe": null,
+            "sigma": 0
+          }
+        },
+        {
+          "seed": 3,
+          "runtime_s": 3.907,
+          "fe": 2000,
+          "population": {
+            "size": 20,
+            "n_feasible": 20,
+            "f1_min": 19.22,
+            "f2_min": 1.3980796941315647,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
@@ -51,7 +222,7 @@
               },
               {
                 "f1": 22.58,
-                "f2": 1.402832,
+                "f2": 1.39808,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -68,7 +239,7 @@
             "size": 20,
             "n_unique_points": 2,
             "f1_min": 19.22,
-            "f2_min": 1.402832,
+            "f2_min": 1.39808,
             "points": [
               {
                 "f1": 19.22,
@@ -85,7 +256,7 @@
               },
               {
                 "f1": 22.58,
-                "f2": 1.402832,
+                "f2": 1.39808,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -105,98 +276,13 @@
               "constrained": 20
             },
             "epsilon_nonzero_gens": 0,
-            "sigma_trigger_fe": 280,
+            "sigma_trigger_fe": 240,
             "sigma": 12
           }
         },
         {
-          "seed": 2,
-          "runtime_s": 3.127,
-          "fe": 2000,
-          "population": {
-            "size": 20,
-            "n_feasible": 20,
-            "f1_min": 19.22,
-            "f2_min": 1.4069967077607668,
-            "cv_mean": 0.0,
-            "cv_max": 0.0,
-            "nd_front": [
-              {
-                "f1": 19.22,
-                "f2": 1.539833,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              },
-              {
-                "f1": 22.58,
-                "f2": 1.406997,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              }
-            ]
-          },
-          "archive": {
-            "size": 20,
-            "n_unique_points": 2,
-            "f1_min": 19.22,
-            "f2_min": 1.406997,
-            "points": [
-              {
-                "f1": 19.22,
-                "f2": 1.539833,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              },
-              {
-                "f1": 22.58,
-                "f2": 1.406997,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              }
-            ]
-          },
-          "dynamics": {
-            "branch_counts": {
-              "unconstrained": 56,
-              "epsilon_radius": 23,
-              "constrained": 20
-            },
-            "epsilon_nonzero_gens": 0,
-            "sigma_trigger_fe": 360,
-            "sigma": 10
-          }
-        },
-        {
-          "seed": 3,
-          "runtime_s": 3.806,
+          "seed": 4,
+          "runtime_s": 3.289,
           "fe": 2000,
           "population": {
             "size": 20,
@@ -208,7 +294,7 @@
             "nd_front": [
               {
                 "f1": 19.22,
-                "f2": 1.539833,
+                "f2": 1.50185,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -242,7 +328,7 @@
             "points": [
               {
                 "f1": 19.22,
-                "f2": 1.539833,
+                "f2": 1.50185,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -270,91 +356,6 @@
           },
           "dynamics": {
             "branch_counts": {
-              "unconstrained": 50,
-              "epsilon_radius": 29,
-              "constrained": 20
-            },
-            "epsilon_nonzero_gens": 0,
-            "sigma_trigger_fe": 280,
-            "sigma": 12
-          }
-        },
-        {
-          "seed": 4,
-          "runtime_s": 3.785,
-          "fe": 2000,
-          "population": {
-            "size": 20,
-            "n_feasible": 20,
-            "f1_min": 19.22,
-            "f2_min": 1.3980501121511453,
-            "cv_mean": 0.0,
-            "cv_max": 0.0,
-            "nd_front": [
-              {
-                "f1": 19.22,
-                "f2": 1.50185,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              },
-              {
-                "f1": 22.58,
-                "f2": 1.39805,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              }
-            ]
-          },
-          "archive": {
-            "size": 20,
-            "n_unique_points": 2,
-            "f1_min": 19.22,
-            "f2_min": 1.39805,
-            "points": [
-              {
-                "f1": 19.22,
-                "f2": 1.50185,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              },
-              {
-                "f1": 22.58,
-                "f2": 1.39805,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              }
-            ]
-          },
-          "dynamics": {
-            "branch_counts": {
               "unconstrained": 78,
               "epsilon_radius": 1,
               "constrained": 20
@@ -366,13 +367,13 @@
         },
         {
           "seed": 5,
-          "runtime_s": 3.851,
+          "runtime_s": 4.204,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 19.22,
-            "f2_min": 1.3982102190983912,
+            "f2_min": 1.3982727202522756,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
@@ -391,7 +392,7 @@
               },
               {
                 "f1": 22.58,
-                "f2": 1.39821,
+                "f2": 1.398273,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -408,7 +409,7 @@
             "size": 20,
             "n_unique_points": 2,
             "f1_min": 19.22,
-            "f2_min": 1.39821,
+            "f2_min": 1.398273,
             "points": [
               {
                 "f1": 19.22,
@@ -425,7 +426,7 @@
               },
               {
                 "f1": 22.58,
-                "f2": 1.39821,
+                "f2": 1.398273,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -451,7 +452,7 @@
         },
         {
           "seed": 6,
-          "runtime_s": 3.44,
+          "runtime_s": 3.769,
           "fe": 2000,
           "population": {
             "size": 20,
@@ -463,7 +464,7 @@
             "nd_front": [
               {
                 "f1": 19.22,
-                "f2": 1.539833,
+                "f2": 1.50185,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -497,7 +498,7 @@
             "points": [
               {
                 "f1": 19.22,
-                "f2": 1.539833,
+                "f2": 1.50185,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -525,18 +526,18 @@
           },
           "dynamics": {
             "branch_counts": {
-              "unconstrained": 56,
-              "epsilon_radius": 23,
+              "unconstrained": 78,
+              "epsilon_radius": 1,
               "constrained": 20
             },
             "epsilon_nonzero_gens": 0,
-            "sigma_trigger_fe": 360,
-            "sigma": 10
+            "sigma_trigger_fe": null,
+            "sigma": 0
           }
         },
         {
           "seed": 7,
-          "runtime_s": 3.348,
+          "runtime_s": 3.354,
           "fe": 2000,
           "population": {
             "size": 20,
@@ -615,13 +616,13 @@
               "constrained": 20
             },
             "epsilon_nonzero_gens": 0,
-            "sigma_trigger_fe": 280,
+            "sigma_trigger_fe": 240,
             "sigma": 12
           }
         },
         {
           "seed": 8,
-          "runtime_s": 3.576,
+          "runtime_s": 4.096,
           "fe": 2000,
           "population": {
             "size": 20,
@@ -633,7 +634,7 @@
             "nd_front": [
               {
                 "f1": 19.22,
-                "f2": 1.50185,
+                "f2": 1.539833,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -667,7 +668,7 @@
             "points": [
               {
                 "f1": 19.22,
-                "f2": 1.50185,
+                "f2": 1.539833,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -695,20 +696,20 @@
           },
           "dynamics": {
             "branch_counts": {
-              "unconstrained": 78,
-              "epsilon_radius": 1,
+              "unconstrained": 56,
+              "epsilon_radius": 23,
               "constrained": 20
             },
             "epsilon_nonzero_gens": 0,
-            "sigma_trigger_fe": null,
-            "sigma": 0
+            "sigma_trigger_fe": 360,
+            "sigma": 10
           }
         }
       ],
       "aggregate": {
         "runs": 8,
-        "runtime_s_mean": 3.528,
-        "runtime_s_std": 0.269,
+        "runtime_s_mean": 3.779,
+        "runtime_s_std": 0.324,
         "runs_with_feasible_archive": 8,
         "archive_f1_min": {
           "best": 19.22,
@@ -716,7 +717,7 @@
         },
         "archive_f2_min": {
           "best": 1.398005,
-          "mean": 1.4009135000000001
+          "mean": 1.4003519999999998
         },
         "pop_feasible_mean": 20.0,
         "pop_cv_mean": 0.0,
@@ -755,19 +756,19 @@
       "runs": [
         {
           "seed": 1,
-          "runtime_s": 28.119,
+          "runtime_s": 27.333,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 25.939999999999998,
-            "f2_min": 1.786179421512598,
+            "f2_min": 1.8290766455480603,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
               {
                 "f1": 25.94,
-                "f2": 1.786179,
+                "f2": 1.829077,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -784,11 +785,11 @@
             "size": 20,
             "n_unique_points": 1,
             "f1_min": 25.94,
-            "f2_min": 1.786179,
+            "f2_min": 1.829077,
             "points": [
               {
                 "f1": 25.94,
-                "f2": 1.786179,
+                "f2": 1.829077,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -814,19 +815,32 @@
         },
         {
           "seed": 2,
-          "runtime_s": 20.408,
+          "runtime_s": 27.183,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 25.939999999999998,
-            "f2_min": 1.789425870958421,
+            "f2_min": 1.8877241044027404,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
               {
                 "f1": 25.94,
-                "f2": 1.789426,
+                "f2": 1.908422,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "f1": 29.3,
+                "f2": 1.887724,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -841,13 +855,26 @@
           },
           "archive": {
             "size": 20,
-            "n_unique_points": 1,
+            "n_unique_points": 2,
             "f1_min": 25.94,
-            "f2_min": 1.789426,
+            "f2_min": 1.887724,
             "points": [
               {
                 "f1": 25.94,
-                "f2": 1.789426,
+                "f2": 1.908422,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "f1": 29.3,
+                "f2": 1.887724,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -873,19 +900,19 @@
         },
         {
           "seed": 3,
-          "runtime_s": 27.979,
+          "runtime_s": 28.281,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 25.939999999999998,
-            "f2_min": 1.789425870958421,
+            "f2_min": 1.8290766455480603,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
               {
                 "f1": 25.94,
-                "f2": 1.789426,
+                "f2": 1.829077,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -902,11 +929,11 @@
             "size": 20,
             "n_unique_points": 1,
             "f1_min": 25.94,
-            "f2_min": 1.789426,
+            "f2_min": 1.829077,
             "points": [
               {
                 "f1": 25.94,
-                "f2": 1.789426,
+                "f2": 1.829077,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -932,32 +959,19 @@
         },
         {
           "seed": 4,
-          "runtime_s": 29.617,
+          "runtime_s": 30.146,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
-            "f1_min": 25.939999999999998,
-            "f2_min": 1.760509180565362,
+            "f1_min": 29.3,
+            "f2_min": 1.7217934850068066,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
               {
-                "f1": 25.94,
-                "f2": 1.789426,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              },
-              {
                 "f1": 29.3,
-                "f2": 1.760509,
+                "f2": 1.721793,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -974,11 +988,11 @@
             "size": 20,
             "n_unique_points": 2,
             "f1_min": 25.94,
-            "f2_min": 1.760509,
+            "f2_min": 1.721793,
             "points": [
               {
                 "f1": 25.94,
-                "f2": 1.789426,
+                "f2": 1.877951,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -991,7 +1005,7 @@
               },
               {
                 "f1": 29.3,
-                "f2": 1.760509,
+                "f2": 1.721793,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1017,32 +1031,19 @@
         },
         {
           "seed": 5,
-          "runtime_s": 32.744,
+          "runtime_s": 31.702,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 25.939999999999998,
-            "f2_min": 1.7547301403237197,
+            "f2_min": 1.8640831605465091,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
               {
                 "f1": 25.94,
-                "f2": 1.786179,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              },
-              {
-                "f1": 29.3,
-                "f2": 1.75473,
+                "f2": 1.864083,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1057,26 +1058,13 @@
           },
           "archive": {
             "size": 20,
-            "n_unique_points": 2,
+            "n_unique_points": 1,
             "f1_min": 25.94,
-            "f2_min": 1.75473,
+            "f2_min": 1.864083,
             "points": [
               {
                 "f1": 25.94,
-                "f2": 1.786179,
-                "cv": 0.0,
-                "cv_upstream": 0.0,
-                "cons": [
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0,
-                  0.0
-                ]
-              },
-              {
-                "f1": 29.3,
-                "f2": 1.75473,
+                "f2": 1.864083,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1102,19 +1090,19 @@
         },
         {
           "seed": 6,
-          "runtime_s": 28.711,
+          "runtime_s": 26.078,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 25.939999999999998,
-            "f2_min": 1.81133334319196,
+            "f2_min": 1.8334622996971595,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
               {
                 "f1": 25.94,
-                "f2": 1.811333,
+                "f2": 1.833462,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1131,11 +1119,11 @@
             "size": 20,
             "n_unique_points": 1,
             "f1_min": 25.94,
-            "f2_min": 1.811333,
+            "f2_min": 1.833462,
             "points": [
               {
                 "f1": 25.94,
-                "f2": 1.811333,
+                "f2": 1.833462,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1150,30 +1138,43 @@
           },
           "dynamics": {
             "branch_counts": {
-              "unconstrained": 78,
-              "epsilon_radius": 1,
+              "unconstrained": 60,
+              "epsilon_radius": 19,
               "constrained": 20
             },
             "epsilon_nonzero_gens": 0,
-            "sigma_trigger_fe": null,
-            "sigma": 0
+            "sigma_trigger_fe": 480,
+            "sigma": 8
           }
         },
         {
           "seed": 7,
-          "runtime_s": 27.4,
+          "runtime_s": 30.363,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 25.939999999999998,
-            "f2_min": 1.7981559162082281,
+            "f2_min": 1.8341401020950356,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
               {
                 "f1": 25.94,
-                "f2": 1.798156,
+                "f2": 1.839551,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "f1": 29.3,
+                "f2": 1.83414,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1188,13 +1189,26 @@
           },
           "archive": {
             "size": 20,
-            "n_unique_points": 1,
+            "n_unique_points": 2,
             "f1_min": 25.94,
-            "f2_min": 1.798156,
+            "f2_min": 1.83414,
             "points": [
               {
                 "f1": 25.94,
-                "f2": 1.798156,
+                "f2": 1.839551,
+                "cv": 0.0,
+                "cv_upstream": 0.0,
+                "cons": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "f1": 29.3,
+                "f2": 1.83414,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1220,19 +1234,19 @@
         },
         {
           "seed": 8,
-          "runtime_s": 32.166,
+          "runtime_s": 28.169,
           "fe": 2000,
           "population": {
             "size": 20,
             "n_feasible": 20,
             "f1_min": 25.939999999999998,
-            "f2_min": 1.789425870958421,
+            "f2_min": 1.8495672528396003,
             "cv_mean": 0.0,
             "cv_max": 0.0,
             "nd_front": [
               {
                 "f1": 25.94,
-                "f2": 1.789426,
+                "f2": 1.849567,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1249,11 +1263,11 @@
             "size": 20,
             "n_unique_points": 1,
             "f1_min": 25.94,
-            "f2_min": 1.789426,
+            "f2_min": 1.849567,
             "points": [
               {
                 "f1": 25.94,
-                "f2": 1.789426,
+                "f2": 1.849567,
                 "cv": 0.0,
                 "cv_upstream": 0.0,
                 "cons": [
@@ -1280,23 +1294,23 @@
       ],
       "aggregate": {
         "runs": 8,
-        "runtime_s_mean": 28.393,
-        "runtime_s_std": 3.775,
+        "runtime_s_mean": 28.657,
+        "runtime_s_std": 1.903,
         "runs_with_feasible_archive": 8,
         "archive_f1_min": {
           "best": 25.94,
           "mean": 25.94
         },
         "archive_f2_min": {
-          "best": 1.75473,
-          "mean": 1.784898125
+          "best": 1.721793,
+          "mean": 1.831115375
         },
         "pop_feasible_mean": 20.0,
         "pop_cv_mean": 0.0,
         "union_archive_nd": [
           {
             "f1": 25.94,
-            "f2": 1.786179,
+            "f2": 1.829077,
             "cv": 0.0,
             "cv_upstream": 0.0,
             "cons": [
@@ -1309,7 +1323,7 @@
           },
           {
             "f1": 29.3,
-            "f2": 1.75473,
+            "f2": 1.721793,
             "cv": 0.0,
             "cv_upstream": 0.0,
             "cons": [

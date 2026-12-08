@@ -588,7 +588,7 @@ def _eval_without_loading_queue(ctx, subs, sat_ready):
 
 
 def _eval_with_loading_queue(ctx, subs, sat_ready):
-    """theta > 0 branch (not part of the baseline; kept for comparison only)."""
+    """theta > 0 branch (source default: tau_load = 5, time_violate.m:25)."""
     inst = ctx.inst
     num_sat = inst.num_sat
     q_end = sat_ready.copy()

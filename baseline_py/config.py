@@ -1,12 +1,16 @@
 """Baseline configuration for the Python port of DSDE on 2E-VRPLDTW.
 
-Defaults reproduce the upstream MATLAB code (DSDE-2EVRPLDTW-main) as closely
-as possible. Phase-3 decisions fixed by the user:
+Defaults reproduce the upstream MATLAB code (DSDE-2EVRPLDTW-main), which is
+the single reference:
 
-* theta (tau_load) = 0  -> standard time-window evaluator, no loading queue
-* N = 20, maxFE = 2000
-* DE: CR = 1, F = 0.5 (upstream DSDE.m passes rand() for all four DE
-  parameters; proM/disM keep OperatorDE.m's own defaults 1 and 20)
+* theta (tau_load) = 5: time_violate.m:25 hard-codes ``tau_load = 5``
+  (get_theta_value, default 0, is commented out) -> loading queue active.
+* DE parameters: DSDE.m:63 passes ``{rand(),rand(),rand(),rand()}``, i.e.
+  CR, F, proM, disM are each drawn from U(0,1) once per generation, in that
+  order, after Neighbor_Sort and before OperatorDE (de_params="random").
+  The fixed values below are used only with de_params="fixed"; they equal
+  OperatorDE.m's own defaults (1, 0.5, 1, 20), which DSDE never uses.
+* N = 20, maxFE = 2000.
 
 Switches whose default follows upstream behaviour are documented in
 ../discrepancy_log.md (rows 1-7). They are switches only, not fixes applied
@@ -29,13 +33,16 @@ class BaselineConfig:
     M: int = 2
 
     # DE operator (OperatorDE.m)
+    # "random": DSDE.m:63, four rand() per generation (CR, F, proM, disM)
+    # "fixed":  use the values below for every generation
+    de_params: str = "random"
     CR: float = 1.0
     F: float = 0.5
     proM: float = 1.0
     disM: float = 20.0
 
     # Problem
-    theta: float = 0.0  # tau_load in time_violate.m; 0 = standard evaluator
+    theta: float = 5.0  # tau_load, time_violate.m:25
 
     # DSDE internals (DSDE.m)
     neighbor_size: int = 10

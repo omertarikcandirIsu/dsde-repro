@@ -36,6 +36,20 @@ def epsilon_schedule(cfg: BaselineConfig, gen: int, eps0: float, Tc: float, max_
     return eps0 * ((1 - gen / Tc) ** cfg.cp) if active else 0.0
 
 
+def de_parameters(cfg: BaselineConfig, rng) -> dict:
+    """CR, F, proM, disM for one generation.
+
+    "random" reproduces DSDE.m:63: four U(0,1) draws per generation, evaluated
+    left to right (CR, F, proM, disM), shared by every offspring.
+    """
+    if cfg.de_params == "random":
+        cr, f, pro_m, dis_m = (float(rng.random()) for _ in range(4))
+        return {"CR": cr, "F": f, "proM": pro_m, "disM": dis_m}
+    if cfg.de_params == "fixed":
+        return {"CR": cfg.CR, "F": cfg.F, "proM": cfg.proM, "disM": cfg.disM}
+    raise ValueError(cfg.de_params)
+
+
 def niche_radius(D: int, g: float, mu: float, sigma: float) -> float:
     """R = D^(1/3) * (1 - exp(-((g-mu)^2)/(2 sigma^2))) with MATLAB 0-division."""
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -81,9 +95,10 @@ def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None) ->
         pool = tournament_selection(2, N, np.maximum(0, cons(pop)).sum(axis=1), rng)
         parents = [pop[i] for i in pool]
         i1, i2 = neighbor_sort(objs(parents), zmin, rng, cfg.neighbor_size)
+        de = de_parameters(cfg, rng)  # DSDE.m:63 {rand(),rand(),rand(),rand()}
         off_dec = operator_de(decs(parents), decs(parents)[i1], decs(parents)[i2],
                               problem.lower, problem.upper, rng,
-                              cfg.CR, cfg.F, cfg.proM, cfg.disM)
+                              de["CR"], de["F"], de["proM"], de["disM"])
         off = problem.evaluation(off_dec)
         zmin = np.minimum(zmin, objs(off).min(axis=0))
         R = niche_radius(problem.D, problem.fe / N, mu, sigma)
@@ -103,6 +118,7 @@ def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None) ->
 
         history.append({"fe": problem.fe, "gen": gen, "epsilon": epsilon, "R": R,
                         "sigma": sigma, "branch": branch, "pnd": pnd, "roc": roc_p,
-                        "cv_sum_prev": cv_sum_prev, "archive_size": len(archive)})
+                        "cv_sum_prev": cv_sum_prev, "archive_size": len(archive),
+                        "de": de})
 
     return DSDEResult(pop, archive, problem.fe, history)

@@ -1,6 +1,7 @@
 """Unit tests for the Python DSDE / 2E-VRPLDTW baseline port.
 
-Coverage: FC (fixed cost), OC (operating cost), capacity, battery, time
+Defaults follow the MATLAB source (theta = 5, CR/F/proM/disM ~ U(0,1) per
+generation). Coverage: FC (fixed cost), OC (operating cost), capacity, battery, time
 windows, dominance, epsilon/radius tolerance, archive, plus upstream-faithful
 config and a tiny smoke run (60 FE, not a benchmark).
 
@@ -19,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from baseline_py import DEFAULT_CONFIG, BaselineConfig, build_instance, load_instance, run_dsde  # noqa: E402
 from baseline_py.decoder import aim_fcn6  # noqa: E402
-from baseline_py.dsde import epsilon_schedule, niche_radius  # noqa: E402
+from baseline_py.dsde import de_parameters, epsilon_schedule, niche_radius  # noqa: E402
 from baseline_py.instance import INSTANCE_DIR  # noqa: E402
 from baseline_py.operators import operator_de, tournament_selection, uniform_point  # noqa: E402
 from baseline_py.problem import Solution, TwoEVRPLDTWProblem  # noqa: E402
@@ -76,11 +77,27 @@ def ctx(inst):
 
 
 # ------------------------------------------------------------------ config
-def test_default_config_matches_phase3_decisions():
+def test_default_config_matches_matlab_source():
     c = DEFAULT_CONFIG
-    assert (c.theta, c.N, c.max_fe, c.CR, c.F) == (0.0, 20, 2000, 1.0, 0.5)
-    assert (c.D, c.M, c.proM, c.disM) == (10, 2, 1.0, 20.0)
+    assert c.theta == 5.0  # time_violate.m:25
+    assert c.de_params == "random"  # DSDE.m:63
+    assert (c.N, c.max_fe, c.D, c.M) == (20, 2000, 10, 2)
+    # fixed values = OperatorDE.m defaults, used only with de_params="fixed"
+    assert (c.CR, c.F, c.proM, c.disM) == (1.0, 0.5, 1.0, 20.0)
     assert c.epsilon_condition == "source" and c.t1_row_fix is False
+
+
+def test_de_parameters_are_four_uniform_draws_in_order():
+    a, b = np.random.default_rng(42), np.random.default_rng(42)
+    de = de_parameters(DEFAULT_CONFIG, a)
+    ref = b.random(5)
+    assert [de["CR"], de["F"], de["proM"], de["disM"]] == list(ref[:4])
+    assert a.random() == ref[4]  # exactly four draws consumed
+
+
+def test_de_parameters_fixed_mode():
+    de = de_parameters(BaselineConfig(de_params="fixed"), np.random.default_rng(0))
+    assert de == {"CR": 1.0, "F": 0.5, "proM": 1.0, "disM": 20.0}
 
 
 def test_power_constant():
@@ -207,12 +224,22 @@ def test_early_arrival_waits_without_violation(inst):
     assert time_violate(ctx, [1, 2], [1, 2, 3]) == pytest.approx(6.0)
 
 
-def test_theta_zero_is_default_and_theta_five_adds_loading_queue(inst):
+def test_theta_five_is_default_and_adds_loading_queue(inst):
     w = np.array([[0, 100], [0, 42]])
-    base = EvalContext(inst, w, theta=DEFAULT_CONFIG.theta)
-    queued = EvalContext(inst, w, theta=5.0)
-    assert time_violate(base, [1, 2], [1, 2, 3]) == 0.0
+    queued = EvalContext(inst, w, theta=DEFAULT_CONFIG.theta)
+    standard = EvalContext(inst, w, theta=0.0)
+    # 1 delivery -> loading 5 min after sat ready (20): c1 at 31, c2 at 47 > 42
     assert time_violate(queued, [1, 2], [1, 2, 3]) == pytest.approx(5.0)
+    assert time_violate(standard, [1, 2], [1, 2, 3]) == 0.0
+
+
+def test_loading_queue_serialises_routes_of_one_satellite(inst):
+    w = np.array([[0, 100], [0, 100]])
+    ctx = EvalContext(inst, w, theta=5.0)
+    # c1 alone (delivery) loads 20->25; c2 (pickup) needs no loading
+    assert time_violate(ctx, [1, 2], [1, 2, 1, 3]) == 0.0
+    tight = EvalContext(inst, np.array([[0, 30], [0, 100]]), theta=5.0)
+    assert time_violate(tight, [1, 2], [1, 2, 1, 3]) == pytest.approx(1.0)  # 31 > 30
 
 
 def test_time_window_is_a_hard_filter_in_insertion(inst):
@@ -394,6 +421,9 @@ def test_tiny_dsde_smoke_run():
     assert res.fe == 60 and len(res.population) == 20
     assert len(res.history) == 2
     assert all(h["epsilon"] == 0.0 for h in res.history)
+    des = [h["de"] for h in res.history]
+    assert all(0 < v < 1 for d in des for v in d.values())
+    assert des[0] != des[1]  # redrawn every generation
     assert len(res.archive) <= 20
     assert all(np.all(s.con <= 0) for s in res.archive)
     objs = np.array([s.obj for s in res.archive])

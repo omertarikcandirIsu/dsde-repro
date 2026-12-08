@@ -1,6 +1,7 @@
 """Stage 4: pure-DSDE validation runs with the baseline port (no extensions).
 
-Settings: N=20, maxFE=2000, CR=1, F=0.5, theta=0 (DEFAULT_CONFIG).
+Settings: DEFAULT_CONFIG (aligned with the MATLAB source: N=20, maxFE=2000,
+theta=5, CR/F/proM/disM drawn from U(0,1) each generation).
 Usage (from dsde-repro):  python3 -m baseline_py.run_stage4 [runs]
 Writes baseline_py/results_stage4_summary.json and .md.
 
@@ -117,7 +118,9 @@ def aggregate(runs):
 def write_md(summary, path):
     L = ["# Stage 4: pure DSDE validation runs (baseline_py)", ""]
     s = summary["settings"]
-    L.append(f"Settings: N={s['N']}, maxFE={s['max_fe']}, CR={s['CR']}, F={s['F']}, "
+    de = ("CR, F, proM, disM ~ U(0,1) per generation" if s.get("de_params") == "random"
+          else f"CR={s['CR']}, F={s['F']}, proM={s['proM']}, disM={s['disM']}")
+    L.append(f"Settings: N={s['N']}, maxFE={s['max_fe']}, {de}, "
              f"theta={s['theta']}, epsilon_condition={s['epsilon_condition']}, "
              f"t1_row_fix={s['t1_row_fix']}, seeds={s['seeds']}.")
     L.append("CV = c1+c2+c3+c4 (each violation once); CV_up = sum of all 5 PopCon "
@@ -151,7 +154,8 @@ def main(n_runs=8):
     cfg = DEFAULT_CONFIG
     seeds = list(range(1, n_runs + 1))
     summary = {
-        "settings": {"N": cfg.N, "max_fe": cfg.max_fe, "CR": cfg.CR, "F": cfg.F,
+        "settings": {"N": cfg.N, "max_fe": cfg.max_fe, "de_params": cfg.de_params,
+                     "CR": cfg.CR, "F": cfg.F,
                      "theta": cfg.theta, "proM": cfg.proM, "disM": cfg.disM,
                      "epsilon_condition": cfg.epsilon_condition,
                      "t1_row_fix": cfg.t1_row_fix, "seeds": seeds},
