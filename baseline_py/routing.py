@@ -31,6 +31,19 @@ INF = math.inf
 # Evaluation context (data.Windows changes every Evaluation call in DSDE)
 # --------------------------------------------------------------------------
 class EvalContext:
+    """Instance + current windows + loading-queue settings for one evaluation.
+
+    theta defaults to 0.0 = no loading queue (used by the small unit-test
+    instances). The source hard-codes tau_load = 5 (time_violate.m:25), so
+    source-equivalent evaluations must pass cfg.theta: use
+    EvalContext.from_config(inst, cfg) instead of a bare EvalContext(...).
+    """
+
+    @classmethod
+    def from_config(cls, inst: Instance, cfg, windows: np.ndarray | None = None) -> "EvalContext":
+        """Context with cfg.theta / cfg.t1_row_fix (windows default: inst.windows)."""
+        return cls(inst, inst.windows if windows is None else windows, cfg.theta, cfg.t1_row_fix)
+
     def __init__(self, inst: Instance, windows: np.ndarray, theta: float = 0.0,
                  t1_row_fix: bool = False):
         self.inst = inst

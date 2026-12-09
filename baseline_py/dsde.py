@@ -9,6 +9,8 @@ returned separately (discrepancy row 7).
 from __future__ import annotations
 
 import math
+import re
+import warnings
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -86,7 +88,12 @@ def _resolve_optimum(inst: Instance, optimum):
     try:
         return source_optimum(inst.name)
     except KeyError:
-        return None  # e.g. synthetic test instances: no HV log
+        # synthetic test instances stay silent; a benchmark-like name that is
+        # not in the optimum table (other sets, other customer counts) warns
+        if re.fullmatch(r"C[a-d]\d-\d,\d,\d+", str(inst.name)):
+            warnings.warn(f"no source optimum for {inst.name}: HV log empty, metric HV NaN "
+                          "(pass optimum= to run_dsde)", stacklevel=3)
+        return None
 
 
 def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None,
@@ -95,6 +102,7 @@ def run_dsde(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, seed=None,
     rng = np.random.default_rng(seed)
     optimum = _resolve_optimum(inst, optimum)
     problem = TwoEVRPLDTWProblem(inst, cfg, rng)
+    problem.optimum = optimum  # Problem.optimum (PROBLEM.m:86); read only for HV
     p_pre, roc_p = 1.0, 1.0  # ParameterSet(1,1)
     is_cov = False
     pop = problem.initialization()

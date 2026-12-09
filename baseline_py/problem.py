@@ -68,7 +68,9 @@ class TwoEVRPLDTWProblem:
         self.end_time = inst.windows[:, 1].copy()
         self.windows = inst.windows.copy()
         self.elite = 0.5 * np.ones(self.D)
-        self.optimum = np.array([30.0, 4.0])  # GetOptimum
+        # Problem.optimum (GetOptimum) depends on the problem file; run_dsde sets it
+        # from metrics.source_optimum (importing metrics here would be circular).
+        self.optimum = None
 
     # PROBLEM.Initialization (real encoding): uniform in [lower, upper]
     def initialization(self, N: int | None = None):
@@ -107,7 +109,7 @@ class TwoEVRPLDTWProblem:
             rng_[rng_ == 0] = 1
             pop_dec = (pop_dec - mn) / rng_
             pop_dec[np.isnan(pop_dec)] = 0
-        ctx = EvalContext(self.inst, self.windows, self.cfg.theta, self.cfg.t1_row_fix)
+        ctx = EvalContext.from_config(self.inst, self.cfg, self.windows)
         pop = []
         for row in pop_dec:
             res = aim_fcn6(row, ctx)
