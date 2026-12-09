@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/omertarikcandir/Desktop/dsde-repro
+plugins: anyio-4.12.1
+collecting ... collected 6 items
+
+baseline_py/tests/test_gen_rng_parity.py::test_instrumented_dsde_is_upstream_plus_log_lines PASSED [ 16%]
+baseline_py/tests/test_gen_rng_parity.py::test_python_recording_does_not_change_the_run PASSED [ 33%]
+baseline_py/tests/test_gen_rng_parity.py::test_python_replay_records_follow_the_dsde_m_stages PASSED [ 50%]
+baseline_py/tests/test_gen_rng_parity.py::test_generation_parity_ca1_23_15_fe200[1] PASSED [ 66%]
+baseline_py/tests/test_gen_rng_parity.py::test_generation_parity_ca1_23_15_fe200[2] PASSED [ 83%]
+baseline_py/tests/test_gen_rng_parity.py::test_generation_parity_ca1_23_15_fe200[3] PASSED [100%]
+
+==================================== PASSES ====================================
+__________________ test_generation_parity_ca1_23_15_fe200[1] ___________________
+----------------------------- Captured stdout call -----------------------------
+Ca1-2,3,15 maxFE 200 stream 1: EQUAL (9 gens, used 9416/9416)
+__________________ test_generation_parity_ca1_23_15_fe200[2] ___________________
+----------------------------- Captured stdout call -----------------------------
+Ca1-2,3,15 maxFE 200 stream 2: EQUAL (9 gens, used 9310/9310)
+__________________ test_generation_parity_ca1_23_15_fe200[3] ___________________
+----------------------------- Captured stdout call -----------------------------
+Ca1-2,3,15 maxFE 200 stream 3: EQUAL (9 gens, used 9224/9224)
+=========================== short test summary info ============================
+PASSED baseline_py/tests/test_gen_rng_parity.py::test_instrumented_dsde_is_upstream_plus_log_lines
+PASSED baseline_py/tests/test_gen_rng_parity.py::test_python_recording_does_not_change_the_run
+PASSED baseline_py/tests/test_gen_rng_parity.py::test_python_replay_records_follow_the_dsde_m_stages
+PASSED baseline_py/tests/test_gen_rng_parity.py::test_generation_parity_ca1_23_15_fe200[1]
+PASSED baseline_py/tests/test_gen_rng_parity.py::test_generation_parity_ca1_23_15_fe200[2]
+PASSED baseline_py/tests/test_gen_rng_parity.py::test_generation_parity_ca1_23_15_fe200[3]
+============================== 6 passed in 42.72s ==============================
