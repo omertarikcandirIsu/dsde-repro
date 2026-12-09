@@ -1,0 +1,190 @@
+"""EGECS: Extended Granular Ejection Chain Search (Aşama 4, local search only).
+
+``run_egecs`` joins the two earlier pieces into one local-search call:
+
+1. granular_search.build_granular_neighborhood(k, sat_k) restricts which
+   customer pairs a move may touch;
+2. ejection_chain.run_ejection_chain generates chained moves on that
+   neighbourhood (depth <= max_depth) and evaluates every distinct candidate
+   with evaluate_route2 (original windows, cfg.theta) and validate_solution.
+
+The result keeps both objectives (FC, OC) and feasibility and reports:
+* generated / duplicate / evaluated candidates (per depth and in total),
+* local evaluations used: the base re-evaluation plus one per candidate
+  (``max_evals`` caps the candidate evaluations),
+* the local non-dominated set of {base} U candidates under constrained
+  dominance, computed with the source's own NDSort (baseline_py.sorting.nd_sort
+  with the constraint matrix: feasible first, infeasible ranked by CV, as in
+  NDSort.m); the cons are c1..c5 as the source stores them, so CV counts
+  every violation twice (discrepancy row 4), which does not change the order,
+* the feasible non-dominated set: Pareto front in (FC, OC) of the candidates
+  the source evaluator calls feasible (c1..c4 <= 0); model feasibility
+  (validate_solution) is reported next to it, not mixed in,
+* improving candidates: lower CV than the base, or equal CV and Pareto-better
+  in (FC, OC) (EjectionMove.improves_base).
+
+Nothing is written back: the base snapshot, the DSDE Solution objects and
+the instance are only read. Early stopping and the DSDE hybrid are not here.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from types import MappingProxyType
+
+import numpy as np
+
+from baseline_py.config import BaselineConfig, DEFAULT_CONFIG
+from baseline_py.instance import Instance
+from baseline_py.sorting import dominates, nd_sort
+
+from .ejection_chain import POSITIONS, EjectionConfig, EjectionMove, EjectionResult, run_ejection_chain
+from .granular_search import GranularConfig, GranularNeighborhood, build_granular_neighborhood
+from .route_interface import Evaluation, SolutionSnapshot
+from .route_validation import ValidationReport
+
+
+@dataclass(frozen=True)
+class EGECSConfig:
+    """k: granular neighbours per customer; max_depth: customers moved per chain;
+    max_evals: candidate evaluations allowed (None = no cap). The rest is passed
+    to GranularConfig / EjectionConfig unchanged."""
+    k: int = 5
+    max_depth: int = 2
+    max_evals: int | None = 500
+    sat_k: int | None = None
+    max_starts: int | None = None
+    max_neighbors: int | None = None
+    positions: tuple = POSITIONS
+    max_ejections_per_step: int = 1
+    allow_new_sortie: bool = True
+    new_sortie_sat_k: int | None = None
+
+    def granular(self) -> GranularConfig:
+        return GranularConfig(k=self.k, sat_k=self.sat_k)
+
+    def ejection(self) -> EjectionConfig:
+        return EjectionConfig(
+            max_depth=self.max_depth, max_starts=self.max_starts,
+            max_neighbors=self.max_neighbors, positions=self.positions,
+            max_ejections_per_step=self.max_ejections_per_step,
+            allow_new_sortie=self.allow_new_sortie, new_sortie_sat_k=self.new_sortie_sat_k,
+            max_evaluations=self.max_evals)
+
+    def __post_init__(self):  # validate through the component configs
+        self.granular()
+        self.ejection()
+
+
+@dataclass(frozen=True)
+class EGECSResult:
+    base: SolutionSnapshot
+    base_evaluation: Evaluation
+    base_validation: ValidationReport
+    config: EGECSConfig
+    neighborhood: GranularNeighborhood
+    chain: EjectionResult
+    candidates: tuple  # EjectionMove, evaluation order
+    generated: int
+    duplicates: int
+    evaluated: int  # candidate evaluations
+    local_evaluations: int  # base re-evaluation + candidate evaluations
+    truncated: bool  # max_evals reached
+    base_nondominated: bool  # base is in the constrained front 1 of {base} U candidates
+    nondominated: tuple  # candidates in that front
+    feasible: tuple  # evaluator-feasible candidates
+    feasible_nondominated: tuple  # (FC, OC) Pareto front of the feasible candidates
+    improving: tuple  # EjectionMove.improves_base
+
+    @property
+    def best_by_cv(self) -> EjectionMove | None:
+        if not self.candidates:
+            return None
+        return min(self.candidates, key=lambda m: (m.evaluation.cv, m.evaluation.fc + m.evaluation.oc,
+                                                   m.index))
+
+    def summary(self) -> MappingProxyType:
+        best = self.best_by_cv
+        nd = self.nondominated
+        return MappingProxyType({
+            "k": self.config.k,
+            "k_effective": self.neighborhood.k_effective,
+            "max_depth": self.config.max_depth,
+            "max_evals": self.config.max_evals,
+            "generated": self.generated,
+            "duplicates": self.duplicates,
+            "evaluated": self.evaluated,
+            "local_evaluations": self.local_evaluations,
+            "truncated": self.truncated,
+            "nd_size": len(nd) + int(self.base_nondominated),
+            "nd_candidates": len(nd),
+            "base_in_nd": self.base_nondominated,
+            "nd_evaluator_feasible": sum(m.evaluator_feasible for m in nd),
+            "nd_model_feasible": sum(m.model_feasible for m in nd),
+            "evaluator_feasible": len(self.feasible),
+            "model_feasible": sum(m.model_feasible for m in self.candidates),
+            "feasible_nd": len(self.feasible_nondominated),
+            "improving": len(self.improving),
+            "base_CV": self.base_evaluation.cv,
+            "best_CV": best.evaluation.cv if best else math.nan,
+            "best_dCV": best.deltas["CV"] if best else math.nan,
+            "best_depth": best.depth if best else 0,
+        })
+
+
+def _constrained_front1(base_ev: Evaluation, moves) -> tuple[bool, tuple]:
+    objs = np.array([base_ev.objs] + [m.evaluation.objs for m in moves], dtype=float)
+    cons = np.array([base_ev.cons] + [m.evaluation.cons for m in moves], dtype=float)
+    front, _ = nd_sort(objs, 1, cons)
+    return bool(front[0] == 1), tuple(m for m, f in zip(moves, front[1:]) if f == 1)
+
+
+def _pareto(moves) -> tuple:
+    pts = [m.evaluation.objs for m in moves]
+    return tuple(m for i, m in enumerate(moves)
+                 if not any(dominates(pts[j], pts[i]) for j in range(len(moves)) if j != i))
+
+
+def run_egecs(inst: Instance, base: SolutionSnapshot, cfg: BaselineConfig = DEFAULT_CONFIG,
+              config: EGECSConfig = EGECSConfig()) -> EGECSResult:
+    nbh = build_granular_neighborhood(inst, config.granular())
+    chain = run_ejection_chain(inst, base, cfg, config.ejection(), nbh=nbh)
+    moves = chain.moves
+    base_nd, nd = _constrained_front1(chain.base_evaluation, moves)
+    feasible = tuple(m for m in moves if m.evaluator_feasible)
+    return EGECSResult(
+        base=base,
+        base_evaluation=chain.base_evaluation,
+        base_validation=chain.base_validation,
+        config=config,
+        neighborhood=nbh,
+        chain=chain,
+        candidates=moves,
+        generated=sum(s.generated for s in chain.stats),
+        duplicates=sum(s.duplicates for s in chain.stats),
+        evaluated=len(moves),
+        local_evaluations=1 + len(moves),
+        truncated=chain.truncated,
+        base_nondominated=base_nd,
+        nondominated=nd,
+        feasible=feasible,
+        feasible_nondominated=_pareto(feasible),
+        improving=tuple(m for m in moves if m.improves_base),
+    )
+
+
+def format_egecs_table(results) -> str:
+    """results: iterable of (label, EGECSResult)."""
+    head = ("| Ayar | k | max_depth | Üretilen | Tekrar | Değerlendirilen | Yerel değ. | Kesildi "
+            "| ND (aday+taban) | ND evaluator/model uygun | Uygun (eval/model) | Uygun ND | İyileştiren "
+            "| Taban CV | En iyi CV (derinlik) |")
+    out = [head, "|" + "---|" * 15]
+    for label, r in results:
+        s = r.summary()
+        out.append(
+            f"| {label} | {s['k']} | {s['max_depth']} | {s['generated']} | {s['duplicates']} "
+            f"| {s['evaluated']} | {s['local_evaluations']} | {'evet' if s['truncated'] else 'hayır'} "
+            f"| {s['nd_candidates']}+{int(s['base_in_nd'])} | {s['nd_evaluator_feasible']}/{s['nd_model_feasible']} "
+            f"| {s['evaluator_feasible']}/{s['model_feasible']} | {s['feasible_nd']} | {s['improving']} "
+            f"| {s['base_CV']:.4g} | {s['best_CV']:.4g} ({s['best_depth']}) |")
+    return "\n".join(out)
