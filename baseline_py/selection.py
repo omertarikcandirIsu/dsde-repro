@@ -43,9 +43,13 @@ def last_selection(obj1, obj2, K, Z, zmin, rng):
         norms = np.sqrt((pop**2).sum(axis=1))
         zn = Z / np.sqrt((Z**2).sum(axis=1, keepdims=True))
         cosine = (pop / norms[:, None]) @ zn.T
-        dist = norms[:, None] * np.sqrt(1 - cosine**2)
-    pi = np.argmin(np.where(np.isnan(dist), np.inf, dist), axis=1)
-    d = dist[np.arange(n), pi]
+        # Distance = norm .* sqrt(1-Cosine.^2) is complex in MATLAB when a cosine
+        # rounds above 1; min() then orders by abs(), ties by angle(). Keep both.
+        t = 1 - cosine**2
+        dist = norms[:, None] * np.sqrt(np.abs(t))          # abs(Distance)
+    ang = np.where((t < 0) & (dist > 0), np.pi / 2, 0.0)    # angle(Distance)
+    pi = np.array([_matlab_min_index(dist[i], ang[i]) for i in range(n)], dtype=int)
+    d, d_ang = dist[np.arange(n), pi], ang[np.arange(n), pi]
 
     rho = np.bincount(pi[:n1], minlength=nz).astype(float)
     choose = np.zeros(n2, dtype=bool)
@@ -57,7 +61,7 @@ def last_selection(obj1, obj2, K, Z, zmin, rng):
         I = np.where((~choose) & (pi[n1:] == j))[0]
         if len(I):
             if rho[j] == 0:
-                s = int(np.argmin(d[n1 + I]))
+                s = _matlab_min_index(d[n1 + I], d_ang[n1 + I])  # [~,s] = min(d(N1+I))
             else:
                 s = int(rng.integers(len(I)))
             choose[I[s]] = True
@@ -95,6 +99,22 @@ def environmental_selection_m(pop, N, Z, zmin, R, epsilon, fe, max_fe, D, rng):
     choose = last_selection(objs(pop)[nxt], objs(pop)[last], N - int(nxt.sum()), Z, zmin, rng)
     nxt[last[choose]] = True
     return [pop[i] for i in np.where(nxt)[0]], branch
+
+
+def _matlab_min_index(v: np.ndarray, angle: np.ndarray | None = None) -> int:
+    """Index from MATLAB `[~,i] = min(v)`: NaN skipped, 1st if all NaN.
+
+    For a complex v pass v = abs(v) and angle = angle(v): MATLAB compares abs
+    first and breaks ties by the smaller angle; remaining ties -> first index.
+    """
+    v = np.asarray(v, dtype=float)
+    if np.all(np.isnan(v)):
+        return 0
+    cand = np.flatnonzero(v == np.nanmin(v))
+    if angle is not None and len(cand) > 1:
+        a = np.asarray(angle, dtype=float)[cand]
+        cand = cand[a == a.min()]
+    return int(cand[0])
 
 
 def _matlab_max_index(v: np.ndarray) -> int:

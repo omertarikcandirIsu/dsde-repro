@@ -35,22 +35,12 @@ from baseline_py.tests.replay_rng import ReplayRNG  # noqa: E402
 
 LIVE = os.environ.get("DSDE_MATLAB_PARITY") == "1"
 
-# Real differences found against MATLAB R2026b (reported, not fixed: the port is
-# unchanged; see discrepancy_log.md row 10). Source behaviour, LastSelection
-# in EnvironmentalSelection_M.m:
-_NAN_MIN = ("source: [~,s] = min(d(N1+I)) ignores NaN (a member equal to Zmin has d = NaN); "
-            "the port's np.argmin returns the NaN member")
-_COMPLEX = ("source: sqrt(1-Cosine.^2) of a value < 0 (cosine rounded above 1) is complex and "
-            "min() compares abs(), so the member stays on that reference; the port gets NaN and "
-            "excludes the reference")
-KNOWN_DIFF = {
-    "zmin_member_last_front_nz1": _NAN_MIN,
-    "zmin_member_last_front_rho0": _NAN_MIN,
-    "zmin_member_first_of_I": _NAN_MIN,
-    "cos_rounding_above_one": _COMPLEX,
-    "cos_rounding_above_one_N1_0": _COMPLEX,
-    "envsel:cos_rounding_unconstrained": _COMPLEX,
-}
+# Real differences found against MATLAB R2026b (discrepancy_log.md row 10),
+# both fixed in selection.py on 2026-12-09 and now required to match:
+# (a) [~,s] = min(d(N1+I)) skips NaN (_matlab_min_index);
+# (b) sqrt(1-Cosine.^2) of a negative value is complex in MATLAB and min()
+#     orders by abs(), ties by angle() (last_selection keeps abs and angle).
+KNOWN_DIFF: dict[str, str] = {}
 
 
 def _known(request, label):
@@ -283,3 +273,26 @@ def test_environmental_selection_edge_case_matches_matlab(matlab_out, i, request
     np.testing.assert_array_equal(np.array([s.dec for s in sel]), np.atleast_2d(m.decs))
     np.testing.assert_array_equal(np.array([s.con for s in sel]), np.atleast_2d(m.cons))
     assert used == m.used
+
+
+@pytest.mark.parametrize("v, expected", [
+    ([np.nan, 0.3, 0.1, 0.1], 2),   # MATLAB R2026b: [~,s] = min(...) -> s = 3 (NaN skipped, first tie)
+    ([np.nan, np.nan], 0),          # all NaN -> s = 1
+    ([0.2, np.nan, 0.2], 0),        # tie across a NaN -> s = 1 (np.argmin would give 2)
+    ([np.nan], 0),
+])
+def test_matlab_min_index_matches_matlab_min(v, expected):
+    from baseline_py.selection import _matlab_min_index
+    assert _matlab_min_index(np.array(v)) == expected
+
+
+@pytest.mark.parametrize("v, ang, expected", [
+    # MATLAB R2026b: min([0.3, sqrt(-0.04), 0.5, NaN]) -> s = 2 (abs 0.2)
+    ([0.3, 0.2, 0.5, np.nan], [0, np.pi / 2, 0, np.nan], 1),
+    # equal abs: real wins whatever its position (s = 1 and s = 2)
+    ([0.2, 0.2], [0, np.pi / 2], 0),
+    ([0.2, 0.2], [np.pi / 2, 0], 1),
+])
+def test_matlab_min_index_complex_matches_matlab_min(v, ang, expected):
+    from baseline_py.selection import _matlab_min_index
+    assert _matlab_min_index(np.array(v), np.array(ang)) == expected
