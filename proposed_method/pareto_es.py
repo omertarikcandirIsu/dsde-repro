@@ -23,8 +23,10 @@ The counter is the size of the active set, not the number of candidates seen.
 Feasibility criterion (``feasibility``), never mixed implicitly:
   "evaluator": the source evaluator, c1..c4 <= 0 (original windows, cfg.theta);
   "model":     route_validation.validate_solution model_feasible;
-  "both":      both verdicts must be True.
-Both verdicts are stored on every candidate whatever the mode.
+  "both":      both verdicts must be True (default, ENS001 Task 5).
+Both verdicts are stored on every candidate whatever the mode. Infeasible
+candidates are still generated, evaluated and used as search states; the
+criterion only decides what may enter the active (final) feasible set.
 
 Objective comparisons use a relative tolerance ``obj_tol`` (default 1e-9):
 two vectors whose components differ by at most obj_tol * max(1, |a|, |b|)
@@ -80,7 +82,7 @@ def dominates_tol(a, b, tol: float = OBJ_TOL) -> bool:
 class ParetoESConfig:
     target_count: int = 3
     max_evals: int | None = None
-    feasibility: str = "evaluator"
+    feasibility: str = "both"
     obj_tol: float = OBJ_TOL
 
     def __post_init__(self):

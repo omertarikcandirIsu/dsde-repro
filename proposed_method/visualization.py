@@ -49,7 +49,7 @@ def _save(fig, path) -> Path:
 # Pareto fronts
 # --------------------------------------------------------------------------
 def pareto_front_data(runs, instance: str, seed=None) -> dict:
-    """{variant: sorted [(FC, OC), ...]} of evaluator-feasible Pareto points
+    """{variant: sorted [(FC, OC), ...]} of feasible ("both") Pareto points
     (union over seeds when seed is None)."""
     out = {}
     for r in runs:
@@ -60,7 +60,7 @@ def pareto_front_data(runs, instance: str, seed=None) -> dict:
     return {v: sorted(p) for v, p in out.items()}
 
 
-def plot_pareto_fronts(data: dict, path, title="Pareto fronts (feasible, original windows)") -> Path:
+def plot_pareto_fronts(data: dict, path, title="Pareto fronts (feasible = evaluator and model, original windows)") -> Path:
     fig, ax = plt.subplots(figsize=(6, 4.5))
     for i, (v, pts) in enumerate(data.items()):
         st = VARIANT_STYLE.get(v, {})
@@ -275,7 +275,7 @@ def plot_battery_profiles(data, path, title="Battery consumption per sortie") ->
 
 # --------------------------------------------------------------------------
 def best_local_pair(run):
-    """(seed PoolEntry, local PoolEntry): feasible local result first, then the
+    """(seed PoolEntry, local PoolEntry): feasible ("both") local result first, then the
     largest CV drop, then the lowest FC+OC; None without local entries."""
     best = None
     for e in run.pool:
@@ -284,7 +284,8 @@ def best_local_pair(run):
         s = run.seed_of.get(e.key)
         if s is None:
             continue
-        gain = (e.evaluator_feasible, s.evaluation.cv - e.evaluation.cv, -(e.objs[0] + e.objs[1]))
+        both = e.evaluator_feasible and e.model_feasible  # same criterion as f_both
+        gain = (both, s.evaluation.cv - e.evaluation.cv, -(e.objs[0] + e.objs[1]))
         if best is None or gain > best[0]:
             best = (gain, s, e)
     return None if best is None else (best[1], best[2])

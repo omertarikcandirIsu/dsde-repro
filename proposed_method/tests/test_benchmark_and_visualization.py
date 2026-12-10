@@ -70,36 +70,87 @@ def test_variant_settings(bench):
 
 
 def test_metrics_are_consistent(bench):
+    both = lambda e: e.evaluator_feasible and e.model_feasible
     for run in bench.runs:
         r = run.record
         pool = run.pool
         assert r.pool_size == len(pool)
         assert r.has_feasible_evaluator == any(e.evaluator_feasible for e in pool)
+        assert r.has_feasible_both == any(both(e) for e in pool)
         assert r.pool_feasible_rate_evaluator == pytest.approx(sum(e.evaluator_feasible for e in pool) / len(pool))
         assert r.pool_feasible_rate_model == pytest.approx(sum(e.model_feasible for e in pool) / len(pool))
-        assert r.unique_pareto_evaluator == len(run.final_evaluator) == len(r.pareto_points)
+        assert r.pool_feasible_rate_both == pytest.approx(sum(both(e) for e in pool) / len(pool))
+        assert r.unique_pareto_both == len(run.final_both) == len(r.pareto_points)
+        assert r.unique_pareto_evaluator == len(run.final_evaluator) == len(r.pareto_points_evaluator)
+        assert r.unique_pareto_model == len(run.final_model) == len(r.pareto_points_model)
         assert r.cv_min_pool == min(e.evaluation.cv for e in pool) <= r.cv_min_dsde
         assert r.cv_reduction_abs == pytest.approx(r.cv_min_dsde - r.cv_min_pool)
         pts = r.pareto_points
         assert not any(dominates(p, q) for p in pts for q in pts)
-        if r.has_feasible_evaluator:
+        if r.has_feasible_both:
             assert r.fc_min == min(p[0] for p in pts) and r.oc_min == min(p[1] for p in pts)
-            assert 0 <= r.hv_evaluator <= 1 and r.igd_plus >= 0 and r.rep_kind == "feasible_min_OC"
-        else:  # no cost / HV / IGD+ for runs without a feasible solution
-            for v in (r.fc_min, r.oc_min, r.hv_evaluator, r.igd_plus):
+            assert 0 <= r.hv <= 1 and r.igd_plus >= 0 and r.rep_kind == "feasible_min_OC"
+        else:  # no cost / HV / IGD+ for runs without a feasible ("both") solution
+            for v in (r.fc_min, r.oc_min, r.hv, r.igd_plus):
                 assert math.isnan(v)
             assert r.rep_kind == "min_CV" and r.rep_cv == r.cv_min_pool
         assert r.truck_distance_km > 0 and r.drone_energy_Wh > 0
         prog = run.progression
         assert prog[0][0] == r.dsde_fe and len(prog) == 1 + sum(e.origin == "local" for e in pool)
         assert [p[1] for p in prog] == sorted([p[1] for p in prog], reverse=True)
-        assert prog[-1][1] == r.cv_min_pool and prog[-1][2] == r.unique_pareto_evaluator
+        assert prog[-1][1] == r.cv_min_pool and prog[-1][2] == r.unique_pareto_both
+
+
+def test_headline_front_is_both_feasible(bench):
+    """f_both drives FC/OC, HV, IGD+ and the points; f_ev / f_mo are kept apart."""
+    for run in bench.runs:
+        r = run.record
+        assert all(e.evaluator_feasible and e.model_feasible for e in run.final_both)
+        assert all(e.evaluator_feasible for e in run.final_evaluator)
+        assert all(e.model_feasible for e in run.final_model)
+        assert r.pareto_points == tuple(sorted(e.objs for e in run.final_both))
+        assert r.pareto_points_evaluator == tuple(sorted(e.objs for e in run.final_evaluator))
+        assert r.pareto_points_model == tuple(sorted(e.objs for e in run.final_model))
+        assert r.has_feasible_both <= min(r.has_feasible_evaluator, r.has_feasible_model)
+        assert r.pool_evaluator_only == sum(e.evaluator_feasible and not e.model_feasible for e in run.pool)
+        assert r.pool_model_only == sum(e.model_feasible and not e.evaluator_feasible for e in run.pool)
+        assert r.pool_feasible_rate_both * r.pool_size + r.pool_evaluator_only == \
+            pytest.approx(r.pool_feasible_rate_evaluator * r.pool_size)
+        # infeasible routes stay in the pool (search), never in the headline front
+        if r.pool_feasible_rate_both < 1:
+            assert any(not (e.evaluator_feasible and e.model_feasible) for e in run.pool)
+        row = r.row()
+        for k in ("pareto_points", "pareto_points_evaluator", "pareto_points_model"):
+            assert json.loads(row[k]) == [list(p) for p in getattr(r, k)]
+
+
+def test_feasibility_defaults_are_both(monkeypatch):
+    from proposed_method.hybrid import HybridConfig
+    from proposed_method.pareto_es import ParetoESConfig
+    assert ParetoESConfig().feasibility == "both"
+    assert HybridConfig().es.feasibility == "both"
+    cfg = bm.BenchmarkConfig()
+    assert cfg.feasibility == "both"
+    inst = load_instance(NAME)
+    assert all(cfg.hybrid_config(v, inst, 1).es.feasibility == "both" for v in bm.VARIANTS[1:])
+    seen = {}
+
+    def fake(c, **kw):
+        seen["cfg"] = c
+        raise SystemExit(0)
+    monkeypatch.setattr(bm, "run_benchmark", fake)
+    with pytest.raises(SystemExit):
+        bm.main(["--quick"])
+    assert seen["cfg"].feasibility == "both"
+    with pytest.raises(SystemExit):
+        bm.main(["--quick", "--feasibility", "evaluator"])
+    assert seen["cfg"].feasibility == "evaluator"
 
 
 def test_seed_outcomes(bench):
-    assert not any(r.has_feasible_evaluator for r in bench.records if r.seed == 1)
+    assert not any(r.has_feasible_evaluator or r.has_feasible_both for r in bench.records if r.seed == 1)
     s3 = {r.variant: r for r in bench.records if r.seed == 3}
-    assert not s3["Original DSDE"].has_feasible_evaluator
+    assert not s3["Original DSDE"].has_feasible_both
     assert s3["Proposed Method"].has_feasible_evaluator
 
 
@@ -116,14 +167,17 @@ def test_summary_and_files(bench, tmp_path):
     assert {r["variant"] for r in rows} == set(bm.VARIANTS)
     for row in rows:
         assert row["runs"] == len(SEEDS)
-        assert 0 <= row["feasible_run_rate_evaluator"] <= 1
+        assert 0 <= row["feasible_run_rate_both"] <= row["feasible_run_rate_evaluator"] <= 1
+        g = [r for r in bench.records if r.variant == row["variant"]]
+        assert row["unique_pareto"] == pytest.approx(sum(r.unique_pareto_both for r in g) / len(g))
     assert "Proposed Method" in bm.format_summary(rows)
     paths = bm.write_results(bench, tmp_path)
     with paths["csv"].open() as fh:
         assert len(list(csv.DictReader(fh))) == len(bench.records)
     data = json.loads(paths["json"].read_text())
     assert len(data) == len(bench.records) and "progression" in data[0]
-    assert paths["summary"].read_text().startswith("| Örnek")
+    text = paths["summary"].read_text()
+    assert text.startswith("| Örnek") and "DÖNÜLECEK!!" in text and "both" in text
 
 
 def test_config_and_cli_parsing():

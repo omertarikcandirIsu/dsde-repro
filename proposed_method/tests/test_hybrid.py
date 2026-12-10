@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -252,3 +253,17 @@ def test_es_counter_is_kept_across_seeds(inst, feasible_dsde):
         assert all(not r.stopped_by_es for r in res.seeds[:-1])
     else:
         assert res.es_stop_reason == "exhausted" and len(res.seeds) == res.seeds_available
+
+
+def test_default_final_set_is_both_feasible_but_search_uses_infeasible(inst, hyb, feasible_dsde):
+    """Task 5: feasibility "both" by default; infeasible seeds and candidates still
+    drive the search, only both-feasible ones reach the final Pareto set."""
+    assert hyb.hybrid.es.feasibility == "both"
+    assert hyb.summary()["pool_both_feasible"] == sum(
+        e.evaluator_feasible and e.model_feasible for e in hyb.pool)
+    assert any(not s.seed_evaluator_feasible for s in hyb.seeds)  # infeasible seeds searched
+    assert any(e.origin == "local" and not e.evaluator_feasible for e in hyb.pool)
+    res = run_hybrid(inst, DEFAULT_CONFIG, replace(FAST, es=ParetoESConfig()), dsde_result=feasible_dsde)
+    assert res.hybrid.es.feasibility == "both" and res.final_pareto_set
+    for e in res.final_pareto_set + res.baseline_pareto_set:
+        assert e.evaluator_feasible and e.model_feasible

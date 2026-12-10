@@ -24,7 +24,8 @@
 4. Final set: pool = every distinct DSDE route (population + archive) and every
    local candidate the stopper took, all with original-window evaluations.
    ``final_pareto_set`` = (FC, OC) Pareto set of the pool members feasible
-   under ``ParetoESConfig.feasibility``, one entry per objective vector;
+   under ``ParetoESConfig.feasibility`` (default "both"), one entry per
+   objective vector;
    ``final_constrained_front`` = NDSort front 1 with constraints (source
    ranking: feasible first, then CV) of the whole pool, useful when nothing is
    feasible. ``baseline_pareto_set`` is the same feasible set built from the
@@ -173,6 +174,7 @@ class HybridResult:
             "pool": len(self.pool),
             "pool_evaluator_feasible": sum(e.evaluator_feasible for e in self.pool),
             "pool_model_feasible": sum(e.model_feasible for e in self.pool),
+            "pool_both_feasible": sum(e.evaluator_feasible and e.model_feasible for e in self.pool),
             "feasibility": f,
             "final_pareto": len(self.final_pareto_set),
             "final_pareto_local": sum(e.origin == "local" for e in self.final_pareto_set),
