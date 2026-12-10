@@ -336,3 +336,15 @@ def test_pareto_balanced_runs_end_to_end(inst, dsde):
     if res.es_stop_reason == base.es_stop_reason == "exhausted":
         assert {s.key for s in res.seeds} == {s.key for s in base.seeds}
     _check_final(res)
+
+
+def test_task7_rules_pass_through_hybrid(inst, dsde, hyb):
+    egecs = EGECSConfig(k=5, max_depth=2, max_evals=150, route_elimination=True, load_aware=True,
+                        constraint_guided=True)
+    assert egecs.ejection().rules == "A+B+C" and EGECSConfig().ejection().rules == "off"
+    res = run_hybrid(inst, DEFAULT_CONFIG, replace(FAST, egecs=egecs), dsde_result=dsde)
+    rules = res.local_metrics["rules"]
+    assert rules["guided_violating_starts"] > 0 and rules["eliminated_branches"] > 0
+    assert "rules A+B+C" in describe_hybrid(res)
+    assert all(v == 0 for k, v in hyb.local_metrics["rules"].items() if not k.startswith(("mean_", "best_")))
+    assert res.local_evaluations == res.es_evaluations

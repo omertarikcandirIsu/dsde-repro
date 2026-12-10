@@ -69,6 +69,9 @@ class EGECSConfig:
     max_ejections_per_step: int = 1
     allow_new_sortie: bool = True
     new_sortie_sat_k: int | None = None
+    route_elimination: bool = False  # Task 7 rule A (ejection_chain docstring)
+    load_aware: bool = False  # rule B
+    constraint_guided: bool = False  # rule C
 
     def granular(self) -> GranularConfig:
         return GranularConfig(k=self.k, sat_k=self.sat_k)
@@ -79,7 +82,8 @@ class EGECSConfig:
             max_neighbors=self.max_neighbors, positions=self.positions,
             max_ejections_per_step=self.max_ejections_per_step,
             allow_new_sortie=self.allow_new_sortie, new_sortie_sat_k=self.new_sortie_sat_k,
-            max_evaluations=self.max_evals)
+            max_evaluations=self.max_evals, route_elimination=self.route_elimination,
+            load_aware=self.load_aware, constraint_guided=self.constraint_guided)
 
     def __post_init__(self):  # validate through the component configs
         self.granular()
@@ -128,6 +132,8 @@ class EGECSResult:
             "truncated": self.truncated,
             "stopped": self.chain.stopped,
             "search_time_s": self.chain.search_time_s,
+            "rules": self.config.ejection().rules,
+            **{f"rule_{k}": v for k, v in self.chain.rule_counts.items()},
             "nd_size": len(nd) + int(self.base_nondominated),
             "nd_candidates": len(nd),
             "base_in_nd": self.base_nondominated,

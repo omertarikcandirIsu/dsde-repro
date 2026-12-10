@@ -88,6 +88,9 @@ class BenchmarkConfig:
     target_count: int = 3
     feasibility: str = "both"  # Pareto-ES criterion of the proposed method
     seed_order: str = "cv"  # hybrid.SEED_ORDERS, same for every local variant
+    route_elimination: bool = False  # Task 7 rules A / B / C for every local variant (off by default)
+    load_aware: bool = False
+    constraint_guided: bool = False
     dsde: BaselineConfig = DEFAULT_CONFIG
 
     def __post_init__(self):
@@ -96,9 +99,14 @@ class BenchmarkConfig:
             raise ValueError(f"unknown variants {bad}; choose from {VARIANTS}")
         if not self.instances or not self.seeds:
             raise ValueError("instances and seeds must not be empty")
-        EGECSConfig(k=self.k, max_depth=self.max_depth, max_evals=self.max_evals)
+        self.egecs_config(self.k)
         ParetoESConfig(target_count=self.target_count, feasibility=self.feasibility)
         HybridConfig(seed_order=self.seed_order)
+
+    def egecs_config(self, k: int) -> EGECSConfig:
+        return EGECSConfig(k=k, max_depth=self.max_depth, max_evals=self.max_evals,
+                           route_elimination=self.route_elimination, load_aware=self.load_aware,
+                           constraint_guided=self.constraint_guided)
 
     def hybrid_config(self, variant: str, inst: Instance, seed) -> HybridConfig | None:
         if variant == "Original DSDE":
@@ -106,7 +114,7 @@ class BenchmarkConfig:
         k = inst.num_cus - 1 if variant == "DSDE + EC" else self.k
         target = self.target_count if variant == "Proposed Method" else NO_STOP
         return HybridConfig(dsde_seed=seed, seed_order=self.seed_order,
-                            egecs=EGECSConfig(k=k, max_depth=self.max_depth, max_evals=self.max_evals),
+                            egecs=self.egecs_config(k),
                             es=ParetoESConfig(target_count=target, feasibility=self.feasibility))
 
 
@@ -181,6 +189,8 @@ class RunRecord:
     pareto_points_evaluator: tuple = ()  # f_ev, technical comparison only
     pareto_points_model: tuple = ()  # f_mo, technical comparison only
     seed_order: str = "cv"
+    rules: str = "off"  # Task 7 rules switched on (A / B / C)
+    rule_counts: str = "{}"  # JSON of the rule counters of the local search
 
     def row(self) -> dict:
         d = asdict(self)
@@ -306,6 +316,9 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         pareto_points_evaluator=tuple(sorted(e.objs for e in f_ev)),
         pareto_points_model=tuple(sorted(e.objs for e in f_mo)),
         seed_order=cfg.seed_order,
+        rules=cfg.egecs_config(cfg.k).ejection().rules,
+        rule_counts=json.dumps({k: (None if isinstance(v, float) and math.isnan(v) else v)
+                                for k, v in extra.get("rules", {}).items()}),
     )
     seed_of = {e.key: by_key.get(e.seed_key) or next((p for p in pool if p.key == e.seed_key), None)
                for e in local_entries}
@@ -340,7 +353,8 @@ def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult
                                   "es_evaluations": h.es_evaluations,
                                   "es_stop_reason": h.es_stop_reason,
                                   "seeds_processed": len(h.seeds),
-                                  "seeds_available": h.seeds_available}))
+                                  "seeds_available": h.seeds_available,
+                                  "rules": dict(h.local_metrics.get("rules", {}))}))
     return runs
 
 
@@ -517,10 +531,13 @@ def main(argv=None) -> int:
     p.add_argument("--target", type=int, default=3)
     p.add_argument("--feasibility", default="both", choices=("evaluator", "model", "both"))
     p.add_argument("--seed-order", default="cv", choices=("cv", "as_is", "pareto_balanced"))
+    p.add_argument("--rules", default="", help="Task 7 rules to switch on, e.g. A, BC or ABC")
     p.add_argument("--out", default=None)
     a = p.parse_args(argv)
     kw = dict(k=a.k, max_depth=a.max_depth, max_evals=a.max_evals, target_count=a.target,
-              feasibility=a.feasibility, seed_order=a.seed_order)
+              feasibility=a.feasibility, seed_order=a.seed_order,
+              route_elimination="A" in a.rules.upper(), load_aware="B" in a.rules.upper(),
+              constraint_guided="C" in a.rules.upper())
     if a.variants:
         kw["variants"] = tuple(a.variants)
     if a.quick:

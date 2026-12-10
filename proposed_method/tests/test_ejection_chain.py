@@ -242,3 +242,118 @@ def test_candidates_carry_parent_genotype_but_not_its_routes(by_depth):
         assert m.snapshot.routes_from_genotype is False
         assert m.snapshot.genotype == res.base.genotype
         assert m.snapshot.source == "ejection_chain"
+
+
+# ------------------------------------------------------------ Task 7: rules A / B / C
+from proposed_method.ejection_chain import RULE_KEYS, sortie_max_load  # noqa: E402
+
+FULL2 = EjectionConfig(max_depth=2, max_evaluations=None)
+
+
+@pytest.fixture(scope="module")
+def run30():
+    return run_and_capture("Ca1-2,3,30", DEFAULT_CONFIG, seed=2)
+
+
+def _rules(inst, base, **kw):
+    return run_ejection_chain(inst, base, DEFAULT_CONFIG, replace(FULL2, **kw))
+
+
+@pytest.fixture(scope="module")
+def rules15(run15, base):
+    inst = run15[0]
+    return {k: _rules(inst, base, **kw) for k, kw in {
+        "off": {}, "A": {"route_elimination": True}, "B": {"load_aware": True},
+        "C": {"constraint_guided": True},
+        "ABC": {"route_elimination": True, "load_aware": True, "constraint_guided": True}}.items()}
+
+
+@pytest.fixture(scope="module")
+def rules30(run30):
+    inst, base = run30[0], run30[2].population[0]
+    return {k: _rules(inst, base, **kw) for k, kw in {
+        "off": {}, "B": {"load_aware": True},
+        "ABC": {"route_elimination": True, "load_aware": True, "constraint_guided": True}}.items()}
+
+
+def test_rules_off_by_default(rules15, by_depth):
+    assert EjectionConfig().rules == "off" and not any(
+        (EjectionConfig().route_elimination, EjectionConfig().load_aware, EjectionConfig().constraint_guided))
+    off = rules15["off"]
+    assert [m.route2 for m in off.moves] == [m.route2 for m in by_depth[2].moves]
+    assert _r(off.stats) == _r(by_depth[2].stats)
+    assert all(off.rule_counts[k] == 0 for k in RULE_KEYS)
+    assert all(not m.tags for m in off.moves)
+
+
+def test_rule_a_eliminates_dominated_branches(rules15):
+    off, a = rules15["off"], rules15["A"]
+    assert a.config.rules == "A"
+    rc = a.rule_counts
+    assert rc["eliminated_branches"] > 0 and rc["eliminated_candidates"] > 0
+    # depth 1 untouched; depth 2 loses exactly the insertions of the eliminated branches
+    assert [m.route2 for m in a.moves if m.depth == 1] == [m.route2 for m in off.moves if m.depth == 1]
+    assert a.stats[1].generated == off.stats[1].generated - rc["eliminated_candidates"]
+    assert {m.route2 for m in a.moves} <= {m.route2 for m in off.moves}
+    assert a.evaluations < off.evaluations
+
+
+def test_rule_b_never_evaluates_overloaded_insertions(run30, rules30, rules15):
+    inst = run30[0]
+    k2 = float(inst.fleet[1, 0])
+    off, b = rules30["off"], rules30["B"]
+    assert b.config.rules == "B" and b.rule_counts["load_skipped"] > 0
+    assert b.rule_counts["load_repair_continuations"] > 0
+
+    def receiving_load(m):
+        last = m.steps[-1].customer
+        sortie = next(d.customers for d in m.snapshot.drone_routes if last in d.customers)
+        return sortie_max_load(inst, sortie)
+
+    assert all(receiving_load(m) <= k2 + 1e-9 for m in b.moves)
+    overloaded_off = [m for m in off.moves if receiving_load(m) > k2 + 1e-9]
+    assert overloaded_off and all(not m.model_feasible for m in overloaded_off)
+    assert b.evaluations < off.evaluations
+    repaired = [m for m in b.moves if "load_repair" in m.tags]
+    assert repaired and all(m.depth == 2 for m in repaired)
+    # no overload on 15 seed 1: B changes nothing there
+    assert [m.route2 for m in rules15["B"].moves] == [m.route2 for m in rules15["off"].moves]
+
+
+def test_rule_c_reorders_without_losing_candidates(rules15):
+    off, c = rules15["off"], rules15["C"]
+    rc = c.rule_counts
+    assert c.config.rules == "C" and rc["guided_violating_starts"] > 0
+    assert rc["guided_front_continuations"] > 0
+    # only the order changes: same evaluated routes with no budget
+    assert {m.route2 for m in c.moves} == {m.route2 for m in off.moves}
+    assert "violating_start" in c.moves[0].tags
+    assert all(m.depth == 2 for m in c.moves if "repair_parent" in m.tags)
+    stats = c.rule_counts
+    assert stats["moves_repair_parent"] == sum("repair_parent" in m.tags for m in c.moves)
+    assert stats["best_dCV_repair_parent"] == min(m.deltas["CV"] for m in c.moves if "repair_parent" in m.tags)
+
+
+def test_rule_c_puts_repair_continuations_first_under_budget(run15, base, rules15):
+    """Under a budget, C reaches more children of CV-reducing moves than the plain order."""
+    inst = run15[0]
+    repair = {m.route2 for m in rules15["C"].moves if "repair_parent" in m.tags}
+    off = _rules(inst, base, max_evaluations=200)
+    c = _rules(inst, base, max_evaluations=200, constraint_guided=True)
+    assert len(c.moves) == len(off.moves) == 200
+    got = lambda r: len(repair & {m.route2 for m in r.moves})  # noqa: E731
+    assert got(c) > got(off)
+    # starts: the customer with the largest base violation first
+    score = start_ejection_chain(inst, base, DEFAULT_CONFIG, replace(FULL2, constraint_guided=True)).violation_score
+    assert c.moves[0].steps[0].customer == max(score, key=lambda k: (score[k], -k))
+
+
+def test_rules_together(rules15, rules30):
+    for res in (rules15["ABC"], rules30["ABC"]):
+        assert res.config.rules == "A+B+C"
+        rc = res.rule_counts
+        assert rc["eliminated_branches"] > 0 and rc["guided_violating_starts"] > 0
+    assert rules30["ABC"].rule_counts["load_skipped"] > 0
+    assert rules30["ABC"].evaluations < rules30["off"].evaluations
+    assert rules15["ABC"].evaluations == rules15["A"].evaluations  # B idle on 15, C only reorders
+    assert {m.route2 for m in rules15["ABC"].moves} == {m.route2 for m in rules15["A"].moves}

@@ -41,6 +41,27 @@ built and no further evaluate_route2 call is made). A route already in the
 shared ``seen`` set (e.g. DSDE routes or earlier seeds) is skipped without
 evaluation; ``RouteEvaluator`` caches evaluate_route2 per route2 and counts
 the real calls.
+
+Optional rules (ENS001 Task 7), all off by default so the default search is
+unchanged; each only prunes or reorders, none adds a move type:
+
+A ``route_elimination``: a depth-d candidate that the base dominates in
+  (CV, FC, OC) (none lower, at least one higher, with tolerance) does not
+  open its depth-(d+1) continuations. Counted: eliminated branches and the
+  insertions those branches would have generated (an upper bound on the
+  evaluations saved; some would have been duplicates).
+B ``load_aware``: an insertion that puts the receiving sortie over the drone
+  capacity K2 (max payload of the paper's load profile, Eq. 33; the source
+  evaluator never sets c1, discrepancy row 4) is not evaluated, since it can
+  never be model-feasible; the chain may still continue from it by ejecting
+  a customer of that sortie, and those ejections are ordered so that a
+  customer whose removal brings the sortie back under K2 comes first.
+C ``constraint_guided``: start customers are ordered by their violation in
+  the base (time-window lateness of the customer, plus battery and capacity
+  excess of its sortie, from validate_solution), violating ones first; the
+  continuations of a candidate that lowered the CV (dCV < 0) go to the front
+  of the next depth's queue, the others to the back.
+Counters per rule are in ``ChainSearch.rule_counts`` / ``EjectionResult.rule_counts``.
 """
 from __future__ import annotations
 
@@ -59,7 +80,7 @@ from .route_interface import (
     CON_NAMES, Evaluation, SolutionSnapshot, drone_routes_from, evaluation_context,
     truck_routes_from,
 )
-from .route_validation import ValidationReport, validate_solution
+from .route_validation import ValidationReport, load_profile, validate_solution
 
 POSITIONS = ("before", "after")
 
@@ -76,6 +97,8 @@ class EjectionConfig:
     allow_new_sortie: a chain may end by opening a new sortie.
     new_sortie_sat_k: nearest satellites tried for that sortie (None = all).
     max_evaluations: distinct candidate routes evaluated at most (None = no cap).
+    route_elimination / load_aware / constraint_guided: Task 7 rules A / B / C
+    (module docstring), off by default.
     """
     max_depth: int = 2
     max_starts: int | None = None
@@ -85,6 +108,15 @@ class EjectionConfig:
     allow_new_sortie: bool = True
     new_sortie_sat_k: int | None = None
     max_evaluations: int | None = 5000
+    route_elimination: bool = False
+    load_aware: bool = False
+    constraint_guided: bool = False
+
+    @property
+    def rules(self) -> str:
+        on = [n for n, f in (("A", self.route_elimination), ("B", self.load_aware),
+                             ("C", self.constraint_guided)) if f]
+        return "+".join(on) or "off"
 
     def __post_init__(self):
         for name in ("max_depth", "max_ejections_per_step"):
@@ -127,6 +159,7 @@ class EjectionMove:
     deltas: MappingProxyType  # candidate - base: FC, OC, CV, c1..c5
     satellite_demand_changed: bool
     first_echelon_changed: bool
+    tags: frozenset = frozenset()  # Task 7: "violating_start", "repair_parent", "load_repair"
 
     @property
     def evaluator_feasible(self) -> bool:
@@ -187,6 +220,7 @@ class EjectionResult:
     stopped: bool = False  # should_stop() ended the search
     evaluator_calls: int = 0  # real evaluate_route2 calls (base included unless cached)
     search_time_s: float = 0.0  # time spent generating and evaluating (consumer time excluded)
+    rule_counts: MappingProxyType = MappingProxyType({})  # Task 7 counters (empty keys = 0)
 
     @property
     def evaluations(self) -> int:
@@ -239,13 +273,29 @@ def satellite_delivery_demand(inst: Instance, route2) -> dict:
     return {s: q for s, q in need.items() if q > 0}
 
 
-def _eject_choices(state, r, exclude, nbh: GranularNeighborhood, limit: int):
-    """Customers of sortie r with the fewest granular neighbours inside r first."""
+def _eject_choices(state, r, exclude, nbh: GranularNeighborhood, limit: int, fixes=None):
+    """Customers of sortie r with the fewest granular neighbours inside r first.
+    fixes (load_aware): predicate y -> removal brings the sortie under K2; such
+    customers come first, the order is otherwise unchanged."""
     cs = state[r][1]
     inside = set(cs)
-    ranked = sorted(((sum(j in inside for j in nbh.of(y)), p, y)
+    ranked = sorted(((0 if fixes is None or fixes(y) else 1, sum(j in inside for j in nbh.of(y)), p, y)
                      for p, y in enumerate(cs) if y not in exclude))
-    return [y for _, _, y in ranked[:limit]]
+    return [y for *_, y in ranked[:limit]]
+
+
+def sortie_max_load(inst: Instance, customers) -> float:
+    """Max payload of one sortie (route_validation.load_profile, paper Eq. 33)."""
+    if not customers:
+        return 0.0
+    ns = inst.num_sat
+    return max(load_profile([inst.types[c - 1] for c in customers],
+                            [float(inst.demand[ns + c - 1]) for c in customers]))
+
+
+RULE_KEYS = ("eliminated_branches", "eliminated_candidates", "load_skipped", "load_repair_continuations",
+             "load_prioritized", "guided_violating_starts", "guided_front_continuations",
+             "guided_back_continuations")
 
 
 # --------------------------------------------------------------------------
@@ -299,6 +349,25 @@ class ChainSearch:
         self.truncated = False
         self.stopped = False
         self.time_s = 0.0
+        self.rule_counts = dict.fromkeys(RULE_KEYS, 0)
+        self.k2 = float(inst.fleet[1, 0])
+        self.violation_score = self._violation_scores() if ecfg.constraint_guided else {}
+
+    def _violation_scores(self) -> dict:
+        """Customer -> lateness + battery / capacity excess of its base sortie."""
+        rep = validate_solution(self.inst, self.base, self.cfg.theta, self.base_eval, self.cfg.t1_row_fix)
+        out = {}
+        for (_, cs), tr in zip(self.base_state, rep.traces):
+            excess = max(0.0, tr.energy - self.inst.E) + max(0.0, max(tr.loads) - self.k2)
+            for c, late in zip(cs, tr.lateness):
+                out[c] = float(late) + excess
+        return out
+
+    def _overloaded(self, state, r) -> bool:
+        return sortie_max_load(self.inst, state[r][1]) > self.k2 + 1e-9
+
+    def _rule(self, key, n=1):
+        self.rule_counts[key] += n
 
     @property
     def evaluator_calls(self) -> int:
@@ -322,7 +391,7 @@ class ChainSearch:
             return True
         return False
 
-    def emit(self, state, steps):
+    def emit(self, state, steps, tags=frozenset()):
         """Evaluate one candidate; None for a repeated or already known route."""
         depth = len(steps)
         self._count(depth, "generated")
@@ -354,13 +423,15 @@ class ChainSearch:
             len(self.moves), depth, tuple(steps), route2, snap, evaluation, rep,
             MappingProxyType(deltas),
             satellite_delivery_demand(inst, route2) != self.base_demand,
-            (seq_sat, cap_sat) != self.base_seq)
+            (seq_sat, cap_sat) != self.base_seq, frozenset(tags))
         self.moves.append(move)
         return move
 
     def insertions(self, item):
-        """Lazily: every insertion of the ejected customer as (state, chain, continuations)."""
-        state, x, from_r, from_sat, steps, moved = item
+        """Lazily: every insertion of the ejected customer as (state, chain, continuations, skip).
+        skip (load_aware): the receiving sortie is over K2, do not evaluate this state."""
+        state, x, from_r, from_sat, steps, moved = item[:6]
+        tags = item[6] if len(item) > 6 else frozenset()
         depth = len(steps) + 1
         e = self.ecfg
         nbrs = self.nbh.of(x)
@@ -375,29 +446,73 @@ class ChainSearch:
                 pos = idx if where == "before" else idx + 1
                 new = _insert(state, rj, pos, x)
                 chain = steps + (ChainStep(x, from_r, from_sat, rj, state[rj][0], pos, j, False),)
+                over = e.load_aware and self._overloaded(new, rj)
                 conts = []
                 if depth < e.max_depth:
-                    for y in _eject_choices(new, rj, moved | {x}, self.nbh, e.max_ejections_per_step):
-                        conts.append((_remove(new, rj, y), y, rj, state[rj][0], chain, moved | {x, y}))
-                yield new, chain, conts
+                    fixes = None
+                    if over:
+                        def fixes(y, new=new, rj=rj):
+                            return sortie_max_load(self.inst, tuple(c for c in new[rj][1] if c != y)) \
+                                <= self.k2 + 1e-9
+                    plain = _eject_choices(new, rj, moved | {x}, self.nbh, e.max_ejections_per_step)
+                    ys = plain if fixes is None else _eject_choices(new, rj, moved | {x}, self.nbh,
+                                                                     e.max_ejections_per_step, fixes)
+                    if ys != plain:
+                        self._rule("load_prioritized")
+                    ctags = tags | {"load_repair"} if over else tags
+                    for y in ys:
+                        conts.append((_remove(new, rj, y), y, rj, state[rj][0], chain, moved | {x, y}, ctags))
+                yield new, chain, conts, over, tags
         if e.allow_new_sortie:
             sats = self.nbh.satellites[x - 1]
             if e.new_sortie_sat_k is not None:
                 sats = sats[: e.new_sortie_sat_k]
             for s in sats:
                 r_new = len(state)
-                yield (state + ((s, (x,)),),
-                       steps + (ChainStep(x, from_r, from_sat, r_new, s, 0, None, True),), [])
+                new = state + ((s, (x,)),)
+                over = e.load_aware and self._overloaded(new, r_new)
+                yield (new, steps + (ChainStep(x, from_r, from_sat, r_new, s, 0, None, True),), [], over, tags)
 
     def start_items(self) -> list:
         customers = sorted(c for _, cs in self.base_state for c in cs)
         if self.ecfg.max_starts is not None:
             customers = customers[: self.ecfg.max_starts]
+        if self.ecfg.constraint_guided:
+            score = self.violation_score
+            customers = sorted(customers, key=lambda c: (-score.get(c, 0.0), c))
+            self._rule("guided_violating_starts", sum(score.get(c, 0.0) > 1e-9 for c in customers))
         items = []
         for c in customers:
             r = _locate(self.base_state, c)
-            items.append((_remove(self.base_state, r, c), c, r, self.base_state[r][0], (), frozenset({c})))
+            tags = frozenset({"violating_start"}) if self.violation_score.get(c, 0.0) > 1e-9 else frozenset()
+            items.append((_remove(self.base_state, r, c), c, r, self.base_state[r][0], (), frozenset({c}), tags))
         return items
+
+    def _dominated_by_base(self, move) -> bool:
+        d = move.deltas
+        tol = 1e-9
+        vals = [d["CV"], d["FC"], d["OC"]]
+        return all(v >= -tol * max(1.0, abs(b)) for v, b in zip(vals, (self.base_eval.cv, self.base_eval.fc,
+                                                                         self.base_eval.oc))) and \
+            any(v > tol * max(1.0, abs(b)) for v, b in zip(vals, (self.base_eval.cv, self.base_eval.fc,
+                                                                   self.base_eval.oc)))
+
+    def _queue_continuations(self, queue, conts, move):
+        """Rules A and C decide whether / where the continuations of a candidate go."""
+        if not conts:
+            return
+        e = self.ecfg
+        if e.route_elimination and move is not None and self._dominated_by_base(move):
+            self._rule("eliminated_branches")
+            self._rule("eliminated_candidates", sum(self._insertion_count(c) for c in conts))
+            return
+        if e.constraint_guided and move is not None and move.deltas["CV"] < -1e-12:
+            self._rule("guided_front_continuations", len(conts))
+            queue.extendleft(tuple(c[:6]) + ((c[6] | {"repair_parent"}),) for c in reversed(conts))
+            return
+        if e.constraint_guided:
+            self._rule("guided_back_continuations", len(conts))
+        queue.extend(conts)
 
     def iter_moves(self):
         """Yield evaluated EjectionMoves one by one, depth levels taking turns."""
@@ -428,10 +543,17 @@ class ChainSearch:
                     if cand is None:
                         continue
                     progressed = True
-                    new, chain, conts = cand
+                    new, chain, conts, skip, tags = cand
+                    if skip:  # load_aware: over K2, not evaluated; repair continuations kept
+                        self._count(d, "generated")
+                        self._rule("load_skipped")
+                        if conts:
+                            self._rule("load_repair_continuations", len(conts))
+                        move = None
+                    else:
+                        move = self.emit(new, chain, tags)
                     if d < max_depth:
-                        queues[d + 1].extend(conts)
-                    move = self.emit(new, chain)
+                        self._queue_continuations(queues[d + 1], conts, move)
                     if move is not None:
                         self.time_s += time.perf_counter() - t
                         yield move
@@ -440,6 +562,20 @@ class ChainSearch:
                     return
         finally:
             self.time_s += time.perf_counter() - t
+
+    def _insertion_count(self, item) -> int:
+        """Candidates insertions(item) would yield, without building them (rule A metric)."""
+        state, x, from_r = item[0], item[1], item[2]
+        depth = len(item[4]) + 1
+        e = self.ecfg
+        nbrs = self.nbh.of(x)
+        if e.max_neighbors is not None:
+            nbrs = nbrs[: e.max_neighbors]
+        n = sum(len(e.positions) for j in nbrs if not (depth > 1 and _locate(state, j) == from_r))
+        if e.allow_new_sortie:
+            sats = self.nbh.satellites[x - 1]
+            n += len(sats if e.new_sortie_sat_k is None else sats[: e.new_sortie_sat_k])
+        return n
 
     def run(self):
         for _ in self.iter_moves():
@@ -452,7 +588,18 @@ class ChainSearch:
                                                 self.cfg.t1_row_fix)
         return EjectionResult(self.base, self.base_eval, base_validation, self.ecfg, self.nbh.config,
                               tuple(self.moves), _stats(self.moves, self.counts, self.ecfg.max_depth),
-                              self.truncated, self.stopped, self.evaluator_calls, self.time_s)
+                              self.truncated, self.stopped, self.evaluator_calls, self.time_s,
+                              MappingProxyType(self.rule_stats()))
+
+    def rule_stats(self) -> dict:
+        """rule_counts plus the moves produced under each rule's guidance and their mean dCV."""
+        out = dict(self.rule_counts)
+        for tag in ("violating_start", "repair_parent", "load_repair"):
+            ms = [m for m in self.moves if tag in m.tags]
+            out[f"moves_{tag}"] = len(ms)
+            out[f"mean_dCV_{tag}"] = sum(m.deltas["CV"] for m in ms) / len(ms) if ms else math.nan
+            out[f"best_dCV_{tag}"] = min((m.deltas["CV"] for m in ms), default=math.nan)
+        return out
 
 
 _Search = ChainSearch  # earlier name

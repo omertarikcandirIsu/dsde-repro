@@ -270,3 +270,30 @@ def test_seed_order_option(monkeypatch):
     with pytest.raises(SystemExit):
         bm.main(["--quick", "--seed-order", "pareto_balanced"])
     assert seen["cfg"].seed_order == "pareto_balanced"
+
+
+def test_task7_rule_flags(monkeypatch):
+    inst = load_instance(NAME)
+    cfg = bm.BenchmarkConfig(route_elimination=True, constraint_guided=True)
+    for v in bm.VARIANTS[1:]:
+        e = cfg.hybrid_config(v, inst, 1).egecs
+        assert (e.route_elimination, e.load_aware, e.constraint_guided) == (True, False, True)
+    assert bm.BenchmarkConfig().egecs_config(5).ejection().rules == "off"
+    seen = {}
+
+    def fake(c, **kw):
+        seen["cfg"] = c
+        raise SystemExit(0)
+    monkeypatch.setattr(bm, "run_benchmark", fake)
+    with pytest.raises(SystemExit):
+        bm.main(["--quick", "--rules", "ABC"])
+    c = seen["cfg"]
+    assert c.route_elimination and c.load_aware and c.constraint_guided
+
+
+def test_rule_counts_recorded(bench):
+    for r in bench.records:
+        assert r.rules == "off"
+        counts = json.loads(r.rule_counts)
+        if r.variant != "Original DSDE":
+            assert counts["eliminated_branches"] == 0 and counts["load_skipped"] == 0

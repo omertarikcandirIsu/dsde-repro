@@ -57,7 +57,7 @@ from baseline_py.instance import Instance
 from baseline_py.sorting import dominates, nd_sort
 
 from .egecs import EGECSConfig, start_egecs
-from .ejection_chain import RouteEvaluator
+from .ejection_chain import RULE_KEYS, RouteEvaluator
 from .granular_search import build_granular_neighborhood
 from .pareto_es import (
     OBJ_TOL, ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig, candidate_from_move,
@@ -425,7 +425,23 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "evaluator_calls": local_evals,
             "search_time_s": sum(c.search_time_s for c in chains),
             "feasible_candidates": sum(r.evaluator_feasible for r in records),
-            "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth)}))
+            "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth),
+            "rules": _merge_rule_stats(chains)}))
+
+
+def _merge_rule_stats(chains) -> MappingProxyType:
+    """Task 7 rule counters summed over the seeds; guided-move dCV from all moves."""
+    out = dict.fromkeys(RULE_KEYS, 0)
+    for c in chains:
+        for k in RULE_KEYS:
+            out[k] += c.rule_counts.get(k, 0)
+    moves = [m for c in chains for m in c.moves]
+    for tag in ("violating_start", "repair_parent", "load_repair"):
+        ms = [m for m in moves if tag in m.tags]
+        out[f"moves_{tag}"] = len(ms)
+        out[f"mean_dCV_{tag}"] = sum(m.deltas["CV"] for m in ms) / len(ms) if ms else math.nan
+        out[f"best_dCV_{tag}"] = min((m.deltas["CV"] for m in ms), default=math.nan)
+    return MappingProxyType(out)
 
 
 def describe_hybrid(res: HybridResult) -> str:
@@ -450,6 +466,11 @@ def describe_hybrid(res: HybridResult) -> str:
         lines.append(f"  evaluator calls (local)={res.local_metrics['evaluator_calls']} "
                      f"feasible candidates={res.local_metrics['feasible_candidates']} "
                      f"search time={res.local_metrics['search_time_s']:.2f}s")
+        rules = res.local_metrics.get("rules", {})
+        if res.hybrid.egecs.ejection().rules != "off":
+            lines.append(f"  rules {res.hybrid.egecs.ejection().rules}: " +
+                         " ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}"
+                                  for k, v in rules.items()))
     for e in res.final_pareto_set:
         lines.append(f"  final: {e.origin:16s} FC={e.objs[0]:.6g} OC={e.objs[1]:.6g} "
                      f"evaluator_feasible={e.evaluator_feasible} model_feasible={e.model_feasible}")
