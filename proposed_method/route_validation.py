@@ -30,6 +30,19 @@ Model rules used (no new constraints):
                   satellite delivery demand == truck deliveries to that satellite,
                   a drone carrying deliveries leaves only after its truck arrived
                   (Eq. 23-25; theta per drone x delivery customers)
+Satellite records (ENS001 Final Correction A5, reporting only): besides the
+earliest ready time per satellite (``metrics["satellite_ready"]``, which is
+still what the drones wait for) and the delivered total, the report keeps
+every truck delivery event per satellite (``satellite_deliveries``: truck,
+depot, visit position, arrival, ready = arrival + service, quantity, in
+time order) and every drone draw (``satellite_withdrawals``: drone,
+departure, delivery quantity taken out). ``satellite_timeline`` gives the
+cumulative quantities; ``metrics["satellite_supply_shortfalls"]`` counts
+drone departures at which the deliveries ready so far do not yet cover the
+draws so far. That count is information only: the exact synchronisation
+rule (min ready vs. per-delivery availability) is DÖNÜLECEK!! and no
+feasibility decision uses it.
+
 Timing conventions shared with the source (not extra constraints): every truck
 trip leaves its depot at t = 0; a satellite is ready at truck arrival + its
 service time (earliest visit if visited twice); a drone leaves its satellite
@@ -92,6 +105,27 @@ class SortieTrace:
 
 
 @dataclass(frozen=True)
+class SatelliteDelivery:
+    """One truck delivery to a satellite (A5)."""
+    satellite: int
+    truck: int  # 1-based index in snap.truck_routes
+    depot: int
+    visit: int  # 1-based position of the satellite in that trip
+    arrival: float  # truck arrival (min, trip leaves its depot at t = 0)
+    ready: float  # arrival + satellite service time
+    quantity: float  # delivery load dropped (insert_sat cap_sat)
+
+
+@dataclass(frozen=True)
+class SatelliteWithdrawal:
+    """One drone sortie leaving a satellite with delivery load (A5)."""
+    satellite: int
+    drone: int  # 1-based index in snap.drone_routes
+    depart: float
+    quantity: float  # delivery demand carried out (L_0 of the sortie)
+
+
+@dataclass(frozen=True)
 class ValidationReport:
     evaluator_feasible: bool | None  # source evaluator, original windows (None: not given)
     model_feasible: bool  # this module's independent checks
@@ -100,10 +134,25 @@ class ValidationReport:
     known_differences: tuple
     traces: tuple
     metrics: MappingProxyType
+    satellite_deliveries: MappingProxyType = MappingProxyType({})  # sat -> SatelliteDelivery, time order
+    satellite_withdrawals: MappingProxyType = MappingProxyType({})  # sat -> SatelliteWithdrawal, time order
 
     @property
     def codes(self) -> set:
         return {v.code for v in self.violations}
+
+    def satellite_timeline(self, sat: int) -> tuple:
+        """Events at one satellite in time order: (time, kind, quantity, cumulative delivered,
+        cumulative drawn); deliveries count at their ready time, draws at drone departure,
+        a delivery before a draw at the same time."""
+        ev = [(d.ready, 0, "delivery", d.quantity) for d in self.satellite_deliveries.get(sat, ())]
+        ev += [(w.depart, 1, "withdrawal", w.quantity) for w in self.satellite_withdrawals.get(sat, ())]
+        out, got, drawn = [], 0.0, 0.0
+        for t, _, kind, q in sorted(ev, key=lambda e: (e[0], e[1])):
+            got += q if kind == "delivery" else 0.0
+            drawn += q if kind == "withdrawal" else 0.0
+            out.append((t, kind, q, got, drawn))
+        return tuple(out)
 
 
 # --------------------------------------------------------------------------
@@ -134,10 +183,11 @@ def load_profile(types, demands) -> list:
 
 
 def _truck_schedule(inst, snap, violations):
-    """Satellite ready times, delivered loads, truck distance."""
+    """Satellite ready times, delivered loads, truck distance and (A5) every delivery event."""
     nd, ns = inst.num_dep, inst.num_sat
     ready = {}
     delivered = {}
+    events = {}
     dist = 0.0
     for k, t in enumerate(snap.truck_routes, 1):
         path = list(t.path)
@@ -156,16 +206,18 @@ def _truck_schedule(inst, snap, violations):
                                         f"truck {k}: load {t.total_load:g} > K1 {inst.fleet[0, 0]:g}",
                                         t.total_load - inst.fleet[0, 0]))
         clock, prev = 0.0, t.depot
-        for s, q in zip(t.satellites, t.loads):
+        for v, (s, q) in enumerate(zip(t.satellites, t.loads), 1):
             node = nd + s
             clock += _truck_minutes(inst, prev, node)
             r = clock + float(inst.service[s - 1])
             ready[s] = min(ready.get(s, math.inf), r)
             delivered[s] = delivered.get(s, 0.0) + float(q)
+            events.setdefault(s, []).append(SatelliteDelivery(s, k, t.depot, v, clock, r, float(q)))
             clock, prev = r, node
         valid_nodes = [n for n in path if 1 <= n <= nd + ns]
         dist += sum(float(inst.dis_ds[a - 1, b - 1]) for a, b in zip(valid_nodes, valid_nodes[1:]))
-    return ready, delivered, dist
+    events = {s: tuple(sorted(es, key=lambda e: (e.ready, e.truck, e.visit))) for s, es in sorted(events.items())}
+    return ready, delivered, dist, events
 
 
 def _check_sortie(inst, windows, k, d, ready, theta, violations):
@@ -253,12 +305,16 @@ def validate_solution(inst: Instance, snap, theta: float = 5.0, evaluator=None,
             violations.append(Violation("MISSING_CUSTOMER", f"C{c} not visited"))
         elif counts[c] > 1:
             violations.append(Violation("DUPLICATE_CUSTOMER", f"C{c} visited {counts[c]} times"))
-    ready, delivered, truck_dist = _truck_schedule(inst, snap, violations)
+    ready, delivered, truck_dist, deliveries = _truck_schedule(inst, snap, violations)
     traces = []
+    draws = {}
     for k, d in enumerate(snap.drone_routes, 1):
         tr = _check_sortie(inst, windows, k, d, ready, theta, violations)
         if tr is not None:
             traces.append(tr)
+            if tr.loads[0] > 0:  # L_0 = delivery demand taken from the satellite
+                draws.setdefault(d.start_sat, []).append(SatelliteWithdrawal(d.start_sat, k, tr.depart, tr.loads[0]))
+    draws = {s: tuple(sorted(ws, key=lambda w: (w.depart, w.drone))) for s, ws in sorted(draws.items())}
     # satellite supply = truck deliveries
     need = {}
     for d in snap.drone_routes:
@@ -281,6 +337,9 @@ def validate_solution(inst: Instance, snap, theta: float = 5.0, evaluator=None,
         "lateness_min": sum(sum(t.lateness) for t in traces),
         "max_drone_load": max((max(t.loads) for t in traces), default=0.0),
         "satellite_ready": dict(sorted(ready.items())),
+        "satellite_delivered": dict(sorted(delivered.items())),
+        "satellite_delivery_events": sum(len(es) for es in deliveries.values()),
+        "satellite_supply_shortfalls": _shortfalls(deliveries, draws),
         "theta": theta,
     }
 
@@ -293,7 +352,45 @@ def validate_solution(inst: Instance, snap, theta: float = 5.0, evaluator=None,
     known = _known_differences(inst, snap, evaluator, metrics, violations, theta, t1_row_fix)
     ev_ok = None if evaluator is None else bool(evaluator.feasible)
     return ValidationReport(ev_ok, not violations, tuple(violations), tuple(source_only),
-                            tuple(known), tuple(traces), MappingProxyType(metrics))
+                            tuple(known), tuple(traces), MappingProxyType(metrics),
+                            MappingProxyType(deliveries), MappingProxyType(draws))
+
+
+def satellite_records(rep: ValidationReport) -> list:
+    """Flat rows (A5) of every satellite event of a report, per satellite in time order:
+    deliveries at their ready time, then drone draws, with cumulative quantities."""
+    rows = []
+    for s in sorted(set(rep.satellite_deliveries) | set(rep.satellite_withdrawals)):
+        dq = list(rep.satellite_deliveries.get(s, ()))  # time order, matched in that order
+        wq = list(rep.satellite_withdrawals.get(s, ()))
+        for order, (t, kind, q, got, drawn) in enumerate(rep.satellite_timeline(s), 1):
+            row = {"satellite": s, "order": order, "kind": kind, "time": t, "quantity": q,
+                   "cumulative_delivered": got, "cumulative_drawn": drawn,
+                   "truck": None, "depot": None, "visit": None, "arrival": None, "drone": None}
+            if kind == "delivery":
+                d = next(d for d in dq if d.ready == t and d.quantity == q)
+                dq.remove(d)
+                row.update(truck=d.truck, depot=d.depot, visit=d.visit, arrival=d.arrival)
+            else:
+                w = next(w for w in wq if w.depart == t and w.quantity == q)
+                wq.remove(w)
+                row["drone"] = w.drone
+            rows.append(row)
+    return rows
+
+
+def _shortfalls(deliveries, draws) -> int:
+    """Drone departures at which the deliveries ready so far (at the same satellite) do not
+    cover the draws so far. Information only (DÖNÜLECEK!!: synchronisation rule)."""
+    n = 0
+    for s, ws in draws.items():
+        got = sorted((d.ready, d.quantity) for d in deliveries.get(s, ()))
+        drawn = 0.0
+        for w in ws:
+            drawn += w.quantity
+            if sum(q for r, q in got if r <= w.depart + TOL) + TOL < drawn:
+                n += 1
+    return n
 
 
 def _known_differences(inst, snap, ev, m, violations, theta, t1_row_fix) -> list:
@@ -346,6 +443,15 @@ def describe_report(rep: ValidationReport) -> str:
                  f"lateness={m['lateness_min']:.6g} min battery_overrun={m['battery_overrun_Wh']:.6g} Wh "
                  f"max_load={m['max_drone_load']:g} theta={m['theta']:g}")
     lines.append(f"  satellite ready (min): {m['satellite_ready']}")
+    for s, es in rep.satellite_deliveries.items():
+        lines.append(f"  S{s} deliveries: " + ", ".join(
+            f"truck {e.truck} (depot {e.depot}, visit {e.visit}) arr {e.arrival:.2f} ready {e.ready:.2f} q {e.quantity:g}"
+            for e in es))
+    for s, ws in rep.satellite_withdrawals.items():
+        lines.append(f"  S{s} drone draws: " + ", ".join(f"drone {w.drone} @ {w.depart:.2f} q {w.quantity:g}" for w in ws))
+    if m.get("satellite_supply_shortfalls"):
+        lines.append(f"  satellite supply shortfalls (information only, DÖNÜLECEK!!): "
+                     f"{m['satellite_supply_shortfalls']}")
     for k, t in enumerate(rep.traces, 1):
         lines.append(f"  drone {k}: S{t.start_sat} depart {t.depart:.2f}  loads {list(t.loads)}  "
                      f"energy {t.energy:.2f} Wh  waits {[round(w, 2) for w in t.waits]}  "

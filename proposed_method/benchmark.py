@@ -77,6 +77,7 @@ from .hybrid import (
 )
 from .pareto_es import ParetoESConfig
 from .route_interface import capture_dsde_output
+from .route_validation import satellite_records
 
 VARIANTS = ("Original DSDE", "DSDE + EC", "DSDE + EGECS", "Proposed Method")
 NO_STOP = 10**9  # Pareto-ES target that is never reached
@@ -203,6 +204,10 @@ class RunRecord:
     rep_model_violations: str = ""  # violation codes of validate_solution, ";"-joined
     pool_cv0_model_violating: int = 0  # = pool_evaluator_only, named after what it is
     cv_min_pool_both_infeasible_model: int = 0  # model violations of the min-CV pool member
+    # A5: satellite delivery / draw events of the representative (JSON rows, time order)
+    rep_satellite_events: str = "[]"
+    rep_satellite_delivery_events: int = 0
+    rep_satellite_supply_shortfalls: int = 0  # information only (DÖNÜLECEK!!: synchronisation rule)
 
     def row(self) -> dict:
         d = asdict(self)
@@ -335,6 +340,9 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         rep_evaluator_feasible=rep.evaluator_feasible, rep_model_feasible=rep.model_feasible,
         rep_model_violations=";".join(sorted({v.code for v in rep.validation.violations})),
         pool_cv0_model_violating=sum(e.evaluator_only_feasible for e in pool),
+        rep_satellite_events=json.dumps(satellite_records(rep.validation)),
+        rep_satellite_delivery_events=int(rep.validation.metrics.get("satellite_delivery_events", 0)),
+        rep_satellite_supply_shortfalls=int(rep.validation.metrics.get("satellite_supply_shortfalls", 0)),
         cv_min_pool_both_infeasible_model=len(min(pool, key=lambda e: (e.evaluation.cv,
                                                                         len(e.validation.violations))
                                                   ).validation.violations),
@@ -515,7 +523,8 @@ def write_results(res: BenchmarkResult, outdir) -> dict:
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     recs = res.records
-    paths = {"csv": outdir / "runs.csv", "json": outdir / "runs.json", "summary": outdir / "summary.md"}
+    paths = {"csv": outdir / "runs.csv", "json": outdir / "runs.json", "summary": outdir / "summary.md",
+             "satellites": outdir / "satellite_events.csv"}
     with paths["csv"].open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(recs[0].row()))
         w.writeheader()
@@ -524,6 +533,14 @@ def write_results(res: BenchmarkResult, outdir) -> dict:
     payload = [{**asdict(r.record), "progression": list(r.progression)} for r in res.runs]
     paths["json"].write_text(json.dumps(payload, indent=1, default=str))
     paths["summary"].write_text(format_summary(summarize(recs)) + "\n\n" + SUMMARY_NOTE + "\n")
+    sat_rows = [{"instance": r.instance, "seed": r.seed, "variant": r.variant, "rep_kind": r.rep_kind, **row}
+                for r in recs for row in json.loads(r.rep_satellite_events)]
+    with paths["satellites"].open("w", newline="") as fh:  # A5: representative's satellite events
+        cols = ["instance", "seed", "variant", "rep_kind", "satellite", "order", "kind", "time", "quantity",
+                "cumulative_delivered", "cumulative_drawn", "truck", "depot", "visit", "arrival", "drone"]
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        w.writerows(sat_rows)
     return paths
 
 
