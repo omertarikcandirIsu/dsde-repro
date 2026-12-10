@@ -69,19 +69,37 @@ def test_nondominated_set_matches_constrained_dominance(grid):
     for r in grid.values():
         pool = [("base", r.base_evaluation)] + [(m.index, m.evaluation) for m in r.candidates]
         nd = {i for i, e in pool if not any(_cdp_dominates(f, e) for j, f in pool if j != i)}
-        assert {m.index for m in r.nondominated} | ({"base"} if r.base_nondominated else set()) == nd
+        assert {m.index for m in r.nondominated_evaluator} | (
+            {"base"} if r.base_nondominated_evaluator else set()) == nd  # source NDSort view
 
+
+def test_nondominated_set_is_both_aware(grid):
+    """A4: the headline local front treats a CV-0 candidate with a model violation as infeasible."""
+    for r in grid.values():
+        feas = [m for m in r.candidates if m.both_feasible]
+        base_ok = r.base_evaluation.feasible and r.base_validation.model_feasible
+        if feas or base_ok:
+            pts = [m.evaluation.objs for m in feas] + ([r.base_evaluation.objs] if base_ok else [])
+            assert all(m.both_feasible for m in r.nondominated)
+            for m in r.nondominated:
+                assert not any(dominates(p, m.evaluation.objs) for p in pts)
+        else:
+            assert r.nondominated or r.base_nondominated
 
 def test_feasible_and_improving_sets(grid):
     for r in grid.values():
-        assert set(r.feasible) == {m for m in r.candidates if m.evaluation.feasible}
+        idx = lambda ms: [m.index for m in ms]  # noqa: E731 (EjectionMove is not hashable)
+        assert idx(r.feasible) == idx(m for m in r.candidates if m.evaluation.feasible and m.model_feasible)
+        assert idx(r.evaluator_only) == idx(m for m in r.candidates if m.evaluation.feasible and not m.model_feasible)
         for m in r.feasible_nondominated:
-            assert m.evaluator_feasible
+            assert m.evaluator_feasible and m.model_feasible
             assert not any(dominates(o.evaluation.objs, m.evaluation.objs) for o in r.feasible)
-        for m in r.improving:
+        for m in r.improving_evaluator:  # source view (pre-A4 improving)
             assert _cdp_dominates(m.evaluation, r.base_evaluation) or (
                 m.evaluation.cv == r.base_evaluation.cv
                 and dominates(m.evaluation.objs, r.base_evaluation.objs))
+        for m in r.improving:  # A4: neither the CV nor the normalised model violation got worse
+            assert m.deltas["CV"] <= 1e-12 and m.d_norm_model <= 1e-12
         for m in r.candidates:  # both verdicts are carried for every candidate
             assert m.validation.evaluator_feasible == m.evaluator_feasible
             assert isinstance(m.model_feasible, bool)

@@ -116,6 +116,15 @@ insertion are added only when its route is new. ``energy_summary`` gives the
 mean / min estimated flight energy change, the mean validator drone energy
 change and how often both have the same sign.
 
+Feasibility (ENS001 Final Correction A4): acceptance is "both" (evaluator
+CV = 0 and validate_solution without violation). ``both_feasible`` is the
+feasibility flag of a move, ``evaluator_only_feasible`` marks a source-CV-0
+candidate with a physical violation, which never counts as feasible here;
+``improves_base`` looks at both the evaluator CV and the normalised model
+violation (``improves_base_evaluator`` keeps the source-only view). DepthStats
+counts evaluator / model / both apart; ``best_dCost_feasible`` uses both.
+``FEAS_KEYS`` counters grow in ``emit``, so once per newly met route.
+
 Route-elimination counters (``ROUTE_ELIM_KEYS``) are kept whatever the flags,
 so runs with A off and on can be compared. They grow only in ``emit`` for a
 newly evaluated route (a route already in ``seen`` counts nothing):
@@ -287,14 +296,35 @@ class EjectionMove:
         return self.validation.model_feasible
 
     @property
-    def improves_base(self) -> bool:
-        """CV lower, or CV not higher and (FC, OC) Pareto-better."""
+    def evaluator_only_feasible(self) -> bool:
+        """Source CV = 0 but the physical model finds a violation (A4: not feasible)."""
+        return self.evaluator_feasible and not self.model_feasible
+
+    @property
+    def improves_base_evaluator(self) -> bool:
+        """Source view only (the pre-A4 improves_base): CV lower, or CV not higher and
+        (FC, OC) Pareto-better."""
         d = self.deltas
         if d["CV"] < -1e-12:
             return True
         if d["CV"] > 1e-12:
             return False
-        return d["FC"] <= 1e-12 and d["OC"] <= 1e-12 and (d["FC"] < -1e-12 or d["OC"] < -1e-12)
+        return _pareto_better(d)
+
+    @property
+    def improves_base(self) -> bool:
+        """A4, both views: neither the evaluator CV nor the normalised model violation
+        (A3 scales) is higher than the base's, and one of them is lower, or both are
+        equal and (FC, OC) is Pareto-better. A candidate whose CV fell while its
+        physical violation grew is not an improvement."""
+        d, dm = self.deltas, self.d_norm_model
+        if math.isnan(dm):
+            return self.improves_base_evaluator
+        if d["CV"] > 1e-12 or dm > 1e-12:
+            return False
+        if d["CV"] < -1e-12 or dm < -1e-12:
+            return True
+        return _pareto_better(d)
 
     def describe(self) -> str:
         parts = []
@@ -305,6 +335,10 @@ class EjectionMove:
         return " | ".join(parts)
 
 
+def _pareto_better(d) -> bool:
+    return d["FC"] <= 1e-12 and d["OC"] <= 1e-12 and (d["FC"] < -1e-12 or d["OC"] < -1e-12)
+
+
 @dataclass(frozen=True)
 class DepthStats:
     depth: int
@@ -313,15 +347,18 @@ class DepthStats:
     evaluated: int  # distinct routes sent to evaluate_route2
     evaluator_feasible: int
     model_feasible: int
-    improving: int
+    improving: int  # EjectionMove.improves_base (both views, A4)
     satellite_change: int
     first_echelon_changed: int
     best_dCV: float
-    best_dCost_feasible: float  # min dFC+dOC among evaluator-feasible (nan if none)
+    best_dCost_feasible: float  # min dFC+dOC among both-feasible (A4; nan if none)
     known: int = 0  # route already evaluated elsewhere (shared seen set), not evaluated again
     mean_dFC: float = math.nan  # mean change vs the base over the evaluated candidates
     mean_dOC: float = math.nan
     mean_dCV: float = math.nan
+    both_feasible: int = 0  # evaluator- and model-feasible (the acceptance criterion)
+    evaluator_only_feasible: int = 0  # CV = 0 but model-infeasible
+    improving_evaluator: int = 0  # improves_base_evaluator (source view, pre-A4 count)
 
 
 @dataclass(frozen=True)
@@ -480,11 +517,27 @@ def normalized_violations(scales: ViolationScales, evaluation: Evaluation, repor
     return ev, mo
 
 
+def both_constrained_front(items, scales: ViolationScales, view) -> tuple:
+    """A4 constrained front 1 under "both": view(item) -> (objs, Evaluation, ValidationReport).
+    If any item is evaluator- and model-feasible, the (FC, OC)-non-dominated feasible items
+    (equal vectors all kept); otherwise the items non-dominated in the violation pair
+    (evaluator CV, normalised model violation), so a source-CV-0 item with a physical
+    violation is never placed with the feasible ones and no units are summed."""
+    from baseline_py.sorting import dominates
+    rows = [(it, *view(it)) for it in items]
+    feas = [(it, objs) for it, objs, ev, rep in rows if ev.feasible and rep.model_feasible]
+    if feas:
+        return tuple(it for it, o in feas if not any(dominates(p, o) for _, p in feas))
+    viol = [(it, (ev.cv, normalized_violations(scales, ev, rep)[1])) for it, _, ev, rep in rows]
+    return tuple(it for it, v in viol if not any(dominates(w, v) for _, w in viol))
+
+
 RULE_KEYS = ("route_elimination_prioritized_starts", "route_elimination_transfers_first", "load_skipped", "load_repair_continuations",
              "load_prioritized", "load_energy_reordered_items", "energy_prioritized_ejections",
              "guided_violating_starts", "guided_front_continuations",
              "guided_back_continuations", "guided_candidates", "guided_front_raw_cv_not_lower",
              "guided_cv_only_back")
+FEAS_KEYS = ("both_feasible_candidates", "evaluator_only_candidates", "model_only_candidates")
 ROUTE_ELIM_KEYS = ("route_elimination_attempts", "routes_removed", "feasible_route_eliminations",
                    "fc_improving_route_eliminations")
 
@@ -542,6 +595,7 @@ class ChainSearch:
         self.time_s = 0.0
         self.rule_counts = dict.fromkeys(RULE_KEYS, 0)
         self.route_counts = dict.fromkeys(ROUTE_ELIM_KEYS, 0)
+        self.feas_counts = dict.fromkeys(FEAS_KEYS, 0)
         self.drone_count0 = len(base.drone_routes)
         self.truck_count0 = truck_count(truck_routes_from(inst, seq, cap))
         self.k2 = float(inst.fleet[1, 0])
@@ -671,6 +725,10 @@ class ChainSearch:
             rep.metrics["drone_energy_Wh"] - self.base_model_energy,
             *self._norm_fields(evaluation, rep))
         self.moves.append(move)
+        fc = self.feas_counts  # A4: emit is reached only for a newly met route
+        fc["both_feasible_candidates"] += move.both_feasible
+        fc["evaluator_only_candidates"] += move.evaluator_only_feasible
+        fc["model_only_candidates"] += move.model_feasible and not move.evaluator_feasible
         if self.ecfg.constraint_guided and move.tags & {"violating_start", "repair_parent"}:
             self._rule("guided_candidates")
         rc = self.route_counts
@@ -882,6 +940,7 @@ class ChainSearch:
         """rule_counts plus the moves produced under each rule's guidance and their mean dCV."""
         out = dict(self.rule_counts)
         out.update(self.route_counts)
+        out.update(self.feas_counts)
         out.update(energy_summary(self.moves))
         out["actual_evaluator_calls"] = self.evaluator_calls
         out["search_runtime"] = self.time_s
@@ -931,7 +990,7 @@ def _stats(moves, counts, max_depth):
     out = []
     for d in range(1, max_depth + 1):
         ms = [m for m in moves if m.depth == d]
-        feas = [m.deltas["FC"] + m.deltas["OC"] for m in ms if m.evaluator_feasible]
+        feas = [m.deltas["FC"] + m.deltas["OC"] for m in ms if m.both_feasible]
         c = counts.get(d, {"generated": 0, "duplicates": 0, "known": 0})
         mean = (lambda k: sum(m.deltas[k] for m in ms) / len(ms)) if ms else (lambda k: math.nan)
         out.append(DepthStats(
@@ -941,7 +1000,8 @@ def _stats(moves, counts, max_depth):
             sum(m.first_echelon_changed for m in ms),
             min((m.deltas["CV"] for m in ms), default=math.nan),
             min(feas, default=math.nan), c.get("known", 0),
-            mean("FC"), mean("OC"), mean("CV")))
+            mean("FC"), mean("OC"), mean("CV"), sum(m.both_feasible for m in ms),
+            sum(m.evaluator_only_feasible for m in ms), sum(m.improves_base_evaluator for m in ms)))
     return tuple(out)
 
 

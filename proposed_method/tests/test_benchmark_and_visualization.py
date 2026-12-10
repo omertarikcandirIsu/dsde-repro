@@ -93,7 +93,7 @@ def test_metrics_are_consistent(bench):
         else:  # no cost / HV / IGD+ for runs without a feasible ("both") solution
             for v in (r.fc_min, r.oc_min, r.hv, r.igd_plus):
                 assert math.isnan(v)
-            assert r.rep_kind == "min_CV" and r.rep_cv == r.cv_min_pool
+            assert r.rep_kind == "min_CV_not_both_feasible" and r.rep_cv == r.cv_min_pool
         assert r.truck_distance_km > 0 and r.drone_energy_Wh > 0
         prog = run.progression
         assert prog[0][0] == r.dsde_fe and len(prog) == 1 + sum(e.origin == "local" for e in pool)

@@ -14,7 +14,8 @@ from baseline_py.instance import load_instance
 from baseline_py.problem import Solution
 from baseline_py.sorting import dominates
 from proposed_method.egecs import EGECSConfig
-from proposed_method.ejection_chain import RULE_KEYS
+from baseline_py.instance import load_instance
+from proposed_method.ejection_chain import RULE_KEYS, ViolationScales, normalized_violations
 from proposed_method.hybrid import HybridConfig, describe_hybrid, run_hybrid
 from proposed_method.pareto_es import ParetoESConfig
 from proposed_method.route_interface import capture_dsde_output, evaluation_context, reevaluate_routes
@@ -137,13 +138,23 @@ def _check_final(res):
     assert {e.objs for e in res.baseline_pareto_set} == {
         e.objs for e in base if not any(dominates(o.objs, e.objs) for o in base)}
     front = {e.key for e in res.pool if not any(_cdp(o.evaluation, e.evaluation) for o in res.pool if o is not e)}
-    assert {e.key for e in res.final_constrained_front} == front
+    assert {e.key for e in res.final_constrained_front_evaluator} == front  # source NDSort view
+    # A4: the headline front is under "both"
+    both = [e for e in res.pool if e.evaluator_feasible and e.model_feasible]
+    if both:
+        want = {e.key for e in both if not any(dominates(o.objs, e.objs) for o in both)}
+    else:
+        sc = ViolationScales.of(load_instance(res.instance))
+        v = {e.key: (e.evaluation.cv, normalized_violations(sc, e.evaluation, e.validation)[1]) for e in res.pool}
+        want = {k for k in v if not any(dominates(w, v[k]) for j, w in v.items() if j != k)}
+    assert {e.key for e in res.final_constrained_front} == want
+    assert not any(e.evaluator_only_feasible for e in res.final_constrained_front) or not both
 
 
 def test_final_sets(hyb):
     _check_final(hyb)
     pool_min = min(e.evaluation.cv for e in hyb.pool)
-    assert min(e.evaluation.cv for e in hyb.final_constrained_front) == pool_min
+    assert min(e.evaluation.cv for e in hyb.final_constrained_front_evaluator) == pool_min
     assert hyb.summary()["min_CV_pool"] <= hyb.summary()["min_CV_dsde"]
 
 
@@ -279,7 +290,8 @@ from proposed_method.hybrid import _seed_order, pareto_balanced_order  # noqa: E
 def _fake(i, fc, oc, cv=0.0, ev=True, mo=True):
     return SimpleNamespace(objs=(fc, oc), evaluation=SimpleNamespace(cv=cv, fc=fc, oc=oc),
                            snapshot=SimpleNamespace(source="population", index=i),
-                           evaluator_feasible=ev, model_feasible=mo, key=(i,))
+                           evaluator_feasible=ev, model_feasible=mo, key=(i,),
+                           validation=SimpleNamespace(violations=() if mo else ("MODEL",)))
 
 
 def _ids(seq):

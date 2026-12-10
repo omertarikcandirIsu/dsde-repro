@@ -33,9 +33,13 @@
    ``final_pareto_set`` = (FC, OC) Pareto set of the pool members feasible
    under ``ParetoESConfig.feasibility`` (default "both"), one entry per
    objective vector;
-   ``final_constrained_front`` = NDSort front 1 with constraints (source
-   ranking: feasible first, then CV) of the whole pool, useful when nothing is
-   feasible. ``baseline_pareto_set`` is the same feasible set built from the
+   ``final_constrained_front`` = constrained front 1 of the whole pool under
+   "both" (A4, ejection_chain.both_constrained_front): the both-feasible
+   (FC, OC) front, or, when nothing is both-feasible, the entries
+   non-dominated in (evaluator CV, normalised model violation); a source-CV-0
+   entry with a physical violation is never shown as feasible.
+   ``final_constrained_front_evaluator`` keeps the source NDSort front 1
+   (feasible = CV 0, then CV) for comparison. ``baseline_pareto_set`` is the same feasible set built from the
    DSDE routes alone. Evaluator and model verdicts are stored separately.
 
 No FE split between DSDE and local search is imposed: DSDE always uses its
@@ -57,7 +61,10 @@ from baseline_py.instance import Instance
 from baseline_py.sorting import dominates, nd_sort
 
 from .egecs import EGECSConfig, start_egecs
-from .ejection_chain import ROUTE_ELIM_KEYS, RULE_KEYS, RouteEvaluator, energy_summary, guidance_summary
+from .ejection_chain import (
+    FEAS_KEYS, ROUTE_ELIM_KEYS, RULE_KEYS, RouteEvaluator, ViolationScales, both_constrained_front, energy_summary,
+    guidance_summary,
+)
 from .granular_search import build_granular_neighborhood
 from .pareto_es import (
     OBJ_TOL, ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig, candidate_from_move,
@@ -115,6 +122,15 @@ class PoolEntry:
         return self.validation.model_feasible
 
     @property
+    def both_feasible(self) -> bool:
+        return self.evaluator_feasible and self.model_feasible
+
+    @property
+    def evaluator_only_feasible(self) -> bool:
+        """Source CV = 0 but a physical (model) violation: not feasible under "both"."""
+        return self.evaluator_feasible and not self.model_feasible
+
+    @property
     def objs(self) -> tuple:
         return self.evaluation.objs
 
@@ -137,6 +153,8 @@ class SeedRecord:
     depth_evaluated: tuple = ()  # candidates evaluated per depth (1, 2, ...)
     evaluator_feasible: int = 0  # evaluator-feasible candidates
     search_time_s: float = 0.0
+    both_feasible: int = 0  # both-feasible candidates (A4 acceptance)
+    evaluator_only_feasible: int = 0  # CV = 0 but model-infeasible candidates
 
 
 @dataclass(frozen=True)
@@ -153,7 +171,7 @@ class HybridResult:
     es_counts: MappingProxyType
     pool: tuple  # PoolEntry
     final_pareto_set: tuple  # PoolEntry, feasible under es.feasibility, ND, distinct objectives
-    final_constrained_front: tuple  # PoolEntry, NDSort front 1 with constraints
+    final_constrained_front: tuple  # PoolEntry, constrained front 1 under "both" (A4)
     baseline_pareto_set: tuple  # same as final_pareto_set but from DSDE routes only
     dsde_fe: int
     local_evaluations: int  # evaluate_route2 calls by run_egecs (seed re-evaluation + candidates)
@@ -161,6 +179,7 @@ class HybridResult:
     final_reevaluations: int  # original-window evaluations of DSDE routes for the final pool
     times: MappingProxyType  # seconds: dsde, local, final, total (not deterministic)
     local_metrics: MappingProxyType = MappingProxyType({})  # per-depth chain statistics, all seeds
+    final_constrained_front_evaluator: tuple = ()  # source NDSort front 1 (CV only), for comparison
 
     @property
     def total_evaluations(self) -> int:
@@ -186,11 +205,14 @@ class HybridResult:
             "pool_evaluator_feasible": sum(e.evaluator_feasible for e in self.pool),
             "pool_model_feasible": sum(e.model_feasible for e in self.pool),
             "pool_both_feasible": sum(e.evaluator_feasible and e.model_feasible for e in self.pool),
+            "pool_evaluator_only": sum(e.evaluator_only_feasible for e in self.pool),
+            "pool_model_only": sum(e.model_feasible and not e.evaluator_feasible for e in self.pool),
             "feasibility": f,
             "final_pareto": len(self.final_pareto_set),
             "final_pareto_local": sum(e.origin == "local" for e in self.final_pareto_set),
             "baseline_pareto": len(self.baseline_pareto_set),
             "final_constrained_front": len(self.final_constrained_front),
+            "final_constrained_front_evaluator": len(self.final_constrained_front_evaluator),
             "min_CV_pool": min((e.evaluation.cv for e in self.pool), default=math.nan),
             "min_CV_dsde": min((e.evaluation.cv for e in self.pool if e.origin != "local"), default=math.nan),
             "time_total_s": self.times["total"],
@@ -218,7 +240,13 @@ def pareto_set(entries, mode: str, tol: float = OBJ_TOL) -> tuple:
     return tuple(e for e in feas if not any(dominates_tol(o.objs, e.objs, tol) for o in feas if o is not e))
 
 
+def constrained_front_both(entries, scales: ViolationScales) -> tuple:
+    """A4: constrained front 1 under "both" (see ejection_chain.both_constrained_front)."""
+    return both_constrained_front(entries, scales, lambda e: (e.objs, e.evaluation, e.validation))
+
+
 def constrained_front(entries) -> tuple:
+    """Source NDSort front 1 with the evaluator constraints only (CV 0 counts as feasible)."""
     if not entries:
         return ()
     objs = np.array([e.objs for e in entries], dtype=float)
@@ -266,6 +294,9 @@ def _merge_depth_stats(chains, max_depth) -> MappingProxyType:
             "generated": sum(s.generated for s in rows), "duplicates": sum(s.duplicates for s in rows),
             "known": sum(s.known for s in rows), "evaluated": n,
             "evaluator_feasible": sum(s.evaluator_feasible for s in rows),
+            "both_feasible": sum(s.both_feasible for s in rows),
+            "evaluator_only_feasible": sum(s.evaluator_only_feasible for s in rows),
+            "improving_evaluator": sum(s.improving_evaluator for s in rows),
             "model_feasible": sum(s.model_feasible for s in rows),
             "improving": sum(s.improving for s in rows),
             "mean_dFC": wmean("mean_dFC"), "mean_dOC": wmean("mean_dOC"), "mean_dCV": wmean("mean_dCV"),
@@ -342,7 +373,10 @@ def _seed_order(entries, hcfg: HybridConfig) -> list:
     if hcfg.feasible_seeds_only:
         entries = [e for e in entries if _feasible(e, hcfg.es.feasibility)]
     if hcfg.seed_order == "cv":
-        entries = sorted(entries, key=lambda e: (e.evaluation.cv, e.evaluation.fc + e.evaluation.oc,
+        # A4: among equal CV, fewer physical (model) violations first, so a CV-0 seed with a
+        # model violation never precedes a both-feasible one
+        entries = sorted(entries, key=lambda e: (e.evaluation.cv, len(e.validation.violations),
+                                                 e.evaluation.fc + e.evaluation.oc,
                                                  e.snapshot.source, e.snapshot.index))
     elif hcfg.seed_order == "pareto_balanced":
         entries = pareto_balanced_order(entries, hcfg.es.feasibility, hcfg.seed_cv_band, hcfg.es.obj_tol)
@@ -401,7 +435,8 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             seed.evaluator_feasible, seed.model_feasible, len(chain.moves), chain.truncated,
             stopper.counts["pulled"] - taken_before, stopper.counts["accepted"] - accepted_before,
             chain.evaluator_calls, chain.stopped, tuple(s.evaluated for s in chain.stats),
-            sum(m.evaluator_feasible for m in chain.moves), chain.search_time_s))
+            sum(m.evaluator_feasible for m in chain.moves), chain.search_time_s,
+            sum(m.both_feasible for m in chain.moves), sum(m.evaluator_only_feasible for m in chain.moves)))
     reason = stopper.stop_reason() or "exhausted"
     local_evals = evaluator.calls - final_reevals
     t2 = time.perf_counter()
@@ -416,7 +451,8 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
         seeds_available=len(seeds), es_stop_reason=reason,
         stopped_by_pareto_target=reason == "pareto_target", es_active=tuple(stopper.active),
         es_counts=MappingProxyType(dict(stopper.counts)), pool=pool, final_pareto_set=final,
-        final_constrained_front=constrained_front(list(pool)),
+        final_constrained_front=constrained_front_both(list(pool), ViolationScales.of(inst)),
+        final_constrained_front_evaluator=constrained_front(list(pool)),
         baseline_pareto_set=pareto_set(dsde_pool, mode), dsde_fe=int(result.fe),
         local_evaluations=local_evals, es_evaluations=stopper.counts["evaluations"],
         final_reevaluations=final_reevals,
@@ -424,16 +460,18 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
         local_metrics=MappingProxyType({
             "evaluator_calls": local_evals,
             "search_time_s": sum(c.search_time_s for c in chains),
-            "feasible_candidates": sum(r.evaluator_feasible for r in records),
+            "feasible_candidates": sum(r.both_feasible for r in records),  # A4: both
+            "evaluator_feasible_candidates": sum(r.evaluator_feasible for r in records),
+            "evaluator_only_candidates": sum(r.evaluator_only_feasible for r in records),
             "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth),
             "rules": _merge_rule_stats(chains)}))
 
 
 def _merge_rule_stats(chains) -> MappingProxyType:
     """Task 7 rule counters summed over the seeds; guided-move dCV from all moves."""
-    out = dict.fromkeys(RULE_KEYS + ROUTE_ELIM_KEYS, 0)
+    out = dict.fromkeys(RULE_KEYS + ROUTE_ELIM_KEYS + FEAS_KEYS, 0)
     for c in chains:
-        for k in RULE_KEYS + ROUTE_ELIM_KEYS:
+        for k in RULE_KEYS + ROUTE_ELIM_KEYS + FEAS_KEYS:
             out[k] += c.rule_counts.get(k, 0)
     out["actual_evaluator_calls"] = sum(c.evaluator_calls for c in chains)
     out["search_runtime"] = sum(c.search_time_s for c in chains)
@@ -456,8 +494,9 @@ def describe_hybrid(res: HybridResult) -> str:
         f"final re-evaluations) | time {s['time_total_s']:.2f}s",
         f"  seeds {s['seeds_processed']}/{s['seeds_available']} | ES stop={s['es_stop_reason']} "
         f"active={s['es_active']}/{res.hybrid.es.target_count} ({s['feasibility']})",
-        f"  pool {s['pool']} (evaluator-feasible {s['pool_evaluator_feasible']}, model-feasible "
-        f"{s['pool_model_feasible']}) | final Pareto {s['final_pareto']} (local {s['final_pareto_local']}) "
+        f"  pool {s['pool']} (both-feasible {s['pool_both_feasible']}, evaluator-feasible "
+        f"{s['pool_evaluator_feasible']}, model-feasible {s['pool_model_feasible']}, evaluator-only "
+        f"{s['pool_evaluator_only']}) | final Pareto {s['final_pareto']} (local {s['final_pareto_local']}) "
         f"vs DSDE-only {s['baseline_pareto']} | constrained front {s['final_constrained_front']} | "
         f"min CV pool {s['min_CV_pool']:.4g} vs DSDE {s['min_CV_dsde']:.4g}",
     ]
@@ -468,7 +507,9 @@ def describe_hybrid(res: HybridResult) -> str:
                      f"dCV={m['mean_dCV']:.4g} best dCV={m['best_dCV']:.4g}")
     if res.local_metrics:
         lines.append(f"  evaluator calls (local)={res.local_metrics['evaluator_calls']} "
-                     f"feasible candidates={res.local_metrics['feasible_candidates']} "
+                     f"both-feasible candidates={res.local_metrics['feasible_candidates']} "
+                     f"(evaluator-feasible {res.local_metrics.get('evaluator_feasible_candidates', 0)}, "
+                     f"evaluator-only {res.local_metrics.get('evaluator_only_candidates', 0)}) "
                      f"search time={res.local_metrics['search_time_s']:.2f}s")
         rules = res.local_metrics.get("rules", {})
         if rules:
@@ -480,6 +521,7 @@ def describe_hybrid(res: HybridResult) -> str:
                      f"evaluator_feasible={e.evaluator_feasible} model_feasible={e.model_feasible}")
     if not res.final_pareto_set:
         for e in res.final_constrained_front[:5]:
-            lines.append(f"  constrained front: {e.origin:16s} CV={e.evaluation.cv:.6g} FC={e.objs[0]:.6g} "
+            lines.append(f"  constrained front (both): {e.origin:16s} CV={e.evaluation.cv:.6g} "
+                         f"model_violations={len(e.validation.violations)} FC={e.objs[0]:.6g} "
                          f"OC={e.objs[1]:.6g}")
     return "\n".join(lines)

@@ -43,7 +43,10 @@ Metrics, per run, kept apart on purpose:
   final pool, runtime (DSDE time is measured once per seed and charged to every
   variant), truck distance and drone energy (model metrics) of a
   representative solution: the feasible Pareto member with the lowest OC, else
-  the lowest-CV solution (``rep_kind`` says which).
+  the lowest-CV solution, ties broken by fewer model violations
+  (``rep_kind`` says which; A4: "min_CV_not_both_feasible" makes plain that
+  such a solution is not feasible, even at CV 0, and ``rep_evaluator_feasible``,
+  ``rep_model_feasible``, ``rep_model_violations`` keep both verdicts).
 
 CLI (nothing long runs by default):
   python -m proposed_method.benchmark --quick
@@ -68,7 +71,10 @@ from baseline_py.metrics import hv_out, source_optimum
 from baseline_py.sorting import dominates
 
 from .egecs import EGECSConfig
-from .hybrid import HybridConfig, PoolEntry, _dsde_entries, constrained_front, pareto_set, run_hybrid
+from .ejection_chain import ViolationScales
+from .hybrid import (
+    HybridConfig, PoolEntry, _dsde_entries, constrained_front, constrained_front_both, pareto_set, run_hybrid,
+)
 from .pareto_es import ParetoESConfig
 from .route_interface import capture_dsde_output
 
@@ -191,6 +197,12 @@ class RunRecord:
     seed_order: str = "cv"
     rules: str = "off"  # Task 7 rules switched on (A / B / C)
     rule_counts: str = "{}"  # JSON of the rule counters of the local search
+    # A4: both verdicts of the representative; CV-0 pool members with a model violation
+    rep_evaluator_feasible: bool = False
+    rep_model_feasible: bool = False
+    rep_model_violations: str = ""  # violation codes of validate_solution, ";"-joined
+    pool_cv0_model_violating: int = 0  # = pool_evaluator_only, named after what it is
+    cv_min_pool_both_infeasible_model: int = 0  # model violations of the min-CV pool member
 
     def row(self) -> dict:
         d = asdict(self)
@@ -208,10 +220,11 @@ class BenchmarkRun:
     final_evaluator: tuple
     final_model: tuple
     final_both: tuple  # headline feasible Pareto set
-    constrained: tuple
+    constrained: tuple  # constrained front 1 under "both" (A4)
     progression: tuple  # (total evaluations so far, best CV so far, feasible Pareto size so far)
     dsde_logs: dict  # source logs (relaxed windows at the time): hv_log, cv_log per generation
     seed_of: dict = field(default_factory=dict)  # local route2 -> seed PoolEntry
+    constrained_evaluator: tuple = ()  # source NDSort front 1 (CV only), comparison (A4)
 
 
 @dataclass
@@ -261,8 +274,8 @@ def _representative(final, pool):
     if final:
         e = min(final, key=lambda e: (e.objs[1], e.objs[0]))
         return "feasible_min_OC", e
-    e = min(pool, key=lambda e: (e.evaluation.cv, e.objs[0] + e.objs[1]))
-    return "min_CV", e
+    e = min(pool, key=lambda e: (e.evaluation.cv, len(e.validation.violations), e.objs[0] + e.objs[1]))
+    return "min_CV_not_both_feasible", e
 
 
 def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, dsde_pool,
@@ -319,14 +332,20 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         rules=cfg.egecs_config(cfg.k).ejection().rules,
         rule_counts=json.dumps({k: (None if isinstance(v, float) and math.isnan(v) else v)
                                 for k, v in extra.get("rules", {}).items()}),
+        rep_evaluator_feasible=rep.evaluator_feasible, rep_model_feasible=rep.model_feasible,
+        rep_model_violations=";".join(sorted({v.code for v in rep.validation.violations})),
+        pool_cv0_model_violating=sum(e.evaluator_only_feasible for e in pool),
+        cv_min_pool_both_infeasible_model=len(min(pool, key=lambda e: (e.evaluation.cv,
+                                                                        len(e.validation.violations))
+                                                  ).validation.violations),
     )
     seed_of = {e.key: by_key.get(e.seed_key) or next((p for p in pool if p.key == e.seed_key), None)
                for e in local_entries}
-    return BenchmarkRun(rec, inst, pool, f_ev, f_mo, f_both, constrained_front(list(pool)),
+    return BenchmarkRun(rec, inst, pool, f_ev, f_mo, f_both, constrained_front_both(list(pool), ViolationScales.of(inst)),
                         _progression(int(dsde.fe), dsde_pool, local_entries, "both"),
                         {"hv_log": list(dsde.hv_log), "cv_log": list(dsde.cv_log),
                          "note": "source logs: values as stored (relaxed windows), see discrepancy_log #8/#12"},
-                        seed_of)
+                        seed_of, constrained_front(list(pool)))
 
 
 def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult | None = None) -> list:
