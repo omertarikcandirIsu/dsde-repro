@@ -35,6 +35,22 @@ least one objective. ``register_known(keys)`` marks routes evaluated before
 the local search (DSDE population / archive): offering one again is a
 ``duplicate_route`` and they never enter the counter.
 
+ES new points vs. final new points (ENS001 Final Correction A8). The
+stopper's active set only knows local candidates: a point it accepts as new
+and non-dominated may still be dominated by (or equal to) a DSDE pool point
+once both are merged into the final Pareto set. ``split_new_points`` keeps
+the two apart, without touching the stopping rule:
+
+* ``es_new``: active members at the stop whose route is not a DSDE route
+  (these are what the counter of ``target_count`` saw);
+* ``final_new``: final Pareto points whose route is not a DSDE route;
+* each ES new point is ``kept`` (in the final set), ``same_as_dsde`` (equal
+  objectives to a feasible DSDE point; the merged set keeps the DSDE point
+  first), ``dominated_by_dsde`` (a feasible DSDE point dominates it) or
+  ``dropped_other`` (not kept for another reason, e.g. a local point);
+* ``final_not_from_es``: final new points that were not ES active members.
+All comparisons use the stopper's tolerance (same_objectives / dominates_tol).
+
 Candidates come as ``LazyCandidate(key, evaluate)``; ``from_moves`` wraps
 already evaluated ejection-chain / EGECS moves, ``route_stream`` evaluates
 route2 vectors on demand with evaluate_route2 + validate_solution.
@@ -217,6 +233,59 @@ class ParetoEarlyStopper:
     def result(self, stop_reason: str) -> ESResult:
         return ESResult(self.config, stop_reason, tuple(self.active),
                         MappingProxyType(dict(self.counts)), tuple(self.events))
+
+
+NEW_POINT_CLASSES = ("kept", "same_as_dsde", "dominated_by_dsde", "dropped_other")
+
+
+@dataclass(frozen=True)
+class NewPointSplit:
+    """A8: ES new points vs. new points left in the final (merged) Pareto set.
+    Each list holds (key, objs) pairs; see the module docstring."""
+    es_new: tuple
+    final_new: tuple
+    kept: tuple
+    same_as_dsde: tuple
+    dominated_by_dsde: tuple
+    dropped_other: tuple
+    final_not_from_es: tuple
+
+    def counts(self) -> dict:
+        return {"es_new_points": len(self.es_new), "final_new_points": len(self.final_new),
+                "es_new_kept_in_final": len(self.kept), "es_new_same_as_dsde": len(self.same_as_dsde),
+                "es_new_dominated_by_dsde": len(self.dominated_by_dsde),
+                "es_new_dropped_other": len(self.dropped_other),
+                "final_new_not_from_es": len(self.final_not_from_es)}
+
+    def lists(self) -> dict:
+        pts = lambda xs: [list(map(float, o)) for _, o in xs]  # noqa: E731
+        return {"es_new_points_list": pts(self.es_new), "final_new_points_list": pts(self.final_new),
+                "es_new_dominated_by_dsde_list": pts(self.dominated_by_dsde),
+                "es_new_same_as_dsde_list": pts(self.same_as_dsde)}
+
+
+def split_new_points(es_active, final, dsde_keys, dsde_feasible, tol: float = OBJ_TOL) -> NewPointSplit:
+    """es_active / final: objects with .key and .objs (stopper members, final Pareto entries);
+    dsde_keys: routes of the DSDE pool; dsde_feasible: (key, objs) of the DSDE pool members
+    feasible under the stopper's criterion. Pure: nothing is changed."""
+    known = set(dsde_keys)
+    es_new = tuple((a.key, tuple(a.objs)) for a in es_active if a.key not in known)
+    final_new = tuple((e.key, tuple(e.objs)) for e in final if e.key not in known)
+    final_keys = {k for k, _ in final_new}
+    dsde = [tuple(o) for _, o in dsde_feasible]
+    groups = {c: [] for c in NEW_POINT_CLASSES}
+    for k, o in es_new:
+        if k in final_keys:
+            groups["kept"].append((k, o))
+        elif any(same_objectives(d, o, tol) for d in dsde):
+            groups["same_as_dsde"].append((k, o))
+        elif any(dominates_tol(d, o, tol) for d in dsde):
+            groups["dominated_by_dsde"].append((k, o))
+        else:
+            groups["dropped_other"].append((k, o))
+    es_keys = {k for k, _ in es_new}
+    return NewPointSplit(es_new, final_new, *(tuple(groups[c]) for c in NEW_POINT_CLASSES),
+                         tuple(x for x in final_new if x[0] not in es_keys))
 
 
 def run_pareto_es(stream: Iterable[LazyCandidate], config: ParetoESConfig = ParetoESConfig()

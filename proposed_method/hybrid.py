@@ -69,7 +69,7 @@ from .granular_search import build_granular_neighborhood
 from .pareto_es import (
     OBJ_TOL, OUTCOMES as ES_OUTCOMES, ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig,
     candidate_from_move,
-    dominates_tol, same_objectives,
+    dominates_tol, same_objectives, split_new_points,
 )
 from .route_interface import (
     DSDEOutputSnapshot, Evaluation, SolutionSnapshot, capture_dsde_output, reevaluate_routes,
@@ -181,6 +181,7 @@ class HybridResult:
     times: MappingProxyType  # seconds: dsde, local, final, total (not deterministic)
     local_metrics: MappingProxyType = MappingProxyType({})  # per-depth chain statistics, all seeds
     final_constrained_front_evaluator: tuple = ()  # source NDSort front 1 (CV only), for comparison
+    new_points: object = None  # A8: pareto_es.NewPointSplit (ES new points vs. final new points)
 
     @property
     def total_evaluations(self) -> int:
@@ -219,6 +220,9 @@ class HybridResult:
             "time_total_s": self.times["total"],
             "evaluator_calls_local": self.local_metrics.get("evaluator_calls", self.local_evaluations),
             "search_time_s": self.local_metrics.get("search_time_s", math.nan),
+            "es_accepted_total": self.es_counts.get("accepted", 0),  # A8: incl. later removed
+            "es_removed": self.es_counts.get("removed", 0),
+            **(self.new_points.counts() if self.new_points is not None else {}),
         })
 
 
@@ -470,6 +474,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     pool = tuple(dsde_pool + [e for e in local_entries if e.key not in known])
     mode = hybrid_cfg.es.feasibility
     final = pareto_set(pool, mode)
+    new_points = new_point_split(stopper.active, final, dsde_pool, mode, hybrid_cfg.es.obj_tol)  # A8
     t3 = time.perf_counter()
     return HybridResult(
         instance=inst.name, cfg=cfg, hybrid=hybrid_cfg, dsde=out, seeds=tuple(records),
@@ -490,7 +495,14 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "evaluator_only_candidates": sum(r.evaluator_only_feasible for r in records),
             "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth, es_by_depth),
             "rules": _merge_rule_stats(chains),
-            "cache": _cache_metrics(evaluator, cache0)}))
+            "cache": _cache_metrics(evaluator, cache0)}),
+        new_points=new_points)
+
+
+def new_point_split(es_active, final, dsde_pool, mode: str, tol: float = OBJ_TOL):
+    """A8: pareto_es.split_new_points against the DSDE pool members feasible under mode."""
+    return split_new_points(es_active, final, [e.key for e in dsde_pool],
+                            [(e.key, e.objs) for e in dsde_pool if _feasible(e, mode)], tol)
 
 
 def _cache_metrics(evaluator, before: dict) -> MappingProxyType:
@@ -532,6 +544,10 @@ def describe_hybrid(res: HybridResult) -> str:
         f"final re-evaluations) | time {s['time_total_s']:.2f}s",
         f"  seeds {s['seeds_processed']}/{s['seeds_available']} | ES stop={s['es_stop_reason']} "
         f"active={s['es_active']}/{res.hybrid.es.target_count} ({s['feasibility']})",
+        f"  ES new points {s.get('es_new_points', 0)} (accepted in total {s['es_accepted_total']}) -> "
+        f"final new points {s.get('final_new_points', 0)}: kept {s.get('es_new_kept_in_final', 0)}, "
+        f"same as DSDE {s.get('es_new_same_as_dsde', 0)}, dominated by DSDE {s.get('es_new_dominated_by_dsde', 0)}, "
+        f"other {s.get('es_new_dropped_other', 0)}",
         f"  pool {s['pool']} (both-feasible {s['pool_both_feasible']}, evaluator-feasible "
         f"{s['pool_evaluator_feasible']}, model-feasible {s['pool_model_feasible']}, evaluator-only "
         f"{s['pool_evaluator_only']}) | final Pareto {s['final_pareto']} (local {s['final_pareto_local']}) "

@@ -73,10 +73,10 @@ from baseline_py.sorting import dominates
 from .egecs import EGECSConfig
 from .ejection_chain import RouteEvaluator, ViolationScales
 from .hybrid import (
-    HybridConfig, PoolEntry, _dsde_entries_cached, constrained_front, constrained_front_both,
+    HybridConfig, PoolEntry, _dsde_entries_cached, new_point_split, constrained_front, constrained_front_both,
     pareto_set, run_hybrid,
 )
-from .pareto_es import ParetoESConfig
+from .pareto_es import OBJ_TOL, ParetoESConfig
 from .route_interface import capture_dsde_output
 from .route_validation import satellite_records
 from .eval_cache import SharedEvaluationCache
@@ -222,6 +222,20 @@ class RunRecord:
     # and the depth of each f_both point (0 = DSDE pool)
     by_depth: str = "{}"
     pareto_both_by_depth: str = "{}"
+    # A8: points the Pareto-ES counted as new (local, non-dominated among local) vs. new points
+    # left in the final f_both after merging with the DSDE pool; *_list: JSON [[FC, OC], ...]
+    es_accepted_total: int = 0  # accepted offers, incl. members removed later
+    es_new_points: int = 0  # ES active set at the stop, DSDE routes excluded
+    final_new_points: int = 0  # local points in f_both
+    es_new_kept_in_final: int = 0
+    es_new_same_as_dsde: int = 0
+    es_new_dominated_by_dsde: int = 0
+    es_new_dropped_other: int = 0
+    final_new_not_from_es: int = 0
+    es_new_points_list: str = "[]"
+    final_new_points_list: str = "[]"
+    es_new_dominated_by_dsde_list: str = "[]"
+    es_new_same_as_dsde_list: str = "[]"
 
     def row(self) -> dict:
         d = asdict(self)
@@ -354,6 +368,9 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         by_depth=json.dumps({str(d): {k: _jsonable(v) for k, v in row.items()}
                              for d, row in extra.get("by_depth", {}).items()}),
         pareto_both_by_depth=json.dumps(_pareto_depths(f_both, extra.get("by_depth", {}))),
+        es_accepted_total=int(extra.get("es_accepted_total", 0)),
+        **_new_point_fields(new_point_split(extra.get("es_active", ()), f_both, dsde_pool, "both",
+                                            extra.get("es_tol", OBJ_TOL))),
         rep_evaluator_feasible=rep.evaluator_feasible, rep_model_feasible=rep.model_feasible,
         rep_model_violations=";".join(sorted({v.code for v in rep.validation.violations})),
         pool_cv0_model_violating=sum(e.evaluator_only_feasible for e in pool),
@@ -406,9 +423,16 @@ def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult
                                   "seeds_available": h.seeds_available,
                                   "rules": dict(h.local_metrics.get("rules", {})),
                                   "by_depth": {d: dict(v) for d, v in h.local_metrics["by_depth"].items()},
+                                  "es_active": h.es_active, "es_tol": hcfg.es.obj_tol,
+                                  "es_accepted_total": h.es_counts.get("accepted", 0),
                                   "cache": _record_cache({k: c[f"dsde_{k}"] + c[f"local_{k}"]
                                                           for k in _CACHE_KEYS})}))
     return runs
+
+
+def _new_point_fields(split) -> dict:
+    """A8: RunRecord fields of a pareto_es.NewPointSplit (lists as JSON)."""
+    return {**split.counts(), **{k: json.dumps(v) for k, v in split.lists().items()}}
 
 
 def _jsonable(v):
@@ -534,6 +558,11 @@ def summarize(records) -> list:
                 "local_evaluations": _mean(r.local_evaluations for r in g)[0],
                 "total_evaluations": _mean(r.total_evaluations for r in g)[0],
                 "runtime_s": _mean(r.runtime_s for r in g)[0],
+                # A8: ES new points vs. new points left in the final f_both
+                "es_new_points": _mean(r.es_new_points for r in g)[0],
+                "final_new_points": _mean(r.final_new_points for r in g)[0],
+                "es_new_same_as_dsde": _mean(r.es_new_same_as_dsde for r in g)[0],
+                "es_new_dominated_by_dsde": _mean(r.es_new_dominated_by_dsde for r in g)[0],
             })
     return rows
 
@@ -542,8 +571,9 @@ def format_summary(rows) -> str:
     head = ("| Örnek | Varyant | Koşu | Uygun koşu (both / eval / model) | DSDE pop. uygun (both) "
             "| Havuz uygun (both / eval / model) | Yalnız eval / yalnız model uygun "
             "| Tekil Pareto (both / eval / model) | HV both (uygun koşular) | HV eval / model | IGD+ "
-            "| min FC / min OC | min CV DSDE → havuz | CV düşüşü | Yerel değ. | Toplam değ. | Süre (s) |")
-    out = [head, "|" + "---|" * 17]
+            "| min FC / min OC | min CV DSDE → havuz | CV düşüşü | Yerel değ. | Toplam değ. | Süre (s) "
+            "| ES yeni → nihai yeni (DSDE eşit / DSDE baskın) |")
+    out = [head, "|" + "---|" * 18]
     f = lambda v, p=4: "—" if isinstance(v, float) and math.isnan(v) else f"{v:.{p}g}"
     for r in rows:
         out.append(
@@ -559,14 +589,19 @@ def format_summary(rows) -> str:
             f"| {f(r['hv_evaluator_mean'])} / {f(r['hv_model_mean'])} "
             f"| {f(r['igd_plus_mean'])} | {f(r['fc_min_mean'])} / {f(r['oc_min_mean'])} "
             f"| {f(r['cv_min_dsde'])} → {f(r['cv_min_pool'])} | {r['cv_reduction_rel']:.1%} "
-            f"| {f(r['local_evaluations'], 5)} | {f(r['total_evaluations'], 5)} | {f(r['runtime_s'], 3)} |")
+            f"| {f(r['local_evaluations'], 5)} | {f(r['total_evaluations'], 5)} | {f(r['runtime_s'], 3)} "
+            f"| {f(r['es_new_points'], 3)} → {f(r['final_new_points'], 3)} "
+            f"({f(r['es_new_same_as_dsde'], 3)} / {f(r['es_new_dominated_by_dsde'], 3)}) |")
     return "\n".join(out)
 
 
 SUMMARY_NOTE = ("Uygun = both (evaluator ve model birlikte). FC/OC, HV, IGD+ ve Pareto noktaları f_both "
                 "üzerinden; eval/model sütunları yalnızca teknik karşılaştırma içindir.\n"
                 "DÖNÜLECEK!! Ortak evaluator / fiziksel model hangisi olmalı (veya ikisi birden mi) "
-                "hocaya sorulacak; 'yalnız eval / yalnız model uygun' sütunu bu farkı gösterir.")
+                "hocaya sorulacak; 'yalnız eval / yalnız model uygun' sütunu bu farkı gösterir.\n"
+                "ES yeni = Pareto-ES'in durduğu anda aktif kümesindeki yerel noktalar (sayaç bunları görür); "
+                "nihai yeni = DSDE havuzuyla birleştirmeden sonra f_both'ta kalan yerel noktalar; parantez: "
+                "DSDE noktasıyla aynı amaç vektörüne sahip / bir DSDE noktası tarafından domine edilen ES yeni noktaları.")
 
 
 def write_results(res: BenchmarkResult, outdir) -> dict:
