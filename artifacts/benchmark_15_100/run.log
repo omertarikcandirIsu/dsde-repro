@@ -1,0 +1,30 @@
+[    4.8s] Ca1-2,3,15 seed 1: Original DSDE feas=False cv=736.1, DSDE + EC feas=False cv=182.9, DSDE + EGECS feas=False cv=159, Proposed Method feas=False cv=159
+[    9.7s] Ca1-2,3,15 seed 2: Original DSDE feas=False cv=293.8, DSDE + EC feas=False cv=185.4, DSDE + EGECS feas=False cv=124.9, Proposed Method feas=False cv=124.9
+[   19.8s] Ca1-2,3,15 seed 3: Original DSDE feas=False cv=2.467, DSDE + EC feas=True cv=0, DSDE + EGECS feas=True cv=0, Proposed Method feas=True cv=0
+[   24.6s] Ca1-2,3,15 seed 4: Original DSDE feas=False cv=736.1, DSDE + EC feas=False cv=182.9, DSDE + EGECS feas=False cv=159, Proposed Method feas=False cv=159
+[   30.4s] Ca1-2,3,15 seed 5: Original DSDE feas=False cv=736.1, DSDE + EC feas=False cv=182.9, DSDE + EGECS feas=False cv=159, Proposed Method feas=False cv=159
+[   35.3s] Ca1-2,3,15 seed 6: Original DSDE feas=False cv=293.8, DSDE + EC feas=False cv=185.4, DSDE + EGECS feas=False cv=124.9, Proposed Method feas=False cv=124.9
+[   42.8s] Ca1-2,3,15 seed 7: Original DSDE feas=False cv=2.467, DSDE + EC feas=True cv=0, DSDE + EGECS feas=True cv=0, Proposed Method feas=True cv=0
+[   52.9s] Ca1-2,3,15 seed 8: Original DSDE feas=False cv=2.467, DSDE + EC feas=True cv=0, DSDE + EGECS feas=True cv=0, Proposed Method feas=True cv=0
+[  664.8s] Ca1-2,3,100 seed 1: Original DSDE feas=False cv=1908, DSDE + EC feas=False cv=1608, DSDE + EGECS feas=False cv=1506, Proposed Method feas=False cv=1506
+[ 1277.6s] Ca1-2,3,100 seed 2: Original DSDE feas=False cv=4680, DSDE + EC feas=False cv=4367, DSDE + EGECS feas=False cv=4233, Proposed Method feas=False cv=4233
+[ 1949.5s] Ca1-2,3,100 seed 3: Original DSDE feas=False cv=4534, DSDE + EC feas=False cv=4155, DSDE + EGECS feas=False cv=4080, Proposed Method feas=False cv=4080
+[ 2711.2s] Ca1-2,3,100 seed 4: Original DSDE feas=False cv=1690, DSDE + EC feas=False cv=1365, DSDE + EGECS feas=False cv=1322, Proposed Method feas=False cv=1322
+[ 3373.8s] Ca1-2,3,100 seed 5: Original DSDE feas=False cv=1792, DSDE + EC feas=False cv=1474, DSDE + EGECS feas=False cv=1457, Proposed Method feas=False cv=1457
+[ 4416.6s] Ca1-2,3,100 seed 6: Original DSDE feas=False cv=1810, DSDE + EC feas=False cv=1504, DSDE + EGECS feas=False cv=1435, Proposed Method feas=False cv=1435
+[ 5092.8s] Ca1-2,3,100 seed 7: Original DSDE feas=False cv=1850, DSDE + EC feas=False cv=1587, DSDE + EGECS feas=False cv=1524, Proposed Method feas=False cv=1524
+[ 5875.9s] Ca1-2,3,100 seed 8: Original DSDE feas=False cv=1720, DSDE + EC feas=False cv=1444, DSDE + EGECS feas=False cv=1356, Proposed Method feas=False cv=1356
+{'csv': PosixPath('artifacts/benchmark_15_100/runs.csv'), 'json': PosixPath('artifacts/benchmark_15_100/runs.json'), 'summary': PosixPath('artifacts/benchmark_15_100/summary.md')}
+| Örnek | Varyant | Koşu | Uygun koşu (eval/model) | DSDE pop. uygun | Havuz uygun (eval/model) | Tekil Pareto | HV (uygun koşular) | IGD+ | min FC / min OC | min CV DSDE → havuz | CV düşüşü | Yerel değ. | Toplam değ. | Süre (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ca1-2,3,15 | Original DSDE | 8 | 0% / 0% | 0% | 0.0% / 0.0% | 0 | — (0) | — | — / — | 350.4 → 350.4 | 0.0% | 0 | 2000 | 3.86 |
+| Ca1-2,3,15 | DSDE + EC | 8 | 38% / 38% | 0% | 0.2% / 0.2% | 0.375 | 0.1356 (3) | 0 | 25.94 / 1.611 | 350.4 → 115 | 74.9% | 3006 | 5006 | 4.49 |
+| Ca1-2,3,15 | DSDE + EGECS | 8 | 38% / 38% | 0% | 0.3% / 0.3% | 0.375 | 0.1356 (3) | 0 | 25.94 / 1.611 | 350.4 → 90.86 | 81.3% | 3006 | 5006 | 4.41 |
+| Ca1-2,3,15 | Proposed Method | 8 | 38% / 38% | 0% | 0.3% / 0.3% | 0.375 | 0.1356 (3) | 0 | 25.94 / 1.611 | 350.4 → 90.86 | 81.3% | 3006 | 5006 | 4.45 |
+| Ca1-2,3,100 | Original DSDE | 8 | 0% / 0% | 0% | 0.0% / 0.0% | 0 | — (0) | — | — / — | 2498 → 2498 | 0.0% | 0 | 2000 | 256 |
+| Ca1-2,3,100 | DSDE + EC | 8 | 0% / 0% | 0% | 0.0% / 0.0% | 0 | — (0) | — | — / — | 2498 → 2188 | 14.4% | 10020 | 12020 | 697 |
+| Ca1-2,3,100 | DSDE + EGECS | 8 | 0% / 0% | 0% | 0.0% / 0.0% | 0 | — (0) | — | — / — | 2498 → 2114 | 17.6% | 10020 | 12020 | 266 |
+| Ca1-2,3,100 | Proposed Method | 8 | 0% / 0% | 0% | 0.0% / 0.0% | 0 | — (0) | — | — / — | 2498 → 2114 | 17.6% | 10020 | 12020 | 265 |
+Ca1-2,3,15 {'seed': 3, 'reason': 'uygun, en yüksek HV'} {'pareto': PosixPath('artifacts/benchmark_15_100/figures/pareto_Ca1-2_3_15_s3.png'), 'convergence': PosixPath('artifacts/benchmark_15_100/figures/convergence_Ca1-2_3_15_s3.png'), 'route_map': PosixPath('artifacts/benchmark_15_100/figures/routes_Ca1-2_3_15_s3.png'), 'time_windows': PosixPath('artifacts/benchmark_15_100/figures/time_windows_Ca1-2_3_15_s3.png'), 'payload': PosixPath('artifacts/benchmark_15_100/figures/payload_Ca1-2_3_15_s3.png'), 'battery': PosixPath('artifacts/benchmark_15_100/figures/battery_Ca1-2_3_15_s3.png')}
+Ca1-2,3,100 {'seed': 4, 'reason': 'uygun yok, en düşük havuz CV'} {'pareto': PosixPath('artifacts/benchmark_15_100/figures/pareto_Ca1-2_3_100_s4.png'), 'convergence': PosixPath('artifacts/benchmark_15_100/figures/convergence_Ca1-2_3_100_s4.png'), 'route_map': PosixPath('artifacts/benchmark_15_100/figures/routes_Ca1-2_3_100_s4.png'), 'time_windows': PosixPath('artifacts/benchmark_15_100/figures/time_windows_Ca1-2_3_100_s4.png'), 'payload': PosixPath('artifacts/benchmark_15_100/figures/payload_Ca1-2_3_100_s4.png'), 'battery': PosixPath('artifacts/benchmark_15_100/figures/battery_Ca1-2_3_100_s4.png')}
+done in 5879s

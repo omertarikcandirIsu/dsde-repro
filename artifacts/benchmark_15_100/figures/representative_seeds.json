@@ -1,0 +1,10 @@
+{
+ "Ca1-2,3,15": {
+  "seed": 3,
+  "reason": "uygun, en y\u00fcksek HV"
+ },
+ "Ca1-2,3,100": {
+  "seed": 4,
+  "reason": "uygun yok, en d\u00fc\u015f\u00fck havuz CV"
+ }
+}
