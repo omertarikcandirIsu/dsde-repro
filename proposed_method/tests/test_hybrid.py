@@ -267,3 +267,72 @@ def test_default_final_set_is_both_feasible_but_search_uses_infeasible(inst, hyb
     assert res.hybrid.es.feasibility == "both" and res.final_pareto_set
     for e in res.final_pareto_set + res.baseline_pareto_set:
         assert e.evaluator_feasible and e.model_feasible
+
+
+# ------------------------------------------------ Task 6: pareto_balanced seed order
+from types import SimpleNamespace  # noqa: E402
+
+from proposed_method.hybrid import _seed_order, pareto_balanced_order  # noqa: E402
+
+
+def _fake(i, fc, oc, cv=0.0, ev=True, mo=True):
+    return SimpleNamespace(objs=(fc, oc), evaluation=SimpleNamespace(cv=cv, fc=fc, oc=oc),
+                           snapshot=SimpleNamespace(source="population", index=i),
+                           evaluator_feasible=ev, model_feasible=mo, key=(i,))
+
+
+def _ids(seq):
+    return [e.snapshot.index for e in seq]
+
+
+def test_pareto_balanced_alternates_fc_oc_tradeoff():
+    # FC on a ~1000x larger scale than OC: normalisation must keep both visible
+    es = [_fake(0, 1000, 9), _fake(1, 9000, 1), _fake(2, 4000, 4), _fake(3, 2000, 7),
+          _fake(4, 7000, 2), _fake(5, 9500, 9.5)]
+    got = pareto_balanced_order(es)
+    # FC-best, OC-best, knee (level 0, smallest max normalised objective), then again
+    assert _ids(got)[:3] == [0, 1, 2]
+    assert sorted(_ids(got)) == list(range(6))  # nothing dropped, nothing repeated
+    assert _ids(got)[-1] == 5  # dominated seed: FC/OC queues reach it last, trade-off queue too
+
+
+def test_pareto_balanced_feasible_first_then_cv_bands():
+    es = [_fake(0, 10, 10, cv=5.0, ev=False), _fake(1, 1, 1, cv=0.0, ev=True, mo=False),
+          _fake(2, 50, 1, cv=0.0), _fake(3, 1, 50, cv=0.0), _fake(4, 1, 2, cv=2.0, ev=False),
+          _fake(5, 2, 1, cv=2.0, ev=False)]
+    got = _ids(pareto_balanced_order(es, "both"))
+    assert got[:2] == [3, 2]  # both-feasible: FC-best, then OC-best
+    assert set(got[2:5]) == {1, 4, 5} and got[2] == 1  # lowest CV band first (model-infeasible, CV 0)
+    assert got[-1] == 0  # highest CV last
+    # a wide band merges CV 2 and 5 into one balanced group after CV 0
+    wide = _ids(pareto_balanced_order(es, "both", cv_band=10.0))
+    assert wide[:3] == [3, 2, 1] and set(wide[3:]) == {0, 4, 5}
+    # evaluator mode: seed 1 becomes feasible
+    assert set(_ids(pareto_balanced_order(es, "evaluator"))[:3]) == {1, 2, 3}
+
+
+def test_seed_order_modes_keep_all_seeds():
+    es = [_fake(i, fc, oc, cv) for i, (fc, oc, cv) in
+          enumerate([(5, 5, 0), (1, 9, 0), (9, 1, 0), (3, 3, 1), (2, 2, 4)])]
+    for i in (3, 4):
+        es[i].evaluator_feasible = False
+    cv = _seed_order(es, HybridConfig(seed_order="cv"))
+    pb = _seed_order(es, HybridConfig(seed_order="pareto_balanced"))
+    assert _ids(cv) == [0, 1, 2, 3, 4]  # unchanged existing order: CV, then FC+OC, then index
+    assert _ids(pb) == [1, 2, 0, 3, 4]  # FC-best, OC-best, balanced; then infeasible by CV
+    assert _ids(_seed_order(es, HybridConfig(seed_order="pareto_balanced", max_seeds=2))) == [1, 2]
+    with pytest.raises(ValueError):
+        HybridConfig(seed_cv_band=-1)
+
+
+def test_pareto_balanced_runs_end_to_end(inst, dsde):
+    cfg = replace(FAST, seed_order="pareto_balanced")
+    res = run_hybrid(inst, DEFAULT_CONFIG, cfg, dsde_result=dsde)
+    base = run_hybrid(inst, DEFAULT_CONFIG, FAST, dsde_result=dsde)
+    assert res.seeds_available == base.seeds_available
+    pop = [e for e in res.pool if e.origin == "dsde_population"]
+    expect = [e.key for e in pareto_balanced_order(pop, "both")]
+    assert [s.key for s in res.seeds] == expect[: len(res.seeds)]
+    if res.es_stop_reason == base.es_stop_reason == "exhausted":
+        assert {s.key for s in res.seeds} == {s.key for s in base.seeds}
+    _check_final(res)

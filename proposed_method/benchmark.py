@@ -87,6 +87,7 @@ class BenchmarkConfig:
     max_evals: int | None = 500  # per seed, same for every local variant
     target_count: int = 3
     feasibility: str = "both"  # Pareto-ES criterion of the proposed method
+    seed_order: str = "cv"  # hybrid.SEED_ORDERS, same for every local variant
     dsde: BaselineConfig = DEFAULT_CONFIG
 
     def __post_init__(self):
@@ -97,13 +98,14 @@ class BenchmarkConfig:
             raise ValueError("instances and seeds must not be empty")
         EGECSConfig(k=self.k, max_depth=self.max_depth, max_evals=self.max_evals)
         ParetoESConfig(target_count=self.target_count, feasibility=self.feasibility)
+        HybridConfig(seed_order=self.seed_order)
 
     def hybrid_config(self, variant: str, inst: Instance, seed) -> HybridConfig | None:
         if variant == "Original DSDE":
             return None
         k = inst.num_cus - 1 if variant == "DSDE + EC" else self.k
         target = self.target_count if variant == "Proposed Method" else NO_STOP
-        return HybridConfig(dsde_seed=seed,
+        return HybridConfig(dsde_seed=seed, seed_order=self.seed_order,
                             egecs=EGECSConfig(k=k, max_depth=self.max_depth, max_evals=self.max_evals),
                             es=ParetoESConfig(target_count=target, feasibility=self.feasibility))
 
@@ -178,6 +180,7 @@ class RunRecord:
     pareto_points: tuple = ()  # f_both Pareto (FC, OC): the headline front
     pareto_points_evaluator: tuple = ()  # f_ev, technical comparison only
     pareto_points_model: tuple = ()  # f_mo, technical comparison only
+    seed_order: str = "cv"
 
     def row(self) -> dict:
         d = asdict(self)
@@ -302,6 +305,7 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         pareto_points=tuple(sorted(e.objs for e in f_both)),
         pareto_points_evaluator=tuple(sorted(e.objs for e in f_ev)),
         pareto_points_model=tuple(sorted(e.objs for e in f_mo)),
+        seed_order=cfg.seed_order,
     )
     seed_of = {e.key: by_key.get(e.seed_key) or next((p for p in pool if p.key == e.seed_key), None)
                for e in local_entries}
@@ -512,10 +516,11 @@ def main(argv=None) -> int:
     p.add_argument("--max-evals", type=int, default=500)
     p.add_argument("--target", type=int, default=3)
     p.add_argument("--feasibility", default="both", choices=("evaluator", "model", "both"))
+    p.add_argument("--seed-order", default="cv", choices=("cv", "as_is", "pareto_balanced"))
     p.add_argument("--out", default=None)
     a = p.parse_args(argv)
     kw = dict(k=a.k, max_depth=a.max_depth, max_evals=a.max_evals, target_count=a.target,
-              feasibility=a.feasibility)
+              feasibility=a.feasibility, seed_order=a.seed_order)
     if a.variants:
         kw["variants"] = tuple(a.variants)
     if a.quick:

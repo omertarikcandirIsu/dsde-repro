@@ -6,7 +6,14 @@
    stopping rule, elite guidance, FE budget). Population and archive are read
    through route_interface.capture_dsde_output (frozen copies).
 2. Seeds: distinct routes of the chosen DSDE set, re-evaluated with the
-   original windows and cfg.theta, ordered (default: lowest CV, then FC+OC).
+   original windows and cfg.theta, ordered (``seed_order``):
+   "cv" (default): lowest CV, then FC+OC; "as_is": DSDE order;
+   "pareto_balanced" (ENS001 Task 6): feasible seeds (es.feasibility) first,
+   then the infeasible ones by CV band, lowest first; inside each group
+   FC-focused, OC-focused and trade-off seeds take turns (round robin), with
+   FC and OC normalised separately (min-max inside the group), so neither
+   objective's scale decides. Only the visiting order changes: no seed is
+   removed (max_seeds / feasible_seeds_only still apply as before).
 3. Local search per seed, lazily (ENS001 Task 4): ``egecs.start_egecs``
    (granular neighbourhood + ejection chains, depth levels taking turns,
    ``EGECSConfig.max_evals`` candidate evaluations per seed) yields one
@@ -62,7 +69,7 @@ from .route_interface import (
 from .route_validation import ValidationReport, validate_solution
 
 SEED_SOURCES = ("population", "archive", "both")
-SEED_ORDERS = ("cv", "as_is")
+SEED_ORDERS = ("cv", "as_is", "pareto_balanced")
 
 
 @dataclass(frozen=True)
@@ -72,7 +79,9 @@ class HybridConfig:
     es: ParetoESConfig = ParetoESConfig()
     include_seed_in_pareto: bool = False  # True: offer each seed to the Pareto-ES set before its moves
     seed_source: str = "population"
-    seed_order: str = "cv"  # "cv": lowest original-window CV, then FC+OC; "as_is": DSDE order
+    seed_order: str = "cv"  # "cv": lowest original-window CV, then FC+OC; "as_is": DSDE order;
+    # "pareto_balanced": feasible first / CV bands, FC-, OC- and trade-off seeds in turn
+    seed_cv_band: float = 0.0  # pareto_balanced: relative CV band width (0: equal CV only)
     max_seeds: int | None = None
     feasible_seeds_only: bool = False  # under es.feasibility
 
@@ -81,6 +90,8 @@ class HybridConfig:
             raise ValueError(f"seed_source must be one of {SEED_SOURCES}")
         if self.seed_order not in SEED_ORDERS:
             raise ValueError(f"seed_order must be one of {SEED_ORDERS}")
+        if not (self.seed_cv_band >= 0):
+            raise ValueError("seed_cv_band must be >= 0")
         if self.max_seeds is not None and (int(self.max_seeds) != self.max_seeds or self.max_seeds < 1):
             raise ValueError("max_seeds must be a positive integer or None")
 
@@ -263,12 +274,78 @@ def _merge_depth_stats(chains, max_depth) -> MappingProxyType:
     return MappingProxyType(out)
 
 
+def _tie(e) -> tuple:
+    return (e.snapshot.source, e.snapshot.index)
+
+
+def _norm(vals) -> list:
+    lo, hi = min(vals), max(vals)
+    return [0.0 if hi - lo <= 0 else (v - lo) / (hi - lo) for v in vals]
+
+
+def _balanced_group(group, tol: float = OBJ_TOL) -> list:
+    """Round robin over three queues of one group (same feasibility / CV band):
+    FC-focused (FC, OC), OC-focused (OC, FC) and trade-off (Pareto level in
+    (FC, OC), then the larger of the two normalised objectives, i.e. closest
+    to the group's ideal point in scale-free terms). Each seed appears once."""
+    if len(group) <= 1:
+        return list(group)
+    nfc = _norm([e.objs[0] for e in group])
+    noc = _norm([e.objs[1] for e in group])
+    level, rest, lv = {}, set(range(len(group))), 0
+    while rest:  # non-dominated levels with tolerant dominance
+        front = {i for i in rest if not any(dominates_tol(group[j].objs, group[i].objs, tol) for j in rest)}
+        for i in front:
+            level[i] = lv
+        rest -= front
+        lv += 1
+    idx = range(len(group))
+    queues = [
+        sorted(idx, key=lambda i: (nfc[i], noc[i], _tie(group[i]))),
+        sorted(idx, key=lambda i: (noc[i], nfc[i], _tie(group[i]))),
+        sorted(idx, key=lambda i: (level[i], max(nfc[i], noc[i]), nfc[i] + noc[i], _tie(group[i]))),
+    ]
+    out, used, pos = [], set(), [0, 0, 0]
+    while len(out) < len(group):
+        for q in range(3):
+            while pos[q] < len(queues[q]) and queues[q][pos[q]] in used:
+                pos[q] += 1
+            if pos[q] < len(queues[q]):
+                i = queues[q][pos[q]]
+                used.add(i)
+                out.append(group[i])
+    return out
+
+
+def pareto_balanced_order(entries, feasibility: str = "both", cv_band: float = 0.0,
+                          tol: float = OBJ_TOL) -> list:
+    """Feasible seeds first (balanced), then infeasible ones in CV bands from the
+    lowest CV up: a band starts at its lowest CV c0 and holds every seed with
+    CV <= c0 * (1 + cv_band) (cv_band 0: equal CV, within tol). Nothing is dropped."""
+    feas = [e for e in entries if _feasible(e, feasibility)]
+    infeas = sorted((e for e in entries if not _feasible(e, feasibility)),
+                    key=lambda e: (e.evaluation.cv, e.objs[0] + e.objs[1], _tie(e)))
+    out = _balanced_group(feas, tol)
+    i = 0
+    while i < len(infeas):
+        c0 = infeas[i].evaluation.cv
+        lim = c0 * (1 + cv_band) + tol * max(1.0, abs(c0))
+        j = i
+        while j < len(infeas) and infeas[j].evaluation.cv <= lim:
+            j += 1
+        out += _balanced_group(infeas[i:j], tol)
+        i = j
+    return out
+
+
 def _seed_order(entries, hcfg: HybridConfig) -> list:
     if hcfg.feasible_seeds_only:
         entries = [e for e in entries if _feasible(e, hcfg.es.feasibility)]
     if hcfg.seed_order == "cv":
         entries = sorted(entries, key=lambda e: (e.evaluation.cv, e.evaluation.fc + e.evaluation.oc,
                                                  e.snapshot.source, e.snapshot.index))
+    elif hcfg.seed_order == "pareto_balanced":
+        entries = pareto_balanced_order(entries, hcfg.es.feasibility, hcfg.seed_cv_band, hcfg.es.obj_tol)
     return entries[: hcfg.max_seeds] if hcfg.max_seeds is not None else entries
 
 

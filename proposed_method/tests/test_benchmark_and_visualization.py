@@ -252,3 +252,21 @@ def test_render_all_writes_six_figures(bench, tmp_path):
         assert set(paths) == {"pareto", "convergence", "route_map", "time_windows", "payload", "battery"}
         for p in paths.values():
             assert p.exists() and p.suffix == ".png" and p.stat().st_size > 1000
+
+
+def test_seed_order_option(monkeypatch):
+    inst = load_instance(NAME)
+    with pytest.raises(ValueError):
+        bm.BenchmarkConfig(seed_order="random")
+    cfg = bm.BenchmarkConfig(seed_order="pareto_balanced")
+    assert all(cfg.hybrid_config(v, inst, 1).seed_order == "pareto_balanced" for v in bm.VARIANTS[1:])
+    assert bm.BenchmarkConfig().seed_order == "cv"
+    seen = {}
+
+    def fake(c, **kw):
+        seen["cfg"] = c
+        raise SystemExit(0)
+    monkeypatch.setattr(bm, "run_benchmark", fake)
+    with pytest.raises(SystemExit):
+        bm.main(["--quick", "--seed-order", "pareto_balanced"])
+    assert seen["cfg"].seed_order == "pareto_balanced"
