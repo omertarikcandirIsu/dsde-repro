@@ -57,18 +57,40 @@ A ``route_elimination`` (ENS001 Final Correction A1): only reorders, never
   sorties are dropped by ``route2_of``; ``check_route_integrity`` checks
   every candidate route (each customer exactly once, every sortie starts at
   a satellite, return = nearest satellite of its last customer).
-B ``load_aware``: an insertion that puts the receiving sortie over the drone
-  capacity K2 (max payload of the paper's load profile, Eq. 33; the source
-  evaluator never sets c1, discrepancy row 4) is not evaluated, since it can
-  never be model-feasible; the chain may still continue from it by ejecting
-  a customer of that sortie, and those ejections are ordered so that a
-  customer whose removal brings the sortie back under K2 comes first.
+B ``load_aware`` (ENS001 Final Correction A2): an insertion that puts the
+  receiving sortie over the drone capacity K2 (max payload of the paper's
+  load profile, Eq. 33; the source evaluator never sets c1, discrepancy
+  row 4) is not evaluated, since it can never be model-feasible; the chain
+  may still continue from it by ejecting a customer of that sortie
+  (overloaded route repair), and a customer whose removal brings the sortie
+  back under K2 is ejected first. Besides, B orders the existing-sortie
+  insertions of one ejected customer by (within K2 first, estimated flight
+  energy change of the receiving sortie, its peak load, original order),
+  and ranks the customers to eject by (repairs K2 first, largest estimated
+  flight energy saving, then the plain rule). New-sortie insertions keep
+  their place (last). The estimate is ``sortie_flight_energy``: the
+  validator's own terms (load profile Eq. 33, drone_power, drone speed,
+  return to the nearest satellite) over the flight legs only; hovering,
+  waiting and theta are left out on purpose (DÖNÜLECEK!!: theta, the exact
+  energy/hover formulas and the two-echelon synchronisation are not fixed
+  yet). It only orders candidates: FC, OC, battery, time windows and
+  feasibility still come from evaluate_route2 and validate_solution.
 C ``constraint_guided``: start customers are ordered by their violation in
   the base (time-window lateness of the customer, plus battery and capacity
   excess of its sortie, from validate_solution), violating ones first; the
   continuations of a candidate that lowered the CV (dCV < 0) go to the front
   of the next depth's queue, the others to the back.
 Counters per rule are in ``ChainSearch.rule_counts`` / ``EjectionResult.rule_counts``.
+B counters and when they grow (once per route: a route already in the local
+or shared seen set counts nothing): load_skipped (an over-K2 insertion met for
+the first time, not evaluated), load_repair_continuations (continuations
+queued from it), load_prioritized (the K2-repair rule changed the customer to
+eject), energy_prioritized_ejections (the energy saving changed it further),
+load_energy_reordered_items (the insertions of one ejected customer were
+reordered; counted once per expanded item, with its first new route). The event counters of an evaluated
+insertion are added only when its route is new. ``energy_summary`` gives the
+mean / min estimated flight energy change, the mean validator drone energy
+change and how often both have the same sign.
 
 Route-elimination counters (``ROUTE_ELIM_KEYS``) are kept whatever the flags,
 so runs with A off and on can be compared. They grow only in ``emit`` for a
@@ -95,7 +117,9 @@ from .route_interface import (
     CON_NAMES, Evaluation, SolutionSnapshot, drone_routes_from, evaluation_context,
     truck_routes_from,
 )
-from .route_validation import ValidationReport, load_profile, validate_solution
+from .route_validation import (
+    ValidationReport, _drone_minutes, drone_power, load_profile, nearest_satellite, validate_solution,
+)
 
 POSITIONS = ("before", "after")
 
@@ -178,6 +202,8 @@ class EjectionMove:
     drone_count_before: int = 0  # sorties of the base
     truck_count_before: int = 0  # truck trips (with at least one satellite) of the base
     emptied_routes: int = 0  # base sorties left without customers by the chain
+    est_energy_delta: float = math.nan  # A2: sum of sortie_flight_energy, candidate - base (estimate)
+    model_energy_delta: float = math.nan  # validate_solution drone_energy_Wh, candidate - base
 
     @property
     def drone_count_after(self) -> int:
@@ -214,7 +240,8 @@ class EjectionMove:
                 "truck_count_before": self.truck_count_before, "truck_count_after": self.truck_count_after,
                 "delta_fc": self.delta_fc, "delta_oc": self.delta_oc, "delta_cv": self.delta_cv,
                 "evaluator_feasible": self.evaluator_feasible, "model_feasible": self.model_feasible,
-                "both_feasible": self.both_feasible}
+                "both_feasible": self.both_feasible, "est_energy_delta": self.est_energy_delta,
+                "model_energy_delta": self.model_energy_delta}
 
     @property
     def evaluator_feasible(self) -> bool:
@@ -348,15 +375,36 @@ def satellite_delivery_demand(inst: Instance, route2) -> dict:
     return {s: q for s, q in need.items() if q > 0}
 
 
-def _eject_choices(state, r, exclude, nbh: GranularNeighborhood, limit: int, fixes=None):
+def _eject_choices(state, r, exclude, nbh: GranularNeighborhood, limit: int, fixes=None, saving=None):
     """Customers of sortie r with the fewest granular neighbours inside r first.
     fixes (load_aware): predicate y -> removal brings the sortie under K2; such
-    customers come first, the order is otherwise unchanged."""
+    customers come first. saving (load_aware): y -> estimated flight energy
+    saved by removing y; larger first, after fixes. Otherwise the order is unchanged."""
     cs = state[r][1]
     inside = set(cs)
-    ranked = sorted(((0 if fixes is None or fixes(y) else 1, sum(j in inside for j in nbh.of(y)), p, y)
+    ranked = sorted(((0 if fixes is None or fixes(y) else 1, 0.0 if saving is None else -saving(y),
+                      sum(j in inside for j in nbh.of(y)), p, y)
                      for p, y in enumerate(cs) if y not in exclude))
     return [y for *_, y in ranked[:limit]]
+
+
+def sortie_flight_energy(inst: Instance, start_sat: int, customers) -> float:
+    """Estimated flight energy (Wh) of one sortie, for ordering only (A2): the
+    validator's terms (load profile Eq. 33, drone_power, drone speed, return to
+    the nearest satellite of the last customer) on the flight legs; no hover,
+    no waiting, no theta (DÖNÜLECEK!!)."""
+    if not customers:
+        return 0.0
+    ns = inst.num_sat
+    prof = load_profile([inst.types[c - 1] for c in customers], [float(inst.demand[ns + c - 1]) for c in customers])
+    nodes = [start_sat] + [ns + c for c in customers]
+    e = sum(drone_power(prof[j]) * _drone_minutes(inst, nodes[j], nodes[j + 1]) for j in range(len(customers)))
+    last = nodes[-1]
+    return (e + drone_power(prof[-1]) * _drone_minutes(inst, last, nearest_satellite(inst, last))) / 60.0
+
+
+def state_flight_energy(inst: Instance, state) -> float:
+    return sum(sortie_flight_energy(inst, sat, cs) for sat, cs in state if cs)
 
 
 def sortie_max_load(inst: Instance, customers) -> float:
@@ -369,7 +417,8 @@ def sortie_max_load(inst: Instance, customers) -> float:
 
 
 RULE_KEYS = ("route_elimination_prioritized_starts", "route_elimination_transfers_first", "load_skipped", "load_repair_continuations",
-             "load_prioritized", "guided_violating_starts", "guided_front_continuations",
+             "load_prioritized", "load_energy_reordered_items", "energy_prioritized_ejections",
+             "guided_violating_starts", "guided_front_continuations",
              "guided_back_continuations")
 ROUTE_ELIM_KEYS = ("route_elimination_attempts", "routes_removed", "feasible_route_eliminations",
                    "fc_improving_route_eliminations")
@@ -432,6 +481,8 @@ class ChainSearch:
         self.truck_count0 = truck_count(truck_routes_from(inst, seq, cap))
         self.k2 = float(inst.fleet[1, 0])
         self.violation_score = self._violation_scores() if ecfg.constraint_guided else {}
+        self.base_flight_energy = state_flight_energy(inst, self.base_state)
+        self._base_model_energy = None
 
     def _violation_scores(self) -> dict:
         """Customer -> lateness + battery / capacity excess of its base sortie."""
@@ -442,6 +493,39 @@ class ChainSearch:
             for c, late in zip(cs, tr.lateness):
                 out[c] = float(late) + excess
         return out
+
+    @property
+    def base_model_energy(self) -> float:
+        if self._base_model_energy is None:
+            rep = validate_solution(self.inst, self.base, self.cfg.theta, self.base_eval, self.cfg.t1_row_fix)
+            self._base_model_energy = rep.metrics["drone_energy_Wh"]
+        return self._base_model_energy
+
+    def _apply_events(self, events):
+        """B event counters of a candidate met for the first time; an item's reordering
+        counts once, with the first new route of that item."""
+        for k, v in events.items():
+            if k == "_reordered":
+                if v[0]:
+                    self._rule("load_energy_reordered_items")
+                    v[0] = False
+            else:
+                self._rule(k, v)
+
+    def _skip_overloaded(self, state, depth) -> bool:
+        """Count a not-evaluated overloaded state; True only the first time its route is met
+        (in this search or, through the shared seen set, in an earlier one)."""
+        self._count(depth, "generated")
+        route2 = route2_of(state, self.inst.num_sat)
+        if route2 in self.local_seen:
+            self._count(depth, "duplicates")
+            return False
+        self.local_seen.add(route2)
+        if route2 in self.seen:  # met by an earlier search (shared seen): counted there
+            self._count(depth, "known")
+            return False
+        self.seen.add(route2)  # never evaluated: over K2, it can never be model-feasible
+        return True
 
     def _overloaded(self, state, r) -> bool:
         return sortie_max_load(self.inst, state[r][1]) > self.k2 + 1e-9
@@ -505,7 +589,9 @@ class ChainSearch:
             MappingProxyType(deltas),
             satellite_delivery_demand(inst, route2) != self.base_demand,
             (seq_sat, cap_sat) != self.base_seq, frozenset(tags), self.drone_count0, self.truck_count0,
-            sum(1 for _, cs in state[:len(self.base_state)] if not cs))
+            sum(1 for _, cs in state[:len(self.base_state)] if not cs),
+            state_flight_energy(inst, state) - self.base_flight_energy,
+            rep.metrics["drone_energy_Wh"] - self.base_model_energy)
         self.moves.append(move)
         rc = self.route_counts
         if move.emptied_routes:
@@ -533,32 +619,49 @@ class ChainSearch:
             if other:
                 self._rule("route_elimination_transfers_first")
             nbrs = other + [j for j in nbrs if j not in other]
+        specs = []  # (rj, pos, anchor) of the existing-sortie insertions, in the plain order
         for j in nbrs:
             rj = _locate(state, j)
             if depth > 1 and rj == from_r:
                 continue  # a continued chain must leave the sortie it was ejected from
             idx = state[rj][1].index(j)
             for where in e.positions:
-                pos = idx if where == "before" else idx + 1
-                new = _insert(state, rj, pos, x)
-                chain = steps + (ChainStep(x, from_r, from_sat, rj, state[rj][0], pos, j, False),)
-                over = e.load_aware and self._overloaded(new, rj)
-                conts = []
-                if depth < e.max_depth:
-                    fixes = None
-                    if over:
-                        def fixes(y, new=new, rj=rj):
-                            return sortie_max_load(self.inst, tuple(c for c in new[rj][1] if c != y)) \
-                                <= self.k2 + 1e-9
-                    plain = _eject_choices(new, rj, moved | {x}, self.nbh, e.max_ejections_per_step)
-                    ys = plain if fixes is None else _eject_choices(new, rj, moved | {x}, self.nbh,
-                                                                     e.max_ejections_per_step, fixes)
-                    if ys != plain:
-                        self._rule("load_prioritized")
-                    ctags = tags | {"load_repair"} if over else tags
-                    for y in ys:
-                        conts.append((_remove(new, rj, y), y, rj, state[rj][0], chain, moved | {x, y}, ctags))
-                yield new, chain, conts, over, tags
+                specs.append((rj, idx if where == "before" else idx + 1, j))
+        reordered = None  # shared by the item's candidates: counted once, by its first new route
+        if e.load_aware and len(specs) > 1:
+            specs, changed = self._load_energy_order(state, x, specs)
+            reordered = [changed]
+        for rj, pos, j in specs:
+            new = _insert(state, rj, pos, x)
+            chain = steps + (ChainStep(x, from_r, from_sat, rj, state[rj][0], pos, j, False),)
+            over = e.load_aware and self._overloaded(new, rj)
+            conts, events = [], ({"_reordered": reordered} if reordered else {})
+            if depth < e.max_depth:
+                fixes = saving = None
+                if over:
+                    def fixes(y, new=new, rj=rj):
+                        return sortie_max_load(self.inst, tuple(c for c in new[rj][1] if c != y)) \
+                            <= self.k2 + 1e-9
+                if e.load_aware:
+                    def saving(y, new=new, rj=rj):
+                        sat, cs = new[rj]
+                        return sortie_flight_energy(self.inst, sat, cs) - \
+                            sortie_flight_energy(self.inst, sat, tuple(c for c in cs if c != y))
+                lim = e.max_ejections_per_step
+                plain = _eject_choices(new, rj, moved | {x}, self.nbh, lim)
+                if e.load_aware:
+                    with_fix = _eject_choices(new, rj, moved | {x}, self.nbh, lim, fixes)
+                    ys = _eject_choices(new, rj, moved | {x}, self.nbh, lim, fixes, saving)
+                    if with_fix != plain:
+                        events["load_prioritized"] = 1
+                    if ys != with_fix:
+                        events["energy_prioritized_ejections"] = 1
+                else:
+                    ys = plain
+                ctags = tags | {"load_repair"} if over else tags
+                for y in ys:
+                    conts.append((_remove(new, rj, y), y, rj, state[rj][0], chain, moved | {x, y}, ctags))
+            yield new, chain, conts, over, tags, events
         if e.allow_new_sortie:
             sats = self.nbh.satellites[x - 1]
             if e.new_sortie_sat_k is not None:
@@ -567,7 +670,21 @@ class ChainSearch:
                 r_new = len(state)
                 new = state + ((s, (x,)),)
                 over = e.load_aware and self._overloaded(new, r_new)
-                yield (new, steps + (ChainStep(x, from_r, from_sat, r_new, s, 0, None, True),), [], over, tags)
+                yield (new, steps + (ChainStep(x, from_r, from_sat, r_new, s, 0, None, True),), [], over, tags, {})
+
+    def _load_energy_order(self, state, x, specs):
+        """A2: existing-sortie insertions of x ordered by (within K2, estimated flight
+        energy change of the receiving sortie, its peak load, plain order)."""
+        inst, base_e, keyed = self.inst, {}, []
+        for n, (rj, pos, j) in enumerate(specs):
+            sat, cs = state[rj]
+            if rj not in base_e:
+                base_e[rj] = sortie_flight_energy(inst, sat, cs)
+            new_cs = cs[:pos] + (x,) + cs[pos:]
+            peak = sortie_max_load(inst, new_cs)
+            keyed.append((peak > self.k2 + 1e-9, sortie_flight_energy(inst, sat, new_cs) - base_e[rj], peak, n))
+        order = sorted(range(len(specs)), key=lambda i: keyed[i])
+        return [specs[i] for i in order], order != list(range(len(specs)))
 
     def start_items(self) -> list:
         customers = sorted(c for _, cs in self.base_state for c in cs)
@@ -632,15 +749,17 @@ class ChainSearch:
                     if cand is None:
                         continue
                     progressed = True
-                    new, chain, conts, skip, tags = cand
+                    new, chain, conts, skip, tags, events = cand
                     if skip:  # load_aware: over K2, not evaluated; repair continuations kept
-                        self._count(d, "generated")
-                        self._rule("load_skipped")
-                        if conts:
+                        if self._skip_overloaded(new, d):  # first time this route is met
+                            self._rule("load_skipped")
                             self._rule("load_repair_continuations", len(conts))
+                            self._apply_events(events)
                         move = None
                     else:
                         move = self.emit(new, chain, tags)
+                        if move is not None:  # repeated (seen) candidates count nothing
+                            self._apply_events(events)
                     if d < max_depth:
                         self._queue_continuations(queues[d + 1], conts, move)
                     if move is not None:
@@ -670,6 +789,7 @@ class ChainSearch:
         """rule_counts plus the moves produced under each rule's guidance and their mean dCV."""
         out = dict(self.rule_counts)
         out.update(self.route_counts)
+        out.update(energy_summary(self.moves))
         out["actual_evaluator_calls"] = self.evaluator_calls
         out["search_runtime"] = self.time_s
         for tag in ("violating_start", "repair_parent", "load_repair"):
@@ -681,6 +801,22 @@ class ChainSearch:
 
 
 _Search = ChainSearch  # earlier name
+
+ENERGY_KEYS = ("mean_est_energy_delta", "min_est_energy_delta", "mean_model_energy_delta",
+               "est_energy_lower_moves", "est_model_energy_sign_agree")
+
+
+def energy_summary(moves) -> dict:
+    """A2 energy summaries over evaluated moves (estimate vs validator drone energy)."""
+    ms = [m for m in moves if not math.isnan(m.est_energy_delta)]
+    n = len(ms)
+    sign = lambda v: (v > 1e-9) - (v < -1e-9)  # noqa: E731
+    return {"mean_est_energy_delta": sum(m.est_energy_delta for m in ms) / n if n else math.nan,
+            "min_est_energy_delta": min((m.est_energy_delta for m in ms), default=math.nan),
+            "mean_model_energy_delta": sum(m.model_energy_delta for m in ms) / n if n else math.nan,
+            "est_energy_lower_moves": sum(m.est_energy_delta < -1e-9 for m in ms),
+            "est_model_energy_sign_agree": (sum(sign(m.est_energy_delta) == sign(m.model_energy_delta) for m in ms) / n
+                                            if n else math.nan)}
 
 
 def _stats(moves, counts, max_depth):

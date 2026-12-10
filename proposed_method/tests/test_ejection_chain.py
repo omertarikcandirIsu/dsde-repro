@@ -540,8 +540,10 @@ def test_rule_b_never_evaluates_overloaded_insertions(run30, rules30, rules15):
     assert b.evaluations < off.evaluations
     repaired = [m for m in b.moves if "load_repair" in m.tags]
     assert repaired and all(m.depth == 2 for m in repaired)
-    # no overload on 15 seed 1: B changes nothing there
-    assert [m.route2 for m in rules15["B"].moves] == [m.route2 for m in rules15["off"].moves]
+    # no overload on 15 seed 1: nothing skipped; depth-1 insertions are only reordered (A2)
+    b15, off15 = rules15["B"], rules15["off"]
+    assert b15.rule_counts["load_skipped"] == 0
+    assert b15.stats[0].generated == off15.stats[0].generated
 
 
 def test_rule_c_reorders_without_losing_candidates(rules15):
@@ -579,5 +581,179 @@ def test_rules_together(rules15, rules30):
         assert rc["guided_violating_starts"] > 0
     assert rules30["ABC"].rule_counts["load_skipped"] > 0
     assert rules30["ABC"].evaluations < rules30["off"].evaluations
-    assert rules15["ABC"].evaluations == rules15["A"].evaluations == rules15["off"].evaluations  # A, C reorder; B idle on 15
-    assert {m.route2 for m in rules15["ABC"].moves} == {m.route2 for m in rules15["off"].moves}
+    assert rules15["A"].evaluations == rules15["off"].evaluations  # A only reorders
+    # without a budget A and C only reorder: A+B+C evaluates the routes of B alone
+    assert {m.route2 for m in rules15["ABC"].moves} == {m.route2 for m in rules15["B"].moves}
+
+
+# ------------------------------------------------ ENS001 Final Correction A2 (load-aware search)
+from proposed_method.ejection_chain import (  # noqa: E402
+    ENERGY_KEYS, _eject_choices, sortie_flight_energy, state_flight_energy,
+)
+from proposed_method.route_validation import load_profile  # noqa: E402
+
+B_ON = replace(FULL2, load_aware=True)
+
+
+@pytest.fixture(scope="module")
+def b30(run30):
+    """B on / off from the feasible Ca1-2,3,30 seed 2 population[4] (budget 800)."""
+    inst, b = run30[0], run30[2].population[4]
+    return {"off": run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(FULL2, max_evaluations=800)),
+            "B": run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(B_ON, max_evaluations=800))}
+
+
+def test_a2_off_keeps_previous_behaviour(run15, base, by_depth, rules15):
+    """B=False: same moves as before, B counters zero; plain ejection rule unchanged."""
+    off = rules15["off"]
+    assert [m.route2 for m in off.moves] == [m.route2 for m in by_depth[2].moves]
+    for k in ("load_skipped", "load_repair_continuations", "load_prioritized", "energy_prioritized_ejections",
+              "load_energy_reordered_items"):
+        assert off.rule_counts[k] == 0
+    inst = run15[0]
+    nbh = build_granular_neighborhood(inst, GranularConfig())
+    state = base_sorties(base)
+    for r in range(len(state)):
+        assert _eject_choices(state, r, set(), nbh, 3) == _eject_choices(state, r, set(), nbh, 3, None, None)
+
+
+def test_a2_load_profile_pickup_delivery_order(run30):
+    """The stepwise load (delivery drops, pickup adds) and the order of service drive peak and energy."""
+    inst = run30[0]
+    ns = inst.num_sat
+    dl = next(c for c in range(1, inst.num_cus + 1) if inst.types[c - 1] == "delivery")
+    pk = next(c for c in range(1, inst.num_cus + 1) if inst.types[c - 1] == "pickup")
+    qd, qp = float(inst.demand[ns + dl - 1]), float(inst.demand[ns + pk - 1])
+    assert load_profile(["delivery", "pickup"], [qd, qp]) == [qd, 0.0, qp]
+    assert load_profile(["pickup", "delivery"], [qp, qd]) == [qd, qd + qp, qp]
+    assert sortie_max_load(inst, (pk, dl)) == pytest.approx(qd + qp)
+    assert sortie_max_load(inst, (pk, dl)) > sortie_max_load(inst, (dl, pk))
+    # same legs, heavier middle leg -> more estimated energy when the pickup is served first
+    sat = 1
+    e_dp, e_pd = sortie_flight_energy(inst, sat, (dl, pk)), sortie_flight_energy(inst, sat, (pk, dl))
+    assert e_dp > 0 and e_pd > 0 and sortie_flight_energy(inst, sat, ()) == 0.0
+
+
+def test_a2_estimate_is_the_validator_flight_energy(run30, b30):
+    """No new energy model: on sorties without waiting the estimate equals the validator's energy."""
+    checked = 0
+    for mv in b30["B"].moves[:200]:
+        for d, tr in zip(mv.snapshot.drone_routes, mv.validation.traces):
+            if tr is not None and all(w < 1e-12 for w in tr.waits):
+                est = sortie_flight_energy(run30[0], d.start_sat, d.customers)
+                assert est == pytest.approx(tr.energy, rel=1e-9, abs=1e-9)
+                checked += 1
+    assert checked > 0
+
+
+def test_a2_insertions_ordered_by_load_and_energy(run30):
+    """Existing-sortie insertions of one ejected customer: within K2 first, then estimated energy change."""
+    inst, b = run30[0], run30[2].population[4]
+    s = start_ejection_chain(inst, b, DEFAULT_CONFIG, B_ON)
+    seen_reorder = 0
+    for item in s.start_items()[:12]:
+        state, x = item[0], item[1]
+        keys = []
+        for new, chain, conts, over, tags, events in s.insertions(item):
+            st = chain[-1]
+            if st.new_sortie:
+                continue
+            sat, cs = state[st.to_sortie]
+            new_cs = new[st.to_sortie][1]
+            keys.append((sortie_max_load(inst, new_cs) > s.k2 + 1e-9,
+                         sortie_flight_energy(inst, sat, new_cs) - sortie_flight_energy(inst, sat, cs)))
+        assert keys == sorted(keys)
+        plain = start_ejection_chain(inst, b, DEFAULT_CONFIG, FULL2)
+        order_plain = [c[1][-1] for c in plain.insertions(item)]
+        order_b = [c[1][-1] for c in s.insertions(item)]
+        assert set(order_plain) == set(order_b)  # only the order changes
+        seen_reorder += order_plain != order_b
+        assert order_b[-1].new_sortie == order_plain[-1].new_sortie  # new-sortie options keep the end
+    assert seen_reorder > 0
+
+
+def test_a2_overloaded_insertions_blocked_and_repaired(run30, rules30):
+    """Over-K2 insertions are not evaluated; their repair continuation ejects a K2-restoring customer first."""
+    inst = run30[0]
+    k2 = float(inst.fleet[1, 0])
+    b = rules30["B"]
+    assert b.rule_counts["load_skipped"] > 0 and b.rule_counts["load_repair_continuations"] > 0
+    for m in b.moves:
+        for d in m.snapshot.drone_routes:
+            if m.steps[-1].customer in d.customers:
+                assert sortie_max_load(inst, d.customers) <= k2 + 1e-9
+    repaired = [m for m in b.moves if "load_repair" in m.tags]
+    assert repaired
+    restored = 0
+    for m in repaired:
+        first, second = m.steps
+        # the receiving sortie of step 1 minus the customer ejected at step 2
+        recv = next(d.customers for d in m.snapshot.drone_routes if first.customer in d.customers) \
+            if any(first.customer in d.customers for d in m.snapshot.drone_routes) else ()
+        restored += sortie_max_load(inst, recv) <= k2 + 1e-9
+    assert restored == len(repaired)
+
+
+def test_a2_seen_candidates_count_nothing_twice(run30):
+    """A second search over the same base with the shared seen set adds no B counter."""
+    inst, b = run30[0], run30[2].population[0]
+    ev, seen = RouteEvaluator(inst, DEFAULT_CONFIG), set()
+    cfg = B_ON  # no budget: the first search meets every route
+    first = run_ejection_chain(inst, b, DEFAULT_CONFIG, cfg, evaluator=ev, seen=seen)
+    calls = ev.calls
+    again = run_ejection_chain(inst, b, DEFAULT_CONFIG, cfg, evaluator=ev, seen=seen)
+    assert first.rule_counts["load_skipped"] > 0
+    for k in ("load_skipped", "load_repair_continuations", "load_prioritized", "energy_prioritized_ejections",
+              "load_energy_reordered_items"):
+        assert again.rule_counts[k] == 0
+    assert not again.moves and ev.calls == calls
+    # inside one search: load_skipped equals the distinct skipped routes
+    s = start_ejection_chain(inst, b, DEFAULT_CONFIG, replace(cfg, max_evaluations=300))
+    s.run()
+    skipped = {r for r in s.local_seen if r not in {m.route2 for m in s.moves} and r != s.base_route}
+    assert s.rule_counts["load_skipped"] == len(skipped)
+
+
+def test_a2_final_front_is_both_feasible(b30):
+    """With B the final set still takes only evaluator- and model-feasible candidates."""
+    pool = [_entry(m) for m in b30["B"].moves]
+    front = pareto_set(pool, "both")
+    assert front and all(e.evaluator_feasible and e.model_feasible for e in front)
+    assert any(not m.both_feasible for m in b30["B"].moves)
+
+
+def test_a2_budget_and_stop(run30):
+    """Budget / should_stop: no evaluator call after the stop; skipped insertions use neither."""
+    inst, b = run30[0], run30[2].population[0]
+    ev = RouteEvaluator(inst, DEFAULT_CONFIG)
+    res = run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(B_ON, max_evaluations=40), evaluator=ev)
+    assert res.truncated and len(res.moves) == 40 and ev.calls == 41
+    ev2 = RouteEvaluator(inst, DEFAULT_CONFIG)
+    s = start_ejection_chain(inst, b, DEFAULT_CONFIG, B_ON, evaluator=ev2, should_stop=lambda: len(s.moves) >= 9)
+    s.run()
+    assert s.stopped and len(s.moves) == 9 and ev2.calls == 10
+
+
+def test_a2_energy_fields_and_summary(run30, b30):
+    """est_energy_delta / model_energy_delta per move and their summaries."""
+    inst = run30[0]
+    res = b30["B"]
+    base_e = state_flight_energy(inst, base_sorties(res.base))
+    base_model = res.base_validation.metrics["drone_energy_Wh"]
+    for m in res.moves[:100]:
+        assert m.est_energy_delta == pytest.approx(state_flight_energy(inst, base_sorties(m.snapshot)) - base_e)
+        assert m.model_energy_delta == pytest.approx(m.validation.metrics["drone_energy_Wh"] - base_model)
+        assert {"est_energy_delta", "model_energy_delta"} <= set(m.route_record())
+    rc = res.rule_counts
+    assert set(ENERGY_KEYS) <= set(rc)
+    assert rc["est_energy_lower_moves"] == sum(m.est_energy_delta < -1e-9 for m in res.moves)
+    assert 0.0 <= rc["est_model_energy_sign_agree"] <= 1.0
+
+
+def test_a2_inputs_not_mutated(run30):
+    inst, out = run30[0], run30[2]
+    before = copy.deepcopy(out.population)
+    dem, types = inst.demand.copy(), list(inst.types)
+    run_ejection_chain(inst, out.population[0], DEFAULT_CONFIG,
+                       replace(B_ON, route_elimination=True, max_evaluations=200))
+    assert out.population == before and np.array_equal(inst.demand, dem) and list(inst.types) == types
