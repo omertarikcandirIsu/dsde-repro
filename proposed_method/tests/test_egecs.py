@@ -92,7 +92,7 @@ def test_depth_and_k_scaling(grid):
         ev = [grid[(k, d)].evaluated for d in (1, 2, 3)]
         assert ev == sorted(ev) and len(set(ev)) == 3
         d1 = {m.route2 for m in grid[(k, 1)].candidates}
-        assert d1 == {m.route2 for m in grid[(k, 3)].candidates if m.depth == 1}
+        assert d1 <= {m.route2 for m in grid[(k, 3)].candidates}  # depths interleave (ENS001 Task 2)
     for d in (1, 2, 3):  # depth-1 moves only gain options as k grows
         assert grid[(3, 1)].evaluated <= grid[(5, 1)].evaluated <= grid[(8, 1)].evaluated
 

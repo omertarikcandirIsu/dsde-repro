@@ -27,10 +27,26 @@ candidate is a new snapshot (``routes_from_genotype=False``; the genotype
 kept is the parent's and does not decode to the new routes). The
 evaluations here are local-search evaluations; they are counted per depth
 and are not DSDE FE (budget sharing is not decided yet).
+
+Generation order (ENS001 Task 2): candidates are produced lazily and the
+depth levels take turns (round robin: one depth-1 candidate, one depth-2
+candidate, ...). A depth-d candidate queues its continuations (the
+customers ejected from the receiving sortie) for depth d+1; a continuation
+is only expanded into insertions when its level's turn comes. So depth-1
+moves no longer use the whole ``max_evaluations`` budget before any chain is
+tried. ``ChainSearch.iter_moves()`` evaluates one candidate per ``next()``;
+generation and evaluation stop at once when ``max_evaluations`` is reached or
+the optional ``should_stop()`` callback returns True (no further chain is
+built and no further evaluate_route2 call is made). A route already in the
+shared ``seen`` set (e.g. DSDE routes or earlier seeds) is skipped without
+evaluation; ``RouteEvaluator`` caches evaluate_route2 per route2 and counts
+the real calls.
 """
 from __future__ import annotations
 
 import math
+import time
+from collections import deque
 from dataclasses import dataclass, field
 from types import MappingProxyType
 
@@ -152,6 +168,10 @@ class DepthStats:
     first_echelon_changed: int
     best_dCV: float
     best_dCost_feasible: float  # min dFC+dOC among evaluator-feasible (nan if none)
+    known: int = 0  # route already evaluated elsewhere (shared seen set), not evaluated again
+    mean_dFC: float = math.nan  # mean change vs the base over the evaluated candidates
+    mean_dOC: float = math.nan
+    mean_dCV: float = math.nan
 
 
 @dataclass(frozen=True)
@@ -164,6 +184,9 @@ class EjectionResult:
     moves: tuple
     stats: tuple  # DepthStats per depth
     truncated: bool  # max_evaluations reached
+    stopped: bool = False  # should_stop() ended the search
+    evaluator_calls: int = 0  # real evaluate_route2 calls (base included unless cached)
+    search_time_s: float = 0.0  # time spent generating and evaluating (consumer time excluded)
 
     @property
     def evaluations(self) -> int:
@@ -226,50 +249,96 @@ def _eject_choices(state, r, exclude, nbh: GranularNeighborhood, limit: int):
 
 
 # --------------------------------------------------------------------------
+# Evaluation
+# --------------------------------------------------------------------------
+class RouteEvaluator:
+    """evaluate_route2 in one context (original windows, cfg.theta), at most once
+    per distinct route2. ``calls`` counts the real evaluate_route2 calls."""
+
+    def __init__(self, inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG):
+        self.ctx = evaluation_context(inst, cfg)
+        self.cache: dict = {}
+        self.calls = 0
+
+    def __call__(self, route2) -> tuple:
+        """-> (Evaluation, seq_sat, cap_sat)."""
+        route2 = tuple(int(n) for n in route2)
+        hit = self.cache.get(route2)
+        if hit is None:
+            ev = evaluate_route2(self.ctx, list(route2))
+            self.calls += 1
+            hit = (Evaluation(float(ev["obj1"]), float(ev["obj2"]),
+                              tuple(float(ev[k]) for k in CON_NAMES), "original"),
+                   tuple(ev["seq_sat"]), tuple(ev["cap_sat"]))
+            self.cache[route2] = hit
+        return hit
+
+
+# --------------------------------------------------------------------------
 # Search
 # --------------------------------------------------------------------------
-class _Search:
-    def __init__(self, inst, base, cfg, ecfg, nbh):
+class ChainSearch:
+    """Lazy ejection-chain search on one base solution (see module docstring)."""
+
+    def __init__(self, inst, base, cfg, ecfg, nbh, evaluator: RouteEvaluator | None = None,
+                 seen: set | None = None, should_stop=None):
         self.inst, self.base, self.cfg, self.ecfg, self.nbh = inst, base, cfg, ecfg, nbh
-        self.ctx = evaluation_context(inst, cfg)  # original windows, cfg.theta
+        self.evaluator = RouteEvaluator(inst, cfg) if evaluator is None else evaluator
+        self._calls0 = self.evaluator.calls
+        self.should_stop = should_stop
         self.base_state = base_sorties(base)
         self.base_route = route2_of(self.base_state, inst.num_sat)
-        self.base_eval, base_ev = self._evaluate(self.base_route)
-        self.base_seq = (tuple(base_ev["seq_sat"]), tuple(base_ev["cap_sat"]))
+        self.base_eval, seq, cap = self.evaluator(self.base_route)
+        self.base_seq = (seq, cap)
         self.base_demand = satellite_delivery_demand(inst, self.base_route)
-        self.seen = {self.base_route}
+        self.seen = set() if seen is None else seen  # shared: routes evaluated anywhere
+        self.seen.add(self.base_route)
+        self.local_seen = {self.base_route}
         self.moves = []
         self.counts = {}
         self.truncated = False
+        self.stopped = False
+        self.time_s = 0.0
 
-    def _evaluate(self, route2):
-        ev = evaluate_route2(self.ctx, list(route2))
-        return Evaluation(float(ev["obj1"]), float(ev["obj2"]),
-                          tuple(float(ev[k]) for k in CON_NAMES), "original"), ev
+    @property
+    def evaluator_calls(self) -> int:
+        return self.evaluator.calls - self._calls0
 
     def _count(self, depth, key):
-        c = self.counts.setdefault(depth, {"generated": 0, "duplicates": 0})
+        c = self.counts.setdefault(depth, {"generated": 0, "duplicates": 0, "known": 0})
         c[key] += 1
 
     def _full(self):
         cap = self.ecfg.max_evaluations
         return cap is not None and len(self.moves) >= cap
 
+    def _halt(self) -> bool:
+        """Budget reached or external stop: generation and evaluation end here."""
+        if self._full():
+            self.truncated = True
+            return True
+        if self.should_stop is not None and self.should_stop():
+            self.stopped = True
+            return True
+        return False
+
     def emit(self, state, steps):
+        """Evaluate one candidate; None for a repeated or already known route."""
         depth = len(steps)
         self._count(depth, "generated")
         route2 = route2_of(state, self.inst.num_sat)
-        if route2 in self.seen:
+        if route2 in self.local_seen:
             self._count(depth, "duplicates")
-            return
-        if self._full():
-            self.truncated = True
-            return
+            return None
+        if route2 in self.seen:
+            self.local_seen.add(route2)  # later repeats in this search count as duplicates
+            self._count(depth, "known")
+            return None
         self.seen.add(route2)
+        self.local_seen.add(route2)
         inst = self.inst
-        evaluation, ev = self._evaluate(route2)
+        evaluation, seq_sat, cap_sat = self.evaluator(route2)
         end_sat = end_sats_of(inst, route2)
-        seq_sat, cap_sat = tuple(ev["seq_sat"]), tuple(ev["cap_sat"])
         snap = SolutionSnapshot(
             source="ejection_chain", index=len(self.moves), genotype=self.base.genotype,
             routes_from_genotype=False, seq_sat=seq_sat, route2=route2, end_sat=end_sat,
@@ -281,17 +350,19 @@ class _Search:
         b = self.base_eval
         deltas = {"FC": evaluation.fc - b.fc, "OC": evaluation.oc - b.oc, "CV": evaluation.cv - b.cv}
         deltas.update({k: x - y for k, x, y in zip(CON_NAMES, evaluation.cons, b.cons)})
-        self.moves.append(EjectionMove(
+        move = EjectionMove(
             len(self.moves), depth, tuple(steps), route2, snap, evaluation, rep,
             MappingProxyType(deltas),
             satellite_delivery_demand(inst, route2) != self.base_demand,
-            (seq_sat, cap_sat) != self.base_seq))
+            (seq_sat, cap_sat) != self.base_seq)
+        self.moves.append(move)
+        return move
 
-    def expand(self, state, x, from_r, from_sat, steps, moved):
-        """Emit every insertion of x; return the continuations for the next depth."""
+    def insertions(self, item):
+        """Lazily: every insertion of the ejected customer as (state, chain, continuations)."""
+        state, x, from_r, from_sat, steps, moved = item
         depth = len(steps) + 1
         e = self.ecfg
-        nxt = []
         nbrs = self.nbh.of(x)
         if e.max_neighbors is not None:
             nbrs = nbrs[: e.max_neighbors]
@@ -303,39 +374,88 @@ class _Search:
             for where in e.positions:
                 pos = idx if where == "before" else idx + 1
                 new = _insert(state, rj, pos, x)
-                step = ChainStep(x, from_r, from_sat, rj, state[rj][0], pos, j, False)
-                chain = steps + (step,)
-                self.emit(new, chain)
+                chain = steps + (ChainStep(x, from_r, from_sat, rj, state[rj][0], pos, j, False),)
+                conts = []
                 if depth < e.max_depth:
                     for y in _eject_choices(new, rj, moved | {x}, self.nbh, e.max_ejections_per_step):
-                        nxt.append((_remove(new, rj, y), y, rj, state[rj][0], chain, moved | {x, y}))
+                        conts.append((_remove(new, rj, y), y, rj, state[rj][0], chain, moved | {x, y}))
+                yield new, chain, conts
         if e.allow_new_sortie:
             sats = self.nbh.satellites[x - 1]
             if e.new_sortie_sat_k is not None:
                 sats = sats[: e.new_sortie_sat_k]
             for s in sats:
                 r_new = len(state)
-                new = state + ((s, (x,)),)
-                self.emit(new, steps + (ChainStep(x, from_r, from_sat, r_new, s, 0, None, True),))
-        return nxt
+                yield (state + ((s, (x,)),),
+                       steps + (ChainStep(x, from_r, from_sat, r_new, s, 0, None, True),), [])
 
-    def run(self):
-        """Breadth first: all depth-1 moves, then depth 2, ... (stats per depth do
-        not depend on max_depth, and a route is credited to its shortest chain)."""
+    def start_items(self) -> list:
         customers = sorted(c for _, cs in self.base_state for c in cs)
         if self.ecfg.max_starts is not None:
             customers = customers[: self.ecfg.max_starts]
-        frontier = []
+        items = []
         for c in customers:
             r = _locate(self.base_state, c)
-            frontier.append((_remove(self.base_state, r, c), c, r, self.base_state[r][0], (),
-                             frozenset({c})))
-        while frontier:
-            nxt = []
-            for item in frontier:
-                nxt.extend(self.expand(*item))
-            frontier = nxt
+            items.append((_remove(self.base_state, r, c), c, r, self.base_state[r][0], (), frozenset({c})))
+        return items
+
+    def iter_moves(self):
+        """Yield evaluated EjectionMoves one by one, depth levels taking turns."""
+        t = time.perf_counter()
+        max_depth = self.ecfg.max_depth
+        queues = {d: deque() for d in range(1, max_depth + 1)}
+        queues[1].extend(self.start_items())
+        current = {d: None for d in queues}
+
+        def pull(d):
+            while True:
+                if current[d] is None:
+                    if not queues[d]:
+                        return None
+                    current[d] = self.insertions(queues[d].popleft())
+                cand = next(current[d], None)
+                if cand is not None:
+                    return cand
+                current[d] = None
+
+        try:
+            while True:
+                progressed = False
+                for d in range(1, max_depth + 1):
+                    if self._halt():
+                        return
+                    cand = pull(d)
+                    if cand is None:
+                        continue
+                    progressed = True
+                    new, chain, conts = cand
+                    if d < max_depth:
+                        queues[d + 1].extend(conts)
+                    move = self.emit(new, chain)
+                    if move is not None:
+                        self.time_s += time.perf_counter() - t
+                        yield move
+                        t = time.perf_counter()
+                if not progressed:
+                    return
+        finally:
+            self.time_s += time.perf_counter() - t
+
+    def run(self):
+        for _ in self.iter_moves():
+            pass
         return self
+
+    def result(self, base_validation: ValidationReport | None = None) -> "EjectionResult":
+        if base_validation is None:
+            base_validation = validate_solution(self.inst, self.base, self.cfg.theta, self.base_eval,
+                                                self.cfg.t1_row_fix)
+        return EjectionResult(self.base, self.base_eval, base_validation, self.ecfg, self.nbh.config,
+                              tuple(self.moves), _stats(self.moves, self.counts, self.ecfg.max_depth),
+                              self.truncated, self.stopped, self.evaluator_calls, self.time_s)
+
+
+_Search = ChainSearch  # earlier name
 
 
 def _stats(moves, counts, max_depth):
@@ -343,14 +463,16 @@ def _stats(moves, counts, max_depth):
     for d in range(1, max_depth + 1):
         ms = [m for m in moves if m.depth == d]
         feas = [m.deltas["FC"] + m.deltas["OC"] for m in ms if m.evaluator_feasible]
-        c = counts.get(d, {"generated": 0, "duplicates": 0})
+        c = counts.get(d, {"generated": 0, "duplicates": 0, "known": 0})
+        mean = (lambda k: sum(m.deltas[k] for m in ms) / len(ms)) if ms else (lambda k: math.nan)
         out.append(DepthStats(
             d, c["generated"], c["duplicates"], len(ms),
             sum(m.evaluator_feasible for m in ms), sum(m.model_feasible for m in ms),
             sum(m.improves_base for m in ms), sum(m.satellite_demand_changed for m in ms),
             sum(m.first_echelon_changed for m in ms),
             min((m.deltas["CV"] for m in ms), default=math.nan),
-            min(feas, default=math.nan)))
+            min(feas, default=math.nan), c.get("known", 0),
+            mean("FC"), mean("OC"), mean("CV")))
     return tuple(out)
 
 
@@ -358,25 +480,38 @@ def run_ejection_chain(inst: Instance, base: SolutionSnapshot,
                        cfg: BaselineConfig = DEFAULT_CONFIG,
                        ecfg: EjectionConfig = EjectionConfig(),
                        gcfg: GranularConfig = GranularConfig(),
-                       nbh: GranularNeighborhood | None = None) -> EjectionResult:
+                       nbh: GranularNeighborhood | None = None,
+                       evaluator: RouteEvaluator | None = None, seen: set | None = None,
+                       should_stop=None) -> EjectionResult:
+    """Run the whole (lazy) search and collect it; see start_ejection_chain for one-by-one use."""
+    return start_ejection_chain(inst, base, cfg, ecfg, gcfg, nbh, evaluator, seen, should_stop).run().result()
+
+
+def start_ejection_chain(inst: Instance, base: SolutionSnapshot,
+                         cfg: BaselineConfig = DEFAULT_CONFIG,
+                         ecfg: EjectionConfig = EjectionConfig(),
+                         gcfg: GranularConfig = GranularConfig(),
+                         nbh: GranularNeighborhood | None = None,
+                         evaluator: RouteEvaluator | None = None, seen: set | None = None,
+                         should_stop=None) -> ChainSearch:
+    """ChainSearch ready for ``iter_moves()`` (only the base is evaluated here, unless cached)."""
     if not base.drone_routes:
         raise ValueError("base solution has no sorties")
     nbh = build_granular_neighborhood(inst, gcfg) if nbh is None else nbh
-    s = _Search(inst, base, cfg, ecfg, nbh).run()
-    base_rep = validate_solution(inst, base, cfg.theta, s.base_eval, cfg.t1_row_fix)
-    return EjectionResult(base, s.base_eval, base_rep, ecfg, nbh.config, tuple(s.moves),
-                          _stats(s.moves, s.counts, ecfg.max_depth), s.truncated)
+    return ChainSearch(inst, base, cfg, ecfg, nbh, evaluator, seen, should_stop)
 
 
 def format_depth_table(rows) -> str:
     """rows: iterable of (label, EjectionResult)."""
-    head = ("| Ayar | Derinlik | Üretilen | Tekrar | Değerlendirilen | Evaluator uygun | Model uygun "
-            "| İyileştiren | Uydu değişen | 1. kademe değişen | En iyi ΔCV | En iyi Δ(FC+OC) uygun |")
-    out = [head, "|" + "---|" * 12]
+    head = ("| Ayar | Derinlik | Üretilen | Tekrar | Bilinen | Değerlendirilen | Evaluator uygun | Model uygun "
+            "| İyileştiren | Uydu değişen | 1. kademe değişen | Ort. ΔFC | Ort. ΔOC | Ort. ΔCV | En iyi ΔCV "
+            "| En iyi Δ(FC+OC) uygun |")
+    out = [head, "|" + "---|" * 16]
     for label, res in rows:
         for s in res.stats:
-            out.append(f"| {label} | {s.depth} | {s.generated} | {s.duplicates} | {s.evaluated} "
+            out.append(f"| {label} | {s.depth} | {s.generated} | {s.duplicates} | {s.known} | {s.evaluated} "
                        f"| {s.evaluator_feasible} | {s.model_feasible} | {s.improving} "
-                       f"| {s.satellite_change} | {s.first_echelon_changed} | {s.best_dCV:.4g} "
+                       f"| {s.satellite_change} | {s.first_echelon_changed} | {s.mean_dFC:.4g} "
+                       f"| {s.mean_dOC:.4g} | {s.mean_dCV:.4g} | {s.best_dCV:.4g} "
                        f"| {s.best_dCost_feasible:.4g} |")
     return "\n".join(out)

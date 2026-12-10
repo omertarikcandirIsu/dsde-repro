@@ -25,6 +25,13 @@ The result keeps both objectives (FC, OC) and feasibility and reports:
 
 Nothing is written back: the base snapshot, the DSDE Solution objects and
 the instance are only read. Early stopping and the DSDE hybrid are not here.
+
+``start_egecs`` returns the lazy ChainSearch (one candidate evaluated per
+``next(search.iter_moves())``) for callers that stop early (hybrid Pareto-ES);
+``egecs_result(search)`` summarises what was evaluated. ``run_egecs`` runs the
+search to the end. ``local_evaluations`` is the number of real evaluate_route2
+calls (base re-evaluation + candidates, fewer when a shared RouteEvaluator
+already holds the base).
 """
 from __future__ import annotations
 
@@ -38,7 +45,10 @@ from baseline_py.config import BaselineConfig, DEFAULT_CONFIG
 from baseline_py.instance import Instance
 from baseline_py.sorting import dominates, nd_sort
 
-from .ejection_chain import POSITIONS, EjectionConfig, EjectionMove, EjectionResult, run_ejection_chain
+from .ejection_chain import (
+    POSITIONS, ChainSearch, EjectionConfig, EjectionMove, EjectionResult, RouteEvaluator,
+    start_ejection_chain,
+)
 from .granular_search import GranularConfig, GranularNeighborhood, build_granular_neighborhood
 from .route_interface import Evaluation, SolutionSnapshot
 from .route_validation import ValidationReport
@@ -88,7 +98,7 @@ class EGECSResult:
     generated: int
     duplicates: int
     evaluated: int  # candidate evaluations
-    local_evaluations: int  # base re-evaluation + candidate evaluations
+    local_evaluations: int  # real evaluate_route2 calls: base (unless cached) + candidates
     truncated: bool  # max_evals reached
     base_nondominated: bool  # base is in the constrained front 1 of {base} U candidates
     nondominated: tuple  # candidates in that front
@@ -116,6 +126,8 @@ class EGECSResult:
             "evaluated": self.evaluated,
             "local_evaluations": self.local_evaluations,
             "truncated": self.truncated,
+            "stopped": self.chain.stopped,
+            "search_time_s": self.chain.search_time_s,
             "nd_size": len(nd) + int(self.base_nondominated),
             "nd_candidates": len(nd),
             "base_in_nd": self.base_nondominated,
@@ -145,25 +157,38 @@ def _pareto(moves) -> tuple:
                  if not any(dominates(pts[j], pts[i]) for j in range(len(moves)) if j != i))
 
 
-def run_egecs(inst: Instance, base: SolutionSnapshot, cfg: BaselineConfig = DEFAULT_CONFIG,
-              config: EGECSConfig = EGECSConfig()) -> EGECSResult:
-    nbh = build_granular_neighborhood(inst, config.granular())
-    chain = run_ejection_chain(inst, base, cfg, config.ejection(), nbh=nbh)
+def start_egecs(inst: Instance, base: SolutionSnapshot, cfg: BaselineConfig = DEFAULT_CONFIG,
+                config: EGECSConfig = EGECSConfig(), *, nbh: GranularNeighborhood | None = None,
+                evaluator: RouteEvaluator | None = None, seen: set | None = None,
+                should_stop=None) -> ChainSearch:
+    """Lazy EGECS: iterate ``search.iter_moves()``; nothing beyond the base is evaluated yet."""
+    nbh = build_granular_neighborhood(inst, config.granular()) if nbh is None else nbh
+    search = start_ejection_chain(inst, base, cfg, config.ejection(), nbh=nbh, evaluator=evaluator,
+                                  seen=seen, should_stop=should_stop)
+    search.egecs_config = config
+    return search
+
+
+def egecs_result(search: ChainSearch, config: EGECSConfig | None = None,
+                 base_validation: ValidationReport | None = None) -> EGECSResult:
+    """EGECSResult of the candidates a (possibly early-stopped) search evaluated."""
+    config = getattr(search, "egecs_config", None) if config is None else config
+    chain = search.result(base_validation)
     moves = chain.moves
     base_nd, nd = _constrained_front1(chain.base_evaluation, moves)
     feasible = tuple(m for m in moves if m.evaluator_feasible)
     return EGECSResult(
-        base=base,
+        base=search.base,
         base_evaluation=chain.base_evaluation,
         base_validation=chain.base_validation,
         config=config,
-        neighborhood=nbh,
+        neighborhood=search.nbh,
         chain=chain,
         candidates=moves,
         generated=sum(s.generated for s in chain.stats),
         duplicates=sum(s.duplicates for s in chain.stats),
         evaluated=len(moves),
-        local_evaluations=1 + len(moves),
+        local_evaluations=chain.evaluator_calls,
         truncated=chain.truncated,
         base_nondominated=base_nd,
         nondominated=nd,
@@ -171,6 +196,11 @@ def run_egecs(inst: Instance, base: SolutionSnapshot, cfg: BaselineConfig = DEFA
         feasible_nondominated=_pareto(feasible),
         improving=tuple(m for m in moves if m.improves_base),
     )
+
+
+def run_egecs(inst: Instance, base: SolutionSnapshot, cfg: BaselineConfig = DEFAULT_CONFIG,
+              config: EGECSConfig = EGECSConfig()) -> EGECSResult:
+    return egecs_result(start_egecs(inst, base, cfg, config).run(), config)
 
 
 def format_egecs_table(results) -> str:

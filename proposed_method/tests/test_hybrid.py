@@ -79,7 +79,12 @@ def test_end_to_end_runs_all_stages(hyb):
 
 
 def test_counts_and_times_are_consistent(hyb):
-    assert hyb.local_evaluations == sum(r.egecs_evaluated + 1 for r in hyb.seeds)
+    # DSDE routes (seeds included) are evaluated once, before the local search:
+    # every local evaluate_route2 call is one candidate, and every candidate goes to the stopper
+    assert hyb.local_evaluations == sum(r.egecs_evaluated for r in hyb.seeds) == sum(
+        r.evaluator_calls for r in hyb.seeds)
+    if not hyb.hybrid.include_seed_in_pareto:
+        assert hyb.local_evaluations == hyb.es_evaluations
     assert hyb.total_evaluations == hyb.dsde_fe + hyb.local_evaluations
     assert hyb.es_evaluations == hyb.es_counts["evaluations"] <= hyb.es_counts["pulled"]
     assert sum(r.es_taken for r in hyb.seeds) == hyb.es_counts["pulled"]
@@ -144,12 +149,13 @@ def test_deterministic_with_same_seed(inst, hyb, dsde):
     again = run_hybrid(inst, DEFAULT_CONFIG, FAST)
     reused = run_hybrid(inst, DEFAULT_CONFIG, FAST, dsde_result=dsde)
     for other in (again, reused):
-        a = {k: v for k, v in hyb.summary().items() if k != "time_total_s"}
-        b = {k: v for k, v in other.summary().items() if k != "time_total_s"}
+        a = {k: v for k, v in hyb.summary().items() if not k.endswith("_s")}
+        b = {k: v for k, v in other.summary().items() if not k.endswith("_s")}
         assert repr(a) == repr(b)
         assert [e.key for e in other.pool] == [e.key for e in hyb.pool]
         assert [e.key for e in other.final_constrained_front] == [e.key for e in hyb.final_constrained_front]
-        assert other.seeds == hyb.seeds
+        from dataclasses import replace as _rp
+        assert [_rp(r, search_time_s=0.0) for r in other.seeds] == [_rp(r, search_time_s=0.0) for r in hyb.seeds]
 
 
 def test_inputs_not_modified(inst, dsde):
@@ -202,3 +208,47 @@ def test_config_validation():
     for bad in ({"seed_source": "x"}, {"seed_order": "y"}, {"max_seeds": 0}):
         with pytest.raises(ValueError):
             HybridConfig(**bad)
+
+
+# ============================================================ ENS001 Task 4: lazy search + global ES
+def test_default_does_not_count_dsde_routes(hyb):
+    assert HybridConfig().include_seed_in_pareto is False
+    dsde_keys = {e.key for e in hyb.pool if e.origin != "local"}
+    local = [e for e in hyb.pool if e.origin == "local"]
+    assert not ({e.key for e in local} & dsde_keys)  # DSDE routes are never re-evaluated locally
+    assert not any(a.key in dsde_keys for a in hyb.es_active)
+    assert hyb.es_counts["pulled"] == hyb.es_counts["evaluations"] == len(local) == hyb.local_evaluations
+    assert len({e.key for e in local}) == len(local)  # no route evaluated twice across seeds
+
+
+def test_pareto_target_stops_everything_at_once(inst, feasible_dsde):
+    cfg = HybridConfig(egecs=EGECSConfig(k=5, max_depth=2, max_evals=500), es=ParetoESConfig(target_count=2))
+    res = run_hybrid(inst, DEFAULT_CONFIG, cfg, dsde_result=feasible_dsde)
+    assert res.es_stop_reason == "pareto_target" and len(res.es_active) == 2
+    # the last evaluated candidate is the third accepted one: no evaluate_route2 after the stop
+    events = res.es_counts
+    assert res.local_evaluations == events["evaluations"] == res.local_metrics["evaluator_calls"]
+    last = res.seeds[-1]
+    assert last.stopped_by_es and last.egecs_evaluated < 500
+    assert len(res.seeds) <= res.seeds_available
+    # new solutions only: none of the active members is a DSDE route, all feasible and mutually ND
+    dsde_keys = {e.key for e in res.pool if e.origin != "local"}
+    assert all(a.key not in dsde_keys and a.evaluator_feasible for a in res.es_active)
+    objs = [a.objs for a in res.es_active]
+    assert not any(dominates(p, q) for p in objs for q in objs)
+    # DSDE solutions stay in the final set computation
+    _check_final(res)
+    by_depth = res.local_metrics["by_depth"]
+    assert set(by_depth) == {1, 2} and by_depth[1]["evaluated"] + by_depth[2]["evaluated"] == res.local_evaluations
+
+
+def test_es_counter_is_kept_across_seeds(inst, feasible_dsde):
+    cfg = HybridConfig(egecs=EGECSConfig(k=5, max_depth=2, max_evals=10), es=ParetoESConfig(target_count=3))
+    res = run_hybrid(inst, DEFAULT_CONFIG, cfg, dsde_result=feasible_dsde)
+    assert sum(r.es_accepted for r in res.seeds) >= len(res.es_active)
+    assert sum(r.es_taken for r in res.seeds) == res.es_counts["pulled"]
+    if res.es_stop_reason == "pareto_target":
+        assert len(res.seeds) > 1 or res.seeds[0].es_accepted >= 3
+        assert all(not r.stopped_by_es for r in res.seeds[:-1])
+    else:
+        assert res.es_stop_reason == "exhausted" and len(res.seeds) == res.seeds_available

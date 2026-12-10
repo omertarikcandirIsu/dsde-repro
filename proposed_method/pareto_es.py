@@ -26,6 +26,13 @@ Feasibility criterion (``feasibility``), never mixed implicitly:
   "both":      both verdicts must be True.
 Both verdicts are stored on every candidate whatever the mode.
 
+Objective comparisons use a relative tolerance ``obj_tol`` (default 1e-9):
+two vectors whose components differ by at most obj_tol * max(1, |a|, |b|)
+are the same point, and dominance needs a difference larger than that in at
+least one objective. ``register_known(keys)`` marks routes evaluated before
+the local search (DSDE population / archive): offering one again is a
+``duplicate_route`` and they never enter the counter.
+
 Candidates come as ``LazyCandidate(key, evaluate)``; ``from_moves`` wraps
 already evaluated ejection-chain / EGECS moves, ``route_stream`` evaluates
 route2 vectors on demand with evaluate_route2 + validate_solution.
@@ -50,6 +57,23 @@ from .route_validation import validate_solution
 FEASIBILITY_MODES = ("evaluator", "model", "both")
 STOP_REASONS = ("pareto_target", "budget", "exhausted")
 OUTCOMES = ("duplicate_route", "infeasible", "duplicate_objectives", "dominated", "accepted")
+OBJ_TOL = 1e-9
+
+
+def _close(x: float, y: float, tol: float) -> bool:
+    return abs(x - y) <= tol * max(1.0, abs(x), abs(y))
+
+
+def same_objectives(a, b, tol: float = OBJ_TOL) -> bool:
+    return all(_close(x, y, tol) for x, y in zip(a, b))
+
+
+def dominates_tol(a, b, tol: float = OBJ_TOL) -> bool:
+    """a Pareto-dominates b (minimisation) beyond the tolerance."""
+    if same_objectives(a, b, tol):
+        return False
+    return all(x <= y or _close(x, y, tol) for x, y in zip(a, b)) and \
+        any(x < y and not _close(x, y, tol) for x, y in zip(a, b))
 
 
 @dataclass(frozen=True)
@@ -57,8 +81,11 @@ class ParetoESConfig:
     target_count: int = 3
     max_evals: int | None = None
     feasibility: str = "evaluator"
+    obj_tol: float = OBJ_TOL
 
     def __post_init__(self):
+        if not (self.obj_tol >= 0):
+            raise ValueError(f"obj_tol must be >= 0, got {self.obj_tol!r}")
         if int(self.target_count) != self.target_count or self.target_count < 1:
             raise ValueError(f"target_count must be a positive integer, got {self.target_count!r}")
         if self.max_evals is not None and (int(self.max_evals) != self.max_evals or self.max_evals < 1):
@@ -147,6 +174,11 @@ class ParetoEarlyStopper:
             return "budget"
         return None
 
+    def register_known(self, keys) -> None:
+        """Routes evaluated before the local search: later offers are duplicate_route
+        and they are never counted (pulled/evaluations/active)."""
+        self.seen_keys.update(keys)
+
     # -- one candidate -------------------------------------------------------
     def offer(self, lazy: LazyCandidate) -> str:
         if self.stop_reason() is not None:
@@ -171,12 +203,12 @@ class ParetoEarlyStopper:
     def _place(self, cand: ESCandidate):
         if not cand.feasible(self.config.feasibility):
             return "infeasible", ()
-        objs = tuple(cand.objs)
-        if any(tuple(a.objs) == objs for a in self.active):
+        objs, tol = tuple(cand.objs), self.config.obj_tol
+        if any(same_objectives(a.objs, objs, tol) for a in self.active):
             return "duplicate_objectives", ()
-        if any(dominates(a.objs, objs) for a in self.active):
+        if any(dominates_tol(a.objs, objs, tol) for a in self.active):
             return "dominated", ()
-        removed = tuple(a.key for a in self.active if dominates(objs, a.objs))
+        removed = tuple(a.key for a in self.active if dominates_tol(objs, a.objs, tol))
         self.active = [a for a in self.active if a.key not in removed] + [cand]
         return "accepted", removed
 

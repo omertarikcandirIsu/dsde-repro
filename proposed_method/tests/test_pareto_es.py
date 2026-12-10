@@ -191,3 +191,22 @@ def test_real_inputs_not_modified(real):
     run_pareto_es(from_moves(eg.candidates))
     run_pareto_es(route_stream(inst, [m.route2 for m in eg.candidates[:30]], DEFAULT_CONFIG, base))
     assert (out, base, [m.snapshot for m in eg.candidates]) == before
+
+
+def test_objective_tolerance_and_known_routes():
+    from proposed_method.pareto_es import dominates_tol, same_objectives
+    a = (25.94, 1.6114829369191517)
+    b = (25.94 + 1e-12, 1.6114829369191517 - 1e-13)
+    assert same_objectives(a, b) and not dominates_tol(a, b) and not dominates_tol(b, a)
+    assert dominates_tol((25.0, 1.6), (25.94, 1.6)) and not same_objectives((25.0, 1.6), (25.94, 1.6))
+    es = ParetoEarlyStopper(ParetoESConfig(target_count=5))
+    es.register_known(["dsde"])
+    assert es.offer(LazyCandidate("dsde", lambda: pytest.fail("must not evaluate"))) == "duplicate_route"
+    assert es.counts["evaluations"] == 0
+    assert es.offer(LazyCandidate("x", lambda: ESCandidate("x", a, True, True))) == "accepted"
+    assert es.offer(LazyCandidate("y", lambda: ESCandidate("y", b, True, True))) == "duplicate_objectives"
+    exact = ParetoEarlyStopper(ParetoESConfig(target_count=5, obj_tol=0.0))
+    exact.offer(LazyCandidate("x", lambda: ESCandidate("x", a, True, True)))
+    assert exact.offer(LazyCandidate("y", lambda: ESCandidate("y", b, True, True))) == "accepted"
+    with pytest.raises(ValueError):
+        ParetoESConfig(obj_tol=-1.0)

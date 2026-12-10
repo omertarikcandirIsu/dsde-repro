@@ -10,6 +10,7 @@ import pytest
 from baseline_py import routing
 from baseline_py.config import DEFAULT_CONFIG
 from proposed_method.ejection_chain import (
+    RouteEvaluator, start_ejection_chain,
     EjectionConfig, base_sorties, format_depth_table, route2_of, run_ejection_chain,
     satellite_delivery_demand,
 )
@@ -130,15 +131,66 @@ def test_both_feasibility_verdicts_reported(run15, by_depth):
 def test_depth_stats_are_nested_and_grow(by_depth):
     s1, s2, s3 = (by_depth[d].stats for d in (1, 2, 3))
     assert [len(s) for s in (s1, s2, s3)] == [1, 2, 3]
-    assert _r(s2[:1]) == _r(s1) and _r(s3[:2]) == _r(s2)  # breadth first: depth d does not depend on max_depth
+    # without a budget every depth-1 candidate is still generated at any max_depth
+    assert s1[0].generated == s2[0].generated == s3[0].generated
     assert s1[0].evaluated < s2[1].evaluated < s3[2].evaluated
     for res in by_depth.values():
+        assert not res.truncated and not res.stopped
+        assert res.evaluator_calls == 1 + len(res.moves)
         for s in res.stats:
-            assert s.generated == s.duplicates + s.evaluated
+            assert s.generated == s.duplicates + s.known + s.evaluated and s.known == 0
             assert s.evaluated == sum(m.depth == s.depth for m in res.moves)
-    first = {m.route2 for m in by_depth[1].moves}
-    assert first == {m.route2 for m in by_depth[3].moves if m.depth == 1}
+    routes = [{m.route2 for m in by_depth[d].moves} for d in (1, 2, 3)]
+    assert routes[0] <= routes[1] <= routes[2]  # interleaved: a route may first come from a longer chain
     assert "| 3 |" in format_depth_table([("d3", by_depth[3])])
+
+
+def test_depths_take_turns_under_a_budget(run15, base):
+    inst = run15[0]
+    res = run_ejection_chain(inst, base, ecfg=EjectionConfig(max_depth=2, max_evaluations=60))
+    depths = [m.depth for m in res.moves]
+    assert len(depths) == 60 and res.truncated
+    assert 2 in depths[:4]  # depth 2 is tried right away, not after all depth-1 moves
+    n1, n2 = depths.count(1), depths.count(2)
+    assert n1 > 10 and n2 > 10
+    for s in res.stats:  # chained-move deltas are reported
+        ms = [m for m in res.moves if m.depth == s.depth]
+        assert s.mean_dCV == pytest.approx(sum(m.deltas["CV"] for m in ms) / len(ms))
+        assert s.mean_dFC == pytest.approx(sum(m.deltas["FC"] for m in ms) / len(ms))
+    assert res.search_time_s > 0
+
+
+def test_stop_signal_ends_generation_and_evaluation(run15, base):
+    inst = run15[0]
+    ev = RouteEvaluator(inst)
+    search = start_ejection_chain(inst, base, ecfg=EjectionConfig(max_depth=2, max_evaluations=500),
+                                  evaluator=ev, should_stop=lambda: len(search.moves) >= 7)
+    gen = search.iter_moves()
+    got = list(gen)
+    assert len(got) == 7 and search.stopped and not search.truncated
+    assert ev.calls == 8  # base + 7 candidates, nothing after the stop
+    generated = sum(c["generated"] for c in search.counts.values())
+    assert generated == 7 + sum(c["duplicates"] + c["known"] for c in search.counts.values())
+    # a consumer can also close the generator: no further evaluation
+    ev2 = RouteEvaluator(inst)
+    search2 = start_ejection_chain(inst, base, ecfg=EjectionConfig(max_depth=2), evaluator=ev2)
+    gen2 = search2.iter_moves()
+    for i, _ in enumerate(gen2):
+        if i == 4:
+            break
+    gen2.close()
+    assert ev2.calls == 1 + 5 and len(search2.moves) == 5
+
+
+def test_known_routes_are_not_evaluated_again(run15, base):
+    inst = run15[0]
+    first = run_ejection_chain(inst, base, ecfg=EjectionConfig(max_depth=1))
+    seen = {m.route2 for m in first.moves[:20]}
+    ev = RouteEvaluator(inst)
+    again = run_ejection_chain(inst, base, ecfg=EjectionConfig(max_depth=1), evaluator=ev, seen=seen)
+    assert again.stats[0].known == 20
+    assert {m.route2 for m in again.moves} == {m.route2 for m in first.moves} - {m.route2 for m in first.moves[:20]}
+    assert ev.calls == 1 + len(again.moves)
 
 
 def test_limits_are_configurable(run15, base):

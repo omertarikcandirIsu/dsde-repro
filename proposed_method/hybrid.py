@@ -7,16 +7,20 @@
    through route_interface.capture_dsde_output (frozen copies).
 2. Seeds: distinct routes of the chosen DSDE set, re-evaluated with the
    original windows and cfg.theta, ordered (default: lowest CV, then FC+OC).
-3. Local search per seed: ``egecs.run_egecs`` (granular neighbourhood +
-   ejection chains, ``EGECSConfig.max_evals`` candidate evaluations per seed).
-   One ``ParetoEarlyStopper`` spans all seeds: the seed itself is offered first
-   when ``include_seed_in_pareto`` is True, then its candidates in evaluation
-   order. Once the stopper stops (pareto_target or budget) no further
-   candidate is taken and no further seed is searched; when all seeds are
-   done the reason is "exhausted". run_egecs evaluates a seed's candidates
-   before the stopper sees them, so ``local_evaluations`` (evaluate_route2
-   calls actually made) and ``es_evaluations`` (candidates the stopper took)
-   are reported separately.
+3. Local search per seed, lazily (ENS001 Task 4): ``egecs.start_egecs``
+   (granular neighbourhood + ejection chains, depth levels taking turns,
+   ``EGECSConfig.max_evals`` candidate evaluations per seed) yields one
+   evaluated candidate at a time and the single ``ParetoEarlyStopper`` (kept
+   across seeds) judges it at once. When the stopper stops (pareto_target or
+   budget) the search is closed: no further chain is built, no further
+   evaluate_route2 call is made, no further seed is searched; when all seeds
+   are done the reason is "exhausted". All DSDE population / archive routes
+   are registered first: they are never evaluated again by the local search
+   and never counted by the stopper (``include_seed_in_pareto`` is False by
+   default), but stay in the final pool. One RouteEvaluator (cache by route2)
+   and one ``seen`` set are shared by all seeds, so no route is evaluated
+   twice. ``local_evaluations`` = real evaluate_route2 calls of the local
+   search; with include_seed_in_pareto False it equals ``es_evaluations``.
 4. Final set: pool = every distinct DSDE route (population + archive) and every
    local candidate the stopper took, all with original-window evaluations.
    ``final_pareto_set`` = (FC, OC) Pareto set of the pool members feasible
@@ -44,8 +48,13 @@ from baseline_py.dsde import DSDEResult, run_dsde
 from baseline_py.instance import Instance
 from baseline_py.sorting import dominates, nd_sort
 
-from .egecs import EGECSConfig, run_egecs
-from .pareto_es import ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig, candidate_from_move
+from .egecs import EGECSConfig, start_egecs
+from .ejection_chain import RouteEvaluator
+from .granular_search import build_granular_neighborhood
+from .pareto_es import (
+    OBJ_TOL, ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig, candidate_from_move,
+    dominates_tol, same_objectives,
+)
 from .route_interface import (
     DSDEOutputSnapshot, Evaluation, SolutionSnapshot, capture_dsde_output, reevaluate_routes,
 )
@@ -60,7 +69,7 @@ class HybridConfig:
     dsde_seed: object = 1
     egecs: EGECSConfig = EGECSConfig()
     es: ParetoESConfig = ParetoESConfig()
-    include_seed_in_pareto: bool = True  # offer each seed to the Pareto-ES set before its moves
+    include_seed_in_pareto: bool = False  # True: offer each seed to the Pareto-ES set before its moves
     seed_source: str = "population"
     seed_order: str = "cv"  # "cv": lowest original-window CV, then FC+OC; "as_is": DSDE order
     max_seeds: int | None = None
@@ -111,6 +120,11 @@ class SeedRecord:
     egecs_truncated: bool
     es_taken: int  # candidates of this seed the stopper took (seed itself included)
     es_accepted: int
+    evaluator_calls: int = 0  # real evaluate_route2 calls for this seed
+    stopped_by_es: bool = False  # the search was closed by the stopper
+    depth_evaluated: tuple = ()  # candidates evaluated per depth (1, 2, ...)
+    evaluator_feasible: int = 0  # evaluator-feasible candidates
+    search_time_s: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -134,6 +148,7 @@ class HybridResult:
     es_evaluations: int  # candidates taken by the stopper
     final_reevaluations: int  # original-window evaluations of DSDE routes for the final pool
     times: MappingProxyType  # seconds: dsde, local, final, total (not deterministic)
+    local_metrics: MappingProxyType = MappingProxyType({})  # per-depth chain statistics, all seeds
 
     @property
     def total_evaluations(self) -> int:
@@ -166,6 +181,8 @@ class HybridResult:
             "min_CV_pool": min((e.evaluation.cv for e in self.pool), default=math.nan),
             "min_CV_dsde": min((e.evaluation.cv for e in self.pool if e.origin != "local"), default=math.nan),
             "time_total_s": self.times["total"],
+            "evaluator_calls_local": self.local_metrics.get("evaluator_calls", self.local_evaluations),
+            "search_time_s": self.local_metrics.get("search_time_s", math.nan),
         })
 
 
@@ -178,14 +195,14 @@ def _feasible(entry: PoolEntry, mode: str) -> bool:
     return entry.evaluator_feasible and entry.model_feasible
 
 
-def pareto_set(entries, mode: str) -> tuple:
-    """Feasible (FC, OC) Pareto set, first entry kept per objective vector."""
-    feas, seen = [], set()
+def pareto_set(entries, mode: str, tol: float = OBJ_TOL) -> tuple:
+    """Feasible (FC, OC) Pareto set, first entry kept per objective vector
+    (vectors equal within the relative tolerance count as one)."""
+    feas = []
     for e in entries:
-        if _feasible(e, mode) and e.objs not in seen:
-            seen.add(e.objs)
+        if _feasible(e, mode) and not any(same_objectives(o.objs, e.objs, tol) for o in feas):
             feas.append(e)
-    return tuple(e for e in feas if not any(dominates(o.objs, e.objs) for o in feas if o is not e))
+    return tuple(e for e in feas if not any(dominates_tol(o.objs, e.objs, tol) for o in feas if o is not e))
 
 
 def constrained_front(entries) -> tuple:
@@ -210,6 +227,40 @@ def _dsde_entries(inst, out: DSDEOutputSnapshot, cfg, sources) -> list:
     return entries
 
 
+def _dsde_entries_cached(inst, out: DSDEOutputSnapshot, cfg, sources, evaluator: RouteEvaluator) -> list:
+    """As _dsde_entries, but through the shared RouteEvaluator (same values; the
+    local search then never re-evaluates these routes)."""
+    entries, seen = [], set()
+    for part in sources:
+        for snap in getattr(out, part):
+            if not snap.route2 or snap.route2 in seen:
+                continue
+            seen.add(snap.route2)
+            ev, _, _ = evaluator(snap.route2)
+            rep = validate_solution(inst, snap, cfg.theta, ev, cfg.t1_row_fix)
+            entries.append(PoolEntry(f"dsde_{part}", snap.route2, snap, ev, rep))
+    return entries
+
+
+def _merge_depth_stats(chains, max_depth) -> MappingProxyType:
+    out = {}
+    for d in range(1, max_depth + 1):
+        rows = [s for c in chains for s in c.stats if s.depth == d]
+        n = sum(s.evaluated for s in rows)
+        wmean = (lambda k: sum(getattr(s, k) * s.evaluated for s in rows if s.evaluated) / n) if n \
+            else (lambda k: math.nan)
+        out[d] = MappingProxyType({
+            "generated": sum(s.generated for s in rows), "duplicates": sum(s.duplicates for s in rows),
+            "known": sum(s.known for s in rows), "evaluated": n,
+            "evaluator_feasible": sum(s.evaluator_feasible for s in rows),
+            "model_feasible": sum(s.model_feasible for s in rows),
+            "improving": sum(s.improving for s in rows),
+            "mean_dFC": wmean("mean_dFC"), "mean_dOC": wmean("mean_dOC"), "mean_dCV": wmean("mean_dCV"),
+            "best_dCV": min((s.best_dCV for s in rows if not math.isnan(s.best_dCV)), default=math.nan),
+        })
+    return MappingProxyType(out)
+
+
 def _seed_order(entries, hcfg: HybridConfig) -> list:
     if hcfg.feasible_seeds_only:
         entries = [e for e in entries if _feasible(e, hcfg.es.feasibility)]
@@ -228,37 +279,52 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     out = capture_dsde_output(result, inst, cfg, hybrid_cfg.dsde_seed)
     t1 = time.perf_counter()
 
-    dsde_pool = _dsde_entries(inst, out, cfg, ("population", "archive"))
-    final_reevals = len(dsde_pool)
+    evaluator = RouteEvaluator(inst, cfg)  # original windows, cfg.theta, one call per route
+    dsde_pool = _dsde_entries_cached(inst, out, cfg, ("population", "archive"), evaluator)
+    final_reevals = evaluator.calls
     seed_parts = ("population", "archive") if hybrid_cfg.seed_source == "both" else (hybrid_cfg.seed_source,)
     seeds = _seed_order([e for e in dsde_pool if e.origin in {f"dsde_{p}" for p in seed_parts}], hybrid_cfg)
 
     stopper = ParetoEarlyStopper(hybrid_cfg.es)
-    local_entries, records = [], []
-    local_evals = 0
+    seed_keys = {e.key for e in seeds} if hybrid_cfg.include_seed_in_pareto else set()
+    stopper.register_known(e.key for e in dsde_pool if e.key not in seed_keys)
+    seen = {e.key for e in dsde_pool}  # shared by all seeds: never evaluated again
+    nbh = build_granular_neighborhood(inst, hybrid_cfg.egecs.granular())
+    stop = lambda: stopper.stop_reason() is not None  # noqa: E731
+    local_entries, records, chains = [], [], []
     for seed in seeds:
-        if stopper.stop_reason() is not None:
+        if stop():
             break
         taken_before = stopper.counts["pulled"]
         accepted_before = stopper.counts["accepted"]
         if hybrid_cfg.include_seed_in_pareto:
             c = ESCandidate(seed.key, seed.objs, seed.evaluator_feasible, seed.model_feasible, seed)
             stopper.offer(LazyCandidate(c.key, (lambda c=c: c)))
-        eg = run_egecs(inst, seed.snapshot, cfg, hybrid_cfg.egecs)
-        local_evals += eg.local_evaluations
-        for m in eg.candidates:
-            if stopper.stop_reason() is not None:
+            if stop():
                 break
+        search = start_egecs(inst, seed.snapshot, cfg, hybrid_cfg.egecs, nbh=nbh, evaluator=evaluator,
+                             seen=seen, should_stop=stop)
+        moves = search.iter_moves()
+        for m in moves:  # one evaluated candidate at a time
             c = candidate_from_move(m)
             outcome = stopper.offer(LazyCandidate(c.key, (lambda c=c: c)))
             if outcome != "duplicate_route":
                 local_entries.append(PoolEntry("local", m.route2, m.snapshot, m.evaluation,
                                                m.validation, seed.key, m.depth))
+            if stop():
+                break
+        moves.close()  # no chain is built and nothing is evaluated after the stop
+        search.stopped = search.stopped or stop()
+        chain = search.result(base_validation=seed.validation)
+        chains.append(chain)
         records.append(SeedRecord(
             seed.key, seed.snapshot.source, seed.snapshot.index, seed.evaluation.cv, seed.objs,
-            seed.evaluator_feasible, seed.model_feasible, eg.evaluated, eg.truncated,
-            stopper.counts["pulled"] - taken_before, stopper.counts["accepted"] - accepted_before))
+            seed.evaluator_feasible, seed.model_feasible, len(chain.moves), chain.truncated,
+            stopper.counts["pulled"] - taken_before, stopper.counts["accepted"] - accepted_before,
+            chain.evaluator_calls, chain.stopped, tuple(s.evaluated for s in chain.stats),
+            sum(m.evaluator_feasible for m in chain.moves), chain.search_time_s))
     reason = stopper.stop_reason() or "exhausted"
+    local_evals = evaluator.calls - final_reevals
     t2 = time.perf_counter()
 
     known = {e.key for e in dsde_pool}
@@ -275,7 +341,12 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
         baseline_pareto_set=pareto_set(dsde_pool, mode), dsde_fe=int(result.fe),
         local_evaluations=local_evals, es_evaluations=stopper.counts["evaluations"],
         final_reevaluations=final_reevals,
-        times=MappingProxyType({"dsde": t1 - t0, "local": t2 - t1, "final": t3 - t2, "total": t3 - t0}))
+        times=MappingProxyType({"dsde": t1 - t0, "local": t2 - t1, "final": t3 - t2, "total": t3 - t0}),
+        local_metrics=MappingProxyType({
+            "evaluator_calls": local_evals,
+            "search_time_s": sum(c.search_time_s for c in chains),
+            "feasible_candidates": sum(r.evaluator_feasible for r in records),
+            "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth)}))
 
 
 def describe_hybrid(res: HybridResult) -> str:
@@ -291,6 +362,15 @@ def describe_hybrid(res: HybridResult) -> str:
         f"vs DSDE-only {s['baseline_pareto']} | constrained front {s['final_constrained_front']} | "
         f"min CV pool {s['min_CV_pool']:.4g} vs DSDE {s['min_CV_dsde']:.4g}",
     ]
+    for d, m in res.local_metrics.get("by_depth", {}).items():
+        lines.append(f"  depth {d}: generated={m['generated']} evaluated={m['evaluated']} "
+                     f"(duplicate {m['duplicates']}, known {m['known']}) evaluator_feasible={m['evaluator_feasible']} "
+                     f"model_feasible={m['model_feasible']} mean dFC={m['mean_dFC']:.4g} dOC={m['mean_dOC']:.4g} "
+                     f"dCV={m['mean_dCV']:.4g} best dCV={m['best_dCV']:.4g}")
+    if res.local_metrics:
+        lines.append(f"  evaluator calls (local)={res.local_metrics['evaluator_calls']} "
+                     f"feasible candidates={res.local_metrics['feasible_candidates']} "
+                     f"search time={res.local_metrics['search_time_s']:.2f}s")
     for e in res.final_pareto_set:
         lines.append(f"  final: {e.origin:16s} FC={e.objs[0]:.6g} OC={e.objs[1]:.6g} "
                      f"evaluator_feasible={e.evaluator_feasible} model_feasible={e.model_feasible}")
