@@ -1,0 +1,78 @@
+Ca1-2,3,15 seed 1: DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=159, Proposed Method feas(both/ev/mo)=0/0/0 cv=159
+Ca1-2,3,15 seed 2: DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=124.9, Proposed Method feas(both/ev/mo)=0/0/0 cv=124.9
+Ca1-2,3,15 seed 3: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 1: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 2: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 3: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+C0 time 11.4
+Ca1-2,3,15 seed 1: DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=159, Proposed Method feas(both/ev/mo)=0/0/0 cv=159
+Ca1-2,3,15 seed 2: DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=185.4, Proposed Method feas(both/ev/mo)=0/0/0 cv=185.4
+Ca1-2,3,15 seed 3: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 1: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 2: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 3: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+C1 time 11.7
+Ca1-2,3,15 seed 1: DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=182.9, Proposed Method feas(both/ev/mo)=0/0/0 cv=182.9
+Ca1-2,3,15 seed 2: DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=114, Proposed Method feas(both/ev/mo)=0/0/0 cv=114
+Ca1-2,3,15 seed 3: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 1: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 2: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 3: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+A1B1_C0 time 12.5
+Ca1-2,3,15 seed 1: DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=104.7, Proposed Method feas(both/ev/mo)=0/0/0 cv=104.7
+Ca1-2,3,15 seed 2: DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=114, Proposed Method feas(both/ev/mo)=0/0/0 cv=114
+Ca1-2,3,15 seed 3: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 1: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 2: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+Ca1-2,3,30 seed 3: DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+A1B1_C1 time 12.9
+| Örnek | Seed | Varyant | Ayar | HV (both) | min FC | min OC | min CV | |f_both| | Havuz both-fizibil | ES durma | Evaluator çağrısı | Süre (s) | İhlalli start | Öne / arkaya devam | Yönlendirilmiş aday | Öne (ham CV düşmedi) | Yalnız-CV arkaya | Yönl. ort. ΔCV | Yönl. en iyi ΔCV | Yönl. ort. ΔNorm (ev / model) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ca1-2,3,15 | 1 | DSDE + EGECS | C0 | — | — | — | 159 | 0 | 0 | exhausted | 1500 | 0.265 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 1 | DSDE + EGECS | C1 | — | — | — | 159 | 0 | 0 | exhausted | 1500 | 0.272 | 37 | 49 / 246 | 1426 | 9 | 11 | 488.8 | -577.1 | 1.26 / 1.29 |
+| Ca1-2,3,15 | 1 | DSDE + EGECS | A1B1_C0 | — | — | — | 182.9 | 0 | 0 | exhausted | 1500 | 0.581 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 1 | DSDE + EGECS | A1B1_C1 | — | — | — | 104.7 | 0 | 0 | exhausted | 1500 | 0.319 | 37 | 47 / 242 | 1426 | 9 | 6 | 309.7 | -631.4 | 0.804 / 0.841 |
+| Ca1-2,3,15 | 1 | Proposed Method | C0 | — | — | — | 159 | 0 | 0 | exhausted | 1500 | 0.279 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 1 | Proposed Method | C1 | — | — | — | 159 | 0 | 0 | exhausted | 1500 | 0.271 | 37 | 49 / 246 | 1426 | 9 | 11 | 488.8 | -577.1 | 1.26 / 1.29 |
+| Ca1-2,3,15 | 1 | Proposed Method | A1B1_C0 | — | — | — | 182.9 | 0 | 0 | exhausted | 1500 | 0.315 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 1 | Proposed Method | A1B1_C1 | — | — | — | 104.7 | 0 | 0 | exhausted | 1500 | 0.316 | 37 | 47 / 242 | 1426 | 9 | 6 | 309.7 | -631.4 | 0.804 / 0.841 |
+| Ca1-2,3,15 | 2 | DSDE + EGECS | C0 | — | — | — | 124.9 | 0 | 0 | exhausted | 1500 | 0.268 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 2 | DSDE + EGECS | C1 | — | — | — | 185.4 | 0 | 0 | exhausted | 1500 | 0.273 | 32 | 44 / 256 | 1265 | 7 | 9 | 568.9 | -462.7 | 1.48 / 1.48 |
+| Ca1-2,3,15 | 2 | DSDE + EGECS | A1B1_C0 | — | — | — | 114 | 0 | 0 | exhausted | 1500 | 0.317 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 2 | DSDE + EGECS | A1B1_C1 | — | — | — | 114 | 0 | 0 | exhausted | 1500 | 0.62 | 32 | 42 / 246 | 1286 | 7 | 4 | 362.2 | -601.5 | 0.956 / 0.971 |
+| Ca1-2,3,15 | 2 | Proposed Method | C0 | — | — | — | 124.9 | 0 | 0 | exhausted | 1500 | 0.292 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 2 | Proposed Method | C1 | — | — | — | 185.4 | 0 | 0 | exhausted | 1500 | 0.273 | 32 | 44 / 256 | 1265 | 7 | 9 | 568.9 | -462.7 | 1.48 / 1.48 |
+| Ca1-2,3,15 | 2 | Proposed Method | A1B1_C0 | — | — | — | 114 | 0 | 0 | exhausted | 1500 | 0.317 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 2 | Proposed Method | A1B1_C1 | — | — | — | 114 | 0 | 0 | exhausted | 1500 | 0.317 | 32 | 42 / 246 | 1286 | 7 | 4 | 362.2 | -601.5 | 0.956 / 0.971 |
+| Ca1-2,3,15 | 3 | DSDE + EGECS | C0 | 0.135585 | 25.94 | 1.61148 | 0 | 1 | 30 | exhausted | 5500 | 1.15 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 3 | DSDE + EGECS | C1 | 0.135585 | 25.94 | 1.61148 | 0 | 1 | 30 | exhausted | 5500 | 1.37 | 75 | 101 / 1006 | 3581 | 12 | 5 | 514.2 | -577.1 | 1.32 / 1.31 |
+| Ca1-2,3,15 | 3 | DSDE + EGECS | A1B1_C0 | 0.135585 | 25.94 | 1.61148 | 0 | 1 | 30 | exhausted | 5500 | 1.46 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 3 | DSDE + EGECS | A1B1_C1 | 0.135585 | 25.94 | 1.61148 | 0 | 1 | 27 | exhausted | 5500 | 1.18 | 75 | 102 / 958 | 3598 | 12 | 3 | 398.6 | -631.4 | 1.02 / 1.02 |
+| Ca1-2,3,15 | 3 | Proposed Method | C0 | 0.135585 | 25.94 | 1.61148 | 0 | 1 | 30 | exhausted | 5500 | 1.22 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 3 | Proposed Method | C1 | 0.135585 | 25.94 | 1.61148 | 0 | 1 | 30 | exhausted | 5500 | 1.37 | 75 | 101 / 1006 | 3581 | 12 | 5 | 514.2 | -577.1 | 1.32 / 1.31 |
+| Ca1-2,3,15 | 3 | Proposed Method | A1B1_C0 | 0.135585 | 25.94 | 1.61148 | 0 | 1 | 30 | exhausted | 5500 | 1.51 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,15 | 3 | Proposed Method | A1B1_C1 | 0.135585 | 25.94 | 1.61148 | 0 | 1 | 27 | exhausted | 5500 | 1.55 | 75 | 102 / 958 | 3598 | 12 | 3 | 398.6 | -631.4 | 1.02 / 1.02 |
+| Ca1-2,3,30 | 1 | DSDE + EGECS | C0 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 172 | exhausted | 2500 | 0.858 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 1 | DSDE + EGECS | C1 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 172 | exhausted | 2500 | 0.737 | 77 | 82 / 912 | 1452 | 7 | 7 | 225.3 | -267.4 | 0.568 / 0.577 |
+| Ca1-2,3,30 | 1 | DSDE + EGECS | A1B1_C0 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 178 | exhausted | 2500 | 0.835 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 1 | DSDE + EGECS | A1B1_C1 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 180 | exhausted | 2500 | 0.834 | 77 | 77 / 856 | 1483 | 6 | 5 | 260.1 | -257.6 | 0.627 / 0.628 |
+| Ca1-2,3,30 | 1 | Proposed Method | C0 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 172 | exhausted | 2500 | 0.738 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 1 | Proposed Method | C1 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 172 | exhausted | 2500 | 0.737 | 77 | 82 / 912 | 1452 | 7 | 7 | 225.3 | -267.4 | 0.568 / 0.577 |
+| Ca1-2,3,30 | 1 | Proposed Method | A1B1_C0 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 178 | exhausted | 2500 | 0.842 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 1 | Proposed Method | A1B1_C1 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 180 | exhausted | 2500 | 1.22 | 77 | 77 / 856 | 1483 | 6 | 5 | 260.1 | -257.6 | 0.627 / 0.628 |
+| Ca1-2,3,30 | 2 | DSDE + EGECS | C0 | 0.216185 | 36.02 | 2.3856 | 0 | 3 | 318 | exhausted | 4000 | 1.48 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 2 | DSDE + EGECS | C1 | 0.216185 | 36.02 | 2.3856 | 0 | 3 | 318 | exhausted | 4000 | 1.55 | 95 | 104 / 1443 | 1937 | 10 | 14 | 234.9 | -779.6 | 0.541 / 0.525 |
+| Ca1-2,3,30 | 2 | DSDE + EGECS | A1B1_C0 | 0.216185 | 36.02 | 2.3856 | 0 | 3 | 339 | exhausted | 4000 | 1.75 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 2 | DSDE + EGECS | A1B1_C1 | 0.216185 | 36.02 | 2.3856 | 0 | 3 | 330 | exhausted | 4000 | 1.32 | 95 | 88 / 1414 | 1901 | 10 | 13 | 201.7 | -468.6 | 0.49 / 0.485 |
+| Ca1-2,3,30 | 2 | Proposed Method | C0 | 0.212513 | 36.02 | 2.49429 | 0 | 2 | 76 | pareto_target | 519 | 0.156 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 2 | Proposed Method | C1 | 0.212513 | 36.02 | 2.49429 | 0 | 2 | 76 | pareto_target | 519 | 0.156 | 0 | 0 / 223 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 2 | Proposed Method | A1B1_C0 | 0.212513 | 36.02 | 2.49429 | 0 | 2 | 84 | pareto_target | 521 | 0.17 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 2 | Proposed Method | A1B1_C1 | 0.212513 | 36.02 | 2.49429 | 0 | 2 | 76 | pareto_target | 521 | 0.17 | 0 | 0 / 198 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 3 | DSDE + EGECS | C0 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 86 | exhausted | 2000 | 0.594 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 3 | DSDE + EGECS | C1 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 86 | exhausted | 2000 | 0.593 | 53 | 60 / 723 | 1243 | 5 | 5 | 251.4 | -231.7 | 0.646 / 0.645 |
+| Ca1-2,3,30 | 3 | DSDE + EGECS | A1B1_C0 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 89 | exhausted | 2000 | 0.666 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 3 | DSDE + EGECS | A1B1_C1 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 90 | exhausted | 2000 | 0.668 | 53 | 56 / 694 | 1267 | 5 | 4 | 251.4 | -257.6 | 0.627 / 0.628 |
+| Ca1-2,3,30 | 3 | Proposed Method | C0 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 86 | exhausted | 2000 | 0.807 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 3 | Proposed Method | C1 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 86 | exhausted | 2000 | 0.593 | 53 | 60 / 723 | 1243 | 5 | 5 | 251.4 | -231.7 | 0.646 / 0.645 |
+| Ca1-2,3,30 | 3 | Proposed Method | A1B1_C0 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 89 | exhausted | 2000 | 0.671 | 0 | 0 / 0 | 0 | 0 | 0 | — | — | — / — |
+| Ca1-2,3,30 | 3 | Proposed Method | A1B1_C1 | 0.139368 | 42.74 | 2.45824 | 0 | 2 | 90 | exhausted | 2000 | 1.13 | 53 | 56 / 694 | 1267 | 5 | 4 | 251.4 | -257.6 | 0.627 / 0.628 |

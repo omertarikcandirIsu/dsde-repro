@@ -57,7 +57,7 @@ from baseline_py.instance import Instance
 from baseline_py.sorting import dominates, nd_sort
 
 from .egecs import EGECSConfig, start_egecs
-from .ejection_chain import ROUTE_ELIM_KEYS, RULE_KEYS, RouteEvaluator, energy_summary
+from .ejection_chain import ROUTE_ELIM_KEYS, RULE_KEYS, RouteEvaluator, energy_summary, guidance_summary
 from .granular_search import build_granular_neighborhood
 from .pareto_es import (
     OBJ_TOL, ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig, candidate_from_move,
@@ -439,6 +439,7 @@ def _merge_rule_stats(chains) -> MappingProxyType:
     out["search_runtime"] = sum(c.search_time_s for c in chains)
     moves = [m for c in chains for m in c.moves]
     out.update(energy_summary(moves))
+    out.update(guidance_summary(moves))
     for tag in ("violating_start", "repair_parent", "load_repair"):
         ms = [m for m in moves if tag in m.tags]
         out[f"moves_{tag}"] = len(ms)

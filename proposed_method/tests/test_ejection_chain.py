@@ -757,3 +757,168 @@ def test_a2_inputs_not_mutated(run30):
     run_ejection_chain(inst, out.population[0], DEFAULT_CONFIG,
                        replace(B_ON, route_elimination=True, max_evaluations=200))
     assert out.population == before and np.array_equal(inst.demand, dem) and list(inst.types) == types
+
+
+# ------------------------------------------------ ENS001 Final Correction A3 (constraint-guided search)
+from types import SimpleNamespace  # noqa: E402
+
+from proposed_method.ejection_chain import ViolationScales, guidance_summary, normalized_violations  # noqa: E402
+from proposed_method.route_interface import Evaluation  # noqa: E402
+from proposed_method.route_validation import Violation  # noqa: E402
+
+C_ON = replace(FULL2, constraint_guided=True)
+C_KEYS = ("guided_violating_starts", "guided_front_continuations", "guided_back_continuations",
+          "guided_candidates", "guided_front_raw_cv_not_lower", "guided_cv_only_back")
+
+
+@pytest.fixture(scope="module")
+def c30(run30):
+    """C off / on from the feasible Ca1-2,3,30 seed 2 population[4] (budget 800)."""
+    inst, b = run30[0], run30[2].population[4]
+    return {"off": run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(FULL2, max_evaluations=800)),
+            "C": run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(C_ON, max_evaluations=800))}
+
+
+def _report(*viol):
+    return SimpleNamespace(violations=tuple(Violation(c, "", a) for c, a in viol))
+
+
+def test_a3_off_keeps_previous_behaviour(rules15, by_depth, run30):
+    """C=False: same moves as before, C counters zero (A1 / A2 unaffected)."""
+    off = rules15["off"]
+    assert [m.route2 for m in off.moves] == [m.route2 for m in by_depth[2].moves]
+    assert all(off.rule_counts[k] == 0 for k in C_KEYS)
+    assert not any(m.tags for m in off.moves)
+    inst, b = run30[0], run30[2].population[0]
+    ab = run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(FULL2, route_elimination=True, load_aware=True,
+                                                             max_evaluations=150))
+    assert all(ab.rule_counts[k] == 0 for k in C_KEYS) and ab.rule_counts["load_skipped"] > 0
+
+
+def test_a3_scales_from_instance(run15):
+    inst = run15[0]
+    sc = ViolationScales.of(inst)
+    assert sc.horizon == float(inst.windows[:, 1].max()) and sc.battery == inst.E
+    assert (sc.drone_capacity, sc.truck_capacity) == (float(inst.fleet[1, 0]), float(inst.fleet[0, 0]))
+
+
+def test_a3_normalisation_is_unit_free():
+    """Minutes, Wh and kg are each divided by their own reference; a unit change does not matter."""
+    sc = ViolationScales(horizon=100.0, battery=550.0, drone_capacity=10.0, truck_capacity=100.0)
+    zero = Evaluation(1.0, 1.0, (0.0,) * 5, "original")
+    one = lambda *v: normalized_violations(sc, zero, _report(*v))[1]  # noqa: E731
+    # 10 % of each reference counts the same, whatever its raw size
+    assert one(("TIME_WINDOW", 10.0)) == pytest.approx(one(("BATTERY", 55.0))) == pytest.approx(
+        one(("DRONE_CAPACITY", 1.0))) == pytest.approx(one(("TRUCK_CAPACITY", 10.0))) == pytest.approx(0.1)
+    # raw sums would rank 55 Wh far above 1 kg; normalised they are equal
+    assert 55.0 + 0 > 1.0 and one(("BATTERY", 55.0)) == pytest.approx(one(("DRONE_CAPACITY", 1.0)))
+    # minutes -> seconds: amount and horizon both x60, same score
+    sc_s = replace(sc, horizon=6000.0)
+    assert normalized_violations(sc_s, zero, _report(("TIME_WINDOW", 600.0)))[1] == pytest.approx(
+        one(("TIME_WINDOW", 10.0)))
+    # evaluator side: c1/K2 + c2/E + c3/K1 + c4/H; c5 (double count) ignored
+    ev = Evaluation(1.0, 1.0, (1.0, 55.0, 10.0, 10.0, 999.0), "original")
+    assert normalized_violations(sc, ev, _report())[0] == pytest.approx(0.4)
+    # model codes without an amount count 1, evaluator and model scores stay separate
+    assert normalized_violations(sc, zero, _report(("SYNC_NO_TRUCK", 0.0))) == (0.0, 1.0)
+
+
+
+def test_a3_start_order_uses_normalised_model_violation(run15, base):
+    """Start customers: own lateness / H + sortie battery / E + payload / K2 from validate_solution."""
+    inst = run15[0]
+    s = start_ejection_chain(inst, base, DEFAULT_CONFIG, C_ON)
+    sc = s.scales
+    rep = validate_solution(inst, base, DEFAULT_CONFIG.theta, s.base_eval, DEFAULT_CONFIG.t1_row_fix)
+    for d, tr in zip(base.drone_routes, rep.traces):
+        exc = max(0.0, tr.energy - inst.E) / inst.E + max(0.0, max(tr.loads) - sc.drone_capacity) / sc.drone_capacity
+        for c, late in zip(d.customers, tr.lateness):
+            assert s.violation_score[c] == pytest.approx(late / sc.horizon + exc)
+    starts = [it[1] for it in s.start_items()]
+    assert starts == sorted(starts, key=lambda c: (-s.violation_score[c], c))
+    assert s.rule_counts["guided_violating_starts"] == sum(v > 1e-9 for v in s.violation_score.values())
+
+
+def test_a3_model_violations_steer_the_queue(run15, base):
+    """Front / back follows dNorm (evaluator + model), not raw dCV alone."""
+    from collections import deque
+    inst = run15[0]
+    s = start_ejection_chain(inst, base, DEFAULT_CONFIG, C_ON)
+    conts = [((), 1, 0, 1, (), frozenset(), frozenset())]
+    mk = lambda dcv, de, dm: SimpleNamespace(deltas={"CV": dcv}, d_norm=de + dm)  # noqa: E731
+    q = deque([("old",)])
+    s._queue_continuations(q, conts, mk(0.0, 0.0, -0.2))  # CV flat, model better -> front
+    assert q[0][1] == 1 and "repair_parent" in q[0][6]
+    assert s.rule_counts["guided_front_raw_cv_not_lower"] == 1
+    q = deque([("old",)])
+    s._queue_continuations(q, conts, mk(-5.0, -0.01, +0.5))  # CV down, model much worse -> back
+    assert q[0] == ("old",) and q[-1][1] == 1
+    assert s.rule_counts["guided_cv_only_back"] == 1
+    before = dict(s.rule_counts)
+    s._queue_continuations(deque(), conts, mk(0.0, 0.0, -0.2), new=False)  # repeated route: no count
+    assert s.rule_counts == before
+
+
+def test_a3_moves_carry_separate_evaluator_and_model_scores(c30, run30):
+    inst = run30[0]
+    res = c30["C"]
+    sc = ViolationScales.of(inst)
+    b_ev, b_mo = normalized_violations(sc, res.base_evaluation, res.base_validation)
+    for m in res.moves[:150]:
+        ev, mo = normalized_violations(sc, m.evaluation, m.validation)
+        assert (m.norm_eval, m.norm_model) == pytest.approx((ev, mo))
+        assert m.d_norm_eval == pytest.approx(ev - b_ev) and m.d_norm_model == pytest.approx(mo - b_mo)
+    rc = res.rule_counts
+    assert rc["guided_candidates"] == sum(bool(m.tags & {"violating_start", "repair_parent"}) for m in res.moves)
+    assert rc["guided_mean_dNorm"] == pytest.approx(guidance_summary(res.moves)["guided_mean_dNorm"], nan_ok=True)
+
+
+def test_a3_original_cv_fc_oc_unchanged(c30, run30):
+    """CV, FC and OC are the source evaluator's values, with C on or off."""
+    inst = run30[0]
+    ctx = evaluation_context(inst, DEFAULT_CONFIG)
+    off = {m.route2: m for m in c30["off"].moves}
+    common = [m for m in c30["C"].moves if m.route2 in off]
+    assert common
+    for m in common[:100]:
+        o = off[m.route2]
+        assert m.evaluation == o.evaluation and m.deltas["CV"] == o.deltas["CV"]
+    for m in c30["C"].moves[:30]:
+        ev = routing.evaluate_route2(ctx, list(m.route2))
+        assert (ev["obj1"], ev["obj2"]) == m.evaluation.objs
+        assert m.evaluation.cons == tuple(float(ev[k]) for k in ("c1", "c2", "c3", "c4", "c5"))
+
+
+def test_a3_seen_candidates_count_nothing_twice(run30):
+    inst, b = run30[0], run30[2].population[0]
+    ev, seen = RouteEvaluator(inst, DEFAULT_CONFIG), set()
+    cfg = replace(C_ON, load_aware=True, route_elimination=True)
+    first = run_ejection_chain(inst, b, DEFAULT_CONFIG, cfg, evaluator=ev, seen=seen)
+    again = run_ejection_chain(inst, b, DEFAULT_CONFIG, cfg, evaluator=ev, seen=seen)
+    assert first.rule_counts["guided_front_continuations"] > 0
+    assert not again.moves
+    for k in C_KEYS[1:]:  # guided_violating_starts describes the base, once per search
+        assert again.rule_counts[k] == 0
+
+
+def test_a3_final_front_is_both_feasible_and_budget(c30, run30):
+    pool = [_entry(m) for m in c30["C"].moves]
+    front = pareto_set(pool, "both")
+    assert front and all(e.evaluator_feasible and e.model_feasible for e in front)
+    inst, b = run30[0], run30[2].population[0]
+    ev = RouteEvaluator(inst, DEFAULT_CONFIG)
+    res = run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(C_ON, max_evaluations=30), evaluator=ev)
+    assert res.truncated and len(res.moves) == 30 and ev.calls == 31
+    ev2 = RouteEvaluator(inst, DEFAULT_CONFIG)
+    s = start_ejection_chain(inst, b, DEFAULT_CONFIG, C_ON, evaluator=ev2, should_stop=lambda: len(s.moves) >= 5)
+    s.run()
+    assert s.stopped and len(s.moves) == 5 and ev2.calls == 6
+
+
+def test_a3_inputs_not_mutated(run30):
+    inst, out = run30[0], run30[2]
+    before = copy.deepcopy(out.population)
+    win = inst.windows.copy()
+    run_ejection_chain(inst, out.population[0], DEFAULT_CONFIG,
+                       replace(C_ON, route_elimination=True, load_aware=True, max_evaluations=200))
+    assert out.population == before and np.array_equal(inst.windows, win)

@@ -75,12 +75,36 @@ B ``load_aware`` (ENS001 Final Correction A2): an insertion that puts the
   energy/hover formulas and the two-echelon synchronisation are not fixed
   yet). It only orders candidates: FC, OC, battery, time windows and
   feasibility still come from evaluate_route2 and validate_solution.
-C ``constraint_guided``: start customers are ordered by their violation in
-  the base (time-window lateness of the customer, plus battery and capacity
-  excess of its sortie, from validate_solution), violating ones first; the
-  continuations of a candidate that lowered the CV (dCV < 0) go to the front
-  of the next depth's queue, the others to the back.
+C ``constraint_guided`` (ENS001 Final Correction A3): guidance by
+  normalised violations, never by summing minutes, Wh and kg. Each
+  violation is divided by its own reference (``ViolationScales``):
+  lateness by the planning horizon H = max l_j (latest original due time),
+  battery excess by E, drone payload excess by K2, truck load excess by K1.
+  Two scores are kept apart (``normalized_violations``): the evaluator's
+  (c1/K2 + c2/E + c3/K1 + c4/H; c3 also holds the source's truck-count
+  excess, discrepancy row 4, it is scaled by K1 with the load excess; c5 is
+  the double count and is not used) and the physical model's
+  (validate_solution violations: TIME_WINDOW/H, BATTERY/E,
+  DRONE_CAPACITY/K2, TRUCK_CAPACITY/K1, every other code counts 1).
+  The guidance score is their sum. Start customers are ordered by their
+  normalised model violation in the base (own lateness / H plus the battery
+  / E and payload / K2 excess of their sortie), violating ones first; the
+  continuations of a candidate whose guidance score is below the base's
+  (dNorm < 0) go to the front of the next depth's queue, the others to the
+  back. These scores only order the search: CV, FC and OC stay the source's
+  values and feasibility stays evaluate_route2 + validate_solution. The
+  scales are a guidance choice, not part of the model (DÖNÜLECEK!!: theta
+  and the exact energy / synchronisation rules are not fixed yet).
 Counters per rule are in ``ChainSearch.rule_counts`` / ``EjectionResult.rule_counts``.
+C counters (a candidate whose route was already met counts nothing):
+guided_violating_starts (start customers with a normalised violation > 0,
+once per search), guided_front_continuations / guided_back_continuations
+(continuations queued at the front / back after a newly met candidate),
+guided_candidates (newly evaluated candidates of a violating start or of a
+front continuation), guided_front_raw_cv_not_lower (front although raw CV did
+not fall: the normalised evaluator and/or model score decided), guided_cv_only_back (raw CV fell but the
+normalised score did not, so back). ``guidance_summary``: raw dCV and
+normalised dNorm (evaluator, model) means / bests over the guided moves.
 B counters and when they grow (once per route: a route already in the local
 or shared seen set counts nothing): load_skipped (an over-K2 insertion met for
 the first time, not evaluated), load_repair_continuations (continuations
@@ -107,6 +131,8 @@ import time
 from collections import deque
 from dataclasses import dataclass, field
 from types import MappingProxyType
+
+import numpy as np
 
 from baseline_py.config import BaselineConfig, DEFAULT_CONFIG
 from baseline_py.instance import Instance
@@ -204,6 +230,15 @@ class EjectionMove:
     emptied_routes: int = 0  # base sorties left without customers by the chain
     est_energy_delta: float = math.nan  # A2: sum of sortie_flight_energy, candidate - base (estimate)
     model_energy_delta: float = math.nan  # validate_solution drone_energy_Wh, candidate - base
+    norm_eval: float = math.nan  # A3: normalised evaluator violation of the candidate
+    norm_model: float = math.nan  # A3: normalised model (validate_solution) violation
+    d_norm_eval: float = math.nan  # candidate - base
+    d_norm_model: float = math.nan
+
+    @property
+    def d_norm(self) -> float:
+        """Guidance score change (evaluator + model, normalised); search order only."""
+        return self.d_norm_eval + self.d_norm_model
 
     @property
     def drone_count_after(self) -> int:
@@ -416,10 +451,40 @@ def sortie_max_load(inst: Instance, customers) -> float:
                             [float(inst.demand[ns + c - 1]) for c in customers]))
 
 
+@dataclass(frozen=True)
+class ViolationScales:
+    """Reference scales of the A3 normalisation (instance data only)."""
+    horizon: float  # minutes: max original due time l_j
+    battery: float  # Wh: E
+    drone_capacity: float  # kg: K2
+    truck_capacity: float  # kg: K1
+
+    @classmethod
+    def of(cls, inst: Instance) -> "ViolationScales":
+        return cls(float(np.max(inst.windows[:, 1])), float(inst.E), float(inst.fleet[1, 0]),
+                   float(inst.fleet[0, 0]))
+
+    def model_scale(self, code: str) -> float | None:
+        return {"TIME_WINDOW": self.horizon, "BATTERY": self.battery, "DRONE_CAPACITY": self.drone_capacity,
+                "TRUCK_CAPACITY": self.truck_capacity}.get(code)
+
+
+def normalized_violations(scales: ViolationScales, evaluation: Evaluation, report: ValidationReport) -> tuple:
+    """(evaluator, model) violations, each term divided by its own scale (dimensionless)."""
+    c1, c2, c3, c4 = (max(0.0, float(v)) for v in evaluation.cons[:4])
+    ev = c1 / scales.drone_capacity + c2 / scales.battery + c3 / scales.truck_capacity + c4 / scales.horizon
+    mo = 0.0
+    for v in report.violations:
+        sc = scales.model_scale(v.code)
+        mo += 1.0 if sc is None else max(0.0, float(v.amount)) / sc
+    return ev, mo
+
+
 RULE_KEYS = ("route_elimination_prioritized_starts", "route_elimination_transfers_first", "load_skipped", "load_repair_continuations",
              "load_prioritized", "load_energy_reordered_items", "energy_prioritized_ejections",
              "guided_violating_starts", "guided_front_continuations",
-             "guided_back_continuations")
+             "guided_back_continuations", "guided_candidates", "guided_front_raw_cv_not_lower",
+             "guided_cv_only_back")
 ROUTE_ELIM_KEYS = ("route_elimination_attempts", "routes_removed", "feasible_route_eliminations",
                    "fc_improving_route_eliminations")
 
@@ -480,26 +545,38 @@ class ChainSearch:
         self.drone_count0 = len(base.drone_routes)
         self.truck_count0 = truck_count(truck_routes_from(inst, seq, cap))
         self.k2 = float(inst.fleet[1, 0])
+        self.scales = ViolationScales.of(inst)
+        self._base_report = None
+        self.base_norm = normalized_violations(self.scales, self.base_eval, self.base_report)
         self.violation_score = self._violation_scores() if ecfg.constraint_guided else {}
         self.base_flight_energy = state_flight_energy(inst, self.base_state)
-        self._base_model_energy = None
+
+    @property
+    def base_report(self) -> ValidationReport:
+        if self._base_report is None:
+            self._base_report = validate_solution(self.inst, self.base, self.cfg.theta, self.base_eval,
+                                                  self.cfg.t1_row_fix)
+        return self._base_report
 
     def _violation_scores(self) -> dict:
-        """Customer -> lateness + battery / capacity excess of its base sortie."""
-        rep = validate_solution(self.inst, self.base, self.cfg.theta, self.base_eval, self.cfg.t1_row_fix)
+        """Customer -> normalised model violation in the base (A3): own lateness / H plus
+        the battery excess / E and payload excess / K2 of its sortie (dimensionless)."""
+        sc = self.scales
         out = {}
-        for (_, cs), tr in zip(self.base_state, rep.traces):
-            excess = max(0.0, tr.energy - self.inst.E) + max(0.0, max(tr.loads) - self.k2)
+        for (_, cs), tr in zip(self.base_state, self.base_report.traces):
+            excess = max(0.0, tr.energy - sc.battery) / sc.battery + \
+                max(0.0, max(tr.loads) - sc.drone_capacity) / sc.drone_capacity
             for c, late in zip(cs, tr.lateness):
-                out[c] = float(late) + excess
+                out[c] = float(late) / sc.horizon + excess
         return out
 
     @property
     def base_model_energy(self) -> float:
-        if self._base_model_energy is None:
-            rep = validate_solution(self.inst, self.base, self.cfg.theta, self.base_eval, self.cfg.t1_row_fix)
-            self._base_model_energy = rep.metrics["drone_energy_Wh"]
-        return self._base_model_energy
+        return self.base_report.metrics["drone_energy_Wh"]
+
+    def _norm_fields(self, evaluation, report) -> tuple:
+        ev, mo = normalized_violations(self.scales, evaluation, report)
+        return ev, mo, ev - self.base_norm[0], mo - self.base_norm[1]
 
     def _apply_events(self, events):
         """B event counters of a candidate met for the first time; an item's reordering
@@ -591,8 +668,11 @@ class ChainSearch:
             (seq_sat, cap_sat) != self.base_seq, frozenset(tags), self.drone_count0, self.truck_count0,
             sum(1 for _, cs in state[:len(self.base_state)] if not cs),
             state_flight_energy(inst, state) - self.base_flight_energy,
-            rep.metrics["drone_energy_Wh"] - self.base_model_energy)
+            rep.metrics["drone_energy_Wh"] - self.base_model_energy,
+            *self._norm_fields(evaluation, rep))
         self.moves.append(move)
+        if self.ecfg.constraint_guided and move.tags & {"violating_start", "repair_parent"}:
+            self._rule("guided_candidates")
         rc = self.route_counts
         if move.emptied_routes:
             rc["route_elimination_attempts"] += 1
@@ -706,19 +786,30 @@ class ChainSearch:
             items.append((_remove(self.base_state, r, c), c, r, self.base_state[r][0], (), frozenset({c}), tags))
         return items
 
-    def _queue_continuations(self, queue, conts, move):
+    def _queue_continuations(self, queue, conts, move, new=True):
         """Rule C decides where the continuations of a candidate go (rule A never
-        drops them: a chain is not cut because a step is worse than the base)."""
+        drops them: a chain is not cut because a step is worse than the base).
+        C: front when the normalised guidance score fell (dNorm < 0), else back.
+        new: the candidate's route was met for the first time; counters grow only then."""
         if not conts:
             return
         e = self.ecfg
-        if e.constraint_guided and move is not None and move.deltas["CV"] < -1e-12:
-            self._rule("guided_front_continuations", len(conts))
-            queue.extendleft(tuple(c[:6]) + ((c[6] | {"repair_parent"}),) for c in reversed(conts))
+        if not e.constraint_guided:
+            queue.extend(conts)
             return
-        if e.constraint_guided:
-            self._rule("guided_back_continuations", len(conts))
-        queue.extend(conts)
+        front = move is not None and move.d_norm < -1e-12
+        if new:
+            self._rule("guided_front_continuations" if front else "guided_back_continuations", len(conts))
+            if move is not None:
+                cv_down = move.deltas["CV"] < -1e-12
+                if front and not cv_down:
+                    self._rule("guided_front_raw_cv_not_lower")  # normalised evaluator / model score put it in front
+                elif cv_down and not front:
+                    self._rule("guided_cv_only_back")  # raw CV fell, normalised score did not
+        if front:
+            queue.extendleft(tuple(c[:6]) + ((c[6] | {"repair_parent"}),) for c in reversed(conts))
+        else:
+            queue.extend(conts)
 
     def iter_moves(self):
         """Yield evaluated EjectionMoves one by one, depth levels taking turns."""
@@ -751,17 +842,19 @@ class ChainSearch:
                     progressed = True
                     new, chain, conts, skip, tags, events = cand
                     if skip:  # load_aware: over K2, not evaluated; repair continuations kept
-                        if self._skip_overloaded(new, d):  # first time this route is met
+                        first = self._skip_overloaded(new, d)
+                        if first:  # first time this route is met
                             self._rule("load_skipped")
                             self._rule("load_repair_continuations", len(conts))
                             self._apply_events(events)
                         move = None
                     else:
                         move = self.emit(new, chain, tags)
-                        if move is not None:  # repeated (seen) candidates count nothing
+                        first = move is not None
+                        if first:  # repeated (seen) candidates count nothing
                             self._apply_events(events)
                     if d < max_depth:
-                        self._queue_continuations(queues[d + 1], conts, move)
+                        self._queue_continuations(queues[d + 1], conts, move, first)
                     if move is not None:
                         self.time_s += time.perf_counter() - t
                         yield move
@@ -797,7 +890,22 @@ class ChainSearch:
             out[f"moves_{tag}"] = len(ms)
             out[f"mean_dCV_{tag}"] = sum(m.deltas["CV"] for m in ms) / len(ms) if ms else math.nan
             out[f"best_dCV_{tag}"] = min((m.deltas["CV"] for m in ms), default=math.nan)
+        out.update(guidance_summary(self.moves))
         return out
+
+
+def guidance_summary(moves) -> dict:
+    """A3: raw dCV and normalised dNorm (evaluator / model) of the guided moves."""
+    ms = [m for m in moves if m.tags & {"violating_start", "repair_parent"}]
+    n = len(ms)
+    mean = (lambda f: sum(f(m) for m in ms) / n) if n else (lambda f: math.nan)  # noqa: E731
+    return {"guided_mean_dCV": mean(lambda m: m.deltas["CV"]),
+            "guided_best_dCV": min((m.deltas["CV"] for m in ms), default=math.nan),
+            "guided_mean_dNorm": mean(lambda m: m.d_norm),
+            "guided_best_dNorm": min((m.d_norm for m in ms), default=math.nan),
+            "guided_mean_dNorm_eval": mean(lambda m: m.d_norm_eval),
+            "guided_mean_dNorm_model": mean(lambda m: m.d_norm_model),
+            "guided_norm_lower_moves": sum(m.d_norm < -1e-12 for m in ms)}
 
 
 _Search = ChainSearch  # earlier name
