@@ -57,7 +57,7 @@ from baseline_py.instance import Instance
 from baseline_py.sorting import dominates, nd_sort
 
 from .egecs import EGECSConfig, start_egecs
-from .ejection_chain import RULE_KEYS, RouteEvaluator
+from .ejection_chain import ROUTE_ELIM_KEYS, RULE_KEYS, RouteEvaluator
 from .granular_search import build_granular_neighborhood
 from .pareto_es import (
     OBJ_TOL, ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig, candidate_from_move,
@@ -431,10 +431,12 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
 
 def _merge_rule_stats(chains) -> MappingProxyType:
     """Task 7 rule counters summed over the seeds; guided-move dCV from all moves."""
-    out = dict.fromkeys(RULE_KEYS, 0)
+    out = dict.fromkeys(RULE_KEYS + ROUTE_ELIM_KEYS, 0)
     for c in chains:
-        for k in RULE_KEYS:
+        for k in RULE_KEYS + ROUTE_ELIM_KEYS:
             out[k] += c.rule_counts.get(k, 0)
+    out["actual_evaluator_calls"] = sum(c.evaluator_calls for c in chains)
+    out["search_runtime"] = sum(c.search_time_s for c in chains)
     moves = [m for c in chains for m in c.moves]
     for tag in ("violating_start", "repair_parent", "load_repair"):
         ms = [m for m in moves if tag in m.tags]
@@ -467,7 +469,7 @@ def describe_hybrid(res: HybridResult) -> str:
                      f"feasible candidates={res.local_metrics['feasible_candidates']} "
                      f"search time={res.local_metrics['search_time_s']:.2f}s")
         rules = res.local_metrics.get("rules", {})
-        if res.hybrid.egecs.ejection().rules != "off":
+        if rules:
             lines.append(f"  rules {res.hybrid.egecs.ejection().rules}: " +
                          " ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}"
                                   for k, v in rules.items()))

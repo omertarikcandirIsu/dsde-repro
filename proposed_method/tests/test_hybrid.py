@@ -14,6 +14,7 @@ from baseline_py.instance import load_instance
 from baseline_py.problem import Solution
 from baseline_py.sorting import dominates
 from proposed_method.egecs import EGECSConfig
+from proposed_method.ejection_chain import RULE_KEYS
 from proposed_method.hybrid import HybridConfig, describe_hybrid, run_hybrid
 from proposed_method.pareto_es import ParetoESConfig
 from proposed_method.route_interface import capture_dsde_output, evaluation_context, reevaluate_routes
@@ -344,7 +345,10 @@ def test_task7_rules_pass_through_hybrid(inst, dsde, hyb):
     assert egecs.ejection().rules == "A+B+C" and EGECSConfig().ejection().rules == "off"
     res = run_hybrid(inst, DEFAULT_CONFIG, replace(FAST, egecs=egecs), dsde_result=dsde)
     rules = res.local_metrics["rules"]
-    assert rules["guided_violating_starts"] > 0 and rules["eliminated_branches"] > 0
+    assert rules["guided_violating_starts"] > 0 and res.hybrid.egecs.ejection().route_elimination
+    assert {"route_elimination_attempts", "routes_removed", "feasible_route_eliminations",
+            "fc_improving_route_eliminations", "search_runtime"} <= set(rules)
+    assert rules["actual_evaluator_calls"] == res.local_evaluations
     assert "rules A+B+C" in describe_hybrid(res)
-    assert all(v == 0 for k, v in hyb.local_metrics["rules"].items() if not k.startswith(("mean_", "best_")))
+    assert all(hyb.local_metrics["rules"][k] == 0 for k in RULE_KEYS)
     assert res.local_evaluations == res.es_evaluations

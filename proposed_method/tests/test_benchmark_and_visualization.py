@@ -296,4 +296,4 @@ def test_rule_counts_recorded(bench):
         assert r.rules == "off"
         counts = json.loads(r.rule_counts)
         if r.variant != "Original DSDE":
-            assert counts["eliminated_branches"] == 0 and counts["load_skipped"] == 0
+            assert counts["route_elimination_prioritized_starts"] == 0 and counts["load_skipped"] == 0

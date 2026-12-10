@@ -286,16 +286,240 @@ def test_rules_off_by_default(rules15, by_depth):
     assert all(not m.tags for m in off.moves)
 
 
-def test_rule_a_eliminates_dominated_branches(rules15):
-    off, a = rules15["off"], rules15["A"]
-    assert a.config.rules == "A"
+# ------------------------------------------------ ENS001 Final Correction A1 (route elimination)
+from proposed_method.ejection_chain import ROUTE_ELIM_KEYS, check_route_integrity, truck_count  # noqa: E402
+from proposed_method.hybrid import PoolEntry, pareto_set  # noqa: E402
+from proposed_method.route_interface import evaluation_context  # noqa: E402
+
+A_ON = replace(FULL2, route_elimination=True)
+
+
+@pytest.fixture(scope="module")
+def single_base(by_depth):
+    """A base with a single-customer sortie: a depth-1 new-sortie candidate of run15."""
+    m = next(m for m in by_depth[1].moves if m.steps[-1].new_sortie and m.evaluator_feasible) \
+        if any(m.steps[-1].new_sortie and m.evaluator_feasible for m in by_depth[1].moves) else \
+        next(m for m in by_depth[1].moves if m.steps[-1].new_sortie)
+    assert 1 in [len(d.customers) for d in m.snapshot.drone_routes]
+    return m.snapshot
+
+
+@pytest.fixture(scope="module")
+def a1(run15, single_base):
+    inst = run15[0]
+    return {"off": run_ejection_chain(inst, single_base, DEFAULT_CONFIG, FULL2),
+            "A": run_ejection_chain(inst, single_base, DEFAULT_CONFIG, A_ON)}
+
+
+def _sizes(snap):
+    return {c: len(d.customers) for d in snap.drone_routes for c in d.customers}
+
+
+def _items(inst, base, ecfg):
+    return [it[1] for it in start_ejection_chain(inst, base, DEFAULT_CONFIG, ecfg).start_items()]
+
+
+def test_a1_off_keeps_previous_behaviour(run15, base, single_base, rules15, by_depth, a1):
+    """1. A=False: start order by id, same moves and stats as before."""
+    inst = run15[0]
+    assert _items(inst, single_base, FULL2) == sorted(_sizes(single_base))
+    assert [m.route2 for m in rules15["off"].moves] == [m.route2 for m in by_depth[2].moves]
+    assert all(a1["off"].rule_counts[k] == 0 for k in RULE_KEYS)
+    # route counters are recorded with A off as well (for the A on / off comparison)
+    assert a1["off"].rule_counts["route_elimination_attempts"] > 0
+
+
+def test_a1_single_customer_routes_first(run15, single_base, run30, a1):
+    """2. A=True: customers of single-customer sorties start first, then by sortie size, ties by id."""
+    inst = run15[0]
+    size = _sizes(single_base)
+    starts = _items(inst, single_base, A_ON)
+    assert starts == sorted(size, key=lambda c: (size[c], c))
+    assert size[starts[0]] == 1
+    assert a1["A"].moves[0].steps[0].customer == starts[0]
+    assert a1["A"].moves[0].routes_removed == 1  # first candidate removes that sortie
+    assert a1["A"].rule_counts["route_elimination_prioritized_starts"] == sum(v == 1 for v in size.values())
+    inst30, b30 = run30[0], run30[2].population[4]
+    s30 = _sizes(b30)
+    st30 = _items(inst30, b30, A_ON)
+    assert [s30[c] for c in st30] == sorted(s30[c] for c in st30)
+
+
+def test_a1_max_starts_sliced_after_priority(run15, single_base):
+    """3. max_starts keeps the first customers of the priority order, not of the id order."""
+    inst = run15[0]
+    size = _sizes(single_base)
+    prio = sorted(size, key=lambda c: (size[c], c))
+    assert _items(inst, single_base, replace(A_ON, max_starts=3)) == prio[:3]
+    assert _items(inst, single_base, replace(FULL2, max_starts=3)) == sorted(size)[:3]
+    assert len(_items(inst, single_base, replace(A_ON, max_starts=3))) == 3  # nothing deleted beyond the cap
+
+
+def test_a1_empty_drone_route_removed(run15, single_base, a1):
+    """4. A sortie emptied by the chain is dropped from route2 and from the drone routes."""
+    inst = run15[0]
+    removed = [m for m in a1["A"].moves if m.routes_removed > 0]
+    assert removed
+    for m in removed:
+        assert m.drone_count_after == m.drone_count_before - m.routes_removed
+        assert m.drone_count_before == len(single_base.drone_routes)
+        assert all(d.customers for d in m.snapshot.drone_routes)
+        assert sum(n <= inst.num_sat for n in m.route2) == m.drone_count_after
+    # the single customer went into an existing sortie (not a new one)
+    first = a1["A"].moves[0]
+    assert not first.steps[0].new_sortie and first.emptied_routes == 1
+
+
+def test_a1_customer_type_demand_integrity(run15, single_base, a1):
+    """5. Each customer exactly once, types and demands unchanged, sats and returns per source rule."""
+    inst = run15[0]
+    types, demand = list(inst.types), inst.demand.copy()
+    ns = inst.num_sat
+    base_items = sorted((c, inst.types[c - 1], float(inst.demand[ns + c - 1]))
+                        for d in single_base.drone_routes for c in d.customers)
+    for m in a1["A"].moves:
+        check_route_integrity(inst, m.route2, m.snapshot.end_sat)
+        items = sorted((c, inst.types[c - 1], float(inst.demand[ns + c - 1]))
+                       for d in m.snapshot.drone_routes for c in d.customers)
+        assert items == base_items
+        for d in m.snapshot.drone_routes:
+            assert 1 <= d.start_sat <= ns
+            assert d.end_sat == routing.nearest_sat(inst, ns + d.customers[-1])
+    assert list(inst.types) == types and np.array_equal(inst.demand, demand)
+    with pytest.raises(ValueError):
+        check_route_integrity(inst, single_base.route2[:-1])  # a customer missing
+
+
+def test_a1_chain_not_cut_after_worse_step(a1):
+    """6. A depth-1 step worse than the base in (CV, FC, OC) still opens its depth-2 chains;
+    without a budget A evaluates exactly the routes of A=False (it only reorders)."""
+    a, off = a1["A"], a1["off"]
+    worse = [m for m in a.moves if m.depth == 1 and m.delta_cv >= 0 and m.delta_fc >= 0 and m.delta_oc >= 0
+             and (m.delta_cv > 0 or m.delta_fc > 0 or m.delta_oc > 0)]
+    assert worse
+    firsts = {m.steps[0] for m in a.moves if m.depth == 2}
+    assert any(w.steps[0] in firsts for w in worse)
+    assert {m.route2 for m in a.moves} == {m.route2 for m in off.moves}
+    assert _r(a.stats) == _r(off.stats)
+
+
+def test_a1_first_echelon_and_satellites_recomputed(run15, single_base, a1):
+    """7. Route-removing candidates: trucks, satellite loads and activations come from evaluate_route2."""
+    inst = run15[0]
+    ctx = evaluation_context(inst, DEFAULT_CONFIG)
+    removed = [m for m in a1["A"].moves if m.routes_removed > 0]
+    assert any(m.satellite_demand_changed for m in removed)
+    for m in removed[:40]:
+        ev = routing.evaluate_route2(ctx, list(m.route2))
+        assert tuple(ev["seq_sat"]) == m.snapshot.seq_sat
+        assert (ev["obj1"], ev["obj2"]) == m.evaluation.objs
+        loads = {}
+        for t in m.snapshot.truck_routes:
+            for sat, q in zip(t.satellites, t.loads):
+                loads[sat] = loads.get(sat, 0.0) + q
+        need = satellite_delivery_demand(inst, m.route2)
+        assert {k: v for k, v in loads.items() if v > 0} == pytest.approx(need)
+        assert m.truck_count_after == truck_count(m.snapshot.truck_routes)
+        assert m.validation.model_feasible == validate_solution(
+            inst, m.snapshot, DEFAULT_CONFIG.theta, m.evaluation, DEFAULT_CONFIG.t1_row_fix).model_feasible
+
+
+def _entry(m):
+    return PoolEntry("local", m.route2, m.snapshot, m.evaluation, m.validation)
+
+
+@pytest.fixture(scope="module")
+def a1_feasible(run30):
+    """A on from a feasible DSDE member of Ca1-2,3,30 seed 2 (population[4], 8 sorties)."""
+    inst, b = run30[0], run30[2].population[4]
+    return run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(A_ON, max_evaluations=800))
+
+
+def test_a1_infeasible_never_in_final_front(a1_feasible):
+    """8. A candidate that is not evaluator- and model-feasible never enters the final ("both") set."""
+    ms = a1_feasible.moves
+    pool = [_entry(m) for m in ms]
+    assert any(m.both_feasible for m in ms) and any(not m.both_feasible for m in ms)
+    front = pareto_set(pool, "both")
+    assert front and all(e.evaluator_feasible and e.model_feasible for e in front)
+    # candidates feasible for one checker only stay out of the final set
+    one_sided = {m.route2 for m in ms if m.evaluator_feasible != m.model_feasible}
+    assert not one_sided & {e.key for e in front}
+
+
+def test_a1_fc_down_oc_up_kept(a1_feasible):
+    """9. A feasible candidate with lower FC but higher OC than the base is kept (no weighted score)."""
+    from proposed_method.route_interface import Evaluation
+    m = next(m for m in a1_feasible.moves if m.both_feasible)
+    cons = tuple(0.0 for _ in m.evaluation.cons)
+    b = a1_feasible.base_evaluation
+
+    def mk(key, fc, oc):
+        return PoolEntry("local", key, m.snapshot, Evaluation(fc, oc, cons, "original"), m.validation)
+
+    base_e, cand = mk("base", b.fc, b.oc), mk("cand", b.fc - 1.0, b.oc + 1000.0)
+    assert {e.key for e in pareto_set([base_e, cand], "both")} == {"base", "cand"}
+    # real candidates: every both-feasible one that no other both-feasible one dominates is in the front
+    pool = [_entry(x) for x in a1_feasible.moves]
+    front = {e.key for e in pareto_set(pool, "both")}
+    feas = [x for x in a1_feasible.moves if x.both_feasible]
+    for r in feas:
+        dominated = any(x.evaluation.fc <= r.evaluation.fc and x.evaluation.oc <= r.evaluation.oc
+                        and x.evaluation.objs != r.evaluation.objs for x in feas)
+        same = any(x.evaluation.objs == r.evaluation.objs and x.route2 in front for x in feas)
+        assert r.route2 in front or dominated or same
+
+
+def test_a1_no_evaluator_call_after_budget_or_stop(run15, single_base):
+    """10. Budget reached or should_stop: no further evaluate_route2 call."""
+    inst = run15[0]
+    ev = RouteEvaluator(inst, DEFAULT_CONFIG)
+    res = run_ejection_chain(inst, single_base, DEFAULT_CONFIG, replace(A_ON, max_evaluations=25), evaluator=ev)
+    assert res.truncated and len(res.moves) == 25 and ev.calls == 26  # base + 25
+    ev2 = RouteEvaluator(inst, DEFAULT_CONFIG)
+    search = start_ejection_chain(inst, single_base, DEFAULT_CONFIG, A_ON, evaluator=ev2,
+                                  should_stop=lambda: len(search.moves) >= 7)
+    for _ in search.iter_moves():
+        pass
+    assert search.stopped and len(search.moves) == 7 and ev2.calls == 8
+    assert search.rule_stats()["actual_evaluator_calls"] == 8
+
+
+def test_a1_inputs_not_mutated(run15, single_base):
+    """11. The base snapshot and the DSDE output are not modified."""
+    inst, _, out = run15[0], run15[1], run15[2]
+    snap_before = copy.deepcopy(single_base)
+    pop_before = copy.deepcopy(out.population)
+    run_ejection_chain(inst, single_base, DEFAULT_CONFIG, replace(A_ON, max_evaluations=300))
+    run_ejection_chain(inst, out.population[1], DEFAULT_CONFIG, replace(A_ON, max_evaluations=100))
+    assert single_base == snap_before
+    assert out.population == pop_before
+
+
+def test_a1_counters_and_seen_protection(run15, single_base, a1):
+    """12. Counters match their definitions; a route already seen counts nothing twice."""
+    inst = run15[0]
+    a = a1["A"]
     rc = a.rule_counts
-    assert rc["eliminated_branches"] > 0 and rc["eliminated_candidates"] > 0
-    # depth 1 untouched; depth 2 loses exactly the insertions of the eliminated branches
-    assert [m.route2 for m in a.moves if m.depth == 1] == [m.route2 for m in off.moves if m.depth == 1]
-    assert a.stats[1].generated == off.stats[1].generated - rc["eliminated_candidates"]
-    assert {m.route2 for m in a.moves} <= {m.route2 for m in off.moves}
-    assert a.evaluations < off.evaluations
+    ms = a.moves
+    assert rc["route_elimination_attempts"] == sum(m.emptied_routes > 0 for m in ms)
+    assert rc["routes_removed"] == sum(m.routes_removed for m in ms) > 0
+    assert rc["feasible_route_eliminations"] == sum(m.routes_removed > 0 and m.both_feasible for m in ms)
+    assert rc["fc_improving_route_eliminations"] == sum(m.routes_removed > 0 and m.delta_fc < -1e-12 for m in ms)
+    assert rc["actual_evaluator_calls"] == a.evaluator_calls and rc["search_runtime"] == a.search_time_s > 0
+    rec = ms[0].route_record()
+    assert set(rec) >= {"depth", "routes_removed", "drone_count_before", "drone_count_after", "truck_count_before",
+                        "truck_count_after", "delta_fc", "delta_oc", "delta_cv", "evaluator_feasible",
+                        "model_feasible", "both_feasible"}
+    # same base again with the shared seen set and evaluator cache: nothing new, no counter grows
+    ev, seen = RouteEvaluator(inst, DEFAULT_CONFIG), set()
+    first = run_ejection_chain(inst, single_base, DEFAULT_CONFIG, A_ON, evaluator=ev, seen=seen)
+    calls = ev.calls
+    again = run_ejection_chain(inst, single_base, DEFAULT_CONFIG, A_ON, evaluator=ev, seen=seen)
+    assert first.rule_counts["routes_removed"] == rc["routes_removed"]
+    assert not again.moves and ev.calls == calls and again.evaluator_calls == 0
+    assert all(again.rule_counts[k] == 0 for k in ROUTE_ELIM_KEYS)
+    assert sum(s.known for s in again.stats) > 0
 
 
 def test_rule_b_never_evaluates_overloaded_insertions(run30, rules30, rules15):
@@ -352,8 +576,8 @@ def test_rules_together(rules15, rules30):
     for res in (rules15["ABC"], rules30["ABC"]):
         assert res.config.rules == "A+B+C"
         rc = res.rule_counts
-        assert rc["eliminated_branches"] > 0 and rc["guided_violating_starts"] > 0
+        assert rc["guided_violating_starts"] > 0
     assert rules30["ABC"].rule_counts["load_skipped"] > 0
     assert rules30["ABC"].evaluations < rules30["off"].evaluations
-    assert rules15["ABC"].evaluations == rules15["A"].evaluations  # B idle on 15, C only reorders
-    assert {m.route2 for m in rules15["ABC"].moves} == {m.route2 for m in rules15["A"].moves}
+    assert rules15["ABC"].evaluations == rules15["A"].evaluations == rules15["off"].evaluations  # A, C reorder; B idle on 15
+    assert {m.route2 for m in rules15["ABC"].moves} == {m.route2 for m in rules15["off"].moves}

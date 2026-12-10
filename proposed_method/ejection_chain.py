@@ -45,11 +45,18 @@ the real calls.
 Optional rules (ENS001 Task 7), all off by default so the default search is
 unchanged; each only prunes or reorders, none adds a move type:
 
-A ``route_elimination``: a depth-d candidate that the base dominates in
-  (CV, FC, OC) (none lower, at least one higher, with tolerance) does not
-  open its depth-(d+1) continuations. Counted: eliminated branches and the
-  insertions those branches would have generated (an upper bound on the
-  evaluations saved; some would have been duplicates).
+A ``route_elimination`` (ENS001 Final Correction A1): only reorders, never
+  prunes. Start customers are taken from the smallest base drone routes
+  first (single-customer sorties first, then by sortie size, ties by
+  customer id), ``max_starts`` slices after this order. When the ejected
+  customer's sortie is left empty, its transfers into an existing other
+  sortie (the route-removing moves) are produced before the new-sortie
+  option, which is kept. A chain is never cut because an intermediate
+  candidate is worse than the base in FC, OC or CV: only max_depth,
+  max_evaluations, should_stop or an exhausted neighbourhood end it. Empty
+  sorties are dropped by ``route2_of``; ``check_route_integrity`` checks
+  every candidate route (each customer exactly once, every sortie starts at
+  a satellite, return = nearest satellite of its last customer).
 B ``load_aware``: an insertion that puts the receiving sortie over the drone
   capacity K2 (max payload of the paper's load profile, Eq. 33; the source
   evaluator never sets c1, discrepancy row 4) is not evaluated, since it can
@@ -62,6 +69,14 @@ C ``constraint_guided``: start customers are ordered by their violation in
   continuations of a candidate that lowered the CV (dCV < 0) go to the front
   of the next depth's queue, the others to the back.
 Counters per rule are in ``ChainSearch.rule_counts`` / ``EjectionResult.rule_counts``.
+
+Route-elimination counters (``ROUTE_ELIM_KEYS``) are kept whatever the flags,
+so runs with A off and on can be compared. They grow only in ``emit`` for a
+newly evaluated route (a route already in ``seen`` counts nothing):
+route_elimination_attempts (the chain emptied a base sortie), routes_removed
+(drone sorties before minus after, when positive), feasible_route_eliminations
+(routes_removed > 0 and evaluator- and model-feasible), and
+fc_improving_route_eliminations (routes_removed > 0 and dFC < 0).
 """
 from __future__ import annotations
 
@@ -160,6 +175,46 @@ class EjectionMove:
     satellite_demand_changed: bool
     first_echelon_changed: bool
     tags: frozenset = frozenset()  # Task 7: "violating_start", "repair_parent", "load_repair"
+    drone_count_before: int = 0  # sorties of the base
+    truck_count_before: int = 0  # truck trips (with at least one satellite) of the base
+    emptied_routes: int = 0  # base sorties left without customers by the chain
+
+    @property
+    def drone_count_after(self) -> int:
+        return len(self.snapshot.drone_routes)
+
+    @property
+    def truck_count_after(self) -> int:
+        return truck_count(self.snapshot.truck_routes)
+
+    @property
+    def routes_removed(self) -> int:
+        return max(0, self.drone_count_before - self.drone_count_after)
+
+    @property
+    def delta_fc(self) -> float:
+        return self.deltas["FC"]
+
+    @property
+    def delta_oc(self) -> float:
+        return self.deltas["OC"]
+
+    @property
+    def delta_cv(self) -> float:
+        return self.deltas["CV"]
+
+    @property
+    def both_feasible(self) -> bool:
+        return self.evaluator_feasible and self.model_feasible
+
+    def route_record(self) -> dict:
+        """Route-elimination fields of this candidate (ENS001 A1)."""
+        return {"depth": self.depth, "routes_removed": self.routes_removed,
+                "drone_count_before": self.drone_count_before, "drone_count_after": self.drone_count_after,
+                "truck_count_before": self.truck_count_before, "truck_count_after": self.truck_count_after,
+                "delta_fc": self.delta_fc, "delta_oc": self.delta_oc, "delta_cv": self.delta_cv,
+                "evaluator_feasible": self.evaluator_feasible, "model_feasible": self.model_feasible,
+                "both_feasible": self.both_feasible}
 
     @property
     def evaluator_feasible(self) -> bool:
@@ -261,6 +316,26 @@ def route2_of(state, num_sat: int) -> tuple:
     return tuple(out)
 
 
+def truck_count(truck_routes) -> int:
+    """Activated truck trips: trips that visit at least one satellite."""
+    return sum(1 for t in truck_routes if t.satellites)
+
+
+def check_route_integrity(inst: Instance, route2, end_sat=None) -> None:
+    """Raise ValueError unless route2 serves every customer exactly once, has no
+    empty sortie and starts each sortie at a satellite; end_sat, if given, must
+    be the nearest satellite of each sortie's last customer (source rule)."""
+    ns = inst.num_sat
+    r = [int(n) for n in route2]
+    cus = sorted(n - ns for n in r if n > ns)
+    if cus != list(range(1, inst.num_cus + 1)):
+        raise ValueError("customers not served exactly once")
+    if not r or r[0] > ns or r[-1] <= ns or any(a <= ns and b <= ns for a, b in zip(r, r[1:])):
+        raise ValueError("empty sortie or sortie without a start satellite")
+    if end_sat is not None and tuple(end_sat) != end_sats_of(inst, r):
+        raise ValueError("return satellite is not the nearest satellite of the last customer")
+
+
 def end_sats_of(inst: Instance, route2) -> tuple:
     return tuple(nearest_sat(inst, cus[-1]) for _, cus in split_subroutes(list(route2), inst.num_sat))
 
@@ -293,9 +368,11 @@ def sortie_max_load(inst: Instance, customers) -> float:
                             [float(inst.demand[ns + c - 1]) for c in customers]))
 
 
-RULE_KEYS = ("eliminated_branches", "eliminated_candidates", "load_skipped", "load_repair_continuations",
+RULE_KEYS = ("route_elimination_prioritized_starts", "route_elimination_transfers_first", "load_skipped", "load_repair_continuations",
              "load_prioritized", "guided_violating_starts", "guided_front_continuations",
              "guided_back_continuations")
+ROUTE_ELIM_KEYS = ("route_elimination_attempts", "routes_removed", "feasible_route_eliminations",
+                   "fc_improving_route_eliminations")
 
 
 # --------------------------------------------------------------------------
@@ -350,6 +427,9 @@ class ChainSearch:
         self.stopped = False
         self.time_s = 0.0
         self.rule_counts = dict.fromkeys(RULE_KEYS, 0)
+        self.route_counts = dict.fromkeys(ROUTE_ELIM_KEYS, 0)
+        self.drone_count0 = len(base.drone_routes)
+        self.truck_count0 = truck_count(truck_routes_from(inst, seq, cap))
         self.k2 = float(inst.fleet[1, 0])
         self.violation_score = self._violation_scores() if ecfg.constraint_guided else {}
 
@@ -415,6 +495,7 @@ class ChainSearch:
             drone_routes=drone_routes_from(inst, route2, end_sat), stored=evaluation,
             notes=(f"routes edited by an ejection chain of depth {depth} from "
                    f"{self.base.source}[{self.base.index}]; genotype is the parent's",))
+        check_route_integrity(inst, route2, end_sat)
         rep = validate_solution(inst, snap, self.cfg.theta, evaluation, self.cfg.t1_row_fix)
         b = self.base_eval
         deltas = {"FC": evaluation.fc - b.fc, "OC": evaluation.oc - b.oc, "CV": evaluation.cv - b.cv}
@@ -423,8 +504,16 @@ class ChainSearch:
             len(self.moves), depth, tuple(steps), route2, snap, evaluation, rep,
             MappingProxyType(deltas),
             satellite_delivery_demand(inst, route2) != self.base_demand,
-            (seq_sat, cap_sat) != self.base_seq, frozenset(tags))
+            (seq_sat, cap_sat) != self.base_seq, frozenset(tags), self.drone_count0, self.truck_count0,
+            sum(1 for _, cs in state[:len(self.base_state)] if not cs))
         self.moves.append(move)
+        rc = self.route_counts
+        if move.emptied_routes:
+            rc["route_elimination_attempts"] += 1
+        if move.routes_removed:
+            rc["routes_removed"] += move.routes_removed
+            rc["feasible_route_eliminations"] += move.both_feasible
+            rc["fc_improving_route_eliminations"] += move.delta_fc < -1e-12
         return move
 
     def insertions(self, item):
@@ -437,6 +526,13 @@ class ChainSearch:
         nbrs = self.nbh.of(x)
         if e.max_neighbors is not None:
             nbrs = nbrs[: e.max_neighbors]
+        if e.route_elimination and not state[from_r][1]:
+            # x's sortie is now empty: transfers into another existing sortie remove a
+            # route; they come first (stable), the new-sortie option stays, last
+            other = [j for j in nbrs if _locate(state, j) != from_r]
+            if other:
+                self._rule("route_elimination_transfers_first")
+            nbrs = other + [j for j in nbrs if j not in other]
         for j in nbrs:
             rj = _locate(state, j)
             if depth > 1 and rj == from_r:
@@ -475,6 +571,11 @@ class ChainSearch:
 
     def start_items(self) -> list:
         customers = sorted(c for _, cs in self.base_state for c in cs)
+        if self.ecfg.route_elimination:
+            size = {c: len(cs) for _, cs in self.base_state for c in cs}
+            customers = sorted(customers, key=lambda c: (size[c], c))
+            self._rule("route_elimination_prioritized_starts", sum(size[c] == 1 for c in customers[
+                : self.ecfg.max_starts or len(customers)]))
         if self.ecfg.max_starts is not None:
             customers = customers[: self.ecfg.max_starts]
         if self.ecfg.constraint_guided:
@@ -488,24 +589,12 @@ class ChainSearch:
             items.append((_remove(self.base_state, r, c), c, r, self.base_state[r][0], (), frozenset({c}), tags))
         return items
 
-    def _dominated_by_base(self, move) -> bool:
-        d = move.deltas
-        tol = 1e-9
-        vals = [d["CV"], d["FC"], d["OC"]]
-        return all(v >= -tol * max(1.0, abs(b)) for v, b in zip(vals, (self.base_eval.cv, self.base_eval.fc,
-                                                                         self.base_eval.oc))) and \
-            any(v > tol * max(1.0, abs(b)) for v, b in zip(vals, (self.base_eval.cv, self.base_eval.fc,
-                                                                   self.base_eval.oc)))
-
     def _queue_continuations(self, queue, conts, move):
-        """Rules A and C decide whether / where the continuations of a candidate go."""
+        """Rule C decides where the continuations of a candidate go (rule A never
+        drops them: a chain is not cut because a step is worse than the base)."""
         if not conts:
             return
         e = self.ecfg
-        if e.route_elimination and move is not None and self._dominated_by_base(move):
-            self._rule("eliminated_branches")
-            self._rule("eliminated_candidates", sum(self._insertion_count(c) for c in conts))
-            return
         if e.constraint_guided and move is not None and move.deltas["CV"] < -1e-12:
             self._rule("guided_front_continuations", len(conts))
             queue.extendleft(tuple(c[:6]) + ((c[6] | {"repair_parent"}),) for c in reversed(conts))
@@ -563,20 +652,6 @@ class ChainSearch:
         finally:
             self.time_s += time.perf_counter() - t
 
-    def _insertion_count(self, item) -> int:
-        """Candidates insertions(item) would yield, without building them (rule A metric)."""
-        state, x, from_r = item[0], item[1], item[2]
-        depth = len(item[4]) + 1
-        e = self.ecfg
-        nbrs = self.nbh.of(x)
-        if e.max_neighbors is not None:
-            nbrs = nbrs[: e.max_neighbors]
-        n = sum(len(e.positions) for j in nbrs if not (depth > 1 and _locate(state, j) == from_r))
-        if e.allow_new_sortie:
-            sats = self.nbh.satellites[x - 1]
-            n += len(sats if e.new_sortie_sat_k is None else sats[: e.new_sortie_sat_k])
-        return n
-
     def run(self):
         for _ in self.iter_moves():
             pass
@@ -594,6 +669,9 @@ class ChainSearch:
     def rule_stats(self) -> dict:
         """rule_counts plus the moves produced under each rule's guidance and their mean dCV."""
         out = dict(self.rule_counts)
+        out.update(self.route_counts)
+        out["actual_evaluator_calls"] = self.evaluator_calls
+        out["search_runtime"] = self.time_s
         for tag in ("violating_start", "repair_parent", "load_repair"):
             ms = [m for m in self.moves if tag in m.tags]
             out[f"moves_{tag}"] = len(ms)
