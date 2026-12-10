@@ -147,6 +147,7 @@ from baseline_py.config import BaselineConfig, DEFAULT_CONFIG
 from baseline_py.instance import Instance
 from baseline_py.routing import evaluate_route2, nearest_sat, split_subroutes
 
+from .eval_cache import SharedEvaluationCache, context_key, validation_key
 from .granular_search import GranularConfig, GranularNeighborhood, build_granular_neighborhood
 from .route_interface import (
     CON_NAMES, Evaluation, SolutionSnapshot, drone_routes_from, evaluation_context,
@@ -547,25 +548,67 @@ ROUTE_ELIM_KEYS = ("route_elimination_attempts", "routes_removed", "feasible_rou
 # --------------------------------------------------------------------------
 class RouteEvaluator:
     """evaluate_route2 in one context (original windows, cfg.theta), at most once
-    per distinct route2. ``calls`` counts the real evaluate_route2 calls."""
+    per distinct route2, and validate_solution at most once per distinct snapshot.
 
-    def __init__(self, inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG):
+    ``calls``: distinct routes this evaluator needed (as before A6; the
+    reported evaluation counts). A6: with ``shared`` (eval_cache.SharedEvaluationCache)
+    a route or validation already computed by another evaluator under the same
+    context key is reused; ``computed`` / ``shared_hits`` split ``calls`` into
+    real evaluate_route2 executions and cache hits, ``validations`` /
+    ``validations_computed`` / ``validation_hits`` do the same for validate_solution.
+    Without ``shared`` the evaluator uses a private cache (nothing is shared)."""
+
+    def __init__(self, inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG, shared=None):
+        self.inst, self.cfg = inst, cfg
         self.ctx = evaluation_context(inst, cfg)
+        self.context_key = context_key(inst, cfg.theta, cfg.t1_row_fix, self.ctx.windows)
+        self.shared = SharedEvaluationCache() if shared is None else shared
+        self.is_shared = shared is not None
         self.cache: dict = {}
         self.calls = 0
+        self.computed = 0
+        self.shared_hits = 0
+        self.validations = 0
+        self.validations_computed = 0
+        self.validation_hits = 0
+        self._val_seen: set = set()
+
+    def _compute(self, route2):
+        ev = evaluate_route2(self.ctx, list(route2))
+        return (Evaluation(float(ev["obj1"]), float(ev["obj2"]),
+                           tuple(float(ev[k]) for k in CON_NAMES), "original"),
+                tuple(ev["seq_sat"]), tuple(ev["cap_sat"]))
 
     def __call__(self, route2) -> tuple:
         """-> (Evaluation, seq_sat, cap_sat)."""
         route2 = tuple(int(n) for n in route2)
         hit = self.cache.get(route2)
         if hit is None:
-            ev = evaluate_route2(self.ctx, list(route2))
+            hit, new = self.shared.evaluation(self.context_key, route2, lambda: self._compute(route2))
             self.calls += 1
-            hit = (Evaluation(float(ev["obj1"]), float(ev["obj2"]),
-                              tuple(float(ev[k]) for k in CON_NAMES), "original"),
-                   tuple(ev["seq_sat"]), tuple(ev["cap_sat"]))
+            self.computed += new
+            self.shared_hits += not new
             self.cache[route2] = hit
         return hit
+
+    def validate(self, snap, evaluation) -> ValidationReport:
+        """validate_solution(inst, snap, cfg.theta, evaluation, cfg.t1_row_fix), cached."""
+        key = validation_key(snap, evaluation)
+        rep, new = self.shared.validation(
+            self.context_key, key,
+            lambda: validate_solution(self.inst, snap, self.cfg.theta, evaluation, self.cfg.t1_row_fix))
+        if key not in self._val_seen:
+            self._val_seen.add(key)
+            self.validations += 1
+        self.validations_computed += new
+        self.validation_hits += not new
+        return rep
+
+    def cache_stats(self) -> dict:
+        return {"evaluator_calls": self.calls, "computed_evaluator_calls": self.computed,
+                "shared_cache_hits": self.shared_hits, "validations": self.validations,
+                "validations_computed": self.validations_computed,
+                "validation_cache_hits": self.validation_hits}
 
 
 # --------------------------------------------------------------------------
@@ -608,8 +651,7 @@ class ChainSearch:
     @property
     def base_report(self) -> ValidationReport:
         if self._base_report is None:
-            self._base_report = validate_solution(self.inst, self.base, self.cfg.theta, self.base_eval,
-                                                  self.cfg.t1_row_fix)
+            self._base_report = self.evaluator.validate(self.base, self.base_eval)  # A6: cached
         return self._base_report
 
     def _violation_scores(self) -> dict:
@@ -711,7 +753,7 @@ class ChainSearch:
             notes=(f"routes edited by an ejection chain of depth {depth} from "
                    f"{self.base.source}[{self.base.index}]; genotype is the parent's",))
         check_route_integrity(inst, route2, end_sat)
-        rep = validate_solution(inst, snap, self.cfg.theta, evaluation, self.cfg.t1_row_fix)
+        rep = self.evaluator.validate(snap, evaluation)  # A6: shared cache, same report
         b = self.base_eval
         deltas = {"FC": evaluation.fc - b.fc, "OC": evaluation.oc - b.oc, "CV": evaluation.cv - b.cv}
         deltas.update({k: x - y for k, x, y in zip(CON_NAMES, evaluation.cons, b.cons)})
@@ -929,8 +971,7 @@ class ChainSearch:
 
     def result(self, base_validation: ValidationReport | None = None) -> "EjectionResult":
         if base_validation is None:
-            base_validation = validate_solution(self.inst, self.base, self.cfg.theta, self.base_eval,
-                                                self.cfg.t1_row_fix)
+            base_validation = self.base_report
         return EjectionResult(self.base, self.base_eval, base_validation, self.ecfg, self.nbh.config,
                               tuple(self.moves), _stats(self.moves, self.counts, self.ecfg.max_depth),
                               self.truncated, self.stopped, self.evaluator_calls, self.time_s,

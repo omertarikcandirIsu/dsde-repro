@@ -278,7 +278,7 @@ def _dsde_entries_cached(inst, out: DSDEOutputSnapshot, cfg, sources, evaluator:
                 continue
             seen.add(snap.route2)
             ev, _, _ = evaluator(snap.route2)
-            rep = validate_solution(inst, snap, cfg.theta, ev, cfg.t1_row_fix)
+            rep = evaluator.validate(snap, ev)  # A6: same report, cached per context
             entries.append(PoolEntry(f"dsde_{part}", snap.route2, snap, ev, rep))
     return entries
 
@@ -385,16 +385,19 @@ def _seed_order(entries, hcfg: HybridConfig) -> list:
 
 def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
                hybrid_cfg: HybridConfig = HybridConfig(),
-               dsde_result: DSDEResult | None = None) -> HybridResult:
-    """dsde_result: reuse a finished run_dsde(inst, cfg, hybrid_cfg.dsde_seed) (read only)."""
+               dsde_result: DSDEResult | None = None, shared_cache=None) -> HybridResult:
+    """dsde_result: reuse a finished run_dsde(inst, cfg, hybrid_cfg.dsde_seed) (read only).
+    shared_cache: eval_cache.SharedEvaluationCache shared with other runs (A6); results
+    are the same with or without it, only real evaluator / validator work is saved."""
     t0 = time.perf_counter()
     result = run_dsde(inst, cfg, seed=hybrid_cfg.dsde_seed) if dsde_result is None else dsde_result
     out = capture_dsde_output(result, inst, cfg, hybrid_cfg.dsde_seed)
     t1 = time.perf_counter()
 
-    evaluator = RouteEvaluator(inst, cfg)  # original windows, cfg.theta, one call per route
+    evaluator = RouteEvaluator(inst, cfg, shared=shared_cache)  # original windows, cfg.theta, one call per route
     dsde_pool = _dsde_entries_cached(inst, out, cfg, ("population", "archive"), evaluator)
     final_reevals = evaluator.calls
+    cache0 = evaluator.cache_stats()
     seed_parts = ("population", "archive") if hybrid_cfg.seed_source == "both" else (hybrid_cfg.seed_source,)
     seeds = _seed_order([e for e in dsde_pool if e.origin in {f"dsde_{p}" for p in seed_parts}], hybrid_cfg)
 
@@ -464,7 +467,20 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "evaluator_feasible_candidates": sum(r.evaluator_feasible for r in records),
             "evaluator_only_candidates": sum(r.evaluator_only_feasible for r in records),
             "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth),
-            "rules": _merge_rule_stats(chains)}))
+            "rules": _merge_rule_stats(chains),
+            "cache": _cache_metrics(evaluator, cache0)}))
+
+
+def _cache_metrics(evaluator, before: dict) -> MappingProxyType:
+    """A6: evaluator / validator work of this run, DSDE pool (dsde_*) and local search
+    (local_*) apart. *_calls / validations: what the run needed (cache-independent);
+    computed: really executed; hits: served from the (shared) cache."""
+    after = evaluator.cache_stats()
+    out = {"shared": evaluator.is_shared}
+    for k, v in before.items():
+        out[f"dsde_{k}"] = v
+        out[f"local_{k}"] = after[k] - v
+    return MappingProxyType(out)
 
 
 def _merge_rule_stats(chains) -> MappingProxyType:

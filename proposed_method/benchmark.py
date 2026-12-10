@@ -71,13 +71,15 @@ from baseline_py.metrics import hv_out, source_optimum
 from baseline_py.sorting import dominates
 
 from .egecs import EGECSConfig
-from .ejection_chain import ViolationScales
+from .ejection_chain import RouteEvaluator, ViolationScales
 from .hybrid import (
-    HybridConfig, PoolEntry, _dsde_entries, constrained_front, constrained_front_both, pareto_set, run_hybrid,
+    HybridConfig, PoolEntry, _dsde_entries_cached, constrained_front, constrained_front_both,
+    pareto_set, run_hybrid,
 )
 from .pareto_es import ParetoESConfig
 from .route_interface import capture_dsde_output
 from .route_validation import satellite_records
+from .eval_cache import SharedEvaluationCache
 
 VARIANTS = ("Original DSDE", "DSDE + EC", "DSDE + EGECS", "Proposed Method")
 NO_STOP = 10**9  # Pareto-ES target that is never reached
@@ -99,6 +101,7 @@ class BenchmarkConfig:
     load_aware: bool = False
     constraint_guided: bool = False
     dsde: BaselineConfig = DEFAULT_CONFIG
+    shared_cache: bool = True  # A6: one evaluation / validation cache for all runs (same results)
 
     def __post_init__(self):
         bad = [v for v in self.variants if v not in VARIANTS]
@@ -208,6 +211,13 @@ class RunRecord:
     rep_satellite_events: str = "[]"
     rep_satellite_delivery_events: int = 0
     rep_satellite_supply_shortfalls: int = 0  # information only (DÖNÜLECEK!!: synchronisation rule)
+    # A6: real work behind local_evaluations / the pool validations of this run (dsde + local);
+    # local_evaluations and the other counts above do not depend on the cache
+    computed_evaluator_calls: int = 0
+    shared_cache_hits: int = 0
+    validations: int = 0
+    validations_computed: int = 0
+    validation_cache_hits: int = 0
 
     def row(self) -> dict:
         d = asdict(self)
@@ -340,6 +350,7 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         rep_evaluator_feasible=rep.evaluator_feasible, rep_model_feasible=rep.model_feasible,
         rep_model_violations=";".join(sorted({v.code for v in rep.validation.violations})),
         pool_cv0_model_violating=sum(e.evaluator_only_feasible for e in pool),
+        **extra.get("cache", {}),
         rep_satellite_events=json.dumps(satellite_records(rep.validation)),
         rep_satellite_delivery_events=int(rep.validation.metrics.get("satellite_delivery_events", 0)),
         rep_satellite_supply_shortfalls=int(rep.validation.metrics.get("satellite_supply_shortfalls", 0)),
@@ -356,23 +367,28 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
                         seed_of, constrained_front(list(pool)))
 
 
-def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult | None = None) -> list:
-    """All configured variants on one shared DSDE run."""
+def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult | None = None,
+             cache: SharedEvaluationCache | None = None) -> list:
+    """All configured variants on one shared DSDE run. cache (A6): shared evaluation /
+    validation cache; None = no sharing between runs (each run computes its own routes, as before A6)."""
     t0 = time.perf_counter()
     dsde = run_dsde(inst, cfg.dsde, seed=seed) if dsde_result is None else dsde_result
     dsde_time = time.perf_counter() - t0
     out = capture_dsde_output(dsde, inst, cfg.dsde, seed)
     t1 = time.perf_counter()
-    dsde_pool = _dsde_entries(inst, out, cfg.dsde, ("population", "archive"))
+    ev = RouteEvaluator(inst, cfg.dsde, shared=cache)  # cache None: private, nothing shared
+    dsde_pool = _dsde_entries_cached(inst, out, cfg.dsde, ("population", "archive"), ev)
+    base_cache = _record_cache(ev.cache_stats())
     base_final_time = time.perf_counter() - t1
     runs = []
     for variant in cfg.variants:
         hcfg = cfg.hybrid_config(variant, inst, seed)
         if hcfg is None:
             runs.append(_make_run(inst, seed, variant, cfg, dsde, dsde_time, out, dsde_pool, (), 0.0,
-                                  base_final_time, {}))
+                                  base_final_time, {"cache": base_cache}))
             continue
-        h = run_hybrid(inst, cfg.dsde, hcfg, dsde_result=dsde)
+        h = run_hybrid(inst, cfg.dsde, hcfg, dsde_result=dsde, shared_cache=cache)
+        c = h.local_metrics["cache"]
         local = [e for e in h.pool if e.origin == "local"]
         runs.append(_make_run(inst, seed, variant, cfg, dsde, dsde_time, out, dsde_pool, local,
                               h.times["local"], h.times["final"] + base_final_time, {
@@ -381,8 +397,18 @@ def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult
                                   "es_stop_reason": h.es_stop_reason,
                                   "seeds_processed": len(h.seeds),
                                   "seeds_available": h.seeds_available,
-                                  "rules": dict(h.local_metrics.get("rules", {}))}))
+                                  "rules": dict(h.local_metrics.get("rules", {})),
+                                  "cache": _record_cache({k: c[f"dsde_{k}"] + c[f"local_{k}"]
+                                                          for k in _CACHE_KEYS})}))
     return runs
+
+
+_CACHE_KEYS = ("evaluator_calls", "computed_evaluator_calls", "shared_cache_hits", "validations",
+               "validations_computed", "validation_cache_hits")
+
+
+def _record_cache(st: dict) -> dict:
+    return {k: int(st[k]) for k in _CACHE_KEYS if k != "evaluator_calls"}
 
 
 def igd_plus(points, reference) -> float:
@@ -425,13 +451,16 @@ def add_igd_plus(runs: list) -> dict:
 
 def run_benchmark(cfg: BenchmarkConfig = quick_config(), dsde_cache: dict | None = None,
                   log=None) -> BenchmarkResult:
-    """dsde_cache: optional {(instance, seed): DSDEResult} to reuse (read only)."""
+    """dsde_cache: optional {(instance, seed): DSDEResult} to reuse (read only).
+    cfg.shared_cache (A6): one SharedEvaluationCache for every run; its context key keeps
+    instances / theta / windows apart."""
     runs = []
+    cache = SharedEvaluationCache() if cfg.shared_cache else None
     for name in cfg.instances:
         inst = load_instance(name)
         for seed in cfg.seeds:
             cached = (dsde_cache or {}).get((name, seed))
-            new = run_seed(inst, seed, cfg, cached)
+            new = run_seed(inst, seed, cfg, cached, cache)
             runs.extend(new)
             if log:
                 log(f"{name} seed {seed}: " + ", ".join(
