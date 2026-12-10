@@ -1,0 +1,14 @@
+Ayarlar: örnekler Ca1-2,3,30 | seed 2 | varyantlar Original DSDE, DSDE + EGECS, Proposed Method | K=5 (DSDE + EC: N-1) | max_depth=2 | yerel bütçe=500 | Pareto-ES hedefi=3 (yalnız Proposed Method) | ES ölçütü=both | başlık ölçütü=both | seed sırası=cv | kurallar=A (A1 route elimination) + B (A2 load-/energy-aware search order) + C (A3 normalised constraint guidance) | θ=5 | ortak önbellek=açık
+Ca1-2,3,30 seed 2: Original DSDE feas(both/ev/mo)=1/1/1 cv=0, DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+| Örnek | Varyant | Koşu | Uygun koşu (both / eval / model) | DSDE pop. uygun (both) | Havuz uygun (both / eval / model) | Yalnız eval / yalnız model uygun | Tekil Pareto (both / eval / model) | HV both (uygun koşular) | HV eval / model | IGD+ | min FC / min OC | min CV DSDE → havuz | CV düşüşü | Yerel değ. | Toplam değ. | Süre (s) | ES yeni → nihai yeni (DSDE eşit / DSDE baskın) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ca1-2,3,30 | Original DSDE | 1 | 100% / 100% / 100% | 80% | 50.0% / 50.0% / 50.0% | 0 / 0 | 2 / 2 / 2 | 0.2125 (1) | 0.2125 / 0.2125 | 0.00549 | 36.02 / 2.494 | 0 → 0 | 0.0% | 0 | 2000 | 27.6 | 0 → 0 (0 / 0) |
+| Ca1-2,3,30 | DSDE + EGECS | 1 | 100% / 100% / 100% | 80% | 8.3% / 8.4% / 8.4% | 4 / 4 | 3 / 3 / 3 | 0.2162 (1) | 0.2162 / 0.2162 | 0 | 36.02 / 2.386 | 0 → 0 | 0.0% | 4000 | 6000 | 29 | 3 → 1 (0 / 2) |
+| Ca1-2,3,30 | Proposed Method | 1 | 100% / 100% / 100% | 80% | 15.1% / 15.3% / 15.3% | 1 / 1 | 2 / 2 / 2 | 0.2125 (1) | 0.2125 / 0.2125 | 0.00549 | 36.02 / 2.494 | 0 → 0 | 0.0% | 521 | 2521 | 27.7 | 3 → 0 (0 / 3) |
+csv: artifacts/ens001_a9/example_run/runs.csv
+json: artifacts/ens001_a9/example_run/runs.json
+summary: artifacts/ens001_a9/example_run/summary.md
+satellites: artifacts/ens001_a9/example_run/satellite_events.csv
+depth: artifacts/ens001_a9/example_run/depth_stats.csv
+config: artifacts/ens001_a9/example_run/config.json
+exit 0

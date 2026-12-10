@@ -1,0 +1,45 @@
+usage: python -m proposed_method.benchmark [-h] [--quick | --full]
+                                           [--instances INSTANCES [INSTANCES ...]]
+                                           [--seeds SEEDS [SEEDS ...]]
+                                           [--variants {Original DSDE,DSDE + EC,DSDE + EGECS,Proposed Method} [{Original DSDE,DSDE + EC,DSDE + EGECS,Proposed Method} ...]]
+                                           [--k K] [--max-depth MAX_DEPTH]
+                                           [--max-evals MAX_EVALS]
+                                           [--target TARGET]
+                                           [--feasibility {evaluator,model,both}]
+                                           [--seed-order {cv,as_is,pareto_balanced}]
+                                           [--rules RULES] [--no-shared-cache]
+                                           [--out OUT]
+
+Benchmark runner for DSDE and the proposed local-search variants (Aşama 7).
+
+options:
+  -h, --help            show this help message and exit
+  --quick               smoke run: Ca1-2,3,15, seed 1, local budget 100
+                        (unless --max-evals is given)
+  --full                all instances Ca1-2,3,15, Ca1-2,3,30, Ca1-2,3,50,
+                        Ca1-2,3,100, seeds 1-8 (long)
+  --instances INSTANCES [INSTANCES ...]
+  --seeds SEEDS [SEEDS ...]
+                        e.g. 1-8 or 1 2 3 (default: 1 with --quick, else 1-8)
+  --variants {Original DSDE,DSDE + EC,DSDE + EGECS,Proposed Method} [{Original DSDE,DSDE + EC,DSDE + EGECS,Proposed Method} ...]
+  --k K                 granular neighbourhood size (DSDE + EC uses N-1)
+  --max-depth MAX_DEPTH
+                        ejection-chain depth
+  --max-evals MAX_EVALS
+                        local budget per seed (max_evaluations); default 500,
+                        --quick 100
+  --target TARGET       Pareto-ES target: new feasible non-dominated points
+                        (Proposed Method only)
+  --feasibility {evaluator,model,both}
+                        Pareto-ES criterion only; headline metrics stay 'both'
+  --seed-order {cv,as_is,pareto_balanced}
+  --rules RULES         local-search rules to switch on: A = A1 route
+                        elimination, B = A2 load-/energy-aware order, C = A3
+                        constraint guidance (e.g. A, BC, ABC; default off)
+  --no-shared-cache     A6: no evaluation cache shared between runs (same
+                        results, more evaluator work)
+  --out OUT             folder for runs.csv / runs.json / summary.md /
+                        depth_stats.csv / satellite_events.csv / config.json
+
+Nothing long runs by default: choose --quick, --full or --instances. Headline
+metrics (f_both, HV, IGD+, FC/OC) are always under 'both'.

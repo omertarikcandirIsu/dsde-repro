@@ -543,31 +543,38 @@ def describe_hybrid(res: HybridResult) -> str:
         f"(ES took {s['es_evaluations']}) total={s['total_evaluations']} (+{s['final_reevaluations']} "
         f"final re-evaluations) | time {s['time_total_s']:.2f}s",
         f"  seeds {s['seeds_processed']}/{s['seeds_available']} | ES stop={s['es_stop_reason']} "
-        f"active={s['es_active']}/{res.hybrid.es.target_count} ({s['feasibility']})",
+        f"active={s['es_active']}/{res.hybrid.es.target_count} (ES criterion {s['feasibility']})",
         f"  ES new points {s.get('es_new_points', 0)} (accepted in total {s['es_accepted_total']}) -> "
         f"final new points {s.get('final_new_points', 0)}: kept {s.get('es_new_kept_in_final', 0)}, "
         f"same as DSDE {s.get('es_new_same_as_dsde', 0)}, dominated by DSDE {s.get('es_new_dominated_by_dsde', 0)}, "
         f"other {s.get('es_new_dropped_other', 0)}",
         f"  pool {s['pool']} (both-feasible {s['pool_both_feasible']}, evaluator-feasible "
         f"{s['pool_evaluator_feasible']}, model-feasible {s['pool_model_feasible']}, evaluator-only "
-        f"{s['pool_evaluator_only']}) | final Pareto {s['final_pareto']} (local {s['final_pareto_local']}) "
+        f"{s['pool_evaluator_only']}) | final Pareto ({s['feasibility']}) {s['final_pareto']} "
+        f"(local {s['final_pareto_local']}) "
         f"vs DSDE-only {s['baseline_pareto']} | constrained front {s['final_constrained_front']} | "
         f"min CV pool {s['min_CV_pool']:.4g} vs DSDE {s['min_CV_dsde']:.4g}",
     ]
     for d, m in res.local_metrics.get("by_depth", {}).items():
         lines.append(f"  depth {d}: generated={m['generated']} evaluated={m['evaluated']} "
-                     f"(duplicate {m['duplicates']}, known {m['known']}) evaluator_feasible={m['evaluator_feasible']} "
-                     f"model_feasible={m['model_feasible']} mean dFC={m['mean_dFC']:.4g} dOC={m['mean_dOC']:.4g} "
-                     f"dCV={m['mean_dCV']:.4g} best dCV={m['best_dCV']:.4g}")
+                     f"(duplicate {m['duplicates']}, known {m['known']}, load-skipped {m.get('load_skipped', 0)}) "
+                     f"both-feasible={m['both_feasible']} (evaluator-feasible {m['evaluator_feasible']}, "
+                     f"model-feasible {m['model_feasible']}, evaluator-only {m['evaluator_only_feasible']}) "
+                     f"improving={m['improving']} mean dFC={m['mean_dFC']:.4g} dOC={m['mean_dOC']:.4g} "
+                     f"dCV={m['mean_dCV']:.4g} best dCV={m['best_dCV']:.4g} ES accepted={m.get('es_accepted', 0)}")
     if res.local_metrics:
-        lines.append(f"  evaluator calls (local)={res.local_metrics['evaluator_calls']} "
+        c = res.local_metrics.get("cache", {})
+        lines.append(f"  local evaluations={res.local_metrics['evaluator_calls']} "
+                     f"(computed {c.get('local_computed_evaluator_calls', '-')}, "
+                     f"shared-cache hits {c.get('local_shared_cache_hits', '-')}) "
                      f"both-feasible candidates={res.local_metrics['feasible_candidates']} "
                      f"(evaluator-feasible {res.local_metrics.get('evaluator_feasible_candidates', 0)}, "
                      f"evaluator-only {res.local_metrics.get('evaluator_only_candidates', 0)}) "
                      f"search time={res.local_metrics['search_time_s']:.2f}s")
         rules = res.local_metrics.get("rules", {})
         if rules:
-            lines.append(f"  rules {res.hybrid.egecs.ejection().rules}: " +
+            lines.append(f"  rules {res.hybrid.egecs.ejection().rules} (A=A1 route elimination, B=A2 load-aware, "
+                         f"C=A3 constraint-guided): " +
                          " ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}"
                                   for k, v in rules.items()))
     for e in res.final_pareto_set:

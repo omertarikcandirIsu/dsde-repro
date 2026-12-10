@@ -48,9 +48,42 @@ Metrics, per run, kept apart on purpose:
   such a solution is not feasible, even at CV 0, and ``rep_evaluator_feasible``,
   ``rep_model_feasible``, ``rep_model_violations`` keep both verdicts).
 
-CLI (nothing long runs by default):
+* Pareto-ES criterion (``--feasibility`` / ``es_feasibility``): what the
+  stopper may count as a new point. It does not change the headline: f_both,
+  HV, IGD+, FC / OC and the new-point split are always under "both".
+
+Local-search rules (``--rules`` / ``rules``; off by default, every local
+variant alike): A = Final Correction A1 route elimination
+(``route_elimination``), B = A2 load- and energy-aware search order
+(``load_aware``), C = A3 normalised, model-aware constraint guidance
+(``constraint_guided``); ``rules`` is "off" or e.g. "A+B+C" and
+``rule_counts`` holds their counters together with the A1 route-elimination
+and A4 feasibility counters.
+
+Per-run fields added by the Final Corrections (runs.csv / runs.json):
+* A4 representative verdicts: rep_evaluator_feasible, rep_model_feasible,
+  rep_model_violations, pool_cv0_model_violating;
+* A5 satellite records of the representative: rep_satellite_events (JSON),
+  rep_satellite_delivery_events, rep_satellite_supply_shortfalls (information
+  only); every event in satellite_events.csv;
+* A6 cache: computed_evaluator_calls, shared_cache_hits, validations,
+  validations_computed, validation_cache_hits (local_evaluations and
+  total_evaluations do not depend on the cache);
+* A7 by_depth (JSON) and pareto_both_by_depth; one row per run and depth in
+  depth_stats.csv;
+* A8 es_accepted_total, es_new_points, final_new_points and how each ES new
+  point ended (kept / same as DSDE / dominated by DSDE / other), with point
+  lists;
+* A9 settings of the run: es_feasibility, k, max_depth, max_evals, es_target,
+  shared_cache; write_results also stores config.json.
+
+Open decisions: ``OPEN_DECISIONS`` (also in summary.md); each is marked
+DÖNÜLECEK!! where the code depends on it.
+
+CLI (nothing long runs by default: choose --quick, --full or --instances):
   python -m proposed_method.benchmark --quick
-  python -m proposed_method.benchmark --instances Ca1-2,3,15 Ca1-2,3,30 --seeds 1-8 --out artifacts/bench
+  python -m proposed_method.benchmark --instances Ca1-2,3,15 Ca1-2,3,30 --seeds 1-3 --rules ABC --out artifacts/bench
+  python -m proposed_method.benchmark --full --out artifacts/bench_full   # all instances, seeds 1-8 (long)
 """
 from __future__ import annotations
 
@@ -83,6 +116,21 @@ from .eval_cache import SharedEvaluationCache
 
 VARIANTS = ("Original DSDE", "DSDE + EC", "DSDE + EGECS", "Proposed Method")
 NO_STOP = 10**9  # Pareto-ES target that is never reached
+
+# Local-search rule letters (--rules): letter -> (BenchmarkConfig field, Final Correction task)
+RULE_LETTERS = {"A": ("route_elimination", "A1 route elimination"),
+                "B": ("load_aware", "A2 load-/energy-aware search order"),
+                "C": ("constraint_guided", "A3 normalised constraint guidance")}
+
+# Decisions left to the supervisor (DÖNÜLECEK!!); reported in summary.md
+OPEN_DECISIONS = (
+    "Ortak referans: evaluator (kaynak c1..c4) mı, fiziksel model (validate_solution) mi, ikisi birden mi? "
+    "Şimdilik both; 'yalnız eval / yalnız model uygun' sayıları bu farkı gösterir.",
+    "Yükleme süresi theta ve iki kademeli senkronizasyon: drone'lar uydunun en erken hazır zamanını (min r) "
+    "bekliyor; teslimat bazlı kısıt yok, satellite_supply_shortfalls yalnızca bilgi amaçlı (A5).",
+    "Drone enerji/hover formülleri: A2 sıralamasındaki sortie_flight_energy yalnızca uçuş bacaklarını kullanan "
+    "bir tahmin; A3 normalizasyon ölçekleri yalnızca arama sırasını etkiler, modelin parçası değildir.",
+)
 FULL_INSTANCES = ("Ca1-2,3,15", "Ca1-2,3,30", "Ca1-2,3,50", "Ca1-2,3,100")
 
 
@@ -97,7 +145,7 @@ class BenchmarkConfig:
     target_count: int = 3
     feasibility: str = "both"  # Pareto-ES criterion of the proposed method
     seed_order: str = "cv"  # hybrid.SEED_ORDERS, same for every local variant
-    route_elimination: bool = False  # Task 7 rules A / B / C for every local variant (off by default)
+    route_elimination: bool = False  # rules A / B / C = Final Correction A1 / A2 / A3 (RULE_LETTERS)
     load_aware: bool = False
     constraint_guided: bool = False
     dsde: BaselineConfig = DEFAULT_CONFIG
@@ -199,7 +247,7 @@ class RunRecord:
     pareto_points_evaluator: tuple = ()  # f_ev, technical comparison only
     pareto_points_model: tuple = ()  # f_mo, technical comparison only
     seed_order: str = "cv"
-    rules: str = "off"  # Task 7 rules switched on (A / B / C)
+    rules: str = "off"  # rules switched on: A / B / C = Final Correction A1 / A2 / A3 (RULE_LETTERS)
     rule_counts: str = "{}"  # JSON of the rule counters of the local search
     # A4: both verdicts of the representative; CV-0 pool members with a model violation
     rep_evaluator_feasible: bool = False
@@ -218,7 +266,7 @@ class RunRecord:
     validations: int = 0
     validations_computed: int = 0
     validation_cache_hits: int = 0
-    # A7: per-depth search figures summed over the seeds ({depth: {...}}, JSON; see DEPTH_FIELDS)
+    # A7: per-depth search figures summed over the seeds ({depth: {...}}, JSON; keys as in hybrid._merge_depth_stats)
     # and the depth of each f_both point (0 = DSDE pool)
     by_depth: str = "{}"
     pareto_both_by_depth: str = "{}"
@@ -236,6 +284,13 @@ class RunRecord:
     final_new_points_list: str = "[]"
     es_new_dominated_by_dsde_list: str = "[]"
     es_new_same_as_dsde_list: str = "[]"
+    # A9: settings of the run, so every row is self-describing (None: not applicable, e.g. Original DSDE)
+    es_feasibility: str | None = None  # Pareto-ES criterion; headline metrics are always "both"
+    k: int | None = None  # granular k actually used (DSDE + EC: N - 1)
+    max_depth: int | None = None
+    max_evals: int | None = None  # local budget per seed
+    es_target: int | None = None  # Pareto-ES target (None: no early stop)
+    shared_cache: bool = True
 
     def row(self) -> dict:
         d = asdict(self)
@@ -369,6 +424,7 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
                              for d, row in extra.get("by_depth", {}).items()}),
         pareto_both_by_depth=json.dumps(_pareto_depths(f_both, extra.get("by_depth", {}))),
         es_accepted_total=int(extra.get("es_accepted_total", 0)),
+        **_settings(inst, variant, cfg),
         **_new_point_fields(new_point_split(extra.get("es_active", ()), f_both, dsde_pool, "both",
                                             extra.get("es_tol", OBJ_TOL))),
         rep_evaluator_feasible=rep.evaluator_feasible, rep_model_feasible=rep.model_feasible,
@@ -428,6 +484,17 @@ def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult
                                   "cache": _record_cache({k: c[f"dsde_{k}"] + c[f"local_{k}"]
                                                           for k in _CACHE_KEYS})}))
     return runs
+
+
+def _settings(inst, variant, cfg: BenchmarkConfig) -> dict:
+    """A9: the settings each record states; local-search ones are None for Original DSDE."""
+    h = cfg.hybrid_config(variant, inst, None)
+    if h is None:
+        return {"shared_cache": cfg.shared_cache}
+    return {"es_feasibility": h.es.feasibility, "k": h.egecs.k, "max_depth": h.egecs.max_depth,
+            "max_evals": h.egecs.max_evals,
+            "es_target": None if h.es.target_count == NO_STOP else h.es.target_count,
+            "shared_cache": cfg.shared_cache}
 
 
 def _new_point_fields(split) -> dict:
@@ -595,13 +662,43 @@ def format_summary(rows) -> str:
     return "\n".join(out)
 
 
-SUMMARY_NOTE = ("Uygun = both (evaluator ve model birlikte). FC/OC, HV, IGD+ ve Pareto noktaları f_both "
-                "üzerinden; eval/model sütunları yalnızca teknik karşılaştırma içindir.\n"
-                "DÖNÜLECEK!! Ortak evaluator / fiziksel model hangisi olmalı (veya ikisi birden mi) "
-                "hocaya sorulacak; 'yalnız eval / yalnız model uygun' sütunu bu farkı gösterir.\n"
-                "ES yeni = Pareto-ES'in durduğu anda aktif kümesindeki yerel noktalar (sayaç bunları görür); "
-                "nihai yeni = DSDE havuzuyla birleştirmeden sonra f_both'ta kalan yerel noktalar; parantez: "
-                "DSDE noktasıyla aynı amaç vektörüne sahip / bir DSDE noktası tarafından domine edilen ES yeni noktaları.")
+SUMMARY_NOTE = (
+    "Uygun = both (evaluator ve model birlikte). FC/OC, HV, IGD+, Pareto noktaları ve ES yeni → nihai yeni "
+    "ayrımı f_both üzerinden; eval/model sütunları yalnızca teknik karşılaştırma içindir. Pareto-ES ölçütü "
+    "(es_feasibility) yalnızca sayacın neyi yeni nokta sayacağını belirler.\n"
+    "ES yeni = Pareto-ES'in durduğu anda aktif kümesindeki yerel noktalar (sayaç bunları görür); "
+    "nihai yeni = DSDE havuzuyla birleştirmeden sonra f_both'ta kalan yerel noktalar; parantez: "
+    "DSDE noktasıyla aynı amaç vektörüne sahip / bir DSDE noktası tarafından domine edilen ES yeni noktaları.\n"
+    "Kurallar: A = A1 rota eleme, B = A2 yük/enerji duyarlı sıra, C = A3 normalize kısıt rehberliği.\n\n"
+    "DÖNÜLECEK!! (hocaya sorulacak açık kararlar):\n" + "\n".join(f"- {d}" for d in OPEN_DECISIONS))
+
+
+def format_config(cfg: BenchmarkConfig) -> str:
+    """A9: one line with every setting that shapes the numbers of a benchmark."""
+    seeds = ", ".join(map(str, cfg.seeds))
+    return (f"Ayarlar: örnekler {', '.join(cfg.instances)} | seed {seeds} | varyantlar {', '.join(cfg.variants)} "
+            f"| K={cfg.k} (DSDE + EC: N-1) | max_depth={cfg.max_depth} | yerel bütçe={cfg.max_evals} "
+            f"| Pareto-ES hedefi={cfg.target_count} (yalnız Proposed Method) | ES ölçütü={cfg.feasibility} "
+            f"| başlık ölçütü=both | seed sırası={cfg.seed_order} | kurallar={rules_label(cfg)} "
+            f"| θ={cfg.dsde.theta:g} | ortak önbellek={'açık' if cfg.shared_cache else 'kapalı'}")
+
+
+def rules_label(cfg) -> str:
+    on = [f"{k} ({RULE_LETTERS[k][1]})" for k in RULE_LETTERS if getattr(cfg, RULE_LETTERS[k][0])]
+    return " + ".join(on) or "off"
+
+
+def parse_rules(text: str) -> dict:
+    """--rules: letters A / B / C (any case, any order), or "", "off", "none"; anything else is an error."""
+    t = (text or "").strip().upper()
+    if t in ("", "OFF", "NONE"):
+        letters = set()
+    else:
+        letters = set(t.replace("+", "").replace(",", ""))
+        bad = sorted(letters - set(RULE_LETTERS))
+        if bad:
+            raise ValueError(f"unknown rule letters {bad}; use A, B, C (A1 / A2 / A3) or 'off'")
+    return {RULE_LETTERS[k][0]: k in letters for k in RULE_LETTERS}
 
 
 def write_results(res: BenchmarkResult, outdir) -> dict:
@@ -609,7 +706,8 @@ def write_results(res: BenchmarkResult, outdir) -> dict:
     outdir.mkdir(parents=True, exist_ok=True)
     recs = res.records
     paths = {"csv": outdir / "runs.csv", "json": outdir / "runs.json", "summary": outdir / "summary.md",
-             "satellites": outdir / "satellite_events.csv", "depth": outdir / "depth_stats.csv"}
+             "satellites": outdir / "satellite_events.csv", "depth": outdir / "depth_stats.csv",
+             "config": outdir / "config.json"}
     with paths["csv"].open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(recs[0].row()))
         w.writeheader()
@@ -617,7 +715,9 @@ def write_results(res: BenchmarkResult, outdir) -> dict:
             w.writerow(r.row())
     payload = [{**asdict(r.record), "progression": list(r.progression)} for r in res.runs]
     paths["json"].write_text(json.dumps(payload, indent=1, default=str))
-    paths["summary"].write_text(format_summary(summarize(recs)) + "\n\n" + SUMMARY_NOTE + "\n")
+    paths["summary"].write_text(format_config(res.config) + "\n\n" + format_summary(summarize(recs)) + "\n\n"
+                                + SUMMARY_NOTE + "\n")
+    paths["config"].write_text(json.dumps(config_dict(res.config), indent=1))
     sat_rows = [{"instance": r.instance, "seed": r.seed, "variant": r.variant, "rep_kind": r.rep_kind, **row}
                 for r in recs for row in json.loads(r.rep_satellite_events)]
     with paths["satellites"].open("w", newline="") as fh:  # A5: representative's satellite events
@@ -653,6 +753,14 @@ def write_depth_stats(recs, path) -> None:
         w.writerows(rows)
 
 
+def config_dict(cfg: BenchmarkConfig) -> dict:
+    d = asdict(cfg)
+    d["dsde"] = {k: v for k, v in asdict(cfg.dsde).items() if isinstance(v, (int, float, str, bool, type(None)))}
+    d["rules"] = cfg.egecs_config(cfg.k).ejection().rules
+    d["headline_feasibility"] = "both"
+    return d
+
+
 def _parse_seeds(items) -> tuple:
     out = []
     for it in items:
@@ -664,39 +772,70 @@ def _parse_seeds(items) -> tuple:
     return tuple(out)
 
 
-def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--quick", action="store_true", help="Ca1-2,3,15, seed 1, max_evals 100")
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        description=__doc__.split("\n")[0],
+        epilog="Nothing long runs by default: choose --quick, --full or --instances. Headline metrics "
+               "(f_both, HV, IGD+, FC/OC) are always under 'both'.")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--quick", action="store_true", help="smoke run: Ca1-2,3,15, seed 1, local budget 100 "
+                                                          "(unless --max-evals is given)")
+    mode.add_argument("--full", action="store_true", help=f"all instances {', '.join(FULL_INSTANCES)}, "
+                                                         "seeds 1-8 (long)")
     p.add_argument("--instances", nargs="+", default=None)
-    p.add_argument("--seeds", nargs="+", default=None, help="e.g. 1-8 or 1 2 3")
+    p.add_argument("--seeds", nargs="+", default=None, help="e.g. 1-8 or 1 2 3 (default: 1 with --quick, "
+                                                            "else 1-8)")
     p.add_argument("--variants", nargs="+", default=None, choices=VARIANTS)
-    p.add_argument("--k", type=int, default=5)
-    p.add_argument("--max-depth", type=int, default=2)
-    p.add_argument("--max-evals", type=int, default=500)
-    p.add_argument("--target", type=int, default=3)
-    p.add_argument("--feasibility", default="both", choices=("evaluator", "model", "both"))
+    p.add_argument("--k", type=int, default=5, help="granular neighbourhood size (DSDE + EC uses N-1)")
+    p.add_argument("--max-depth", type=int, default=2, help="ejection-chain depth")
+    p.add_argument("--max-evals", type=int, default=None, help="local budget per seed (max_evaluations); "
+                                                               "default 500, --quick 100")
+    p.add_argument("--target", type=int, default=3, help="Pareto-ES target: new feasible non-dominated points "
+                                                         "(Proposed Method only)")
+    p.add_argument("--feasibility", default="both", choices=("evaluator", "model", "both"),
+                   help="Pareto-ES criterion only; headline metrics stay 'both'")
     p.add_argument("--seed-order", default="cv", choices=("cv", "as_is", "pareto_balanced"))
-    p.add_argument("--rules", default="", help="Task 7 rules to switch on, e.g. A, BC or ABC")
-    p.add_argument("--out", default=None)
-    a = p.parse_args(argv)
-    kw = dict(k=a.k, max_depth=a.max_depth, max_evals=a.max_evals, target_count=a.target,
-              feasibility=a.feasibility, seed_order=a.seed_order,
-              route_elimination="A" in a.rules.upper(), load_aware="B" in a.rules.upper(),
-              constraint_guided="C" in a.rules.upper())
+    p.add_argument("--rules", default="", help="local-search rules to switch on: A = A1 route elimination, "
+                                              "B = A2 load-/energy-aware order, C = A3 constraint guidance "
+                                              "(e.g. A, BC, ABC; default off)")
+    p.add_argument("--no-shared-cache", action="store_true", help="A6: no evaluation cache shared between runs "
+                                                                  "(same results, more evaluator work)")
+    p.add_argument("--out", default=None, help="folder for runs.csv / runs.json / summary.md / depth_stats.csv "
+                                              "/ satellite_events.csv / config.json")
+    return p
+
+
+def build_config(a: argparse.Namespace) -> BenchmarkConfig:
+    """CLI arguments -> BenchmarkConfig (ValueError for an invalid combination)."""
+    if not (a.quick or a.full or a.instances):
+        raise ValueError("choose --quick, --full or --instances (nothing long runs by default)")
+    kw = dict(k=a.k, max_depth=a.max_depth, target_count=a.target, feasibility=a.feasibility,
+              seed_order=a.seed_order, shared_cache=not a.no_shared_cache, **parse_rules(a.rules))
+    if a.max_evals is not None:
+        kw["max_evals"] = a.max_evals
     if a.variants:
         kw["variants"] = tuple(a.variants)
-    if a.quick:
-        cfg = quick_config(**{**kw, "max_evals": 100 if a.max_evals == 500 else a.max_evals})
-    else:
-        cfg = full_config(**kw)
+    cfg = quick_config(**kw) if a.quick else full_config(**{"max_evals": 500, **kw})
     if a.instances:
         cfg = replace(cfg, instances=tuple(a.instances))
     if a.seeds:
         cfg = replace(cfg, seeds=_parse_seeds(a.seeds))
+    return cfg
+
+
+def main(argv=None) -> int:
+    p = build_parser()
+    a = p.parse_args(argv)
+    try:
+        cfg = build_config(a)
+    except ValueError as exc:
+        p.error(str(exc))
+    print(format_config(cfg))
     res = run_benchmark(cfg, log=print)
     print(format_summary(summarize(res.records)))
     if a.out:
-        print(write_results(res, a.out))
+        for name, path in write_results(res, a.out).items():
+            print(f"{name}: {path}")
     return 0
 
 

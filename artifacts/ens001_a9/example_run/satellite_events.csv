@@ -1,0 +1,28 @@
+instance,seed,variant,rep_kind,satellite,order,kind,time,quantity,cumulative_delivered,cumulative_drawn,truck,depot,visit,arrival,drone
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,1,delivery,12.0591260281974,23.0,23.0,0.0,1,2,1,2.0591260281974,
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,2,withdrawal,17.0591260281974,2.0,23.0,2.0,,,,,3
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,3,withdrawal,27.0591260281974,6.0,23.0,8.0,,,,,7
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,4,withdrawal,44.16615024601039,2.0,23.0,10.0,,,,,2
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,5,withdrawal,95.67333846944321,2.0,23.0,12.0,,,,,1
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,6,withdrawal,124.1869626801344,4.0,23.0,16.0,,,,,5
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,7,withdrawal,129.15926831988597,2.0,23.0,18.0,,,,,4
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,8,withdrawal,178.51316701949486,3.0,23.0,21.0,,,,,8
+"Ca1-2,3,30",2,Original DSDE,feasible_min_OC,3,9,withdrawal,214.8,2.0,23.0,23.0,,,,,6
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,1,delivery,12.0591260281974,23.0,23.0,0.0,1,2,1,2.0591260281974,
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,2,withdrawal,17.0591260281974,2.0,23.0,2.0,,,,,3
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,3,withdrawal,27.0591260281974,6.0,23.0,8.0,,,,,7
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,4,withdrawal,44.16615024601039,2.0,23.0,10.0,,,,,2
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,5,withdrawal,95.67333846944321,2.0,23.0,12.0,,,,,1
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,6,withdrawal,124.1869626801344,4.0,23.0,16.0,,,,,5
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,7,withdrawal,129.15926831988597,2.0,23.0,18.0,,,,,4
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,8,withdrawal,207.13353783423509,3.0,23.0,21.0,,,,,8
+"Ca1-2,3,30",2,DSDE + EGECS,feasible_min_OC,3,9,withdrawal,214.8,2.0,23.0,23.0,,,,,6
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,1,delivery,12.0591260281974,23.0,23.0,0.0,1,2,1,2.0591260281974,
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,2,withdrawal,17.0591260281974,2.0,23.0,2.0,,,,,3
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,3,withdrawal,27.0591260281974,6.0,23.0,8.0,,,,,7
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,4,withdrawal,44.16615024601039,2.0,23.0,10.0,,,,,2
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,5,withdrawal,95.67333846944321,2.0,23.0,12.0,,,,,1
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,6,withdrawal,124.1869626801344,4.0,23.0,16.0,,,,,5
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,7,withdrawal,129.15926831988597,2.0,23.0,18.0,,,,,4
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,8,withdrawal,178.51316701949486,3.0,23.0,21.0,,,,,8
+"Ca1-2,3,30",2,Proposed Method,feasible_min_OC,3,9,withdrawal,214.8,2.0,23.0,23.0,,,,,6

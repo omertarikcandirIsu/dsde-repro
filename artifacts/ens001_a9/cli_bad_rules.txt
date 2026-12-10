@@ -1,0 +1,13 @@
+usage: python -m proposed_method.benchmark [-h] [--quick | --full]
+                                           [--instances INSTANCES [INSTANCES ...]]
+                                           [--seeds SEEDS [SEEDS ...]]
+                                           [--variants {Original DSDE,DSDE + EC,DSDE + EGECS,Proposed Method} [{Original DSDE,DSDE + EC,DSDE + EGECS,Proposed Method} ...]]
+                                           [--k K] [--max-depth MAX_DEPTH]
+                                           [--max-evals MAX_EVALS]
+                                           [--target TARGET]
+                                           [--feasibility {evaluator,model,both}]
+                                           [--seed-order {cv,as_is,pareto_balanced}]
+                                           [--rules RULES] [--no-shared-cache]
+                                           [--out OUT]
+python -m proposed_method.benchmark: error: unknown rule letters ['X']; use A, B, C (A1 / A2 / A3) or 'off'
+exit 2

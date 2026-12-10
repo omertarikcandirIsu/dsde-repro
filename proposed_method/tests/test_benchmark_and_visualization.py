@@ -177,7 +177,9 @@ def test_summary_and_files(bench, tmp_path):
     data = json.loads(paths["json"].read_text())
     assert len(data) == len(bench.records) and "progression" in data[0]
     text = paths["summary"].read_text()
-    assert text.startswith("| Örnek") and "DÖNÜLECEK!!" in text and "both" in text
+    # A9: the settings line comes first, then the table
+    assert text.startswith("Ayarlar:") and text.splitlines()[2].startswith("| Örnek")
+    assert "DÖNÜLECEK!!" in text and "both" in text
 
 
 def test_config_and_cli_parsing():
