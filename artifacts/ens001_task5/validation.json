@@ -1,0 +1,839 @@
+[
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "pool_size": 3,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "none",
+  "local_evaluations": 0,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 1,
+  "variant": "DSDE + EC",
+  "pool_size": 1503,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 1500,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "pool_size": 1503,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 1500,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "pool_size": 1503,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 1500,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "pool_size": 3,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "none",
+  "local_evaluations": 0,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 2,
+  "variant": "DSDE + EC",
+  "pool_size": 1503,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 1500,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "pool_size": 1503,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 1500,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "pool_size": 1503,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 1500,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "pool_size": 11,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 0,
+  "unique_pareto_model": 0,
+  "unique_pareto_both": 0,
+  "hv_evaluator": NaN,
+  "hv_model": NaN,
+  "hv": NaN,
+  "fc_min": NaN,
+  "oc_min": NaN,
+  "es_stop_reason": "none",
+  "local_evaluations": 0,
+  "pareto_points": [],
+  "pareto_points_evaluator": [],
+  "pareto_points_model": []
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 3,
+  "variant": "DSDE + EC",
+  "pool_size": 5511,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 1,
+  "unique_pareto_model": 1,
+  "unique_pareto_both": 1,
+  "hv_evaluator": 0.1355849205602672,
+  "hv_model": 0.1355849205602672,
+  "hv": 0.1355849205602672,
+  "fc_min": 25.939999999999998,
+  "oc_min": 1.6114829369191517,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 5500,
+  "pareto_points": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "pool_size": 5511,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 1,
+  "unique_pareto_model": 1,
+  "unique_pareto_both": 1,
+  "hv_evaluator": 0.1355849205602672,
+  "hv_model": 0.1355849205602672,
+  "hv": 0.1355849205602672,
+  "fc_min": 25.939999999999998,
+  "oc_min": 1.6114829369191517,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 5500,
+  "pareto_points": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,15",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "pool_size": 5511,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 1,
+  "unique_pareto_model": 1,
+  "unique_pareto_both": 1,
+  "hv_evaluator": 0.1355849205602672,
+  "hv_model": 0.1355849205602672,
+  "hv": 0.1355849205602672,
+  "fc_min": 25.939999999999998,
+  "oc_min": 1.6114829369191517,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 5500,
+  "pareto_points": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "pool_size": 5,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 1,
+  "unique_pareto_model": 1,
+  "unique_pareto_both": 1,
+  "hv_evaluator": 0.13800091372904258,
+  "hv_model": 0.13800091372904258,
+  "hv": 0.13800091372904258,
+  "fc_min": 42.739999999999995,
+  "oc_min": 2.5140023096539617,
+  "es_stop_reason": "none",
+  "local_evaluations": 0,
+  "pareto_points": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 1,
+  "variant": "DSDE + EC",
+  "pool_size": 2505,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 4,
+  "unique_pareto_evaluator": 1,
+  "unique_pareto_model": 1,
+  "unique_pareto_both": 1,
+  "hv_evaluator": 0.13800091372904258,
+  "hv_model": 0.13800091372904258,
+  "hv": 0.13800091372904258,
+  "fc_min": 42.739999999999995,
+  "oc_min": 2.5140023096539617,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 2500,
+  "pareto_points": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "pool_size": 2505,
+  "pool_evaluator_only": 2,
+  "pool_model_only": 2,
+  "unique_pareto_evaluator": 2,
+  "unique_pareto_model": 2,
+  "unique_pareto_both": 2,
+  "hv_evaluator": 0.13936814408470247,
+  "hv_model": 0.13936814408470247,
+  "hv": 0.13936814408470247,
+  "fc_min": 42.739999999999995,
+  "oc_min": 2.4582377457096314,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 2500,
+  "pareto_points": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "pool_size": 2505,
+  "pool_evaluator_only": 2,
+  "pool_model_only": 2,
+  "unique_pareto_evaluator": 2,
+  "unique_pareto_model": 2,
+  "unique_pareto_both": 2,
+  "hv_evaluator": 0.13936814408470247,
+  "hv_model": 0.13936814408470247,
+  "hv": 0.13936814408470247,
+  "fc_min": 42.739999999999995,
+  "oc_min": 2.4582377457096314,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 2500,
+  "pareto_points": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "pool_size": 8,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 2,
+  "unique_pareto_model": 2,
+  "unique_pareto_both": 2,
+  "hv_evaluator": 0.21251348571444656,
+  "hv_model": 0.21251348571444656,
+  "hv": 0.21251348571444656,
+  "fc_min": 36.019999999999996,
+  "oc_min": 2.4942934199409414,
+  "es_stop_reason": "none",
+  "local_evaluations": 0,
+  "pareto_points": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 2,
+  "variant": "DSDE + EC",
+  "pool_size": 4008,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 7,
+  "unique_pareto_evaluator": 2,
+  "unique_pareto_model": 2,
+  "unique_pareto_both": 2,
+  "hv_evaluator": 0.21397205278959897,
+  "hv_model": 0.21397205278959897,
+  "hv": 0.21397205278959897,
+  "fc_min": 36.019999999999996,
+  "oc_min": 2.4603971428423295,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 4000,
+  "pareto_points": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4603971428423295
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4603971428423295
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4603971428423295
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "pool_size": 4008,
+  "pool_evaluator_only": 4,
+  "pool_model_only": 16,
+  "unique_pareto_evaluator": 3,
+  "unique_pareto_model": 3,
+  "unique_pareto_both": 3,
+  "hv_evaluator": 0.21618452557392615,
+  "hv_model": 0.21618452557392615,
+  "hv": 0.21618452557392615,
+  "fc_min": 36.019999999999996,
+  "oc_min": 2.385599499142321,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 4000,
+  "pareto_points": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ],
+   [
+    42.739999999999995,
+    2.385599499142321
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ],
+   [
+    42.739999999999995,
+    2.385599499142321
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ],
+   [
+    42.739999999999995,
+    2.385599499142321
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "pool_size": 527,
+  "pool_evaluator_only": 1,
+  "pool_model_only": 4,
+  "unique_pareto_evaluator": 2,
+  "unique_pareto_model": 2,
+  "unique_pareto_both": 2,
+  "hv_evaluator": 0.21251348571444656,
+  "hv_model": 0.21251348571444656,
+  "hv": 0.21251348571444656,
+  "fc_min": 36.019999999999996,
+  "oc_min": 2.4942934199409414,
+  "es_stop_reason": "pareto_target",
+  "local_evaluations": 519,
+  "pareto_points": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    36.019999999999996,
+    2.7276016268388186
+   ],
+   [
+    39.379999999999995,
+    2.4942934199409414
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "pool_size": 4,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 0,
+  "unique_pareto_evaluator": 1,
+  "unique_pareto_model": 1,
+  "unique_pareto_both": 1,
+  "hv_evaluator": 0.13800091372904258,
+  "hv_model": 0.13800091372904258,
+  "hv": 0.13800091372904258,
+  "fc_min": 42.739999999999995,
+  "oc_min": 2.5140023096539617,
+  "es_stop_reason": "none",
+  "local_evaluations": 0,
+  "pareto_points": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 3,
+  "variant": "DSDE + EC",
+  "pool_size": 2004,
+  "pool_evaluator_only": 0,
+  "pool_model_only": 2,
+  "unique_pareto_evaluator": 1,
+  "unique_pareto_model": 1,
+  "unique_pareto_both": 1,
+  "hv_evaluator": 0.13800091372904258,
+  "hv_model": 0.13800091372904258,
+  "hv": 0.13800091372904258,
+  "fc_min": 42.739999999999995,
+  "oc_min": 2.5140023096539617,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 2000,
+  "pareto_points": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "pool_size": 2004,
+  "pool_evaluator_only": 1,
+  "pool_model_only": 1,
+  "unique_pareto_evaluator": 2,
+  "unique_pareto_model": 2,
+  "unique_pareto_both": 2,
+  "hv_evaluator": 0.13936814408470247,
+  "hv_model": 0.13936814408470247,
+  "hv": 0.13936814408470247,
+  "fc_min": 42.739999999999995,
+  "oc_min": 2.4582377457096314,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 2000,
+  "pareto_points": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ]
+ },
+ {
+  "instance": "Ca1-2,3,30",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "pool_size": 2004,
+  "pool_evaluator_only": 1,
+  "pool_model_only": 1,
+  "unique_pareto_evaluator": 2,
+  "unique_pareto_model": 2,
+  "unique_pareto_both": 2,
+  "hv_evaluator": 0.13936814408470247,
+  "hv_model": 0.13936814408470247,
+  "hv": 0.13936814408470247,
+  "fc_min": 42.739999999999995,
+  "oc_min": 2.4582377457096314,
+  "es_stop_reason": "exhausted",
+  "local_evaluations": 2000,
+  "pareto_points": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ],
+  "pareto_points_evaluator": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ],
+  "pareto_points_model": [
+   [
+    42.739999999999995,
+    2.5140023096539617
+   ],
+   [
+    46.1,
+    2.4582377457096314
+   ]
+  ]
+ }
+]
