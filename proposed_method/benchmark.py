@@ -218,6 +218,10 @@ class RunRecord:
     validations: int = 0
     validations_computed: int = 0
     validation_cache_hits: int = 0
+    # A7: per-depth search figures summed over the seeds ({depth: {...}}, JSON; see DEPTH_FIELDS)
+    # and the depth of each f_both point (0 = DSDE pool)
+    by_depth: str = "{}"
+    pareto_both_by_depth: str = "{}"
 
     def row(self) -> dict:
         d = asdict(self)
@@ -347,6 +351,9 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         rules=cfg.egecs_config(cfg.k).ejection().rules,
         rule_counts=json.dumps({k: (None if isinstance(v, float) and math.isnan(v) else v)
                                 for k, v in extra.get("rules", {}).items()}),
+        by_depth=json.dumps({str(d): {k: _jsonable(v) for k, v in row.items()}
+                             for d, row in extra.get("by_depth", {}).items()}),
+        pareto_both_by_depth=json.dumps(_pareto_depths(f_both, extra.get("by_depth", {}))),
         rep_evaluator_feasible=rep.evaluator_feasible, rep_model_feasible=rep.model_feasible,
         rep_model_violations=";".join(sorted({v.code for v in rep.validation.violations})),
         pool_cv0_model_violating=sum(e.evaluator_only_feasible for e in pool),
@@ -398,9 +405,23 @@ def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult
                                   "seeds_processed": len(h.seeds),
                                   "seeds_available": h.seeds_available,
                                   "rules": dict(h.local_metrics.get("rules", {})),
+                                  "by_depth": {d: dict(v) for d, v in h.local_metrics["by_depth"].items()},
                                   "cache": _record_cache({k: c[f"dsde_{k}"] + c[f"local_{k}"]
                                                           for k in _CACHE_KEYS})}))
     return runs
+
+
+def _jsonable(v):
+    return None if isinstance(v, float) and math.isnan(v) else v
+
+
+def _pareto_depths(front, by_depth) -> dict:
+    """A7: number of f_both points per origin depth (0 = DSDE pool)."""
+    out = {str(d): 0 for d in [0, *by_depth]}
+    for e in front:
+        d = str(e.depth if e.origin == "local" else 0)
+        out[d] = out.get(d, 0) + 1
+    return out
 
 
 _CACHE_KEYS = ("evaluator_calls", "computed_evaluator_calls", "shared_cache_hits", "validations",
@@ -553,7 +574,7 @@ def write_results(res: BenchmarkResult, outdir) -> dict:
     outdir.mkdir(parents=True, exist_ok=True)
     recs = res.records
     paths = {"csv": outdir / "runs.csv", "json": outdir / "runs.json", "summary": outdir / "summary.md",
-             "satellites": outdir / "satellite_events.csv"}
+             "satellites": outdir / "satellite_events.csv", "depth": outdir / "depth_stats.csv"}
     with paths["csv"].open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(recs[0].row()))
         w.writeheader()
@@ -570,7 +591,31 @@ def write_results(res: BenchmarkResult, outdir) -> dict:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(sat_rows)
+    write_depth_stats(recs, paths["depth"])
     return paths
+
+
+def depth_rows(recs) -> list:
+    """A7: one row per (run, depth) from RunRecord.by_depth, plus the run's f_both points
+    of that depth; runs without a local search have no rows."""
+    rows = []
+    for r in recs:
+        pareto = json.loads(r.pareto_both_by_depth)
+        for d, st in sorted(json.loads(r.by_depth).items(), key=lambda x: int(x[0])):
+            rows.append({"instance": r.instance, "seed": r.seed, "variant": r.variant, "rules": r.rules,
+                         "depth": int(d), **st, "pareto_both_points": pareto.get(d, 0)})
+    return rows
+
+
+def write_depth_stats(recs, path) -> None:
+    rows = depth_rows(recs)
+    cols = ["instance", "seed", "variant", "rules", "depth"]
+    for row in rows:
+        cols += [k for k in row if k not in cols]
+    with Path(path).open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows)
 
 
 def _parse_seeds(items) -> tuple:

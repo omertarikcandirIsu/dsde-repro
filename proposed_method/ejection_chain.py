@@ -360,6 +360,16 @@ class DepthStats:
     both_feasible: int = 0  # evaluator- and model-feasible (the acceptance criterion)
     evaluator_only_feasible: int = 0  # CV = 0 but model-infeasible
     improving_evaluator: int = 0  # improves_base_evaluator (source view, pre-A4 count)
+    # A7: remaining per-depth figures for the benchmark outputs
+    model_only_feasible: int = 0  # model-feasible but source CV > 0
+    best_dFC: float = math.nan  # min change vs the base over the evaluated candidates
+    best_dOC: float = math.nan
+    computed_evaluator_calls: int = 0  # evaluate_route2 really run for this depth (A6 cache)
+    shared_cache_hits: int = 0  # evaluated = computed_evaluator_calls + shared_cache_hits
+    validations_computed: int = 0  # validate_solution really run (evaluated = computed + hits)
+    validation_cache_hits: int = 0
+    load_skipped: int = 0  # A2: new over-K2 routes not evaluated (generated = duplicates + known
+    # + load_skipped + evaluated)
 
 
 @dataclass(frozen=True)
@@ -698,6 +708,7 @@ class ChainSearch:
             self._count(depth, "known")
             return False
         self.seen.add(route2)  # never evaluated: over K2, it can never be model-feasible
+        self._count(depth, "load_skipped")  # A7: generated = duplicates + known + load_skipped + evaluated
         return True
 
     def _overloaded(self, state, r) -> bool:
@@ -710,9 +721,9 @@ class ChainSearch:
     def evaluator_calls(self) -> int:
         return self.evaluator.calls - self._calls0
 
-    def _count(self, depth, key):
-        c = self.counts.setdefault(depth, {"generated": 0, "duplicates": 0, "known": 0})
-        c[key] += 1
+    def _count(self, depth, key, n=1):
+        c = self.counts.setdefault(depth, dict.fromkeys(DEPTH_COUNT_KEYS, 0))
+        c[key] += n
 
     def _full(self):
         cap = self.ecfg.max_evaluations
@@ -743,7 +754,12 @@ class ChainSearch:
         self.seen.add(route2)
         self.local_seen.add(route2)
         inst = self.inst
-        evaluation, seq_sat, cap_sat = self.evaluator(route2)
+        ev = self.evaluator
+        c0, v0 = ev.computed, ev.validations_computed
+        evaluation, seq_sat, cap_sat = ev(route2)
+        computed = ev.computed - c0
+        self._count(depth, "computed_evaluator_calls", computed)  # A7: one evaluation per new route
+        self._count(depth, "shared_cache_hits", 1 - computed)
         end_sat = end_sats_of(inst, route2)
         snap = SolutionSnapshot(
             source="ejection_chain", index=len(self.moves), genotype=self.base.genotype,
@@ -754,6 +770,9 @@ class ChainSearch:
                    f"{self.base.source}[{self.base.index}]; genotype is the parent's",))
         check_route_integrity(inst, route2, end_sat)
         rep = self.evaluator.validate(snap, evaluation)  # A6: shared cache, same report
+        vc = ev.validations_computed - v0
+        self._count(depth, "validations_computed", vc)
+        self._count(depth, "validation_cache_hits", 1 - vc)
         b = self.base_eval
         deltas = {"FC": evaluation.fc - b.fc, "OC": evaluation.oc - b.oc, "CV": evaluation.cv - b.cv}
         deltas.update({k: x - y for k, x, y in zip(CON_NAMES, evaluation.cons, b.cons)})
@@ -1027,12 +1046,16 @@ def energy_summary(moves) -> dict:
                                             if n else math.nan)}
 
 
+DEPTH_COUNT_KEYS = ("generated", "duplicates", "known", "load_skipped", "computed_evaluator_calls", "shared_cache_hits",
+                    "validations_computed", "validation_cache_hits")
+
+
 def _stats(moves, counts, max_depth):
     out = []
     for d in range(1, max_depth + 1):
         ms = [m for m in moves if m.depth == d]
         feas = [m.deltas["FC"] + m.deltas["OC"] for m in ms if m.both_feasible]
-        c = counts.get(d, {"generated": 0, "duplicates": 0, "known": 0})
+        c = counts.get(d, dict.fromkeys(DEPTH_COUNT_KEYS, 0))
         mean = (lambda k: sum(m.deltas[k] for m in ms) / len(ms)) if ms else (lambda k: math.nan)
         out.append(DepthStats(
             d, c["generated"], c["duplicates"], len(ms),
@@ -1042,7 +1065,11 @@ def _stats(moves, counts, max_depth):
             min((m.deltas["CV"] for m in ms), default=math.nan),
             min(feas, default=math.nan), c.get("known", 0),
             mean("FC"), mean("OC"), mean("CV"), sum(m.both_feasible for m in ms),
-            sum(m.evaluator_only_feasible for m in ms), sum(m.improves_base_evaluator for m in ms)))
+            sum(m.evaluator_only_feasible for m in ms), sum(m.improves_base_evaluator for m in ms),
+            sum(m.model_feasible and not m.evaluator_feasible for m in ms),
+            min((m.deltas["FC"] for m in ms), default=math.nan), min((m.deltas["OC"] for m in ms), default=math.nan),
+            c.get("computed_evaluator_calls", 0), c.get("shared_cache_hits", 0),
+            c.get("validations_computed", 0), c.get("validation_cache_hits", 0), c.get("load_skipped", 0)))
     return tuple(out)
 
 

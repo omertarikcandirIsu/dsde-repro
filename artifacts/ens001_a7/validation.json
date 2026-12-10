@@ -1,0 +1,194 @@
+[
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,15",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,15",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,15",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,15",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,15",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,15",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,30",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,30",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,30",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,30",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,30",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "rules_off",
+  "instance": "Ca1-2,3,30",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,15",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,15",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,15",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,15",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,15",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,15",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,30",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,30",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,30",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,30",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,30",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ },
+ {
+  "rules": "A1A2A3",
+  "instance": "Ca1-2,3,30",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "same_as_a6": true,
+  "depth_totals_consistent": true
+ }
+]

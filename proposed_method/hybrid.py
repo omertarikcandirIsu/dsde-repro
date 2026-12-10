@@ -67,7 +67,8 @@ from .ejection_chain import (
 )
 from .granular_search import build_granular_neighborhood
 from .pareto_es import (
-    OBJ_TOL, ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig, candidate_from_move,
+    OBJ_TOL, OUTCOMES as ES_OUTCOMES, ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig,
+    candidate_from_move,
     dominates_tol, same_objectives,
 )
 from .route_interface import (
@@ -283,7 +284,13 @@ def _dsde_entries_cached(inst, out: DSDEOutputSnapshot, cfg, sources, evaluator:
     return entries
 
 
-def _merge_depth_stats(chains, max_depth) -> MappingProxyType:
+def _nanmin(vals) -> float:
+    return min((v for v in vals if not math.isnan(v)), default=math.nan)
+
+
+def _merge_depth_stats(chains, max_depth, es_by_depth=None) -> MappingProxyType:
+    """Per-depth figures summed over the seeds (means weighted by evaluated, best = min).
+    es_by_depth (A7): Pareto-ES outcomes of the depth's candidates {depth: {outcome: n}}."""
     out = {}
     for d in range(1, max_depth + 1):
         rows = [s for c in chains for s in c.stats if s.depth == d]
@@ -292,7 +299,8 @@ def _merge_depth_stats(chains, max_depth) -> MappingProxyType:
             else (lambda k: math.nan)
         out[d] = MappingProxyType({
             "generated": sum(s.generated for s in rows), "duplicates": sum(s.duplicates for s in rows),
-            "known": sum(s.known for s in rows), "evaluated": n,
+            "known": sum(s.known for s in rows), "load_skipped": sum(s.load_skipped for s in rows),
+            "evaluated": n,
             "evaluator_feasible": sum(s.evaluator_feasible for s in rows),
             "both_feasible": sum(s.both_feasible for s in rows),
             "evaluator_only_feasible": sum(s.evaluator_only_feasible for s in rows),
@@ -300,7 +308,19 @@ def _merge_depth_stats(chains, max_depth) -> MappingProxyType:
             "model_feasible": sum(s.model_feasible for s in rows),
             "improving": sum(s.improving for s in rows),
             "mean_dFC": wmean("mean_dFC"), "mean_dOC": wmean("mean_dOC"), "mean_dCV": wmean("mean_dCV"),
-            "best_dCV": min((s.best_dCV for s in rows if not math.isnan(s.best_dCV)), default=math.nan),
+            "best_dCV": _nanmin(s.best_dCV for s in rows),
+            # A7
+            "model_only_feasible": sum(s.model_only_feasible for s in rows),
+            "satellite_change": sum(s.satellite_change for s in rows),
+            "first_echelon_changed": sum(s.first_echelon_changed for s in rows),
+            "best_dFC": _nanmin(s.best_dFC for s in rows), "best_dOC": _nanmin(s.best_dOC for s in rows),
+            "best_dCost_feasible": _nanmin(s.best_dCost_feasible for s in rows),
+            "computed_evaluator_calls": sum(s.computed_evaluator_calls for s in rows),
+            "shared_cache_hits": sum(s.shared_cache_hits for s in rows),
+            "validations_computed": sum(s.validations_computed for s in rows),
+            "validation_cache_hits": sum(s.validation_cache_hits for s in rows),
+            **({} if es_by_depth is None else
+               {f"es_{k}": v for k, v in (es_by_depth.get(d) or dict.fromkeys(ES_OUTCOMES, 0)).items()}),
         })
     return MappingProxyType(out)
 
@@ -408,6 +428,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     nbh = build_granular_neighborhood(inst, hybrid_cfg.egecs.granular())
     stop = lambda: stopper.stop_reason() is not None  # noqa: E731
     local_entries, records, chains = [], [], []
+    es_by_depth = {}
     for seed in seeds:
         if stop():
             break
@@ -424,6 +445,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
         for m in moves:  # one evaluated candidate at a time
             c = candidate_from_move(m)
             outcome = stopper.offer(LazyCandidate(c.key, (lambda c=c: c)))
+            es_by_depth.setdefault(m.depth, dict.fromkeys(ES_OUTCOMES, 0))[outcome] += 1  # A7 (each move is offered once)
             if outcome != "duplicate_route":
                 local_entries.append(PoolEntry("local", m.route2, m.snapshot, m.evaluation,
                                                m.validation, seed.key, m.depth))
@@ -466,7 +488,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "feasible_candidates": sum(r.both_feasible for r in records),  # A4: both
             "evaluator_feasible_candidates": sum(r.evaluator_feasible for r in records),
             "evaluator_only_candidates": sum(r.evaluator_only_feasible for r in records),
-            "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth),
+            "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth, es_by_depth),
             "rules": _merge_rule_stats(chains),
             "cache": _cache_metrics(evaluator, cache0)}))
 

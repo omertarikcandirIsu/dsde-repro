@@ -115,6 +115,14 @@ def _hcfg(target):
                         es=ParetoESConfig(target_count=target, feasibility="both"))
 
 
+CACHE_FIELDS = {"computed_evaluator_calls", "shared_cache_hits", "validations_computed", "validation_cache_hits"}
+
+
+def _no_cache(d):
+    """A7: by_depth also carries the cache split, which differs by design."""
+    return {k: v for k, v in d.items() if k not in CACHE_FIELDS}
+
+
 def _view(h):
     pool = [(e.origin, e.key, e.objs, e.evaluation.cons, e.validation.violations, e.validation.metrics["OC_model"])
             for e in h.pool]
@@ -122,7 +130,7 @@ def _view(h):
     rules = {k: v for k, v in h.local_metrics["rules"].items() if k not in ("search_runtime",)}
     return (pool, seeds, rules, h.local_evaluations, h.es_evaluations, h.es_stop_reason,
             [e.key for e in h.final_pareto_set], [e.key for e in h.final_constrained_front],
-            dict(h.local_metrics["by_depth"][1]), dict(h.local_metrics["by_depth"][2]))
+            _no_cache(h.local_metrics["by_depth"][1]), _no_cache(h.local_metrics["by_depth"][2]))
 
 
 def _same(a, b):
@@ -198,7 +206,8 @@ def test_benchmark_same_records_with_and_without_shared_cache(tmp_path):
         d = {k: v for k, v in asdict(rec).items() if k not in skip}
         for k, v in d.items():  # JSON columns: drop timings inside them
             if isinstance(v, str) and v.startswith("{"):
-                d[k] = {kk: vv for kk, vv in json.loads(v).items() if "time" not in kk}
+                d[k] = {kk: (_no_cache(vv) if isinstance(vv, dict) else vv)
+                        for kk, vv in json.loads(v).items() if "time" not in kk}
         return d
     for a, b in zip(off.records, on.records):
         x, y = clean(a), clean(b)
