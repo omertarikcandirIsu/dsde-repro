@@ -1,0 +1,55 @@
+comparison,instance,metric,challenger_better,equal,challenger_worse,undefined
+PM / cv vs Original DSDE,"Ca1-2,3,50",F1,2,1,3,0
+PM / cv vs Original DSDE,"Ca1-2,3,50",F2,2,3,1,0
+PM / cv vs Original DSDE,"Ca1-2,3,50",HV,3,0,3,0
+PM / cv vs Original DSDE,"Ca1-2,3,50",IGD+,3,0,3,0
+PM / cv vs Original DSDE,"Ca1-2,3,50",CV,0,6,0,0
+PM / cv vs Original DSDE,"Ca1-2,3,50",Unique Pareto,2,1,3,0
+PM / cv vs Original DSDE,"Ca1-2,3,50",Local FE,0,0,6,0
+PM / cv vs Original DSDE,"Ca1-2,3,50",Total FE,6,0,0,0
+PM / cv vs Original DSDE,"Ca1-2,3,50",Runtime (s),6,0,0,0
+PM / cv vs Original DSDE,"Ca1-2,3,100",F1,0,0,0,6
+PM / cv vs Original DSDE,"Ca1-2,3,100",F2,0,0,0,6
+PM / cv vs Original DSDE,"Ca1-2,3,100",HV,0,0,0,6
+PM / cv vs Original DSDE,"Ca1-2,3,100",IGD+,0,0,0,6
+PM / cv vs Original DSDE,"Ca1-2,3,100",CV,6,0,0,0
+PM / cv vs Original DSDE,"Ca1-2,3,100",Unique Pareto,0,6,0,0
+PM / cv vs Original DSDE,"Ca1-2,3,100",Local FE,0,0,6,0
+PM / cv vs Original DSDE,"Ca1-2,3,100",Total FE,0,6,0,0
+PM / cv vs Original DSDE,"Ca1-2,3,100",Runtime (s),6,0,0,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",F1,2,1,3,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",F2,2,3,1,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",HV,3,0,3,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",IGD+,3,0,3,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",CV,0,6,0,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",Unique Pareto,2,1,3,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",Local FE,0,0,6,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",Total FE,6,0,0,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,50",Runtime (s),6,0,0,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",F1,0,0,0,6
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",F2,0,0,0,6
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",HV,0,0,0,6
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",IGD+,0,0,0,6
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",CV,6,0,0,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",Unique Pareto,0,6,0,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",Local FE,0,0,6,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",Total FE,0,6,0,0
+PM / pareto_balanced vs Original DSDE,"Ca1-2,3,100",Runtime (s),6,0,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",F1,0,6,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",F2,1,5,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",HV,1,5,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",IGD+,1,5,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",CV,0,6,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",Unique Pareto,0,5,1,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",Local FE,4,2,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",Total FE,4,2,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,50",Runtime (s),0,6,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",F1,0,0,0,6
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",F2,0,0,0,6
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",HV,0,0,0,6
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",IGD+,0,0,0,6
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",CV,0,6,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",Unique Pareto,0,6,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",Local FE,0,6,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",Total FE,0,6,0,0
+PM / pareto_balanced vs PM / cv,"Ca1-2,3,100",Runtime (s),0,6,0,0

@@ -1,0 +1,50 @@
+method,instance,seed,f1,f2,origin,depth,cv
+Original DSDE,"Ca1-2,3,50",1,59.54,4.936124158868389,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",1,62.9,4.565818690152315,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",1,66.25999999999999,4.551258811603705,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",1,62.9,4.79188685767813,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",1,66.25999999999999,4.551258811603705,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",1,62.9,4.79188685767813,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",1,66.25999999999999,4.551258811603705,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",2,56.18,4.949026651634437,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",2,62.9,4.869740801974206,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",2,66.25999999999999,4.551491158504838,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",2,62.9,4.79188685767813,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",2,66.25999999999999,4.551258811603705,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",2,62.9,4.79188685767813,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",2,66.25999999999999,4.551258811603705,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",3,56.18,4.5647848634127834,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",3,59.54,4.50528982033091,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",3,62.9,4.455712003751326,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",3,66.25999999999999,4.363096086978944,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",3,62.9,4.594229530605979,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",3,66.25999999999999,4.574772376557276,local,1,0.0
+PM / cv,"Ca1-2,3,50",3,69.62,4.407530646161248,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",3,62.9,4.594229530605979,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",3,66.25999999999999,4.574772376557276,local,1,0.0
+PM / pareto_balanced,"Ca1-2,3,50",3,69.62,4.407530646161248,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",4,62.9,4.963635659810825,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",4,69.62,4.696517351690898,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",4,59.54,5.031714379768559,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",4,62.9,4.960578675134395,local,1,0.0
+PM / cv,"Ca1-2,3,50",4,66.25999999999999,4.9600927177874246,local,1,0.0
+PM / cv,"Ca1-2,3,50",4,69.62,4.696517351690898,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",4,59.54,5.031714379768559,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",4,62.9,4.963635659810825,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",4,69.62,4.696517351690898,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",5,62.9,4.79188685767813,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",5,66.25999999999999,4.627534641554405,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",5,62.9,4.79188685767813,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",5,66.25999999999999,4.551258811603705,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",5,62.9,4.79188685767813,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",5,66.25999999999999,4.551258811603705,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",6,62.9,4.79188685767813,dsde_population,0,0.0
+Original DSDE,"Ca1-2,3,50",6,66.25999999999999,4.551258811603705,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",6,56.18,4.949026651634437,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",6,59.54,4.908652123898713,local,1,0.0
+PM / cv,"Ca1-2,3,50",6,62.9,4.599067866351193,dsde_population,0,0.0
+PM / cv,"Ca1-2,3,50",6,66.25999999999999,4.468847233578717,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",6,56.18,4.949026651634437,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",6,59.54,4.908652123898713,local,1,0.0
+PM / pareto_balanced,"Ca1-2,3,50",6,62.9,4.599067866351193,dsde_population,0,0.0
+PM / pareto_balanced,"Ca1-2,3,50",6,66.25999999999999,4.457239306041681,local,1,0.0

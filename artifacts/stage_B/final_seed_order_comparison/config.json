@@ -1,0 +1,58 @@
+{
+ "methods": {
+  "Original DSDE": {
+   "max_fe": 2000
+  },
+  "PM / cv": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "local"
+  },
+  "PM / pareto_balanced": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "local"
+  }
+ },
+ "instances": [
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "total_fe": 2000,
+ "dsde_fe_hybrid": 1000,
+ "max_local_fe": 1000,
+ "max_evals_per_seed": 500,
+ "theta": 5.0,
+ "N": 20,
+ "max_ejections_per_step": 1,
+ "target_count": 3,
+ "include_seed_in_pareto": false,
+ "route_elimination": false,
+ "load_aware": false,
+ "constraint_guided": false,
+ "feasibility": "evaluator",
+ "shared_cache": false,
+ "hv": "baseline_py.metrics.hv_out, source Problem.optimum normalisation (HV.m)",
+ "igd_plus_reference": "per instance: non-dominated set of all 36 runs' feasible Pareto points",
+ "tolerances": {
+  "f1": 0.001,
+  "f2": 0.001,
+  "hv": 0.0001,
+  "igd": 0.0001,
+  "cv": 0.01
+ }
+}
