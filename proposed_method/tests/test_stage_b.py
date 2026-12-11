@@ -207,3 +207,41 @@ def test_b6_round_robin_es_stop_on_feasible_instance():
     assert h.first_feasible_eval is not None and h.first_feasible_eval <= h.local_evaluations
     with pytest.raises(ValueError):
         HybridConfig(seed_schedule="random")
+
+
+# ------------------------------------------------------------------ B7: seed source
+@pytest.fixture(scope="module")
+def b7_runs(dsde_store):
+    arms = {s: BASELINE.with_(seed_source=s) for s in ("population", "archive", "both")}
+    return {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
+
+
+def test_b7_seed_sets_follow_the_source(b7_runs):
+    from proposed_method.route_interface import capture_dsde_output
+    run = b7_runs["population"]
+    out = run.hybrid.dsde
+    pop = {s.route2 for s in out.population if s.route2}
+    arc = {s.route2 for s in out.archive if s.route2}
+    for src, keys in (("population", pop), ("archive", arc), ("both", pop | arc)):
+        h = b7_runs[src].hybrid
+        assert h.seeds_available == len(keys)
+        assert {r.key for r in h.seeds} <= keys
+        assert b7_runs[src].record.seed_source == src
+    # archive seeds include archive routes that are also in the population
+    assert b7_runs["archive"].hybrid.seeds_available == len(arc)
+
+
+def test_b7_dsde_pool_is_the_same_and_never_counts_for_es(b7_runs):
+    from proposed_method.stage_b_analysis import run_row
+    pools = [{e.key for e in r.pool if e.origin != "local"} for r in b7_runs.values()]
+    assert all(p == pools[0] for p in pools)  # pool width is the same in every arm
+    for src, r in b7_runs.items():
+        dsde_keys = {e.key for e in r.pool if e.origin != "local"}
+        assert all(c.key not in dsde_keys for c in r.hybrid.es_active)  # original DSDE routes excluded
+        assert r.hybrid.hybrid.include_seed_in_pareto is False
+    rows = [run_row(a, BASELINE.with_(seed_source=a), r) for a, r in b7_runs.items()]
+    hv_d = {r["hv_dsde_pool"] for r in rows}
+    assert len(hv_d) == 1 or all(math.isnan(x) for x in hv_d)  # the DSDE contribution is shared
+    for r in rows:  # local (EGECS) contribution is what is left
+        if not math.isnan(r["hv"]):
+            assert r["hv_local_gain"] == pytest.approx(r["hv"] - r["hv_dsde_pool"])

@@ -1,0 +1,5 @@
+[22:11:45] B7 selection: base {'seed_order': 'cv', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[22:11:48] arm population: 6 runs 3.4s
+[22:11:49] arm archive: 6 runs 0.9s
+[22:11:53] arm both: 6 runs 3.7s
+[22:11:53] B7 winner: population

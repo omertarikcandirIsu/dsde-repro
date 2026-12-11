@@ -447,7 +447,10 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     final_reevals = evaluator.calls
     cache0 = evaluator.cache_stats()
     seed_parts = ("population", "archive") if hybrid_cfg.seed_source == "both" else (hybrid_cfg.seed_source,)
-    seeds = _seed_order([e for e in dsde_pool if e.origin in {f"dsde_{p}" for p in seed_parts}], hybrid_cfg)
+    # B7: membership, not the pool's origin label (a route in both population and archive is
+    # stored once, as "dsde_population"; seed_source="archive" still starts from it)
+    seed_keys_src = {snap.route2 for p in seed_parts for snap in getattr(out, p) if snap.route2}
+    seeds = _seed_order([e for e in dsde_pool if e.key in seed_keys_src], hybrid_cfg)
 
     stopper = ParetoEarlyStopper(hybrid_cfg.es)
     seed_keys = {e.key for e in seeds} if hybrid_cfg.include_seed_in_pareto else set()

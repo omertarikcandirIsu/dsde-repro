@@ -1,0 +1,89 @@
+{
+ "task": "B7",
+ "title": "Seed kayna\u011f\u0131",
+ "question": "Yerel arama DSDE'nin son pop\u00fclasyonundan m\u0131, ar\u015fivinden mi, ikisinden mi ba\u015flas\u0131n? DSDE havuzu (pop\u00fclasyon + ar\u015fiv) her kolda ayn\u0131d\u0131r; fark yaln\u0131zca seed'lerden gelir.",
+ "setting": "seed_source",
+ "smoke": true,
+ "instances": [
+  "Ca1-2,3,15"
+ ],
+ "seeds": [
+  1
+ ],
+ "base": {
+  "seed_order": "cv",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "fixed": {
+  "headline_feasibility": "evaluator",
+  "total_fe": 2000,
+  "dsde_fraction": 0.5,
+  "max_evals_per_seed": 500,
+  "route_elimination": false,
+  "load_aware": false,
+  "constraint_guided": false,
+  "target_count": 3,
+  "include_seed_in_pareto": false,
+  "theta": 5.0,
+  "N": 20,
+  "shared_cache": true,
+  "variant": "Proposed Method"
+ },
+ "arms": {
+  "population": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  },
+  "archive": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "archive",
+   "k": 5,
+   "max_depth": 2
+  },
+  "both": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "both",
+   "k": 5,
+   "max_depth": 2
+  }
+ },
+ "incumbent": "population",
+ "winner": "population",
+ "winner_arm": {
+  "seed_order": "cv",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "scores": {
+  "archive": {
+   "feasible_runs": 0,
+   "feasible_runs_incumbent": 0,
+   "hv_pairs": 0,
+   "hv_mean_delta": NaN,
+   "cv_pairs": 1,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie within tolerance (HV and CV)"
+  },
+  "both": {
+   "feasible_runs": 0,
+   "feasible_runs_incumbent": 0,
+   "hv_pairs": 0,
+   "hv_mean_delta": NaN,
+   "cv_pairs": 1,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie within tolerance (HV and CV)"
+  }
+ }
+}

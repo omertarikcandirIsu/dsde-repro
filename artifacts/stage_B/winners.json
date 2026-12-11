@@ -8,5 +8,10 @@
   "task": "B6",
   "value": "sequential",
   "arm": "sequential"
+ },
+ "seed_source": {
+  "task": "B7",
+  "value": "population",
+  "arm": "population"
  }
 }
