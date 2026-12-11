@@ -73,7 +73,7 @@ from .pareto_es import (
 from .route_interface import (
     DSDEOutputSnapshot, Evaluation, SolutionSnapshot, capture_dsde_output, reevaluate_routes,
 )
-from .route_validation import ValidationReport, validate_solution
+from .route_validation import ValidationReport, decoder_capacity_ok, validate_solution
 
 SEED_SOURCES = ("population", "archive", "both")
 SEED_ORDERS = ("cv", "as_is", "pareto_balanced")
@@ -128,6 +128,10 @@ class PoolEntry:
 
     @property
     def evaluator_feasible(self) -> bool:
+        # local entries: the source decoder's drone-capacity guard (ejection_chain.decoder_capacity_ok);
+        # DSDE entries come from the source decoder itself and keep the source verdict
+        if self.origin == "local" and not decoder_capacity_ok(self.validation):
+            return False
         return self.evaluation.feasible
 
     @property

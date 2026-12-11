@@ -466,3 +466,19 @@ def describe_report(rep: ValidationReport) -> str:
     for s in rep.known_differences:
         lines.append(f"  known difference: {s}")
     return "\n".join(lines)
+
+
+CAPACITY_GUARD_CODE = "DRONE_CAPACITY"
+
+
+def decoder_capacity_ok(validation) -> bool:
+    """Drone-capacity guard of the source decoder (Stage B review item 4).
+
+    The source enforces K2 only while decoding (instert_cus.m / routing.eval_subroute
+    rejects a sortie whose payload exceeds K2); its evaluator never does (msecond c_weight
+    stays 0, discrepancy row 4). EGECS edits routes directly, so a candidate over K2 would
+    look evaluator-feasible although the source could never produce it. Such a candidate is
+    still evaluated and its chain continues (temporary repair states are allowed); it is only
+    never accepted as a feasible solution, an ES point or a final Pareto point. Independent of
+    A2 (load_aware), which stays off."""
+    return CAPACITY_GUARD_CODE not in validation.codes

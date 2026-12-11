@@ -157,6 +157,7 @@ from .route_interface import (
     truck_routes_from,
 )
 from .route_validation import (
+    decoder_capacity_ok,
     ValidationReport, _drone_minutes, drone_power, load_profile, nearest_satellite, validate_solution,
 )
 
@@ -299,7 +300,13 @@ class EjectionMove:
 
     @property
     def evaluator_feasible(self) -> bool:
-        return self.evaluation.feasible
+        """Source CV = 0 and the decoder's drone-capacity guard holds (decoder_capacity_ok)."""
+        return self.evaluation.feasible and decoder_capacity_ok(self.validation)
+
+    @property
+    def capacity_rejected(self) -> bool:
+        """Source CV = 0 but over K2: the source decoder would never build it, so it is not accepted."""
+        return self.evaluation.feasible and not decoder_capacity_ok(self.validation)
 
     @property
     def model_feasible(self) -> bool:

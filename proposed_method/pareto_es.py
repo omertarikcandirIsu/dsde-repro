@@ -73,7 +73,7 @@ from .route_interface import (
     CON_NAMES, Evaluation, SolutionSnapshot, drone_routes_from, evaluation_context,
     truck_routes_from,
 )
-from .route_validation import validate_solution
+from .route_validation import decoder_capacity_ok, validate_solution
 
 FEASIBILITY_MODES = ("evaluator", "model", "both")
 REFERENCE_FEASIBILITY = "evaluator"  # main acceptance: the source evaluator; "model" / "both" are reports
@@ -339,7 +339,7 @@ def evaluate_route_candidate(inst: Instance, route2, cfg: BaselineConfig = DEFAU
         truck_routes=truck_routes_from(inst, seq_sat, cap_sat),
         drone_routes=drone_routes_from(inst, route2, end_sat), stored=evaluation)
     rep = validate_solution(inst, snap, cfg.theta, evaluation, cfg.t1_row_fix)
-    return ESCandidate(route2, evaluation.objs, evaluation.feasible, rep.model_feasible,
+    return ESCandidate(route2, evaluation.objs, evaluation.feasible and decoder_capacity_ok(rep), rep.model_feasible,
                        MappingProxyType({"snapshot": snap, "evaluation": evaluation, "validation": rep}))
 
 
