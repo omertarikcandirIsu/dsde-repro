@@ -1,0 +1,2 @@
+code base (parent of this task's commit): d580e77
+DSDE runs: Ca1-2,3,50 / Ca1-2,3,100 seeds 1-3, max_fe 1000 (shared by every Stage B task)

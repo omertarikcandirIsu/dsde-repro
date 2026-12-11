@@ -1,0 +1,15 @@
+arm,instance,seed,fc,oc,origin,depth,cv,evaluator_feasible,model_feasible,both_feasible
+cv,"Ca1-2,3,50",1,62.9,4.79188685767813,dsde_population,0,0.0,True,True,True
+cv,"Ca1-2,3,50",1,66.25999999999999,4.551258811603705,dsde_population,0,0.0,True,True,True
+cv,"Ca1-2,3,50",2,62.9,4.79188685767813,dsde_population,0,0.0,True,True,True
+cv,"Ca1-2,3,50",2,66.25999999999999,4.551258811603705,dsde_population,0,0.0,True,True,True
+cv,"Ca1-2,3,50",3,62.9,4.594229530605979,dsde_population,0,0.0,True,True,True
+cv,"Ca1-2,3,50",3,66.25999999999999,4.574772376557276,local,1,0.0,True,True,True
+cv,"Ca1-2,3,50",3,69.62,4.407530646161248,dsde_population,0,0.0,True,True,True
+pareto_balanced,"Ca1-2,3,50",1,62.9,4.79188685767813,dsde_population,0,0.0,True,True,True
+pareto_balanced,"Ca1-2,3,50",1,66.25999999999999,4.551258811603705,dsde_population,0,0.0,True,True,True
+pareto_balanced,"Ca1-2,3,50",2,62.9,4.79188685767813,dsde_population,0,0.0,True,True,True
+pareto_balanced,"Ca1-2,3,50",2,66.25999999999999,4.551258811603705,dsde_population,0,0.0,True,True,True
+pareto_balanced,"Ca1-2,3,50",3,62.9,4.594229530605979,dsde_population,0,0.0,True,True,True
+pareto_balanced,"Ca1-2,3,50",3,66.25999999999999,4.574772376557276,local,1,0.0,True,True,True
+pareto_balanced,"Ca1-2,3,50",3,69.62,4.407530646161248,dsde_population,0,0.0,True,True,True

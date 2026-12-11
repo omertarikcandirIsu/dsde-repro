@@ -123,3 +123,27 @@ def test_b1_b4_record():
     for name in ("runs.csv", "paired_comparison.csv", "pareto_points.csv", "evaluation_statistics.csv",
                  "summary.md"):
         assert (d / name).exists()
+
+
+# ------------------------------------------------------------------ B5: seed order
+def test_b5_arms_differ_only_in_seed_order(dsde_store):
+    arms = {"cv": BASELINE.with_(seed_order="cv"), "pareto_balanced": BASELINE.with_(seed_order="pareto_balanced")}
+    assert {k: v for k, v in arms["cv"].as_dict().items() if k != "seed_order"} == \
+        {k: v for k, v in arms["pareto_balanced"].as_dict().items() if k != "seed_order"}
+    runs = run_smoke(arms, dsde_store)
+    a, b = runs["cv"][0], runs["pareto_balanced"][0]
+    assert a.record.dsde_fe == b.record.dsde_fe == 1000  # the same DSDE run (paired)
+    assert {e.key for e in a.pool if e.origin != "local"} == {e.key for e in b.pool if e.origin != "local"}
+    assert a.hybrid.seeds_available == b.hybrid.seeds_available  # same seed set, other order
+    for r in (a.record, b.record):
+        assert r.total_evaluations <= 2000 and r.local_evaluations <= r.local_fe_budget
+    assert b.record.seed_order == "pareto_balanced" and a.record.seed_order == "cv"
+
+
+def test_b5_pareto_balanced_is_a_permutation_of_the_seeds(dsde_store):
+    from proposed_method.hybrid import HybridConfig, _seed_order
+    run = run_smoke({"cv": BASELINE}, dsde_store)["cv"][0]
+    seeds = [e for e in run.pool if e.origin == "dsde_population"]
+    cv = _seed_order(seeds, HybridConfig(seed_order="cv"))
+    pb = _seed_order(seeds, HybridConfig(seed_order="pareto_balanced"))
+    assert sorted(e.key for e in cv) == sorted(e.key for e in pb) == sorted(e.key for e in seeds)

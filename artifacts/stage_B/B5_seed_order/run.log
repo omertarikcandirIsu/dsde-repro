@@ -1,0 +1,10 @@
+[21:49:32] B5 selection: base {'seed_order': 'cv', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[21:50:22] DSDE Ca1-2,3,50 seed 1 max_fe 1000: fe=1000 50.6s
+[21:51:15] DSDE Ca1-2,3,50 seed 2 max_fe 1000: fe=1000 52.6s
+[21:52:24] DSDE Ca1-2,3,50 seed 3 max_fe 1000: fe=1000 68.9s
+[21:54:28] DSDE Ca1-2,3,100 seed 1 max_fe 1000: fe=1000 124.8s
+[21:56:17] DSDE Ca1-2,3,100 seed 2 max_fe 1000: fe=1000 108.1s
+[21:58:49] DSDE Ca1-2,3,100 seed 3 max_fe 1000: fe=1000 152.0s
+[21:58:52] arm cv: 6 runs 3.1s
+[21:58:55] arm pareto_balanced: 6 runs 3.2s
+[21:58:55] B5 winner: cv
