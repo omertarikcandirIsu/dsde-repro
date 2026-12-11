@@ -1,0 +1,28 @@
+[02:09:45] DSDE Ca1-2,3,50 seed 1 max_fe 600: fe=600 32.9s
+[02:10:14] DSDE Ca1-2,3,50 seed 4 max_fe 600: fe=600 29.2s
+[02:10:52] DSDE Ca1-2,3,50 seed 5 max_fe 600: fe=600 37.1s
+[02:11:28] DSDE Ca1-2,3,50 seed 6 max_fe 600: fe=600 36.4s
+[02:12:45] DSDE Ca1-2,3,100 seed 1 max_fe 600: fe=600 77.0s
+[02:14:41] DSDE Ca1-2,3,100 seed 4 max_fe 600: fe=600 115.6s
+[02:15:49] DSDE Ca1-2,3,100 seed 5 max_fe 600: fe=600 68.6s
+[02:18:24] DSDE Ca1-2,3,100 seed 6 max_fe 600: fe=600 154.8s
+[02:19:29] DSDE Ca1-2,3,50 seed 1 max_fe 1400: fe=1400 64.9s
+[02:20:29] DSDE Ca1-2,3,50 seed 4 max_fe 1400: fe=1400 59.9s
+[02:21:46] DSDE Ca1-2,3,50 seed 5 max_fe 1400: fe=1400 77.6s
+[02:23:06] DSDE Ca1-2,3,50 seed 6 max_fe 1400: fe=1400 79.4s
+[02:25:13] DSDE Ca1-2,3,100 seed 1 max_fe 1400: fe=1400 127.3s
+[02:29:41] DSDE Ca1-2,3,100 seed 4 max_fe 1400: fe=1400 267.6s
+[02:32:43] DSDE Ca1-2,3,100 seed 5 max_fe 1400: fe=1400 182.8s
+[02:36:54] DSDE Ca1-2,3,100 seed 6 max_fe 1400: fe=1400 250.6s
+[02:37:12] exp1 split 30/70: 24 runs 11.2s
+[02:37:19] exp1 split 50/50: 24 runs 7.1s
+[02:37:24] exp1 split 70/30: 24 runs 5.0s
+[02:37:32] exp2 target=3: 24 runs 7.1s
+[02:37:42] exp2 target=5: 24 runs 9.4s
+[02:37:52] exp2 ES off: 24 runs 9.8s
+[02:37:52] exp12 done
+[02:38:08] exp3 current (50/50, target=3): 24 runs 6.6s
+[02:38:18] exp3 split 30/70 only: 24 runs 10.1s
+[02:38:27] exp3 target=5 only: 24 runs 8.8s
+[02:38:40] exp3 combined (30/70, target=5): 24 runs 12.3s
+[02:38:40] exp3 done

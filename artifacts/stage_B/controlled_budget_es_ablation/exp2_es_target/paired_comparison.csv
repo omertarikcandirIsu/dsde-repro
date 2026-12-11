@@ -1,0 +1,16 @@
+challenger,base,instance,better_by_rule,reason,decided_by,feasible_runs,hv_mean_delta,cv_rel_delta,f1_better/equal/worse/undef,f2_better/equal/worse/undef,hv_better/equal/worse/undef,igd_plus_better/equal/worse/undef,cv_better/equal/worse/undef,local_fe_better/equal/worse/undef
+target=5,target=3,"Ca1-2,3,50",False,tie on feasibility / HV / CV; mean local_evaluations delta +641.5 on 6 pairs,local_evaluations,6/6,1.8725723389509858e-05,nan,0/6/0/0,1/5/0/0,0/6/0/0,0/6/0/0,0/6/0/0,0/0/6/0
+target=5,target=3,"Ca1-2,3,100",False,"tie within tolerance (HV, CV, FC, OC, IGD+, Pareto points, FE)",,0/0,nan,0.0,0/0/0/6,0/0/0/6,0/0/0/6,0/0/0/6,0/6/0/0,0/6/0/0
+target=5,target=3,both,False,tie on feasibility / HV / CV; mean local_evaluations delta +320.8 on 12 pairs,local_evaluations,6/6,1.8725723389509858e-05,0.0,0/6/0/6,1/5/0/6,0/6/0/6,0/6/0/6,0/12/0/0,0/6/6/0
+ES off,target=3,"Ca1-2,3,50",False,tie on feasibility / HV / CV; mean local_evaluations delta +917.8 on 6 pairs,local_evaluations,6/6,1.8725723389509858e-05,nan,0/6/0/0,1/5/0/0,0/6/0/0,0/6/0/0,0/6/0/0,0/0/6/0
+ES off,target=3,"Ca1-2,3,100",False,"tie within tolerance (HV, CV, FC, OC, IGD+, Pareto points, FE)",,0/0,nan,0.0,0/0/0/6,0/0/0/6,0/0/0/6,0/0/0/6,0/6/0/0,0/6/0/0
+ES off,target=3,both,False,tie on feasibility / HV / CV; mean local_evaluations delta +458.9 on 12 pairs,local_evaluations,6/6,1.8725723389509858e-05,0.0,0/6/0/6,1/5/0/6,0/6/0/6,0/6/0/6,0/12/0/0,0/6/6/0
+target=3,Original DSDE,"Ca1-2,3,50",False,mean HV delta -0.00698 on 6 feasible pairs,hv,6/6,-0.0069778907742283,nan,2/1/3/0,2/3/1/0,3/0/3/0,3/0/3/0,0/6/0/0,0/0/6/0
+target=3,Original DSDE,"Ca1-2,3,100",True,mean min CV -44.2% on 6 infeasible pairs,cv,0/0,nan,-0.4416812991643974,0/0/0/6,0/0/0/6,0/0/0/6,0/0/0/6,6/0/0/0,0/0/6/0
+target=3,Original DSDE,both,False,mean HV delta -0.00698 on 6 feasible pairs,hv,6/6,-0.0069778907742283,-0.4416812991643974,2/1/3/6,2/3/1/6,3/0/3/6,3/0/3/6,6/6/0/0,0/0/12/0
+target=5,Original DSDE,"Ca1-2,3,50",False,mean HV delta -0.00696 on 6 feasible pairs,hv,6/6,-0.0069591650508387904,nan,2/1/3/0,2/3/1/0,3/0/3/0,3/0/3/0,0/6/0/0,0/0/6/0
+target=5,Original DSDE,"Ca1-2,3,100",True,mean min CV -44.2% on 6 infeasible pairs,cv,0/0,nan,-0.4416812991643974,0/0/0/6,0/0/0/6,0/0/0/6,0/0/0/6,6/0/0/0,0/0/6/0
+target=5,Original DSDE,both,False,mean HV delta -0.00696 on 6 feasible pairs,hv,6/6,-0.0069591650508387904,-0.4416812991643974,2/1/3/6,2/3/1/6,3/0/3/6,3/0/3/6,6/6/0/0,0/0/12/0
+ES off,Original DSDE,"Ca1-2,3,50",False,mean HV delta -0.00696 on 6 feasible pairs,hv,6/6,-0.0069591650508387904,nan,2/1/3/0,2/3/1/0,3/0/3/0,3/0/3/0,0/6/0/0,0/0/6/0
+ES off,Original DSDE,"Ca1-2,3,100",True,mean min CV -44.2% on 6 infeasible pairs,cv,0/0,nan,-0.4416812991643974,0/0/0/6,0/0/0/6,0/0/0/6,0/0/0/6,6/0/0/0,0/0/6/0
+ES off,Original DSDE,both,False,mean HV delta -0.00696 on 6 feasible pairs,hv,6/6,-0.0069591650508387904,-0.4416812991643974,2/1/3/6,2/3/1/6,3/0/3/6,3/0/3/6,6/6/0/0,0/0/12/0

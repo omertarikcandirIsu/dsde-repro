@@ -1,0 +1,46 @@
+{
+ "instances": [
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "theta": 5.0,
+ "N": 20,
+ "total_fe": 2000,
+ "proposed_method": {
+  "seed_order": "pareto_balanced",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2,
+  "es_mode": "local",
+  "max_ejections_per_step": 1,
+  "max_evals_per_seed": 500
+ },
+ "route_elimination": false,
+ "load_aware": false,
+ "constraint_guided": false,
+ "feasibility": "evaluator",
+ "shared_cache": false,
+ "splits": {
+  "30/70": 0.3,
+  "50/50": 0.5,
+  "70/30": 0.7
+ },
+ "es_targets": {
+  "target=3": 3,
+  "target=5": 5,
+  "ES off": "off"
+ },
+ "reference": "Original DSDE 2000 FE",
+ "hv": "source Problem.optimum normalisation",
+ "igd_plus_reference": "per experiment and instance: non-dominated set of all its runs' feasible points",
+ "rule": "stage_b_config.compare (revised rule)"
+}
