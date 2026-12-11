@@ -1,0 +1,5 @@
+[22:18:02] B8 smoke: base {'seed_order': 'cv', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[22:18:03] arm K5: 1 runs 0.4s
+[22:18:03] arm K10: 1 runs 0.3s
+[22:18:04] arm K15: 1 runs 0.4s
+[22:18:04] B8 winner: K5

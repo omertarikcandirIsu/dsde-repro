@@ -1,0 +1,5 @@
+[22:18:04] B8 selection: base {'seed_order': 'cv', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[22:18:07] arm K5: 6 runs 3.4s
+[22:18:12] arm K10: 6 runs 4.6s
+[22:18:16] arm K15: 6 runs 4.6s
+[22:18:16] B8 winner: K5

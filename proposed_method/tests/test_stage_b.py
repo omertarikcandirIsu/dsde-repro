@@ -245,3 +245,26 @@ def test_b7_dsde_pool_is_the_same_and_never_counts_for_es(b7_runs):
     for r in rows:  # local (EGECS) contribution is what is left
         if not math.isnan(r["hv"]):
             assert r["hv_local_gain"] == pytest.approx(r["hv"] - r["hv_dsde_pool"])
+
+
+# ------------------------------------------------------------------ B8: granular K
+def test_b8_k_effective_is_capped_at_n_minus_1():
+    from proposed_method.granular_search import build_granular_neighborhood
+    from proposed_method.egecs import EGECSConfig
+    inst = bm.load_instance(SMOKE)
+    n = inst.num_cus
+    for k in (5, 10, 15):
+        nbh = build_granular_neighborhood(inst, EGECSConfig(k=k).granular())
+        assert nbh.k_effective == min(k, n - 1)
+    assert build_granular_neighborhood(inst, EGECSConfig(k=15).granular()).k_effective == n - 1 == 14
+
+
+def test_b8_arms_share_dsde_and_budget(dsde_store):
+    arms = {f"K{k}": BASELINE.with_(k=k) for k in (5, 10, 15)}
+    runs = {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
+    pools = [{e.key for e in r.pool if e.origin != "local"} for r in runs.values()]
+    assert all(p == pools[0] for p in pools)
+    for a, r in runs.items():
+        assert r.record.k == int(a[1:]) and r.record.max_depth == 2
+        assert r.record.total_evaluations <= 2000 and r.record.local_evaluations <= 1000
+        assert r.hybrid.hybrid.egecs.k == int(a[1:])

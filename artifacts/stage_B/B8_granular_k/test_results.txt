@@ -1,0 +1,3 @@
+Stage B task tests (proposed_method/tests/test_stage_b.py): 16 passed in 21.44s
+Full pytest: 630 passed, 46 skipped in 322.04s (0:05:22)
+Smoke: Ca1-2,3,15 seed 1 -> smoke/ (winner K5)

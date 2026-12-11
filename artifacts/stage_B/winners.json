@@ -13,5 +13,10 @@
   "task": "B7",
   "value": "population",
   "arm": "population"
+ },
+ "k": {
+  "task": "B8",
+  "value": 5,
+  "arm": "K5"
  }
 }

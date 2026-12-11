@@ -1,0 +1,92 @@
+{
+ "task": "B8",
+ "title": "Gran\u00fcler kom\u015fuluk K",
+ "question": "Gran\u00fcler kom\u015fu say\u0131s\u0131 K (K_eff = min(K, n-1)) hangi de\u011ferde en iyi fizibil Pareto k\u00fcmesini verir?",
+ "setting": "k",
+ "smoke": false,
+ "instances": [
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "base": {
+  "seed_order": "cv",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "fixed": {
+  "headline_feasibility": "evaluator",
+  "total_fe": 2000,
+  "dsde_fraction": 0.5,
+  "max_evals_per_seed": 500,
+  "route_elimination": false,
+  "load_aware": false,
+  "constraint_guided": false,
+  "target_count": 3,
+  "include_seed_in_pareto": false,
+  "theta": 5.0,
+  "N": 20,
+  "shared_cache": true,
+  "variant": "Proposed Method"
+ },
+ "arms": {
+  "K5": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  },
+  "K10": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 10,
+   "max_depth": 2
+  },
+  "K15": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 15,
+   "max_depth": 2
+  }
+ },
+ "incumbent": "K5",
+ "winner": "K5",
+ "winner_arm": {
+  "seed_order": "cv",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "scores": {
+  "K10": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": -3.2160585204466886e-05,
+   "cv_pairs": 3,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie within tolerance (HV and CV)"
+  },
+  "K15": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": -3.2160585204466886e-05,
+   "cv_pairs": 3,
+   "cv_rel_delta": 0.14363651329050386,
+   "better": false,
+   "reason": "mean min CV +14.4% on 3 infeasible pairs"
+  }
+ }
+}
