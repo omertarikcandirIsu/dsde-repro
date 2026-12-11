@@ -1,0 +1,196 @@
+{
+ "task": "B10",
+ "title": "Final konfig\u00fcrasyon",
+ "question": "B5\u2013B9 kazananlar\u0131n\u0131n birle\u015fimi; kazan\u0131mlar\u0131n korunmas\u0131; rules_off ile kar\u015f\u0131la\u015ft\u0131rma; se\u00e7imde kullan\u0131lmam\u0131\u015f seed'lerle do\u011frulama.",
+ "instances": [
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "validation_seeds": [
+  4,
+  5,
+  6
+ ],
+ "winners": {
+  "seed_order": {
+   "task": "B5",
+   "value": "cv",
+   "arm": "cv"
+  },
+  "seed_schedule": {
+   "task": "B6",
+   "value": "sequential",
+   "arm": "sequential"
+  },
+  "seed_source": {
+   "task": "B7",
+   "value": "population",
+   "arm": "population"
+  },
+  "k": {
+   "task": "B8",
+   "value": 5,
+   "arm": "K5"
+  },
+  "max_depth": {
+   "task": "B9",
+   "value": 2,
+   "arm": "depth2"
+  }
+ },
+ "preserved_checks": [
+  {
+   "task": "B5",
+   "setting": "seed_order",
+   "value": "cv",
+   "arm": "cv",
+   "winner_better_than_final": false,
+   "identical_results": true,
+   "reason": "tie within tolerance (HV and CV)"
+  },
+  {
+   "task": "B6",
+   "setting": "seed_schedule",
+   "value": "sequential",
+   "arm": "sequential",
+   "winner_better_than_final": false,
+   "identical_results": true,
+   "reason": "tie within tolerance (HV and CV)"
+  },
+  {
+   "task": "B7",
+   "setting": "seed_source",
+   "value": "population",
+   "arm": "population",
+   "winner_better_than_final": false,
+   "identical_results": true,
+   "reason": "tie within tolerance (HV and CV)"
+  },
+  {
+   "task": "B8",
+   "setting": "k",
+   "value": 5,
+   "arm": "K5",
+   "winner_better_than_final": false,
+   "identical_results": true,
+   "reason": "tie within tolerance (HV and CV)"
+  },
+  {
+   "task": "B9",
+   "setting": "max_depth",
+   "value": 2,
+   "arm": "depth2",
+   "winner_better_than_final": false,
+   "identical_results": true,
+   "reason": "tie within tolerance (HV and CV)"
+  }
+ ],
+ "fixed": {
+  "headline_feasibility": "evaluator",
+  "total_fe": 2000,
+  "dsde_fraction": 0.5,
+  "max_evals_per_seed": 500,
+  "route_elimination": false,
+  "load_aware": false,
+  "constraint_guided": false,
+  "target_count": 3,
+  "include_seed_in_pareto": false,
+  "theta": 5.0,
+  "N": 20,
+  "shared_cache": true,
+  "variant": "Proposed Method"
+ },
+ "arms": {
+  "final": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  },
+  "rules_off": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  },
+  "val_original_dsde": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  },
+  "val_dsde_egecs": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  },
+  "val_final": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  }
+ },
+ "incumbent": "final",
+ "winner": "final",
+ "winner_arm": {
+  "seed_order": "cv",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "scores": {
+  "rules_off": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": 0.0,
+   "cv_pairs": 3,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie within tolerance (HV and CV)"
+  },
+  "val_final vs val_original_dsde": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": 0.020193816078519822,
+   "cv_pairs": 3,
+   "cv_rel_delta": -0.1661270914334553,
+   "better": true,
+   "reason": "mean HV delta +0.02019 on 3 feasible pairs"
+  },
+  "val_dsde_egecs vs val_original_dsde": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": 0.02028168733444699,
+   "cv_pairs": 3,
+   "cv_rel_delta": -0.1661270914334553,
+   "better": true,
+   "reason": "mean HV delta +0.02028 on 3 feasible pairs"
+  },
+  "val_final vs val_dsde_egecs": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": -8.787125592716698e-05,
+   "cv_pairs": 3,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie within tolerance (HV and CV)"
+  }
+ }
+}

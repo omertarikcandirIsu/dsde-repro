@@ -128,13 +128,133 @@ def run_task(task: str, smoke: bool = False, store: Path = Path(".stage_b_dsde")
     return winner
 
 
+FINAL_DIR = STAGE_B / "B10_final_configuration"
+VALIDATION_VARIANTS = ("Original DSDE", "DSDE + EGECS", "Proposed Method")
+
+
+def _metrics(runs) -> dict:
+    return metrics_of([{"instance": r.record.instance, "seed": r.record.seed,
+                        "has_feasible_evaluator": r.record.has_feasible_evaluator, "hv": r.record.hv,
+                        "cv_min_pool": r.record.cv_min_pool} for r in runs])
+
+
+def final_arm() -> StageBArm:
+    return current_base()
+
+
+def preserved_checks(final_runs) -> list:
+    """Each task winner against the final configuration on its own selection runs: the final
+    configuration must not be worse (stage_b_config.compare) than any task's winning arm."""
+    import csv
+    from .stage_b_config import compare
+    fin = _metrics(final_runs)
+    out = []
+    for setting, w in load_winners().items():
+        rows = [r for r in csv.DictReader((STAGE_B / TASKS[w["task"]][0] / "runs.csv").open())
+                if r["arm"] == w["arm"]]
+        win = {(r["instance"], int(r["seed"])): {"feasible": r["has_feasible_evaluator"] == "True",
+                                                 "hv": float(r["hv"]), "cv_min_pool": float(r["cv_min_pool"])}
+               for r in rows}
+        s = compare(win, fin)  # is the task winner better than the final configuration?
+        same = all(win[k]["feasible"] == fin[k]["feasible"]
+                   and (win[k]["hv"] == fin[k]["hv"] or (win[k]["hv"] != win[k]["hv"] and fin[k]["hv"] != fin[k]["hv"]))
+                   and abs(win[k]["cv_min_pool"] - fin[k]["cv_min_pool"]) < 1e-9 for k in win)
+        out.append({"task": w["task"], "setting": setting, "value": w["value"], "arm": w["arm"],
+                    "winner_better_than_final": s.better, "identical_results": same, "reason": s.reason})
+    return out
+
+
+def run_b10(store: Path) -> dict:
+    """Final configuration: combine B5-B9 winners, check they are kept, compare with rules_off,
+    validate on seeds never used for a choice."""
+    from .stage_b_analysis import _write_csv, paired_rows, run_row, write_task
+    from .stage_b_config import FIXED, VALIDATION_SEEDS, compare
+    FINAL_DIR.mkdir(parents=True, exist_ok=True)
+    logpath = FINAL_DIR / "run.log"
+    final = final_arm()
+    log(f"B10 final arm {final.as_dict()}", logpath)
+    sel = run_arms({"final": final, "rules_off": BASELINE}, SELECTION_INSTANCES, SELECTION_SEEDS, store, logpath)
+    checks = preserved_checks(sel["final"])
+    # validation: seeds 4-6, the three variants, hybrid DSDE 1000 FE, Original DSDE 2000 FE
+    kw = {k: v for k, v in final.benchmark_kwargs().items() if k != "variants"}
+    vcfg = bm.BenchmarkConfig(instances=SELECTION_INSTANCES, seeds=VALIDATION_SEEDS, variants=VALIDATION_VARIANTS, **kw)
+    hyb = dsde_runs(SELECTION_INSTANCES, VALIDATION_SEEDS, vcfg.dsde_fe_budget, store, logpath)
+    full = dsde_runs(SELECTION_INSTANCES, VALIDATION_SEEDS, DEFAULT_CONFIG.max_fe, store, logpath)
+    cache = {**hyb, **{(n, s): r for (n, s, _), r in full.items()}}
+    t0 = time.perf_counter()
+    vres = bm.run_benchmark(vcfg, dsde_cache=cache)
+    log(f"validation: {len(vres.runs)} runs {time.perf_counter() - t0:.1f}s", logpath)
+    names = {"Original DSDE": "val_original_dsde", "DSDE + EGECS": "val_dsde_egecs", "Proposed Method": "val_final"}
+    val = {names[v]: [r for r in vres.runs if r.record.variant == v] for v in VALIDATION_VARIANTS}
+    arm_runs = {**sel, **val}
+    arms = {"final": final, "rules_off": BASELINE, **{a: final for a in val}}
+    vm = {a: _metrics(r) for a, r in val.items()}
+    vscores = {"val_final vs val_original_dsde": compare(vm["val_final"], vm["val_original_dsde"]),
+               "val_dsde_egecs vs val_original_dsde": compare(vm["val_dsde_egecs"], vm["val_original_dsde"]),
+               "val_final vs val_dsde_egecs": compare(vm["val_final"], vm["val_dsde_egecs"])}
+    sm = _metrics(sel["final"]), _metrics(sel["rules_off"])
+    scores = {"rules_off": compare(sm[1], sm[0]), **vscores}
+    meta = {"task": "B10", "title": "Final konfigürasyon",
+            "question": "B5–B9 kazananlarının birleşimi; kazanımların korunması; rules_off ile karşılaştırma; "
+                        "seçimde kullanılmamış seed'lerle doğrulama.",
+            "instances": list(SELECTION_INSTANCES), "seeds": list(SELECTION_SEEDS),
+            "validation_seeds": list(VALIDATION_SEEDS), "winners": load_winners(), "preserved_checks": checks}
+    extra = _b10_md(final, checks, vscores)
+    by_arm = write_task(FINAL_DIR, meta, arm_runs, "final", "final", scores, arms, extra)
+    pairs = paired_rows({"final": by_arm["final"], "rules_off": by_arm["rules_off"]}, "final")
+    vrows = {a: by_arm[a] for a in val}
+    pairs += paired_rows(vrows, "val_original_dsde") + paired_rows(
+        {"val_dsde_egecs": vrows["val_dsde_egecs"], "val_final": vrows["val_final"]}, "val_dsde_egecs")
+    _write_csv(FINAL_DIR / "paired_comparison.csv", pairs)
+    write_final_config(final, checks)
+    return {"final": final.as_dict(), "checks": checks}
+
+
+def _b10_md(final, checks, vscores) -> str:
+    from .stage_b_analysis import _f
+    lines = ["## Kazanımların korunması (her görevin kazanan kolu vs. final, kendi seçim koşularında)", "",
+             "| Görev | Ayar | Değer | Kazanan final'den daha iyi mi? | Sonuçlar aynı mı? | Gerekçe |",
+             "|---|---|---|---|---|---|"]
+    for c in checks:
+        lines.append(f"| {c['task']} | {c['setting']} | {c['value']} | {'evet' if c['winner_better_than_final'] else 'hayır'} "
+                     f"| {'evet' if c['identical_results'] else 'hayır'} | {c['reason']} |")
+    lines += ["", "## Doğrulama (seed 4–6, seçimde kullanılmadı)", "",
+              "| Karşılaştırma | Uygun koşu | HV çiftleri | Ort. ΔHV | CV çiftleri | Ort. göreli ΔCV | Daha iyi mi? | Gerekçe |",
+              "|---|---|---|---|---|---|---|---|"]
+    for k, s in vscores.items():
+        lines.append(f"| {k} | {s.feasible_runs} / {s.feasible_runs_incumbent} | {s.hv_pairs} | {_f(s.hv_mean_delta)} "
+                     f"| {s.cv_pairs} | {'—' if s.cv_rel_delta != s.cv_rel_delta else f'{s.cv_rel_delta:+.1%}'} "
+                     f"| {'evet' if s.better else 'hayır'} | {s.reason} |")
+    return "\n".join(lines)
+
+
+def write_final_config(final: StageBArm, checks) -> Path:
+    import yaml
+    from .stage_b_config import FIXED, SELECTION_INSTANCES as SI, SELECTION_SEEDS as SS, VALIDATION_SEEDS as VS
+    doc = {"stage": "B", "method": "Proposed Method (DSDE + EGECS + Pareto-ES)",
+           "proposed_method": {**final.as_dict(), "max_ejections_per_step": 1},
+           "fixed": FIXED,
+           "decisions": {s: {"task": w["task"], "value": w["value"]} for s, w in load_winners().items()},
+           "rules": {"route_elimination": False, "load_aware": False, "constraint_guided": False,
+                     "source": "B1_B4_previous_results"},
+           "selection": {"instances": list(SI), "seeds": list(SS)},
+           "validation": {"instances": list(SI), "seeds": list(VS)},
+           "preserved_checks_ok": all(not c["winner_better_than_final"] for c in checks)}
+    path = STAGE_B / "final_config.yaml"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
+    return path
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Stage B task runner")
-    p.add_argument("task", choices=sorted(TASKS))
+    p.add_argument("task", choices=sorted(TASKS) + ["B10"])
     p.add_argument("--smoke", action="store_true")
     p.add_argument("--dsde-store", default=".stage_b_dsde")
     a = p.parse_args(argv)
-    run_task(a.task, a.smoke, Path(a.dsde_store))
+    if a.task == "B10":
+        run_b10(Path(a.dsde_store))
+    else:
+        run_task(a.task, a.smoke, Path(a.dsde_store))
     return 0
 
 

@@ -1,0 +1,3 @@
+code base (parent of this task's commit): b98f26f
+Stage B commits: B0 d580e77, B5 b7afbc5, B6 742b1f0, B7 27b998b, B8 83109a7, B9 b98f26f, B10 = this commit
+DSDE runs: selection seeds 1-3 (max_fe 1000) shared with B5-B9; validation seeds 4-6 (max_fe 1000 and 2000) new

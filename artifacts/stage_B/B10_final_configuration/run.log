@@ -1,0 +1,16 @@
+[22:31:37] B10 final arm {'seed_order': 'cv', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[22:31:40] arm final: 6 runs 3.2s
+[22:31:44] arm rules_off: 6 runs 3.3s
+[22:32:25] DSDE Ca1-2,3,50 seed 4 max_fe 1000: fe=1000 41.5s
+[22:33:17] DSDE Ca1-2,3,50 seed 5 max_fe 1000: fe=1000 52.1s
+[22:34:15] DSDE Ca1-2,3,50 seed 6 max_fe 1000: fe=1000 57.5s
+[22:37:53] DSDE Ca1-2,3,100 seed 4 max_fe 1000: fe=1000 217.8s
+[22:39:52] DSDE Ca1-2,3,100 seed 5 max_fe 1000: fe=1000 119.2s
+[22:43:57] DSDE Ca1-2,3,100 seed 6 max_fe 1000: fe=1000 244.9s
+[22:45:27] DSDE Ca1-2,3,50 seed 4 max_fe 2000: fe=2000 90.5s
+[22:47:06] DSDE Ca1-2,3,50 seed 5 max_fe 2000: fe=2000 98.8s
+[22:48:50] DSDE Ca1-2,3,50 seed 6 max_fe 2000: fe=2000 104.1s
+[22:54:00] DSDE Ca1-2,3,100 seed 4 max_fe 2000: fe=2000 309.9s
+[22:57:38] DSDE Ca1-2,3,100 seed 5 max_fe 2000: fe=2000 218.1s
+[23:03:57] DSDE Ca1-2,3,100 seed 6 max_fe 2000: fe=2000 378.5s
+[23:04:03] validation: 18 runs 6.5s

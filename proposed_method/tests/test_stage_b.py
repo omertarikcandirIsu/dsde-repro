@@ -284,3 +284,55 @@ def test_b9_depth_arms(dsde_store):
         assert set(map(int, by_depth)) == set(range(1, d + 1))
         assert sum(v["evaluated"] for v in by_depth.values()) == r.record.local_evaluations <= 1000
     assert any(e.depth == 3 for e in runs["depth3"].pool if e.origin == "local")
+
+
+# ------------------------------------------------------------------ B10: final configuration (regression)
+FINAL_YAML = Path("artifacts/stage_B/final_config.yaml")
+
+
+def _final():
+    import yaml
+    return yaml.safe_load(FINAL_YAML.read_text())
+
+
+def test_b10_final_config_matches_winners_and_fixed_rules():
+    doc = _final()
+    winners = json.loads(Path("artifacts/stage_B/winners.json").read_text())
+    pm = doc["proposed_method"]
+    for setting, w in winners.items():
+        assert pm[setting] == w["value"] and doc["decisions"][setting]["value"] == w["value"]
+    assert pm["max_ejections_per_step"] == 1
+    assert doc["fixed"] == FIXED and doc["preserved_checks_ok"] is True
+    assert doc["rules"] == {"route_elimination": False, "load_aware": False, "constraint_guided": False,
+                            "source": "B1_B4_previous_results"}
+    assert set(doc["validation"]["seeds"]).isdisjoint(doc["selection"]["seeds"])
+    assert sbr.final_arm().as_dict() == {k: pm[k] for k in StageBArm().as_dict()}
+
+
+def test_b10_final_config_runs_within_the_rules(dsde_store):
+    arm = StageBArm(**{k: v for k, v in _final()["proposed_method"].items() if k in StageBArm().as_dict()})
+    cfg = bm.BenchmarkConfig(instances=(SMOKE,), seeds=(1,), **arm.benchmark_kwargs())
+    assert not (cfg.route_elimination or cfg.load_aware or cfg.constraint_guided)
+    assert cfg.target_count == 3 and cfg.feasibility == "evaluator" and cfg.total_fe == 2000
+    run = run_smoke({"final": arm}, dsde_store)["final"][0]
+    h = run.hybrid
+    assert h.hybrid.include_seed_in_pareto is False and h.hybrid.es.target_count == 3
+    assert run.record.dsde_fe + run.record.local_evaluations <= 2000 and h.local_budget_unused >= 0
+    dsde_keys = {e.key for e in run.pool if e.origin != "local"}
+    assert all(c.key not in dsde_keys for c in h.es_active)
+    assert DEFAULT_CONFIG.max_fe == 2000  # standalone DSDE untouched
+    assert bm.BenchmarkConfig().total_fe is None  # the benchmark default stays without a shared budget
+
+
+def test_b10_outputs():
+    d = Path("artifacts/stage_B/B10_final_configuration")
+    for name in ("config.json", "runs.csv", "paired_comparison.csv", "pareto_points.csv",
+                 "evaluation_statistics.csv", "summary.md"):
+        assert (d / name).exists()
+    rows = list(csv.DictReader((d / "runs.csv").open()))
+    val = [r for r in rows if r["arm"].startswith("val_")]
+    assert {int(r["seed"]) for r in val} == {4, 5, 6}
+    for r in rows:
+        if r["variant"] != "Original DSDE":
+            assert int(r["total_evaluations"]) <= 2000
+    assert (Path("artifacts/stage_B/stage_B_summary.md")).exists()

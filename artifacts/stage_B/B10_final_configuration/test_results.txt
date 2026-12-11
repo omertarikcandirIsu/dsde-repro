@@ -1,0 +1,2 @@
+Stage B task tests incl. final regression (proposed_method/tests/test_stage_b.py): 20 passed in 22.70s
+Full pytest: 634 passed, 46 skipped in 304.90s (0:05:04)
