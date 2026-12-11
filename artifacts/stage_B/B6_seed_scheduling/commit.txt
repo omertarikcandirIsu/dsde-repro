@@ -1,0 +1,2 @@
+code base (parent of this task's commit): b7afbc5
+DSDE runs: shared with B5 (seeds 1-3, max_fe 1000)

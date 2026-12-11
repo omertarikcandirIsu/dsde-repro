@@ -3,5 +3,10 @@
   "task": "B5",
   "value": "cv",
   "arm": "cv"
+ },
+ "seed_schedule": {
+  "task": "B6",
+  "value": "sequential",
+  "arm": "sequential"
  }
 }

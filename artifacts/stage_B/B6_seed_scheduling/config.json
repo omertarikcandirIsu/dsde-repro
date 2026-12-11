@@ -1,0 +1,75 @@
+{
+ "task": "B6",
+ "title": "Seed zamanlamas\u0131",
+ "question": "Ortak yerel b\u00fct\u00e7e ba\u015flang\u0131\u00e7 \u00e7\u00f6z\u00fcmleri aras\u0131nda s\u0131rayla (sequential: her seed pay\u0131n\u0131 bitirir) m\u0131, d\u00f6n\u00fc\u015f\u00fcml\u00fc (round_robin: her turda her seed'den bir aday) m\u0131 harcans\u0131n?",
+ "setting": "seed_schedule",
+ "smoke": false,
+ "instances": [
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "base": {
+  "seed_order": "cv",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "fixed": {
+  "headline_feasibility": "evaluator",
+  "total_fe": 2000,
+  "dsde_fraction": 0.5,
+  "max_evals_per_seed": 500,
+  "route_elimination": false,
+  "load_aware": false,
+  "constraint_guided": false,
+  "target_count": 3,
+  "include_seed_in_pareto": false,
+  "theta": 5.0,
+  "N": 20,
+  "shared_cache": true,
+  "variant": "Proposed Method"
+ },
+ "arms": {
+  "sequential": {
+   "seed_order": "cv",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  },
+  "round_robin": {
+   "seed_order": "cv",
+   "seed_schedule": "round_robin",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  }
+ },
+ "incumbent": "sequential",
+ "winner": "sequential",
+ "winner_arm": {
+  "seed_order": "cv",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "scores": {
+  "round_robin": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": -3.2160585204466886e-05,
+   "cv_pairs": 3,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie within tolerance (HV and CV)"
+  }
+ }
+}

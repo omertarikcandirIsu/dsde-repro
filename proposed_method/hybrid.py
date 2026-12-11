@@ -77,7 +77,7 @@ from .route_validation import ValidationReport, validate_solution
 
 SEED_SOURCES = ("population", "archive", "both")
 SEED_ORDERS = ("cv", "as_is", "pareto_balanced")
-SEED_SCHEDULES = ("sequential",)  # how the seeds share the local search (Stage B6)
+SEED_SCHEDULES = ("sequential", "round_robin")  # how the seeds share the local search (Stage B6)
 
 
 @dataclass(frozen=True)
@@ -98,7 +98,8 @@ class HybridConfig:
     # stays in ``remaining`` for the next seeds. Counted as RouteEvaluator.calls (distinct new
     # routes, cache-independent), so cache hits never add budget.
     local_budget: int | None = None
-    seed_schedule: str = "sequential"  # "sequential": one seed after the other (SEED_SCHEDULES)
+    seed_schedule: str = "sequential"  # "sequential": one seed after the other, each with its share of
+    # the budget; "round_robin": one evaluated candidate per seed in turn (SEED_SCHEDULES)
 
     def __post_init__(self):
         if self.seed_source not in SEED_SOURCES:
@@ -168,6 +169,7 @@ class SeedRecord:
     both_feasible: int = 0  # both-feasible candidates (independent check)
     evaluator_only_feasible: int = 0  # CV = 0 but model-infeasible candidates
     budget: int | None = None  # shared FE budget: candidate evaluations this seed was allowed
+    first_feasible_at: int | None = None  # B6: local index (1-based, all seeds) of its first feasible candidate
 
 
 @dataclass(frozen=True)
@@ -196,6 +198,7 @@ class HybridResult:
     new_points: object = None  # A8: pareto_es.NewPointSplit (ES new points vs. final new points)
     final_constrained_front_both: tuple = ()  # front under "both" (A4), independent check
     local_budget: int | None = None  # shared FE budget for the local search (None: none)
+    first_feasible_eval: int | None = None  # B6: local index of the first evaluator-feasible candidate
 
     @property
     def local_budget_unused(self) -> int | None:
@@ -457,34 +460,25 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     stop = lambda: stopper.stop_reason() is not None or spent()  # noqa: E731
     local_entries, records, chains = [], [], []
     es_by_depth = {}
-    for i, seed in enumerate(seeds):
-        if stop():
-            break
-        egecs_cfg, seed_budget = hybrid_cfg.egecs, None
-        if budget is not None:  # shared FE budget: this seed's share of what is left
-            seed_budget = math.ceil((budget - used()) / (len(seeds) - i))
-            if egecs_cfg.max_evals is not None:
-                seed_budget = min(seed_budget, egecs_cfg.max_evals)
-            egecs_cfg = replace(egecs_cfg, max_evals=seed_budget)
-        taken_before = stopper.counts["pulled"]
-        accepted_before = stopper.counts["accepted"]
-        if hybrid_cfg.include_seed_in_pareto:
-            c = ESCandidate(seed.key, seed.objs, seed.evaluator_feasible, seed.model_feasible, seed)
-            stopper.offer(LazyCandidate(c.key, (lambda c=c: c)))
-            if stop():
-                break
-        search = start_egecs(inst, seed.snapshot, cfg, egecs_cfg, nbh=nbh, evaluator=evaluator,
-                             seen=seen, should_stop=stop)
-        moves = search.iter_moves()
-        for m in moves:  # one evaluated candidate at a time
-            c = candidate_from_move(m)
-            outcome = stopper.offer(LazyCandidate(c.key, (lambda c=c: c)))
-            es_by_depth.setdefault(m.depth, dict.fromkeys(ES_OUTCOMES, 0))[outcome] += 1  # A7 (each move is offered once)
-            if outcome != "duplicate_route":
-                local_entries.append(PoolEntry("local", m.route2, m.snapshot, m.evaluation,
-                                               m.validation, seed.key, m.depth))
-            if stop():
-                break
+    n_local = [0]  # local candidates offered so far (1-based index of the next one - 1)
+    first_feasible = [None]  # B6: index of the first evaluator-feasible local candidate
+
+    def offer(seed, m, st):
+        """Offer one evaluated move to the stopper; per-seed counters in st."""
+        c = candidate_from_move(m)
+        outcome = stopper.offer(LazyCandidate(c.key, (lambda c=c: c)))
+        n_local[0] += 1
+        st["taken"] += 1
+        st["accepted"] += outcome == "accepted"
+        if m.evaluator_feasible:
+            st["first_feasible"] = st["first_feasible"] or n_local[0]
+            first_feasible[0] = first_feasible[0] or n_local[0]
+        es_by_depth.setdefault(m.depth, dict.fromkeys(ES_OUTCOMES, 0))[outcome] += 1  # A7 (each move is offered once)
+        if outcome != "duplicate_route":
+            local_entries.append(PoolEntry("local", m.route2, m.snapshot, m.evaluation,
+                                           m.validation, seed.key, m.depth))
+
+    def close(seed, search, moves, st, seed_budget):
         moves.close()  # no chain is built and nothing is evaluated after the stop
         search.stopped = search.stopped or stop()
         chain = search.result(base_validation=seed.validation)
@@ -492,11 +486,74 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
         records.append(SeedRecord(
             seed.key, seed.snapshot.source, seed.snapshot.index, seed.evaluation.cv, seed.objs,
             seed.evaluator_feasible, seed.model_feasible, len(chain.moves), chain.truncated,
-            stopper.counts["pulled"] - taken_before, stopper.counts["accepted"] - accepted_before,
+            st["taken"], st["accepted"],
             chain.evaluator_calls, chain.stopped, tuple(s.evaluated for s in chain.stats),
             sum(m.evaluator_feasible for m in chain.moves), chain.search_time_s,
             sum(m.both_feasible for m in chain.moves), sum(m.evaluator_only_feasible for m in chain.moves),
-            seed_budget))
+            seed_budget, st["first_feasible"]))
+
+    def new_state():
+        return {"taken": 0, "accepted": 0, "first_feasible": None}
+
+    def offer_seed(seed, st) -> bool:
+        """include_seed_in_pareto: offer the seed itself; False when that stops the search."""
+        if hybrid_cfg.include_seed_in_pareto:
+            c = ESCandidate(seed.key, seed.objs, seed.evaluator_feasible, seed.model_feasible, seed)
+            stopper.offer(LazyCandidate(c.key, (lambda c=c: c)))
+            st["taken"] += 1
+            return not stop()
+        return True
+
+    if hybrid_cfg.seed_schedule == "sequential":
+        for i, seed in enumerate(seeds):
+            if stop():
+                break
+            egecs_cfg, seed_budget = hybrid_cfg.egecs, None
+            if budget is not None:  # shared FE budget: this seed's share of what is left
+                seed_budget = math.ceil((budget - used()) / (len(seeds) - i))
+                if egecs_cfg.max_evals is not None:
+                    seed_budget = min(seed_budget, egecs_cfg.max_evals)
+                egecs_cfg = replace(egecs_cfg, max_evals=seed_budget)
+            st = new_state()
+            if not offer_seed(seed, st):
+                break
+            search = start_egecs(inst, seed.snapshot, cfg, egecs_cfg, nbh=nbh, evaluator=evaluator,
+                                 seen=seen, should_stop=stop)
+            moves = search.iter_moves()
+            for m in moves:  # one evaluated candidate at a time
+                offer(seed, m, st)
+                if stop():
+                    break
+            close(seed, search, moves, st, seed_budget)
+    else:  # "round_robin": one evaluated candidate per seed in turn; exhausted seeds drop out,
+        # so their turns go to the others; per-seed cap max_evals, one shared budget over all
+        egecs_cfg, seed_budget = hybrid_cfg.egecs, None
+        if budget is not None:
+            seed_budget = budget if egecs_cfg.max_evals is None else min(budget, egecs_cfg.max_evals)
+            egecs_cfg = replace(egecs_cfg, max_evals=seed_budget)
+        active = []
+        for seed in seeds:
+            if stop():
+                break
+            st = new_state()
+            if not offer_seed(seed, st):
+                break
+            search = start_egecs(inst, seed.snapshot, cfg, egecs_cfg, nbh=nbh, evaluator=evaluator,
+                                 seen=seen, should_stop=stop)
+            active.append([seed, search, search.iter_moves(), st, True])
+        while not stop() and any(a[4] for a in active):
+            for a in active:
+                if not a[4]:
+                    continue
+                if stop():
+                    break
+                m = next(a[2], None)
+                if m is None:
+                    a[4] = False
+                    continue
+                offer(a[0], m, a[3])
+        for seed, search, moves, st, _ in active:
+            close(seed, search, moves, st, seed_budget)
     # "fe_budget": the shared FE budget is used up (the Pareto target, if any, was not reached)
     reason = stopper.stop_reason() or ("fe_budget" if spent() else "exhausted")
     local_evals = evaluator.calls - final_reevals
@@ -531,7 +588,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "cache": _cache_metrics(evaluator, cache0)}),
         new_points=new_points,
         final_constrained_front_both=constrained_front_both(list(pool), ViolationScales.of(inst)),
-        local_budget=budget)
+        local_budget=budget, first_feasible_eval=first_feasible[0])
 
 
 def new_point_split(es_active, final, dsde_pool, mode: str, tol: float = OBJ_TOL):

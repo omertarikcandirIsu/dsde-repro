@@ -147,3 +147,63 @@ def test_b5_pareto_balanced_is_a_permutation_of_the_seeds(dsde_store):
     cv = _seed_order(seeds, HybridConfig(seed_order="cv"))
     pb = _seed_order(seeds, HybridConfig(seed_order="pareto_balanced"))
     assert sorted(e.key for e in cv) == sorted(e.key for e in pb) == sorted(e.key for e in seeds)
+
+
+# ------------------------------------------------------------------ B6: seed scheduling
+@pytest.fixture(scope="module")
+def b6_runs(dsde_store):
+    arms = {"sequential": BASELINE.with_(seed_schedule="sequential"),
+            "round_robin": BASELINE.with_(seed_schedule="round_robin")}
+    return run_smoke(arms, dsde_store)
+
+
+def test_b6_round_robin_interleaves_and_respects_the_budget(b6_runs):
+    seq, rr = b6_runs["sequential"][0], b6_runs["round_robin"][0]
+    for run in (seq, rr):
+        h = run.hybrid
+        assert h.local_evaluations <= h.local_budget == 1000
+        assert sum(s.egecs_evaluated for s in h.seeds) == h.local_evaluations
+        assert all(s.egecs_evaluated <= 500 for s in h.seeds)  # per-seed cap
+        assert run.record.total_evaluations <= 2000 and run.record.seed_schedule == h.hybrid.seed_schedule
+    h = rr.hybrid
+    assert len(h.seeds) == h.seeds_available  # every seed is started
+    n = [s.egecs_evaluated for s in h.seeds]
+    assert max(n) - min(n) <= 1 or any(not s.truncated and s.egecs_evaluated < max(n) for s in h.seeds)
+    assert {e.key for e in seq.pool if e.origin != "local"} == {e.key for e in rr.pool if e.origin != "local"}
+
+
+def test_b6_round_robin_turn_order(dsde_store):
+    """The first local candidates come from seed 0, 1, 2, ... in turn (one each)."""
+    run = run_smoke({"rr": BASELINE.with_(seed_schedule="round_robin")}, dsde_store)["rr"][0]
+    h = run.hybrid
+    order = [e.seed_key for e in h.pool if e.origin == "local"][:len(h.seeds)]
+    assert order == [s.key for s in h.seeds][:len(order)]
+
+
+def test_b6_first_feasible_and_es_metrics(b6_runs):
+    for runs in b6_runs.values():
+        h = runs[0].hybrid
+        firsts = [s.first_feasible_at for s in h.seeds if s.first_feasible_at is not None]
+        assert h.first_feasible_eval == (min(firsts) if firsts else None)
+        for s in h.seeds:
+            assert (s.first_feasible_at is None) == (s.evaluator_feasible == 0)
+            assert s.es_taken == s.egecs_evaluated  # include_seed_in_pareto False: only moves are offered
+        assert h.es_stop_reason in ("pareto_target", "fe_budget", "exhausted")
+
+
+def test_b6_round_robin_es_stop_on_feasible_instance():
+    from dataclasses import replace
+    from baseline_py.dsde import run_dsde
+    from proposed_method.egecs import EGECSConfig
+    from proposed_method.hybrid import HybridConfig, run_hybrid
+    from proposed_method.pareto_es import ParetoESConfig
+    inst = bm.load_instance("Ca1-2,3,30")
+    cfg = replace(DEFAULT_CONFIG, max_fe=1000)
+    d = run_dsde(inst, cfg, seed=2)
+    h = run_hybrid(inst, cfg, HybridConfig(dsde_seed=2, seed_schedule="round_robin", local_budget=1000,
+                                           egecs=EGECSConfig(k=5, max_depth=2, max_evals=500),
+                                           es=ParetoESConfig(target_count=1)), dsde_result=d)
+    assert h.es_stop_reason == "pareto_target" and h.local_budget_unused > 0
+    assert h.first_feasible_eval is not None and h.first_feasible_eval <= h.local_evaluations
+    with pytest.raises(ValueError):
+        HybridConfig(seed_schedule="random")

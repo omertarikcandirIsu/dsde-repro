@@ -1,0 +1,4 @@
+[22:04:56] B6 selection: base {'seed_order': 'cv', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[22:04:59] arm sequential: 6 runs 3.4s
+[22:05:03] arm round_robin: 6 runs 3.9s
+[22:05:03] B6 winner: sequential
