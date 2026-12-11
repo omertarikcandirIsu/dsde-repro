@@ -1,0 +1,138 @@
+"""Stage B: fixed settings, experiment arms and the winner rule.
+
+Every Stage B task compares arms (configurations of the Proposed Method) that
+differ in exactly one setting, on the same DSDE runs (paired by instance and
+seed). What stays fixed in every task (``FIXED``):
+
+* source evaluator as the main acceptance criterion (model / both reported apart);
+* shared FE budget: FE_DSDE + FE_local <= 2000, DSDE share 50 % (1000 / 1000),
+  per-seed cap 500, one cap over all seeds and depths (acd4800);
+* A1 / A2 / A3 off (route_elimination / load_aware / constraint_guided False;
+  B1-B4, artifacts/stage_B/B1_B4_previous_results);
+* Pareto-ES target 3, include_seed_in_pareto False (DSDE routes never count);
+* theta = 5, N = 20, delivery / pickup 5:5 (instance files), baseline_py untouched.
+
+Winner rule (``choose_winner``), the same for every task: an arm replaces the
+incumbent (the current default) only when it is strictly better, in this order
+over the paired (instance, seed) runs:
+  1. more evaluator-feasible runs;
+  2. on the pairs where both have a feasible set: higher mean HV (by > HV_TOL);
+  3. on the pairs where neither is feasible: lower mean min CV of the pool
+     (relative improvement > CV_REL_TOL);
+otherwise the incumbent is kept (ties favour the simpler / default setting).
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import asdict, dataclass, field, replace
+
+SELECTION_INSTANCES = ("Ca1-2,3,50", "Ca1-2,3,100")
+SELECTION_SEEDS = (1, 2, 3)
+VALIDATION_SEEDS = (4, 5, 6)  # B10 only: never used to choose a setting
+SMOKE_INSTANCE = "Ca1-2,3,15"
+TOTAL_FE = 2000
+DSDE_FRACTION = 0.5
+HV_TOL = 1e-4
+CV_REL_TOL = 0.01
+
+FIXED = {
+    "headline_feasibility": "evaluator",
+    "total_fe": TOTAL_FE,
+    "dsde_fraction": DSDE_FRACTION,
+    "max_evals_per_seed": 500,
+    "route_elimination": False,
+    "load_aware": False,
+    "constraint_guided": False,
+    "target_count": 3,
+    "include_seed_in_pareto": False,
+    "theta": 5.0,
+    "N": 20,
+    "shared_cache": True,
+    "variant": "Proposed Method",
+}
+
+
+@dataclass(frozen=True)
+class StageBArm:
+    """One configuration of the Proposed Method; defaults = the Stage B starting point."""
+    seed_order: str = "cv"
+    seed_schedule: str = "sequential"
+    seed_source: str = "population"
+    k: int = 5
+    max_depth: int = 2
+
+    def benchmark_kwargs(self) -> dict:
+        """BenchmarkConfig keywords of this arm plus the fixed settings."""
+        return dict(k=self.k, max_depth=self.max_depth, max_evals=FIXED["max_evals_per_seed"],
+                    target_count=FIXED["target_count"], feasibility=FIXED["headline_feasibility"],
+                    seed_order=self.seed_order, seed_schedule=self.seed_schedule, seed_source=self.seed_source,
+                    route_elimination=False, load_aware=False, constraint_guided=False,
+                    shared_cache=FIXED["shared_cache"], total_fe=TOTAL_FE, dsde_fraction=DSDE_FRACTION,
+                    variants=(FIXED["variant"],))
+
+    def with_(self, **kw) -> "StageBArm":
+        return replace(self, **kw)
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+BASELINE = StageBArm()  # rules_off starting point = the defaults before Stage B
+
+
+@dataclass(frozen=True)
+class Score:
+    """Paired comparison of a challenger against the incumbent."""
+    feasible_runs: int
+    feasible_runs_incumbent: int
+    hv_pairs: int  # pairs with a feasible set in both arms
+    hv_mean_delta: float  # challenger - incumbent on those pairs (nan if none)
+    cv_pairs: int  # pairs feasible in neither arm
+    cv_rel_delta: float  # (challenger - incumbent) / incumbent mean min CV on those pairs
+    better: bool = False
+    reason: str = ""
+    details: dict = field(default_factory=dict)
+
+
+def _nan(v) -> bool:
+    return v is None or (isinstance(v, float) and math.isnan(v))
+
+
+def compare(challenger: dict, incumbent: dict) -> Score:
+    """challenger / incumbent: {(instance, seed): {"feasible": bool, "hv": float, "cv_min_pool": float}}."""
+    keys = sorted(set(challenger) & set(incumbent))
+    fc = sum(bool(challenger[k]["feasible"]) for k in keys)
+    fi = sum(bool(incumbent[k]["feasible"]) for k in keys)
+    both = [k for k in keys if challenger[k]["feasible"] and incumbent[k]["feasible"]
+            and not _nan(challenger[k]["hv"]) and not _nan(incumbent[k]["hv"])]
+    neither = [k for k in keys if not challenger[k]["feasible"] and not incumbent[k]["feasible"]]
+    dhv = sum(challenger[k]["hv"] - incumbent[k]["hv"] for k in both) / len(both) if both else math.nan
+    ci = sum(incumbent[k]["cv_min_pool"] for k in neither) / len(neither) if neither else math.nan
+    cc = sum(challenger[k]["cv_min_pool"] for k in neither) / len(neither) if neither else math.nan
+    dcv = (cc - ci) / ci if neither and ci > 0 else math.nan
+    if fc != fi:
+        better, reason = fc > fi, f"feasible runs {fc} vs {fi}"
+    elif both and abs(dhv) > HV_TOL:
+        better, reason = dhv > 0, f"mean HV delta {dhv:+.5f} on {len(both)} feasible pairs"
+    elif neither and not _nan(dcv) and abs(dcv) > CV_REL_TOL:
+        better, reason = dcv < 0, f"mean min CV {dcv:+.1%} on {len(neither)} infeasible pairs"
+    else:
+        better, reason = False, "tie within tolerance (HV and CV)"
+    return Score(fc, fi, len(both), dhv, len(neither), dcv, better, reason)
+
+
+def choose_winner(results: dict, incumbent: str) -> tuple:
+    """results: {arm_name: {(instance, seed): metrics}} -> (winner name, {arm: Score} against the incumbent).
+
+    The incumbent is kept unless a challenger beats it; among challengers that beat it, the one
+    with more feasible runs, then the larger HV delta, then the larger CV reduction wins."""
+    scores = {a: compare(r, results[incumbent]) for a, r in results.items() if a != incumbent}
+    winners = [a for a, s in scores.items() if s.better]
+    if not winners:
+        return incumbent, scores
+
+    def key(a):
+        s = scores[a]
+        return (s.feasible_runs, 0.0 if _nan(s.hv_mean_delta) else s.hv_mean_delta,
+                0.0 if _nan(s.cv_rel_delta) else -s.cv_rel_delta)
+    return max(winners, key=key), scores

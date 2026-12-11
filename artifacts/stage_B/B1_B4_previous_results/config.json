@@ -1,0 +1,124 @@
+{
+ "task": "B1-B4",
+ "rerun": false,
+ "mapping": {
+  "B1": "A1 route elimination (route_elimination)",
+  "B2": "A2 load / energy-aware order (load_aware)",
+  "B3": "A3 constraint guidance (constraint_guided)",
+  "B4": "combinations A1A2, A1A3, A2A3, A1A2A3"
+ },
+ "source": {
+  "folder": "artifacts/ablation_50_theta5",
+  "commit": "354beeb",
+  "settings": "Ca1-2,3,50 seeds 1-3, theta 5, DSDE 2000 FE, K 5, depth 2, 500 local evaluations per seed, ES target 3, evaluator criterion, shared and independent cache"
+ },
+ "supporting": {
+  "fe_budget_sensitivity_theta5": "7aed959",
+  "fe_budget_mechanism": "acd4800"
+ },
+ "aggregate_means": {
+  "rules_off|DSDE + EGECS": {
+   "hv": 0.1250237632293417,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.371842696642116,
+   "logical_evals": 7333.333333333333
+  },
+  "rules_off|Proposed Method": {
+   "hv": 0.12374639793106595,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4675067740646,
+   "logical_evals": 1920.0
+  },
+  "A1|DSDE + EGECS": {
+   "hv": 0.12394986421840033,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4252896174688106,
+   "logical_evals": 7333.333333333333
+  },
+  "A1|Proposed Method": {
+   "hv": 0.12336069657693309,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4675067740646,
+   "logical_evals": 1718.3333333333333
+  },
+  "A2|DSDE + EGECS": {
+   "hv": 0.1250237632293417,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.371842696642116,
+   "logical_evals": 7333.333333333333
+  },
+  "A2|Proposed Method": {
+   "hv": 0.12374639793106595,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4675067740646,
+   "logical_evals": 1911.6666666666667
+  },
+  "A3|DSDE + EGECS": {
+   "hv": 0.1250237632293417,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.371842696642116,
+   "logical_evals": 7333.333333333333
+  },
+  "A3|Proposed Method": {
+   "hv": 0.12374639793106595,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4675067740646,
+   "logical_evals": 1920.0
+  },
+  "A1A2|DSDE + EGECS": {
+   "hv": 0.12394986421840033,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4252896174688106,
+   "logical_evals": 7333.333333333333
+  },
+  "A1A2|Proposed Method": {
+   "hv": 0.12336069657693309,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4675067740646,
+   "logical_evals": 1712.6666666666667
+  },
+  "A1A3|DSDE + EGECS": {
+   "hv": 0.1250237632293417,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.371842696642116,
+   "logical_evals": 7333.333333333333
+  },
+  "A1A3|Proposed Method": {
+   "hv": 0.12374639793106595,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4675067740646,
+   "logical_evals": 1920.0
+  },
+  "A2A3|DSDE + EGECS": {
+   "hv": 0.1250237632293417,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.371842696642116,
+   "logical_evals": 7333.333333333333
+  },
+  "A2A3|Proposed Method": {
+   "hv": 0.12374639793106595,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4675067740646,
+   "logical_evals": 1911.6666666666667
+  },
+  "A1A2A3|DSDE + EGECS": {
+   "hv": 0.1250237632293417,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.371842696642116,
+   "logical_evals": 7333.333333333333
+  },
+  "A1A2A3|Proposed Method": {
+   "hv": 0.12374639793106595,
+   "fc_min": 57.300000000000004,
+   "oc_min": 4.4675067740646,
+   "logical_evals": 1911.6666666666667
+  }
+ },
+ "decision": {
+  "rules": "off",
+  "route_elimination": false,
+  "load_aware": false,
+  "constraint_guided": false,
+  "reason": "No rule set beats rules_off on HV (evaluator): A1 alone and A1+A2 lower it (EGECS 0.1250 -> 0.1239, Proposed Method 0.1237 -> 0.1234) because their route-elimination candidates are never feasible (0 feasible eliminations); A2, A3 and the combinations with A3 give the same HV / F1 / F2 as rules_off. Rules off keeps the search simpler at no quality cost."
+ }
+}

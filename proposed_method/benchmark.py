@@ -171,6 +171,8 @@ class BenchmarkConfig:
     # dsde_fraction). Original DSDE always runs with dsde (2000 FE).
     total_fe: int | None = None
     dsde_fraction: float | None = None
+    seed_source: str = "population"  # hybrid.SEED_SOURCES: DSDE routes the local search starts from
+    seed_schedule: str = "sequential"  # hybrid.SEED_SCHEDULES
 
     def __post_init__(self):
         if (self.total_fe is None) != (self.dsde_fraction is None):
@@ -189,7 +191,7 @@ class BenchmarkConfig:
             raise ValueError("instances and seeds must not be empty")
         self.egecs_config(self.k)
         ParetoESConfig(target_count=self.target_count, feasibility=self.feasibility)
-        HybridConfig(seed_order=self.seed_order)
+        HybridConfig(seed_order=self.seed_order, seed_source=self.seed_source, seed_schedule=self.seed_schedule)
 
     @property
     def shared_budget(self) -> bool:
@@ -218,8 +220,8 @@ class BenchmarkConfig:
             return None
         k = inst.num_cus - 1 if variant == "DSDE + EC" else self.k
         target = self.target_count if variant == "Proposed Method" else NO_STOP
-        return HybridConfig(dsde_seed=seed, seed_order=self.seed_order,
-                            egecs=self.egecs_config(k),
+        return HybridConfig(dsde_seed=seed, seed_order=self.seed_order, seed_source=self.seed_source,
+                            seed_schedule=self.seed_schedule, egecs=self.egecs_config(k),
                             es=ParetoESConfig(target_count=target, feasibility=self.feasibility),
                             local_budget=local_budget)
 
@@ -354,6 +356,8 @@ class RunRecord:
     local_fe_budget: int | None = None  # total_fe - DSDE FE used
     local_fe_unused: int | None = None  # local_fe_budget - local_evaluations (not given back to DSDE)
     seed_budgets: str = "[]"  # JSON: candidate evaluations allowed per processed seed
+    seed_source: str | None = None  # DSDE routes used as seeds (None: Original DSDE)
+    seed_schedule: str | None = None
 
     def row(self) -> dict:
         d = asdict(self)
@@ -377,6 +381,7 @@ class BenchmarkRun:
     seed_of: dict = field(default_factory=dict)  # local route2 -> seed PoolEntry
     constrained_evaluator: tuple = ()  # = constrained (old name)
     constrained_both: tuple = ()  # front under "both" (A4), independent check
+    hybrid: object = None  # hybrid.HybridResult of a local variant (per-seed records), None for Original DSDE
 
     @property
     def final(self) -> tuple:
@@ -522,7 +527,8 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
                         _progression(int(dsde.fe), dsde_pool, local_entries, HEADLINE_FEASIBILITY),
                         {"hv_log": list(dsde.hv_log), "cv_log": list(dsde.cv_log),
                          "note": "source logs: values as stored (relaxed windows), see discrepancy_log #8/#12"},
-                        seed_of, front_ev, constrained_front_both(list(pool), ViolationScales.of(inst)))
+                        seed_of, front_ev, constrained_front_both(list(pool), ViolationScales.of(inst)),
+                        extra.get("hybrid"))
 
 
 def _dsde_base(inst, seed, dcfg: BaselineConfig, dsde_result, cache):
@@ -569,6 +575,7 @@ def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult
         local = [e for e in h.pool if e.origin == "local"]
         runs.append(_make_run(inst, seed, variant, cfg, dsde, dsde_time, out, dsde_pool, local,
                               h.times["local"], h.times["final"] + base_final_time, {
+                                  "hybrid": h,
                                   "budget": budget,
                                   "local_evaluations": h.local_evaluations,
                                   "es_evaluations": h.es_evaluations,
@@ -591,6 +598,7 @@ def _settings(inst, variant, cfg: BenchmarkConfig) -> dict:
         return {"shared_cache": cfg.shared_cache}
     # max_evals: per-seed cap (with a shared FE budget each seed gets min(cap, its share))
     return {"es_feasibility": h.es.feasibility, "k": h.egecs.k, "max_depth": h.egecs.max_depth,
+            "seed_source": h.seed_source, "seed_schedule": h.seed_schedule,
             "max_evals": h.egecs.max_evals,
             "es_target": None if h.es.target_count == NO_STOP else h.es.target_count,
             "shared_cache": cfg.shared_cache}

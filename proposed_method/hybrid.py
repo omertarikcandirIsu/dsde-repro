@@ -77,6 +77,7 @@ from .route_validation import ValidationReport, validate_solution
 
 SEED_SOURCES = ("population", "archive", "both")
 SEED_ORDERS = ("cv", "as_is", "pareto_balanced")
+SEED_SCHEDULES = ("sequential",)  # how the seeds share the local search (Stage B6)
 
 
 @dataclass(frozen=True)
@@ -97,12 +98,15 @@ class HybridConfig:
     # stays in ``remaining`` for the next seeds. Counted as RouteEvaluator.calls (distinct new
     # routes, cache-independent), so cache hits never add budget.
     local_budget: int | None = None
+    seed_schedule: str = "sequential"  # "sequential": one seed after the other (SEED_SCHEDULES)
 
     def __post_init__(self):
         if self.seed_source not in SEED_SOURCES:
             raise ValueError(f"seed_source must be one of {SEED_SOURCES}")
         if self.seed_order not in SEED_ORDERS:
             raise ValueError(f"seed_order must be one of {SEED_ORDERS}")
+        if self.seed_schedule not in SEED_SCHEDULES:
+            raise ValueError(f"seed_schedule must be one of {SEED_SCHEDULES}")
         if not (self.seed_cv_band >= 0):
             raise ValueError("seed_cv_band must be >= 0")
         if self.max_seeds is not None and (int(self.max_seeds) != self.max_seeds or self.max_seeds < 1):

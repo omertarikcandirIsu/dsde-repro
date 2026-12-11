@@ -1,0 +1,125 @@
+"""Stage B infrastructure and per-task tests (B5-B10 add their own sections)."""
+from __future__ import annotations
+
+import csv
+import json
+import math
+from pathlib import Path
+
+import pytest
+
+from baseline_py.config import DEFAULT_CONFIG
+from proposed_method import benchmark as bm
+from proposed_method import stage_b_runner as sbr
+from proposed_method.stage_b_config import (
+    BASELINE, FIXED, HV_TOL, SMOKE_INSTANCE, StageBArm, choose_winner, compare,
+)
+
+SMOKE = SMOKE_INSTANCE
+
+
+# ------------------------------------------------------------------ shared helpers
+@pytest.fixture(scope="session")
+def dsde_store(tmp_path_factory):
+    return tmp_path_factory.mktemp("stage_b_dsde")
+
+
+def run_smoke(arms: dict, store: Path, seeds=(1,), instance=SMOKE) -> dict:
+    """{arm: [BenchmarkRun]} on the smoke instance, shared DSDE runs."""
+    return sbr.run_arms(arms, (instance,), seeds, store)
+
+
+def _m(feasible, hv, cv):
+    return {"feasible": feasible, "hv": hv, "cv_min_pool": cv}
+
+
+# ------------------------------------------------------------------ fixed settings
+def test_fixed_settings_and_baseline():
+    assert FIXED["route_elimination"] is FIXED["load_aware"] is FIXED["constraint_guided"] is False
+    assert FIXED["target_count"] == 3 and FIXED["include_seed_in_pareto"] is False
+    assert FIXED["headline_feasibility"] == "evaluator" and FIXED["total_fe"] == 2000
+    cfg = bm.BenchmarkConfig(instances=(SMOKE,), seeds=(1,), **BASELINE.benchmark_kwargs())
+    assert not (cfg.route_elimination or cfg.load_aware or cfg.constraint_guided)
+    assert cfg.shared_budget and cfg.total_fe == 2000 and cfg.dsde_fe_budget == 1000
+    assert cfg.variants == ("Proposed Method",) and cfg.feasibility == "evaluator"
+    h = cfg.hybrid_config("Proposed Method", bm.load_instance(SMOKE), 1, 1000)
+    assert h.es.target_count == 3 and h.include_seed_in_pareto is False and h.local_budget == 1000
+    assert (h.seed_order, h.seed_schedule, h.seed_source, h.egecs.k, h.egecs.max_depth) == \
+        ("cv", "sequential", "population", 5, 2)
+    assert DEFAULT_CONFIG.max_fe == 2000 and DEFAULT_CONFIG.theta == 5.0
+    assert BASELINE.with_(k=10).k == 10 and BASELINE.k == 5  # arms are copies
+
+
+# ------------------------------------------------------------------ winner rule
+def test_compare_order_of_criteria():
+    inc = {("a", 1): _m(True, 0.10, 0), ("b", 1): _m(False, math.nan, 100)}
+    assert compare({("a", 1): _m(True, 0.10, 0), ("b", 1): _m(True, 0.01, 0)}, inc).better  # more feasible runs
+    s = compare({("a", 1): _m(True, 0.11, 0), ("b", 1): _m(False, math.nan, 500)}, inc)
+    assert s.better and s.hv_pairs == 1 and "HV" in s.reason  # HV decides before CV
+    s = compare({("a", 1): _m(True, 0.10 + HV_TOL / 2, 0), ("b", 1): _m(False, math.nan, 90)}, inc)
+    assert s.better and "CV" in s.reason  # HV tie -> CV on infeasible pairs
+    s = compare({("a", 1): _m(True, 0.10, 0), ("b", 1): _m(False, math.nan, 99.5)}, inc)
+    assert not s.better and "tie" in s.reason  # 0.5 % CV change is within tolerance
+    assert not compare({("a", 1): _m(True, 0.09, 0), ("b", 1): _m(False, math.nan, 100)}, inc).better
+
+
+def test_choose_winner_keeps_incumbent_on_ties():
+    inc = {("a", 1): _m(True, 0.10, 0)}
+    w, scores = choose_winner({"x": inc, "y": {("a", 1): _m(True, 0.10, 0)}}, "x")
+    assert w == "x" and not scores["y"].better
+    w, _ = choose_winner({"x": inc, "y": {("a", 1): _m(True, 0.12, 0)}, "z": {("a", 1): _m(True, 0.15, 0)}}, "x")
+    assert w == "z"
+
+
+# ------------------------------------------------------------------ runner / outputs
+def test_dsde_store_runs_each_dsde_once(dsde_store, monkeypatch):
+    calls = []
+    real = sbr.run_dsde
+    monkeypatch.setattr(sbr, "run_dsde", lambda inst, cfg, seed: calls.append(cfg.max_fe) or real(inst, cfg, seed=seed))
+    a = sbr.dsde_runs((SMOKE,), (1,), 1000, dsde_store)
+    b = sbr.dsde_runs((SMOKE,), (1,), 1000, dsde_store)
+    assert len(calls) <= 1 and a[(SMOKE, 1, 1000)].fe == b[(SMOKE, 1, 1000)].fe == 1000
+
+
+@pytest.fixture(scope="module")
+def smoke_task(dsde_store, tmp_path_factory):
+    from proposed_method.stage_b_analysis import metrics_of, write_task
+    arms = {"cv": BASELINE, "cv_again": BASELINE}
+    runs = run_smoke(arms, dsde_store)
+    results = {a: metrics_of([{"instance": r.record.instance, "seed": r.record.seed,
+                               "has_feasible_evaluator": r.record.has_feasible_evaluator, "hv": r.record.hv,
+                               "cv_min_pool": r.record.cv_min_pool} for r in rs]) for a, rs in runs.items()}
+    winner, scores = choose_winner(results, "cv")
+    out = tmp_path_factory.mktemp("task")
+    meta = {"task": "BX", "title": "test", "instances": [SMOKE], "seeds": [1]}
+    write_task(out, meta, runs, "cv", winner, scores, arms)
+    return out, runs, winner
+
+
+def test_task_outputs_exist_and_are_consistent(smoke_task):
+    out, runs, winner = smoke_task
+    for name in ("config.json", "runs.csv", "paired_comparison.csv", "pareto_points.csv",
+                 "evaluation_statistics.csv", "summary.md"):
+        assert (out / name).exists()
+    assert winner == "cv"  # identical arms: the incumbent stays
+    rows = list(csv.DictReader((out / "runs.csv").open()))
+    assert len(rows) == 2 and {r["arm"] for r in rows} == {"cv", "cv_again"}
+    for r in rows:
+        assert int(r["total_evaluations"]) <= 2000 and int(r["dsde_fe"]) == 1000
+    cfg = json.loads((out / "config.json").read_text())
+    assert cfg["fixed"]["route_elimination"] is False and cfg["winner"] == "cv"
+    stats = list(csv.DictReader((out / "evaluation_statistics.csv").open()))
+    assert {"run", "start"} <= {s["level"] for s in stats}
+    a, b = (runs[x][0].record for x in ("cv", "cv_again"))
+    assert (a.local_evaluations, a.hv, a.cv_min_pool) == (b.local_evaluations, b.hv, b.cv_min_pool) or \
+        math.isnan(a.hv)  # deterministic
+
+
+def test_b1_b4_record():
+    d = Path("artifacts/stage_B/B1_B4_previous_results")
+    cfg = json.loads((d / "config.json").read_text())
+    assert cfg["rerun"] is False and cfg["decision"]["rules"] == "off"
+    assert set(cfg["mapping"]) == {"B1", "B2", "B3", "B4"}
+    for name in ("runs.csv", "paired_comparison.csv", "pareto_points.csv", "evaluation_statistics.csv",
+                 "summary.md"):
+        assert (d / name).exists()
