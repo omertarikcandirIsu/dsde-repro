@@ -1,0 +1,23 @@
+[17:42:19] DSDE Ca1-2,3,50 seed 1: 99.8s
+[17:44:14] DSDE Ca1-2,3,50 seed 2: 115.0s
+[17:46:01] DSDE Ca1-2,3,50 seed 3: 107.3s
+[17:49:14] DSDE Ca1-2,3,100 seed 1: 192.8s
+[17:53:26] DSDE Ca1-2,3,100 seed 3: 251.9s
+[17:58:42] DSDE Ca1-2,3,100 seed 4: 316.8s
+[17:58:48] Ca1-2,3,50 seed 1: Original DSDE feas(both/ev/mo)=1/1/1 cv=0, DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+[17:58:53] Ca1-2,3,50 seed 2: Original DSDE feas(both/ev/mo)=1/1/1 cv=0, DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+[17:58:59] Ca1-2,3,50 seed 3: Original DSDE feas(both/ev/mo)=1/1/1 cv=0, DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+[17:58:59] rules_off Ca1-2,3,50: 16.7s -> /Users/omertarikcandir/Desktop/dsde-repro/artifacts/benchmark_50_100_theta5/rules_off/n50
+[17:59:20] Ca1-2,3,100 seed 1: Original DSDE feas(both/ev/mo)=0/0/0 cv=1908, DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=1506, Proposed Method feas(both/ev/mo)=0/0/0 cv=1506
+[17:59:41] Ca1-2,3,100 seed 3: Original DSDE feas(both/ev/mo)=0/0/0 cv=4534, DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=4080, Proposed Method feas(both/ev/mo)=0/0/0 cv=4080
+[18:00:01] Ca1-2,3,100 seed 4: Original DSDE feas(both/ev/mo)=0/0/0 cv=1690, DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=1322, Proposed Method feas(both/ev/mo)=0/0/0 cv=1322
+[18:00:02] rules_off Ca1-2,3,100: 62.3s -> /Users/omertarikcandir/Desktop/dsde-repro/artifacts/benchmark_50_100_theta5/rules_off/n100
+[18:00:08] Ca1-2,3,50 seed 1: Original DSDE feas(both/ev/mo)=1/1/1 cv=0, DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+[18:00:13] Ca1-2,3,50 seed 2: Original DSDE feas(both/ev/mo)=1/1/1 cv=0, DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+[18:00:20] Ca1-2,3,50 seed 3: Original DSDE feas(both/ev/mo)=1/1/1 cv=0, DSDE + EGECS feas(both/ev/mo)=1/1/1 cv=0, Proposed Method feas(both/ev/mo)=1/1/1 cv=0
+[18:00:20] A1A2A3 Ca1-2,3,50: 18.9s -> /Users/omertarikcandir/Desktop/dsde-repro/artifacts/benchmark_50_100_theta5/A1A2A3/n50
+[18:00:41] Ca1-2,3,100 seed 1: Original DSDE feas(both/ev/mo)=0/0/0 cv=1908, DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=1506, Proposed Method feas(both/ev/mo)=0/0/0 cv=1506
+[18:01:02] Ca1-2,3,100 seed 3: Original DSDE feas(both/ev/mo)=0/0/0 cv=4534, DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=3970, Proposed Method feas(both/ev/mo)=0/0/0 cv=3970
+[18:01:23] Ca1-2,3,100 seed 4: Original DSDE feas(both/ev/mo)=0/0/0 cv=1690, DSDE + EGECS feas(both/ev/mo)=0/0/0 cv=1315, Proposed Method feas(both/ev/mo)=0/0/0 cv=1315
+[18:01:23] A1A2A3 Ca1-2,3,100: 62.9s -> /Users/omertarikcandir/Desktop/dsde-repro/artifacts/benchmark_50_100_theta5/A1A2A3/n100
+[18:01:23] done
