@@ -131,11 +131,8 @@ def run_task(task: str, smoke: bool = False, store: Path = Path(".stage_b_dsde")
     logpath = tdir / "run.log"
     log(f"{task} {'smoke' if smoke else 'selection'}: base {base.as_dict()}", logpath)
     arm_runs = run_arms(arms, instances, seeds, store, logpath)
-    results = {a: metrics_of([{"instance": r.record.instance, "seed": r.record.seed,
-                               "has_feasible_evaluator": r.record.has_feasible_evaluator,
-                               "hv": r.record.hv, "cv_min_pool": r.record.cv_min_pool} for r in runs])
-               for a, runs in arm_runs.items()}
-    winner, scores = choose_winner(results, incumbent)
+    from .stage_b_review import run_metrics  # review item 3: tie-breakers + common IGD+ reference
+    winner, scores = choose_winner(run_metrics(arm_runs), incumbent)
     meta = {"task": task, "title": title, "question": question, "setting": setting, "smoke": smoke,
             "instances": list(instances), "seeds": list(seeds), "base": base.as_dict()}
     write_task(tdir, meta, arm_runs, incumbent, winner, scores, arms)

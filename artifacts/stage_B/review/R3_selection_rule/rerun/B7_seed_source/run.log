@@ -1,0 +1,5 @@
+[00:16:03] B7 rerun (rule v2): base {'seed_order': 'pareto_balanced', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[00:16:07] arm population: 6 runs 3.5s
+[00:16:08] arm archive: 6 runs 1.1s
+[00:16:11] arm both: 6 runs 3.4s
+[00:16:11] B7 winner (v2): population

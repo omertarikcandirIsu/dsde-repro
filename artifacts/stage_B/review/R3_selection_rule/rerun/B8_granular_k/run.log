@@ -1,0 +1,5 @@
+[00:16:11] B8 rerun (rule v2): base {'seed_order': 'pareto_balanced', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[00:16:15] arm K5: 6 runs 3.4s
+[00:16:19] arm K10: 6 runs 4.7s
+[00:16:24] arm K15: 6 runs 4.5s
+[00:16:24] B8 winner (v2): K5

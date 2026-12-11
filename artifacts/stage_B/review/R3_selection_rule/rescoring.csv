@@ -1,0 +1,9 @@
+task,challenger,incumbent,better,decided_by,reason,d_fc_min,n_fc_min,d_oc_min,n_oc_min,d_igd_plus,n_igd_plus,d_n_pareto,n_n_pareto,d_local_evaluations,n_local_evaluations
+B5,pareto_balanced,cv,True,local_evaluations,tie on feasibility / HV / CV; mean local_evaluations delta -37.67 on 6 pairs,0.0,3,0.0,3,0.0,3,0.0,3,-37.66666666666674,6
+B6,round_robin,sequential,False,igd_plus,tie on feasibility / HV / CV; mean igd_plus delta +0.0002457 on 3 pairs,0.0,3,0.0,3,0.00024567113697857197,3,,,,
+B7,archive,population,False,cv,mean min CV +19.1% on 3 infeasible pairs,,,,,,,,,,
+B7,both,population,False,,"tie within tolerance (HV, CV, FC, OC, IGD+, Pareto points, FE)",0.0,3,0.0,3,0.0,3,0.0,3,-2.1666666666667425,6
+B8,K10,K5,False,igd_plus,tie on feasibility / HV / CV; mean igd_plus delta +0.0002457 on 3 pairs,0.0,3,0.0,3,0.00024567113697857197,3,,,,
+B8,K15,K5,False,cv,mean min CV +14.4% on 3 infeasible pairs,,,,,,,,,,
+B9,depth1,depth2,False,,"tie within tolerance (HV, CV, FC, OC, IGD+, Pareto points, FE)",0.0,3,0.0,3,0.0,3,0.0,3,-6.5,6
+B9,depth3,depth2,False,igd_plus,tie on feasibility / HV / CV; mean igd_plus delta +0.0002457 on 3 pairs,0.0,3,0.0,3,0.00024567113697857197,3,,,,

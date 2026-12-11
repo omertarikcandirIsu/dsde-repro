@@ -1,0 +1,27 @@
+{
+ "B5": {
+  "incumbent": "cv",
+  "winner_v1": "cv",
+  "winner_v2": "pareto_balanced"
+ },
+ "B6": {
+  "incumbent": "sequential",
+  "winner_v1": "sequential",
+  "winner_v2": "sequential"
+ },
+ "B7": {
+  "incumbent": "population",
+  "winner_v1": "population",
+  "winner_v2": "population"
+ },
+ "B8": {
+  "incumbent": "K5",
+  "winner_v1": "K5",
+  "winner_v2": "K5"
+ },
+ "B9": {
+  "incumbent": "depth2",
+  "winner_v1": "depth2",
+  "winner_v2": "depth2"
+ }
+}

@@ -98,8 +98,10 @@ def _nan(v) -> bool:
     return v is None or (isinstance(v, float) and math.isnan(v))
 
 
-def compare(challenger: dict, incumbent: dict) -> Score:
-    """challenger / incumbent: {(instance, seed): {"feasible": bool, "hv": float, "cv_min_pool": float}}."""
+def compare_v1(challenger: dict, incumbent: dict) -> Score:
+    """Rule used for the stored B5-B10 decisions (kept for reproducibility).
+
+    challenger / incumbent: {(instance, seed): {"feasible": bool, "hv": float, "cv_min_pool": float}}."""
     keys = sorted(set(challenger) & set(incumbent))
     fc = sum(bool(challenger[k]["feasible"]) for k in keys)
     fi = sum(bool(incumbent[k]["feasible"]) for k in keys)
@@ -121,12 +123,80 @@ def compare(challenger: dict, incumbent: dict) -> Score:
     return Score(fc, fi, len(both), dhv, len(neither), dcv, better, reason)
 
 
+# Stage B review item 3: tie-breakers after feasibility / HV / CV, in this order, each only
+# on the pairs where it is defined and only when the metric is given (missing -> skipped)
+FC_REL_TOL = 1e-3  # mean min FC, relative
+OC_REL_TOL = 1e-3  # mean min OC, relative
+IGD_TOL = 1e-4  # mean IGD+ against a reference common to every compared arm
+PARETO_TOL = 0.5  # mean number of distinct feasible Pareto points
+FE_REL_TOL = 0.05  # mean local evaluations (same quality with fewer FE), relative
+
+
+def _mean_delta(ch, inc, keys, name):
+    vals = [(ch[k].get(name), inc[k].get(name)) for k in keys]
+    vals = [(a, b) for a, b in vals if not _nan(a) and not _nan(b)]
+    if not vals:
+        return math.nan, math.nan, 0
+    mc, mi = sum(a for a, _ in vals) / len(vals), sum(b for _, b in vals) / len(vals)
+    return mc - mi, mi, len(vals)
+
+
+def compare(challenger: dict, incumbent: dict) -> Score:
+    """Revised rule (review item 3). challenger / incumbent: {(instance, seed): metrics} with
+    "feasible", "hv", "cv_min_pool" and optionally "fc_min", "oc_min", "igd_plus" (common
+    reference), "n_pareto", "local_evaluations".
+
+    1-3 as compare_v1: more feasible runs; mean HV on pairs feasible in both (> HV_TOL); mean min
+    CV on pairs feasible in neither (> CV_REL_TOL). On a tie: 4 lower mean min FC, 5 lower mean
+    min OC, 6 lower mean IGD+, 7 more distinct Pareto points (all on pairs feasible in both),
+    8 fewer local evaluations on all pairs (FE efficiency: same quality with less work).
+    Still tied: the incumbent is kept."""
+    s = compare_v1(challenger, incumbent)
+    keys = sorted(set(challenger) & set(incumbent))
+    both = [k for k in keys if challenger[k]["feasible"] and incumbent[k]["feasible"]]
+    details = {"decided_by": None}
+    if s.better or not s.reason.startswith("tie"):
+        details["decided_by"] = ("feasible_runs" if s.reason.startswith("feasible") else
+                                 "hv" if s.reason.startswith("mean HV") else "cv")
+        return replace(s, details=details)
+    steps = (("fc_min", both, FC_REL_TOL, True, -1), ("oc_min", both, OC_REL_TOL, True, -1),
+             ("igd_plus", both, IGD_TOL, False, -1), ("n_pareto", both, PARETO_TOL, False, +1),
+             ("local_evaluations", keys, FE_REL_TOL, True, -1))
+    for name, ks, tol, rel, sign in steps:
+        d, base, n = _mean_delta(challenger, incumbent, ks, name)
+        details[f"d_{name}"], details[f"n_{name}"] = d, n
+        if n == 0 or _nan(d):
+            continue
+        size = abs(d) / abs(base) if rel and base else abs(d)
+        if size > tol:
+            details["decided_by"] = name
+            return replace(s, better=sign * d > 0, details=details,
+                           reason=f"tie on feasibility / HV / CV; mean {name} delta {d:+.4g} on {n} pairs")
+    return replace(s, details=details, reason="tie within tolerance (HV, CV, FC, OC, IGD+, Pareto points, FE)")
+
+
 def choose_winner(results: dict, incumbent: str) -> tuple:
+    """results: {arm_name: {(instance, seed): metrics}} -> (winner name, {arm: Score} against the incumbent).
+
+    The incumbent is kept unless a challenger beats it (compare); among several that beat it,
+    the one that beats the others head to head (compare) wins, first listed on a tie."""
+    scores = {a: compare(r, results[incumbent]) for a, r in results.items() if a != incumbent}
+    winners = [a for a, s in scores.items() if s.better]
+    if not winners:
+        return incumbent, scores
+    best = winners[0]
+    for a in winners[1:]:
+        if compare(results[a], results[best]).better:
+            best = a
+    return best, scores
+
+
+def choose_winner_v1(results: dict, incumbent: str) -> tuple:
     """results: {arm_name: {(instance, seed): metrics}} -> (winner name, {arm: Score} against the incumbent).
 
     The incumbent is kept unless a challenger beats it; among challengers that beat it, the one
     with more feasible runs, then the larger HV delta, then the larger CV reduction wins."""
-    scores = {a: compare(r, results[incumbent]) for a, r in results.items() if a != incumbent}
+    scores = {a: compare_v1(r, results[incumbent]) for a, r in results.items() if a != incumbent}
     winners = [a for a, s in scores.items() if s.better]
     if not winners:
         return incumbent, scores

@@ -1,0 +1,92 @@
+{
+ "task": "B9",
+ "title": "Zincir derinli\u011fi (yeniden, kural v2)",
+ "question": "Ejection-chain derinli\u011fi 1, 2, 3 (max_ejections_per_step=1); depth 3 net iyile\u015fme getirmezse 2 kal\u0131r.",
+ "setting": "max_depth",
+ "instances": [
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "base": {
+  "seed_order": "pareto_balanced",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "rule": "stage_b_config.compare (review item 3)",
+ "fixed": {
+  "headline_feasibility": "evaluator",
+  "total_fe": 2000,
+  "dsde_fraction": 0.5,
+  "max_evals_per_seed": 500,
+  "route_elimination": false,
+  "load_aware": false,
+  "constraint_guided": false,
+  "target_count": 3,
+  "include_seed_in_pareto": false,
+  "theta": 5.0,
+  "N": 20,
+  "shared_cache": true,
+  "variant": "Proposed Method"
+ },
+ "arms": {
+  "depth1": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 1
+  },
+  "depth2": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2
+  },
+  "depth3": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 3
+  }
+ },
+ "incumbent": "depth2",
+ "winner": "depth2",
+ "winner_arm": {
+  "seed_order": "pareto_balanced",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "scores": {
+  "depth1": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": 0.0,
+   "cv_pairs": 3,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie within tolerance (HV, CV, FC, OC, IGD+, Pareto points, FE)"
+  },
+  "depth3": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": -3.2160585204466886e-05,
+   "cv_pairs": 3,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie on feasibility / HV / CV; mean igd_plus delta +0.0002457 on 3 pairs"
+  }
+ }
+}

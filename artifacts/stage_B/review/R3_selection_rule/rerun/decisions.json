@@ -1,0 +1,117 @@
+{
+ "final": {
+  "seed_order": "pareto_balanced",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2
+ },
+ "decisions": {
+  "B6": {
+   "setting": "seed_schedule",
+   "arm": "sequential",
+   "value": "sequential",
+   "scores": {
+    "round_robin": {
+     "better": false,
+     "reason": "tie on feasibility / HV / CV; mean igd_plus delta +0.0002457 on 3 pairs",
+     "decided_by": "igd_plus",
+     "d_fc_min": 0.0,
+     "n_fc_min": 3,
+     "d_oc_min": 0.0,
+     "n_oc_min": 3,
+     "d_igd_plus": 0.00024567113697857197,
+     "n_igd_plus": 3
+    }
+   }
+  },
+  "B7": {
+   "setting": "seed_source",
+   "arm": "population",
+   "value": "population",
+   "scores": {
+    "archive": {
+     "better": false,
+     "reason": "mean min CV +19.1% on 3 infeasible pairs",
+     "decided_by": "cv"
+    },
+    "both": {
+     "better": false,
+     "reason": "tie within tolerance (HV, CV, FC, OC, IGD+, Pareto points, FE)",
+     "decided_by": null,
+     "d_fc_min": 0.0,
+     "n_fc_min": 3,
+     "d_oc_min": 0.0,
+     "n_oc_min": 3,
+     "d_igd_plus": 0.0,
+     "n_igd_plus": 3,
+     "d_n_pareto": 0.0,
+     "n_n_pareto": 3,
+     "d_local_evaluations": -1.5,
+     "n_local_evaluations": 6
+    }
+   }
+  },
+  "B8": {
+   "setting": "k",
+   "arm": "K5",
+   "value": 5,
+   "scores": {
+    "K10": {
+     "better": false,
+     "reason": "tie on feasibility / HV / CV; mean igd_plus delta +0.0002457 on 3 pairs",
+     "decided_by": "igd_plus",
+     "d_fc_min": 0.0,
+     "n_fc_min": 3,
+     "d_oc_min": 0.0,
+     "n_oc_min": 3,
+     "d_igd_plus": 0.00024567113697857197,
+     "n_igd_plus": 3
+    },
+    "K15": {
+     "better": false,
+     "reason": "mean min CV +14.4% on 3 infeasible pairs",
+     "decided_by": "cv"
+    }
+   }
+  },
+  "B9": {
+   "setting": "max_depth",
+   "arm": "depth2",
+   "value": 2,
+   "scores": {
+    "depth1": {
+     "better": false,
+     "reason": "tie within tolerance (HV, CV, FC, OC, IGD+, Pareto points, FE)",
+     "decided_by": null,
+     "d_fc_min": 0.0,
+     "n_fc_min": 3,
+     "d_oc_min": 0.0,
+     "n_oc_min": 3,
+     "d_igd_plus": 0.0,
+     "n_igd_plus": 3,
+     "d_n_pareto": 0.0,
+     "n_n_pareto": 3,
+     "d_local_evaluations": -3.1666666666666288,
+     "n_local_evaluations": 6
+    },
+    "depth3": {
+     "better": false,
+     "reason": "tie on feasibility / HV / CV; mean igd_plus delta +0.0002457 on 3 pairs",
+     "decided_by": "igd_plus",
+     "d_fc_min": 0.0,
+     "n_fc_min": 3,
+     "d_oc_min": 0.0,
+     "n_oc_min": 3,
+     "d_igd_plus": 0.00024567113697857197,
+     "n_igd_plus": 3
+    }
+   }
+  }
+ },
+ "B5": {
+  "setting": "seed_order",
+  "arm": "pareto_balanced",
+  "value": "pareto_balanced"
+ }
+}

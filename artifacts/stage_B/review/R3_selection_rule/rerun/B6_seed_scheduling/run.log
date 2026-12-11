@@ -1,0 +1,4 @@
+[00:15:56] B6 rerun (rule v2): base {'seed_order': 'pareto_balanced', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[00:15:59] arm sequential: 6 runs 3.2s
+[00:16:03] arm round_robin: 6 runs 3.8s
+[00:16:03] B6 winner (v2): sequential

@@ -1,0 +1,5 @@
+[00:16:24] B9 rerun (rule v2): base {'seed_order': 'pareto_balanced', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[00:16:27] arm depth1: 6 runs 3.4s
+[00:16:31] arm depth2: 6 runs 3.4s
+[00:16:34] arm depth3: 6 runs 3.4s
+[00:16:34] B9 winner (v2): depth2
