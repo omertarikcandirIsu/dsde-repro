@@ -1,0 +1,45 @@
+{
+ "instances": [
+  "Ca1-2,3,50"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "variants": [
+  "Original DSDE",
+  "DSDE + EGECS",
+  "Proposed Method"
+ ],
+ "k": 5,
+ "max_depth": 2,
+ "max_evals": 500,
+ "target_count": 3,
+ "feasibility": "evaluator",
+ "seed_order": "cv",
+ "route_elimination": true,
+ "load_aware": true,
+ "constraint_guided": true,
+ "dsde": {
+  "N": 20,
+  "max_fe": 2000,
+  "D": 10,
+  "M": 2,
+  "de_params": "random",
+  "CR": 1.0,
+  "F": 0.5,
+  "proM": 1.0,
+  "disM": 20.0,
+  "theta": 5.0,
+  "neighbor_size": 10,
+  "cp": 2.0,
+  "tc_ratio": 0.8,
+  "epsilon_condition": "source",
+  "t1_row_fix": false,
+  "algorithm_name": "DSDE"
+ },
+ "shared_cache": true,
+ "rules": "A+B+C",
+ "headline_feasibility": "evaluator"
+}

@@ -1,0 +1,20 @@
+[20:24:29] DSDE seed 1: 104.8s
+[20:26:28] DSDE seed 2: 119.1s
+[20:28:23] DSDE seed 3: 115.1s
+[20:28:43] rules_off / shared: 19.5s
+[20:29:06] rules_off / independent: 23.3s
+[20:29:26] A1 / shared: 19.7s
+[20:29:49] A1 / independent: 22.8s
+[20:30:10] A2 / shared: 20.9s
+[20:30:33] A2 / independent: 23.3s
+[20:30:53] A3 / shared: 20.0s
+[20:31:16] A3 / independent: 23.1s
+[20:31:37] A1A2 / shared: 20.8s
+[20:32:00] A1A2 / independent: 23.4s
+[20:32:21] A1A3 / shared: 20.3s
+[20:32:44] A1A3 / independent: 23.3s
+[20:33:05] A2A3 / shared: 20.3s
+[20:33:27] A2A3 / independent: 22.7s
+[20:33:47] A1A2A3 / shared: 19.6s
+[20:34:10] A1A2A3 / independent: 22.9s
+[20:34:10] done

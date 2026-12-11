@@ -1,0 +1,4466 @@
+[
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "rules_off",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.4879330767100205,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.926339438124202,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.4879330767100205,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.926339438124202,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.488165423611153,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.933637807219902,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.488165423611153,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.933637807219902,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.4879330767100205,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.926339438124202,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.4879330767100205,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.926339438124202,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.488165423611153,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.933637807219902,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.488165423611153,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.933637807219902,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.4879330767100205,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.926339438124202,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.4879330767100205,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.926339438124202,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.488165423611153,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.933637807219902,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.488165423611153,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.933637807219902,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.4879330767100205,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.926339438124202,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.4879330767100205,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.926339438124202,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.488165423611153,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.933637807219902,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.488165423611153,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.933637807219902,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A2A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "shared",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.408810744877175,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 1,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 59.54,
+   "oc": 4.936124158868389,
+   "trucks": 1,
+   "drones": 14,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551258811603705,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.406946992963917,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 2,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.949026651634437,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.551491158504838,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Original DSDE",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.5647848634127834,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 66.25999999999999,
+   "oc": 4.363096086978944,
+   "trucks": 1,
+   "drones": 16,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "DSDE + EGECS",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ },
+ {
+  "rules": "A1A2A3",
+  "cache": "independent",
+  "seed": 3,
+  "variant": "Proposed Method",
+  "rep_kind": "feasible_min_OC",
+  "rep": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_fc": {
+   "fc": 56.18,
+   "oc": 4.517847588895681,
+   "trucks": 1,
+   "drones": 13,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  },
+  "min_oc": {
+   "fc": 69.62,
+   "oc": 4.299770352085258,
+   "trucks": 1,
+   "drones": 17,
+   "evaluator_feasible": true,
+   "model_feasible": true
+  }
+ }
+]
