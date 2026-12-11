@@ -3,6 +3,7 @@
 - **Reference:** for each instance, the non-dominated set of every evaluator-feasible Pareto point of every configuration compared in B5–B9 (seeds 1–3). Points come from `runs.csv` `pareto_points`.
 - **Normalisation:** source `Problem.optimum` (HV.m), as in `benchmark.add_igd_plus`.
 - **Why:** the IGD+ stored in each task's `runs.csv` used a reference built from one arm's own runs (each arm was a separate `run_benchmark`), so it is not comparable across arms; `igd_plus_per_arm_run` keeps that value for reference.
+- **Result:** in B5–B9 the two values coincide for every arm (the reference points come from the DSDE runs shared by every arm, over all three seeds), so the arm rankings are unchanged. Common-reference IGD+ is now part of the revised selection rule (item 3).
 
 | Instance | Reference points |
 |---|---|

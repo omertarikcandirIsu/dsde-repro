@@ -1,0 +1,24 @@
+{
+ "Proposed Method": {
+  "winner": "30/70",
+  "30/70": {
+   "better": true,
+   "reason": "mean HV delta +0.03324 on 3 feasible pairs"
+  },
+  "70/30": {
+   "better": true,
+   "reason": "mean HV delta +0.00040 on 3 feasible pairs"
+  }
+ },
+ "DSDE + EGECS": {
+  "winner": "30/70",
+  "30/70": {
+   "better": true,
+   "reason": "mean HV delta +0.03343 on 3 feasible pairs"
+  },
+  "70/30": {
+   "better": true,
+   "reason": "mean HV delta +0.00040 on 3 feasible pairs"
+  }
+ }
+}

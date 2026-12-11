@@ -1,0 +1,11 @@
+variant,split,vs,better,reason
+Proposed Method,30/70,Original DSDE,False,mean HV delta -0.00096 on 3 feasible pairs
+Proposed Method,30/70,50/50,True,mean HV delta +0.03324 on 3 feasible pairs
+Proposed Method,50/50,Original DSDE,False,mean HV delta -0.03420 on 3 feasible pairs
+Proposed Method,70/30,Original DSDE,False,mean HV delta -0.03380 on 3 feasible pairs
+Proposed Method,70/30,50/50,True,mean HV delta +0.00040 on 3 feasible pairs
+DSDE + EGECS,30/70,Original DSDE,False,mean HV delta -0.00077 on 3 feasible pairs
+DSDE + EGECS,30/70,50/50,True,mean HV delta +0.03343 on 3 feasible pairs
+DSDE + EGECS,50/50,Original DSDE,False,mean HV delta -0.03420 on 3 feasible pairs
+DSDE + EGECS,70/30,Original DSDE,False,mean HV delta -0.03380 on 3 feasible pairs
+DSDE + EGECS,70/30,50/50,True,mean HV delta +0.00040 on 3 feasible pairs

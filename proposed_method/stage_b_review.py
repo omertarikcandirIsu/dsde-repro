@@ -17,7 +17,7 @@ import numpy as np
 
 from . import benchmark as bm
 from .stage_b_config import (
-    BASELINE, SELECTION_INSTANCES, SELECTION_SEEDS, StageBArm, choose_winner, choose_winner_v1,
+    BASELINE, SELECTION_INSTANCES, SELECTION_SEEDS, StageBArm, choose_winner, choose_winner_v1, compare,
 )
 
 STAGE_B = Path("artifacts/stage_B")
@@ -99,7 +99,10 @@ def run_r6() -> Path:
              "- **Normalisation:** source `Problem.optimum` (HV.m), as in `benchmark.add_igd_plus`.",
              "- **Why:** the IGD+ stored in each task's `runs.csv` used a reference built from one arm's own runs "
              "(each arm was a separate `run_benchmark`), so it is not comparable across arms; "
-             "`igd_plus_per_arm_run` keeps that value for reference.", "",
+             "`igd_plus_per_arm_run` keeps that value for reference.",
+             "- **Result:** in B5–B9 the two values coincide for every arm (the reference points come from the "
+             "DSDE runs shared by every arm, over all three seeds), so the arm rankings are unchanged. "
+             "Common-reference IGD+ is now part of the revised selection rule (item 3).", "",
              "| Instance | Reference points |", "|---|---|"]
     lines += [f"| {n} | {len(ref)} |" for n, ref in refs.items()]
     lines += ["", "| Task | Arm | Instance | Feasible runs | Mean IGD+ (common) | Mean IGD+ (per-arm run) | Mean HV |",
@@ -249,9 +252,197 @@ def run_r1(store: Path):
     return d, rows, winner, scores
 
 
+# ------------------------------------------------------------------ item 2: budget split, several seeds
+SPLITS = {"30/70": 0.3, "50/50": 0.5, "70/30": 0.7}
+SWEEP = Path("artifacts/fe_budget_sensitivity_theta5")
+# the sweep's settings (seed_order cv, as in Stage B before the review), so seed 1 can be reused
+SWEEP_KW = dict(k=5, max_depth=2, max_evals=500, target_count=3, shared_cache=True)
+SPLIT_VARIANTS = ("Original DSDE", "DSDE + EGECS", "Proposed Method")
+NEW_SEEDS = (2, 3)
+
+
+def _r2_row(rec: dict, split: str, source: str) -> dict:
+    keys = ("instance", "seed", "variant", "dsde_fe", "local_evaluations", "total_evaluations", "hv", "cv_min_dsde",
+            "cv_min_pool", "fc_min", "oc_min", "unique_pareto_evaluator", "final_new_points", "es_stop_reason",
+            "has_feasible_evaluator", "pareto_points")
+    row = {k: rec[k] for k in keys}
+    row.update(split=split if row["variant"] != "Original DSDE" else "2000 (orig.)", source=source)
+    for k in ("dsde_fe", "local_evaluations", "total_evaluations", "seed", "unique_pareto_evaluator", "final_new_points"):
+        row[k] = int(row[k])
+    for k in ("hv", "cv_min_dsde", "cv_min_pool", "fc_min", "oc_min"):
+        row[k] = _f(row[k])
+    row["has_feasible_evaluator"] = row["has_feasible_evaluator"] in (True, "True")
+    if isinstance(row["pareto_points"], str):
+        row["pareto_points"] = json.loads(row["pareto_points"] or "[]")
+    row["pareto_points"] = [list(map(float, p)) for p in row["pareto_points"]]
+    return row
+
+
+def r2_rows(store: Path, log_path=None) -> list:
+    """Seed 1 from the stored single-seed sweep, seeds 2-3 run here with the same settings."""
+    from .stage_b_analysis import _hv
+    from .stage_b_runner import dsde_runs
+    rows = []
+    for label in SPLITS:
+        for n in ("n50", "n100"):
+            for r in csv.DictReader((SWEEP / n / label.replace("/", "_") / "runs.csv").open()):
+                rows.append(_r2_row(r, label, "reused: fe_budget_sensitivity_theta5 (seed 1)"))
+    full = dsde_runs(SELECTION_INSTANCES, NEW_SEEDS, 2000, store, log_path)
+    for label, frac in SPLITS.items():
+        cfg = bm.BenchmarkConfig(instances=SELECTION_INSTANCES, seeds=NEW_SEEDS, variants=SPLIT_VARIANTS,
+                                 total_fe=2000, dsde_fraction=frac, **SWEEP_KW)
+        hyb = dsde_runs(SELECTION_INSTANCES, NEW_SEEDS, cfg.dsde_fe_budget, store, log_path)
+        res = bm.run_benchmark(cfg, dsde_cache={**hyb, **{(n, s): r for (n, s, _), r in full.items()}})
+        for run in res.runs:
+            row = _r2_row({**run.record.row(), "pareto_points": run.record.pareto_points}, label, "new")
+            row["hv_dsde_pool"] = _hv(bm.pareto_set([e for e in run.pool if e.origin != "local"], "evaluator"),
+                                      run.record.instance)
+            rows.append(row)
+    # one Original DSDE row per (instance, seed); seed 1 hybrid DSDE pool HV = Proposed Method HV when the
+    # final front has no local point (then the front is the DSDE pool's own front)
+    seen, out = set(), []
+    for r in rows:
+        if r["variant"] == "Original DSDE":
+            if (r["instance"], r["seed"]) in seen:
+                continue
+            seen.add((r["instance"], r["seed"]))
+            r["hv_dsde_pool"] = r["hv"]
+        out.append(r)
+    for r in out:
+        if "hv_dsde_pool" not in r:
+            pm = next(x for x in out if x["variant"] == "Proposed Method" and x["split"] == r["split"]
+                      and x["instance"] == r["instance"] and x["seed"] == r["seed"])
+            r["hv_dsde_pool"] = pm["hv"] if pm["final_new_points"] == 0 else math.nan
+    refs = {n: bm.reference_front([tuple(p) for r in out if r["instance"] == n for p in r["pareto_points"]])
+            for n in SELECTION_INSTANCES}
+    for r in out:
+        r["igd_plus_common"] = igd_common([tuple(p) for p in r["pareto_points"]], r["instance"], refs)
+        r["hv_schedule_effect"] = r["hv_dsde_pool"] - (next(
+            x["hv"] for x in out if x["variant"] == "Original DSDE" and x["instance"] == r["instance"]
+            and x["seed"] == r["seed"]))
+        r["hv_local_gain"] = r["hv"] - r["hv_dsde_pool"]
+        r["cv_schedule_effect"] = r["cv_min_dsde"] - next(
+            x["cv_min_dsde"] for x in out if x["variant"] == "Original DSDE" and x["instance"] == r["instance"]
+            and x["seed"] == r["seed"])
+        r["cv_local_gain"] = r["cv_min_pool"] - r["cv_min_dsde"]
+    return out
+
+
+def _metrics_r2(rows) -> dict:
+    return {(r["instance"], r["seed"]): {
+        "feasible": r["has_feasible_evaluator"], "hv": r["hv"], "cv_min_pool": r["cv_min_pool"], "fc_min": r["fc_min"],
+        "oc_min": r["oc_min"], "igd_plus": r["igd_plus_common"], "n_pareto": r["unique_pareto_evaluator"],
+        "local_evaluations": r["local_evaluations"]} for r in rows}
+
+
+def run_r2(store: Path):
+    d = REVIEW / "R2_budget_split"
+    d.mkdir(parents=True, exist_ok=True)
+    rows = r2_rows(store, d / "run.log")
+    _write_csv(d / "runs.csv", [{**r, "pareto_points": json.dumps(r["pareto_points"])} for r in rows])
+    pick = lambda v, sp: [r for r in rows if r["variant"] == v and r["split"] == sp]  # noqa: E731
+    orig = [r for r in rows if r["variant"] == "Original DSDE"]
+    decisions, pairs = {}, []
+    for v in ("Proposed Method", "DSDE + EGECS"):
+        res = {sp: _metrics_r2(pick(v, sp)) for sp in SPLITS}
+        w, sc = choose_winner(res, "50/50")
+        decisions[v] = {"winner": w, **{sp: {"better": x.better, "reason": x.reason} for sp, x in sc.items()}}
+        for sp in SPLITS:
+            vs = compare(res[sp], _metrics_r2(orig))
+            pairs.append({"variant": v, "split": sp, "vs": "Original DSDE", "better": vs.better, "reason": vs.reason})
+            if sp != "50/50":
+                pairs.append({"variant": v, "split": sp, "vs": "50/50", "better": sc[sp].better, "reason": sc[sp].reason})
+    _write_csv(d / "paired_comparison.csv", pairs)
+    (d / "decisions.json").write_text(json.dumps(decisions, indent=1))
+    return d, rows, decisions, pairs
+
+
+# ------------------------------------------------------------------ item 7: methods and depth contribution
+METHOD_VARIANTS = ("Original DSDE", "DSDE + EC", "DSDE + EGECS", "Proposed Method")
+METHOD_SEEDS = (1, 2, 3, 4, 5, 6)
+
+
+def method_rows(run) -> dict:
+    from .stage_b_analysis import _hv
+    r = run.record
+    dsde = [e for e in run.pool if e.origin != "local"]
+    front = bm.pareto_set(dsde, "evaluator")
+    local = [e for e in run.pool if e.origin == "local"]
+    depths = sorted({e.depth for e in local})
+    row = {"instance": r.instance, "seed": r.seed, "variant": r.variant, "feasible": r.has_feasible_evaluator,
+           "hv": r.hv, "hv_dsde_pool": _hv(front, r.instance), "pareto_dsde_pool": len(front),
+           "dsde_pareto_points": json.dumps([list(e.objs) for e in sorted(front, key=lambda e: e.objs)]),
+           "pareto_final": r.unique_pareto_evaluator, "final_local_points": r.final_new_points,
+           "fc_min": r.fc_min, "oc_min": r.oc_min, "cv_min_dsde": r.cv_min_dsde, "cv_min_pool": r.cv_min_pool,
+           "dsde_fe": r.dsde_fe, "local_evaluations": r.local_evaluations, "logical_fe": r.total_evaluations,
+           "real_evaluator_calls": r.computed_evaluator_calls, "cache_hits": r.shared_cache_hits,
+           "final_reevaluations": r.final_reevaluations, "dsde_time_s": r.dsde_time_s,
+           "dsde_time_source": r.dsde_time_source, "local_time_s": r.local_time_s, "final_time_s": r.final_time_s,
+           "runtime_s": r.runtime_s, "es_stop_reason": r.es_stop_reason, "k": r.k, "max_depth": r.max_depth}
+    row["hv_local_gain"] = row["hv"] - row["hv_dsde_pool"]
+    depth_rows = []
+    final = run.final_evaluator
+    for d in depths:
+        ed = [e for e in local if e.depth == d]
+        best = min(e.evaluation.cv for e in ed)
+        depth_rows.append({"instance": r.instance, "seed": r.seed, "variant": r.variant, "depth": d,
+                           "candidates_in_pool": len(ed), "evaluator_feasible": sum(e.evaluator_feasible for e in ed),
+                           "final_pareto_points": sum(1 for e in final if e.origin == "local" and e.depth == d),
+                           "min_cv": best, "cv_reduction_vs_dsde": max(0.0, r.cv_min_dsde - best)})
+    return row, depth_rows
+
+
+def run_r7(store: Path):
+    from .stage_b_runner import dsde_runs, log
+    d = REVIEW / "R7_methods_depth"
+    d.mkdir(parents=True, exist_ok=True)
+    arm = selected_arm()
+    kw = {k: v for k, v in arm.benchmark_kwargs().items() if k not in ("variants", "shared_cache")}
+    cfg = bm.BenchmarkConfig(instances=SELECTION_INSTANCES, seeds=METHOD_SEEDS, variants=METHOD_VARIANTS,
+                             shared_cache=False, **kw)  # item 5: no cache shared between variants
+    full = dsde_runs(SELECTION_INSTANCES, METHOD_SEEDS, 2000, store, d / "run.log")
+    hyb = dsde_runs(SELECTION_INSTANCES, METHOD_SEEDS, cfg.dsde_fe_budget, store, d / "run.log")
+    res = bm.run_benchmark(cfg, dsde_cache={**hyb, **{(n, s): r for (n, s, _), r in full.items()}})
+    log(f"R7: {len(res.runs)} runs, config {arm.as_dict()}", d / "run.log")
+    rows, drows = [], []
+    for run in res.runs:
+        a, b = method_rows(run)
+        rows.append(a)
+        drows += b
+    refs = {n: bm.reference_front([tuple(p) for run in res.runs if run.record.instance == n
+                                   for p in run.record.pareto_points]) for n in SELECTION_INSTANCES}
+    for row, run in zip(rows, res.runs):
+        row["igd_plus_common"] = igd_common([tuple(p) for p in run.record.pareto_points], row["instance"], refs)
+    _write_csv(d / "runs.csv", rows)
+    _write_csv(d / "depth_contribution.csv", drows)
+    pts = []
+    for run in res.runs:
+        r = run.record
+        pts += [{"instance": r.instance, "seed": r.seed, "variant": r.variant, "fc": e.objs[0], "oc": e.objs[1],
+                 "origin": e.origin, "depth": e.depth} for e in sorted(run.final_evaluator, key=lambda e: e.objs)]
+    _write_csv(d / "pareto_points.csv", pts)
+    metrics = {v: {(x["instance"], x["seed"]): {
+        "feasible": x["feasible"], "hv": x["hv"], "cv_min_pool": x["cv_min_pool"], "fc_min": x["fc_min"],
+        "oc_min": x["oc_min"], "igd_plus": x["igd_plus_common"], "n_pareto": x["pareto_final"],
+        "local_evaluations": x["local_evaluations"]} for x in rows if x["variant"] == v} for v in METHOD_VARIANTS}
+    pairs = []
+    for a_, b_ in (("Proposed Method", "Original DSDE"), ("DSDE + EGECS", "Original DSDE"), ("DSDE + EC", "Original DSDE"),
+                   ("Proposed Method", "DSDE + EGECS"), ("Proposed Method", "DSDE + EC"), ("DSDE + EGECS", "DSDE + EC")):
+        sc = compare(metrics[a_], metrics[b_])
+        pairs.append({"challenger": a_, "incumbent": b_, "better": sc.better, "reason": sc.reason,
+                      "hv_mean_delta": sc.hv_mean_delta, "cv_rel_delta": sc.cv_rel_delta,
+                      "decided_by": sc.details.get("decided_by")})
+    _write_csv(d / "paired_comparison.csv", pairs)
+    (d / "config.json").write_text(json.dumps({"arm": arm.as_dict(), "variants": METHOD_VARIANTS,
+                                               "seeds": METHOD_SEEDS, "instances": SELECTION_INSTANCES,
+                                               "shared_cache": False, "total_fe": cfg.total_fe,
+                                               "dsde_fraction": cfg.dsde_fraction}, indent=1))
+    return d, rows, drows, pairs
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("item", choices=["R6", "R3", "R3rerun", "R1"])
+    p.add_argument("item", choices=["R6", "R3", "R3rerun", "R1", "R2", "R7"])
     p.add_argument("--dsde-store", default=".stage_b_dsde")
     a = p.parse_args(argv)
     if a.item == "R3rerun":
@@ -261,6 +452,11 @@ def main(argv=None) -> int:
         out["B5"] = {"setting": "seed_order", "arm": res["B5"]["winner_v2"], "value": start.seed_order}
         (REVIEW / "R3_selection_rule" / "rerun" / "decisions.json").write_text(json.dumps(out, indent=1, default=str))
         print(json.dumps({t: d.get("arm") for t, d in out["decisions"].items()}), out["final"])
+    elif a.item == "R2":
+        d, rows, decisions, pairs = run_r2(Path(a.dsde_store))
+        print(json.dumps(decisions, indent=1))
+    elif a.item == "R7":
+        run_r7(Path(a.dsde_store))
     elif a.item == "R1":
         d, rows, winner, _ = run_r1(Path(a.dsde_store))
         for r in rows:

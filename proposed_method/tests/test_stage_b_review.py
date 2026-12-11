@@ -134,3 +134,43 @@ def test_es_dsde_reference_in_the_hybrid(tmp_path):
     if ref.record.es_stop_reason == "pareto_target":  # every counted point is in the final front
         assert ref.record.es_new_kept_in_final == ref.record.es_new_points == 3
     assert ref.record.es_new_dominated_by_dsde == ref.record.es_new_same_as_dsde == 0
+
+
+# ------------------------------------------------------------------ items 2 and 7 helpers
+def test_r2_row_parses_stored_and_fresh_records():
+    stored = {"instance": "Ca1-2,3,50", "seed": "1", "variant": "Proposed Method", "dsde_fe": "600",
+              "local_evaluations": "184", "total_evaluations": "784", "hv": "0.1", "cv_min_dsde": "0.0",
+              "cv_min_pool": "0.0", "fc_min": "59.54", "oc_min": "4.3", "unique_pareto_evaluator": "5",
+              "final_new_points": "0", "es_stop_reason": "pareto_target", "has_feasible_evaluator": "True",
+              "pareto_points": "[[59.54, 4.6]]"}
+    r = rv._r2_row(stored, "30/70", "reused")
+    assert r["split"] == "30/70" and r["dsde_fe"] + r["local_evaluations"] == r["total_evaluations"] <= 2000
+    assert r["has_feasible_evaluator"] is True and r["pareto_points"] == [[59.54, 4.6]]
+    assert rv._r2_row({**stored, "variant": "Original DSDE"}, "30/70", "reused")["split"] == "2000 (orig.)"
+    assert set(rv.SPLITS) == {"30/70", "50/50", "70/30"}
+
+
+@pytest.mark.skipif(not Path("artifacts/fe_budget_sensitivity_theta5/n50/50_50/runs.csv").exists(),
+                    reason="stored single-seed sweep")
+def test_r2_seed1_sweep_matches_stage_b_records():
+    """The reused seed-1 records come from the same DSDE run as Stage B (deterministic)."""
+    import csv
+    sweep = next(r for r in csv.DictReader(open("artifacts/fe_budget_sensitivity_theta5/n50/50_50/runs.csv"))
+                 if r["variant"] == "Proposed Method")
+    b5 = next(r for r in csv.DictReader(open("artifacts/stage_B/B5_seed_order/runs.csv"))
+              if r["arm"] == "cv" and r["instance"] == "Ca1-2,3,50" and r["seed"] == "1")
+    assert float(sweep["hv"]) == pytest.approx(float(b5["hv"]), abs=1e-12)
+    assert sweep["pareto_points"] == b5["pareto_points"]
+
+
+def test_method_rows_depth_contribution(tmp_path):
+    from proposed_method import stage_b_runner as sbr
+    from proposed_method.stage_b_config import BASELINE
+    run = sbr.run_arms({"x": BASELINE}, ("Ca1-2,3,15",), (1,), tmp_path)["x"][0]
+    row, drows = rv.method_rows(run)
+    assert row["pareto_dsde_pool"] == len(json.loads(row["dsde_pareto_points"]))
+    assert row["logical_fe"] == row["dsde_fe"] + row["local_evaluations"]
+    assert sum(d["final_pareto_points"] for d in drows) == row["final_local_points"]
+    assert {d["depth"] for d in drows} <= {1, 2}
+    for d in drows:
+        assert d["cv_reduction_vs_dsde"] >= 0

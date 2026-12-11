@@ -1,0 +1,14 @@
+[00:20:31] DSDE Ca1-2,3,50 seed 2 max_fe 600: fe=600 35.2s
+[00:21:12] DSDE Ca1-2,3,50 seed 3 max_fe 600: fe=600 40.6s
+[00:22:16] DSDE Ca1-2,3,100 seed 2 max_fe 600: fe=600 64.4s
+[00:24:36] DSDE Ca1-2,3,100 seed 3 max_fe 600: fe=600 140.2s
+[00:25:43] DSDE Ca1-2,3,50 seed 2 max_fe 1400: fe=1400 66.3s
+[00:27:02] DSDE Ca1-2,3,50 seed 3 max_fe 1400: fe=1400 78.8s
+[00:29:37] DSDE Ca1-2,3,100 seed 2 max_fe 1400: fe=1400 155.1s
+[00:32:19] DSDE Ca1-2,3,100 seed 3 max_fe 1400: fe=1400 161.9s
+[00:33:55] DSDE Ca1-2,3,50 seed 1 max_fe 2000: fe=2000 96.8s
+[00:35:46] DSDE Ca1-2,3,50 seed 2 max_fe 2000: fe=2000 110.6s
+[00:37:32] DSDE Ca1-2,3,50 seed 3 max_fe 2000: fe=2000 106.0s
+[00:40:31] DSDE Ca1-2,3,100 seed 1 max_fe 2000: fe=2000 178.5s
+[00:43:29] DSDE Ca1-2,3,100 seed 2 max_fe 2000: fe=2000 178.4s
+[00:47:22] DSDE Ca1-2,3,100 seed 3 max_fe 2000: fe=2000 232.8s
