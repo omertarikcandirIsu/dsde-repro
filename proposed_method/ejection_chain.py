@@ -116,14 +116,17 @@ insertion are added only when its route is new. ``energy_summary`` gives the
 mean / min estimated flight energy change, the mean validator drone energy
 change and how often both have the same sign.
 
-Feasibility (ENS001 Final Correction A4): acceptance is "both" (evaluator
-CV = 0 and validate_solution without violation). ``both_feasible`` is the
-feasibility flag of a move, ``evaluator_only_feasible`` marks a source-CV-0
-candidate with a physical violation, which never counts as feasible here;
-``improves_base`` looks at both the evaluator CV and the normalised model
-violation (``improves_base_evaluator`` keeps the source-only view). DepthStats
-counts evaluator / model / both apart; ``best_dCost_feasible`` uses both.
-``FEAS_KEYS`` counters grow in ``emit``, so once per newly met route.
+Feasibility. The main reference is the source (GitHub DSDE) evaluator:
+``feasible`` = evaluator CV = 0 (c1..c4 <= 0, original windows, cfg.theta),
+``improves_base`` = CV lower, or CV equal and (FC, OC) Pareto-better, and
+``best_dCost_feasible`` uses evaluator-feasible moves. The physical model
+(validate_solution) is an independent check, reported apart and never used to
+accept: ``model_feasible``, ``both_feasible``, ``evaluator_only_feasible``
+(source CV 0 but a physical violation) and ``improves_base_both`` (A4: neither
+CV nor normalised model violation higher, one lower). DepthStats counts
+evaluator / model / both apart. ``FEAS_KEYS`` counters grow in ``emit``, so
+once per newly met route. (From A4 to A9 acceptance was "both"; switched back
+to the evaluator as the main reference afterwards.)
 
 Route-elimination counters (``ROUTE_ELIM_KEYS``) are kept whatever the flags,
 so runs with A off and on can be compared. They grow only in ``emit`` for a
@@ -276,7 +279,13 @@ class EjectionMove:
 
     @property
     def both_feasible(self) -> bool:
+        """Independent check: evaluator- and model-feasible (report only)."""
         return self.evaluator_feasible and self.model_feasible
+
+    @property
+    def feasible(self) -> bool:
+        """Main acceptance: the source evaluator (REFERENCE_FEASIBILITY)."""
+        return self.evaluator_feasible
 
     def route_record(self) -> dict:
         """Route-elimination fields of this candidate (ENS001 A1)."""
@@ -298,13 +307,17 @@ class EjectionMove:
 
     @property
     def evaluator_only_feasible(self) -> bool:
-        """Source CV = 0 but the physical model finds a violation (A4: not feasible)."""
+        """Source CV = 0 but the physical model finds a violation (reported apart)."""
         return self.evaluator_feasible and not self.model_feasible
 
     @property
+    def improves_base(self) -> bool:
+        """Main view, the source evaluator: CV lower, or CV equal and (FC, OC) Pareto-better."""
+        return self.improves_base_evaluator
+
+    @property
     def improves_base_evaluator(self) -> bool:
-        """Source view only (the pre-A4 improves_base): CV lower, or CV not higher and
-        (FC, OC) Pareto-better."""
+        """Source view: CV lower, or CV not higher and (FC, OC) Pareto-better."""
         d = self.deltas
         if d["CV"] < -1e-12:
             return True
@@ -313,8 +326,8 @@ class EjectionMove:
         return _pareto_better(d)
 
     @property
-    def improves_base(self) -> bool:
-        """A4, both views: neither the evaluator CV nor the normalised model violation
+    def improves_base_both(self) -> bool:
+        """Independent check (A4), both views: neither the evaluator CV nor the normalised model violation
         (A3 scales) is higher than the base's, and one of them is lower, or both are
         equal and (FC, OC) is Pareto-better. A candidate whose CV fell while its
         physical violation grew is not an improvement."""
@@ -348,18 +361,18 @@ class DepthStats:
     evaluated: int  # distinct routes sent to evaluate_route2
     evaluator_feasible: int
     model_feasible: int
-    improving: int  # EjectionMove.improves_base (both views, A4)
+    improving: int  # EjectionMove.improves_base (source evaluator)
     satellite_change: int
     first_echelon_changed: int
     best_dCV: float
-    best_dCost_feasible: float  # min dFC+dOC among both-feasible (A4; nan if none)
+    best_dCost_feasible: float  # min dFC+dOC among evaluator-feasible moves (nan if none)
     known: int = 0  # route already evaluated elsewhere (shared seen set), not evaluated again
     mean_dFC: float = math.nan  # mean change vs the base over the evaluated candidates
     mean_dOC: float = math.nan
     mean_dCV: float = math.nan
-    both_feasible: int = 0  # evaluator- and model-feasible (the acceptance criterion)
+    both_feasible: int = 0  # evaluator- and model-feasible (independent check)
     evaluator_only_feasible: int = 0  # CV = 0 but model-infeasible
-    improving_evaluator: int = 0  # improves_base_evaluator (source view, pre-A4 count)
+    improving_evaluator: int = 0  # improves_base_evaluator (= improving)
     # A7: remaining per-depth figures for the benchmark outputs
     model_only_feasible: int = 0  # model-feasible but source CV > 0
     best_dFC: float = math.nan  # min change vs the base over the evaluated candidates
@@ -370,6 +383,7 @@ class DepthStats:
     validation_cache_hits: int = 0
     load_skipped: int = 0  # A2: new over-K2 routes not evaluated (generated = duplicates + known
     # + load_skipped + evaluated)
+    improving_both: int = 0  # improves_base_both (independent check, A4 view)
 
 
 @dataclass(frozen=True)
@@ -797,7 +811,7 @@ class ChainSearch:
             rc["route_elimination_attempts"] += 1
         if move.routes_removed:
             rc["routes_removed"] += move.routes_removed
-            rc["feasible_route_eliminations"] += move.both_feasible
+            rc["feasible_route_eliminations"] += move.feasible
             rc["fc_improving_route_eliminations"] += move.delta_fc < -1e-12
         return move
 
@@ -1054,7 +1068,7 @@ def _stats(moves, counts, max_depth):
     out = []
     for d in range(1, max_depth + 1):
         ms = [m for m in moves if m.depth == d]
-        feas = [m.deltas["FC"] + m.deltas["OC"] for m in ms if m.both_feasible]
+        feas = [m.deltas["FC"] + m.deltas["OC"] for m in ms if m.feasible]
         c = counts.get(d, dict.fromkeys(DEPTH_COUNT_KEYS, 0))
         mean = (lambda k: sum(m.deltas[k] for m in ms) / len(ms)) if ms else (lambda k: math.nan)
         out.append(DepthStats(
@@ -1069,7 +1083,8 @@ def _stats(moves, counts, max_depth):
             sum(m.model_feasible and not m.evaluator_feasible for m in ms),
             min((m.deltas["FC"] for m in ms), default=math.nan), min((m.deltas["OC"] for m in ms), default=math.nan),
             c.get("computed_evaluator_calls", 0), c.get("shared_cache_hits", 0),
-            c.get("validations_computed", 0), c.get("validation_cache_hits", 0), c.get("load_skipped", 0)))
+            c.get("validations_computed", 0), c.get("validation_cache_hits", 0), c.get("load_skipped", 0),
+            sum(m.improves_base_both for m in ms)))
     return tuple(out)
 
 

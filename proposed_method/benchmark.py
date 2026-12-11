@@ -18,19 +18,21 @@ Metrics, per run, kept apart on purpose:
   separate fields; costs (FC, OC), HV and IGD+ use feasible solutions only and
   are NaN when there are none (an infeasible baseline cost is never turned
   into an "improvement %" of a feasible one);
-* feasible = "both" (evaluator AND model) for every headline number (ENS001
-  Task 5): f_both = pareto_set(pool, "both") gives FC / OC, HV, IGD+, the
-  Pareto points, the representative solution (simulation figures) and the
-  progression. f_ev ("evaluator") and f_mo ("model") are still built and
-  stored (unique_pareto_*, hv_evaluator / hv_model, pareto_points_*) for
-  technical checks, together with the evaluator / model disagreement counts
-  of the pool (pool_evaluator_only, pool_model_only). Infeasible routes stay
-  in the pool and in the search; they only never enter f_both.
+* feasible = the source (GitHub DSDE) evaluator, c1..c4 <= 0, for every
+  headline number (``HEADLINE_FEASIBILITY``): f_ev = pareto_set(pool,
+  "evaluator") gives FC / OC, HV, IGD+, the Pareto points, the representative
+  solution (simulation figures), the progression and the new-point split.
+  The physical model is an independent check, reported apart and never used
+  to accept: f_both ("both") and f_mo ("model") are built and stored
+  (unique_pareto_*, hv_both / hv_model, fc_min_both / oc_min_both,
+  pareto_points_both / _model, pareto_both_by_depth) together with the
+  evaluator / model disagreement counts of the pool (pool_evaluator_only,
+  pool_model_only). Infeasible routes stay in the pool and in the search.
+  (From ENS001 Task 5 to Final Correction A9 the headline was "both".)
 
   DÖNÜLECEK!! Evaluator (evaluate_route2, source c1..c4) and the physical model
-  (route_validation.validate_solution) can disagree on the same route. Which
-  one is the shared reference (or whether both must hold, as here) is to be
-  asked to the supervisor; the disagreement counts are kept for that.
+  (route_validation.validate_solution) can disagree on the same route; the
+  evaluator is the reference, the disagreement counts are kept to show it.
 * feasibility: DSDE final population feasible rate (same for all variants of a
   seed), feasible rate of the evaluated pool, and whether any feasible solution
   exists (per run; averaged = feasible run rate);
@@ -42,15 +44,15 @@ Metrics, per run, kept apart on purpose:
 * DSDE FE, local evaluations, total = DSDE FE + local, re-evaluations for the
   final pool, runtime (DSDE time is measured once per seed and charged to every
   variant), truck distance and drone energy (model metrics) of a
-  representative solution: the feasible Pareto member with the lowest OC, else
-  the lowest-CV solution, ties broken by fewer model violations
-  (``rep_kind`` says which; A4: "min_CV_not_both_feasible" makes plain that
-  such a solution is not feasible, even at CV 0, and ``rep_evaluator_feasible``,
-  ``rep_model_feasible``, ``rep_model_violations`` keep both verdicts).
+  representative solution: the evaluator-feasible Pareto member with the lowest
+  OC, else the lowest-CV solution, ties broken by FC + OC (``rep_kind`` says
+  which; ``rep_evaluator_feasible``, ``rep_model_feasible`` and
+  ``rep_model_violations`` keep both verdicts as an independent check).
 
 * Pareto-ES criterion (``--feasibility`` / ``es_feasibility``): what the
-  stopper may count as a new point. It does not change the headline: f_both,
-  HV, IGD+, FC / OC and the new-point split are always under "both".
+  stopper may count as a new point (default "evaluator"). It does not change
+  the headline: f_ev, HV, IGD+, FC / OC and the new-point split are always
+  under the source evaluator.
 
 Local-search rules (``--rules`` / ``rules``; off by default, every local
 variant alike): A = Final Correction A1 route elimination
@@ -109,7 +111,7 @@ from .hybrid import (
     HybridConfig, PoolEntry, _dsde_entries_cached, new_point_split, constrained_front, constrained_front_both,
     pareto_set, run_hybrid,
 )
-from .pareto_es import OBJ_TOL, ParetoESConfig
+from .pareto_es import OBJ_TOL, REFERENCE_FEASIBILITY, ParetoESConfig
 from .route_interface import capture_dsde_output
 from .route_validation import satellite_records
 from .eval_cache import SharedEvaluationCache
@@ -124,14 +126,15 @@ RULE_LETTERS = {"A": ("route_elimination", "A1 route elimination"),
 
 # Decisions left to the supervisor (DÖNÜLECEK!!); reported in summary.md
 OPEN_DECISIONS = (
-    "Ortak referans: evaluator (kaynak c1..c4) mı, fiziksel model (validate_solution) mi, ikisi birden mi? "
-    "Şimdilik both; 'yalnız eval / yalnız model uygun' sayıları bu farkı gösterir.",
+    "Ortak referans: ana kabul kaynak evaluator (c1..c4); fiziksel model (validate_solution) ve both yalnızca "
+    "bağımsız kontrol. 'yalnız eval / yalnız model uygun' sayıları iki doğrulayıcının farkını gösterir.",
     "Yükleme süresi theta ve iki kademeli senkronizasyon: drone'lar uydunun en erken hazır zamanını (min r) "
     "bekliyor; teslimat bazlı kısıt yok, satellite_supply_shortfalls yalnızca bilgi amaçlı (A5).",
     "Drone enerji/hover formülleri: A2 sıralamasındaki sortie_flight_energy yalnızca uçuş bacaklarını kullanan "
     "bir tahmin; A3 normalizasyon ölçekleri yalnızca arama sırasını etkiler, modelin parçası değildir.",
 )
 FULL_INSTANCES = ("Ca1-2,3,15", "Ca1-2,3,30", "Ca1-2,3,50", "Ca1-2,3,100")
+HEADLINE_FEASIBILITY = REFERENCE_FEASIBILITY  # "evaluator": the source evaluator; model / both are checks
 
 
 @dataclass(frozen=True)
@@ -143,7 +146,7 @@ class BenchmarkConfig:
     max_depth: int = 2
     max_evals: int | None = 500  # per seed, same for every local variant
     target_count: int = 3
-    feasibility: str = "both"  # Pareto-ES criterion of the proposed method
+    feasibility: str = REFERENCE_FEASIBILITY  # Pareto-ES criterion of the proposed method
     seed_order: str = "cv"  # hybrid.SEED_ORDERS, same for every local variant
     route_elimination: bool = False  # rules A / B / C = Final Correction A1 / A2 / A3 (RULE_LETTERS)
     load_aware: bool = False
@@ -221,16 +224,16 @@ class RunRecord:
     # evaluator / model disagreement in the pool (DÖNÜLECEK!!, see module doc)
     pool_evaluator_only: int  # evaluator-feasible, model-infeasible
     pool_model_only: int  # model-feasible, evaluator-infeasible
-    # Pareto quality (feasible = both unless the name says otherwise; NaN when none)
+    # Pareto quality (feasible = source evaluator unless the name says otherwise; NaN when none)
     unique_pareto_both: int
     unique_pareto_evaluator: int
     unique_pareto_model: int
     fc_min: float
     oc_min: float
-    hv: float  # f_both
-    hv_evaluator: float
+    hv: float  # f_ev (headline)
+    hv_evaluator: float  # = hv
     hv_model: float
-    igd_plus: float  # f_both
+    igd_plus: float  # f_ev
     # constraint violation
     cv_min_dsde: float
     cv_min_pool: float
@@ -243,13 +246,13 @@ class RunRecord:
     rep_cv: float
     truck_distance_km: float
     drone_energy_Wh: float
-    pareto_points: tuple = ()  # f_both Pareto (FC, OC): the headline front
-    pareto_points_evaluator: tuple = ()  # f_ev, technical comparison only
-    pareto_points_model: tuple = ()  # f_mo, technical comparison only
+    pareto_points: tuple = ()  # f_ev Pareto (FC, OC): the headline front
+    pareto_points_evaluator: tuple = ()  # = pareto_points
+    pareto_points_model: tuple = ()  # f_mo, independent check
     seed_order: str = "cv"
     rules: str = "off"  # rules switched on: A / B / C = Final Correction A1 / A2 / A3 (RULE_LETTERS)
     rule_counts: str = "{}"  # JSON of the rule counters of the local search
-    # A4: both verdicts of the representative; CV-0 pool members with a model violation
+    # both verdicts of the representative; CV-0 pool members with a model violation (independent check)
     rep_evaluator_feasible: bool = False
     rep_model_feasible: bool = False
     rep_model_violations: str = ""  # violation codes of validate_solution, ";"-joined
@@ -269,12 +272,12 @@ class RunRecord:
     # A7: per-depth search figures summed over the seeds ({depth: {...}}, JSON; keys as in hybrid._merge_depth_stats)
     # and the depth of each f_both point (0 = DSDE pool)
     by_depth: str = "{}"
-    pareto_both_by_depth: str = "{}"
+    pareto_both_by_depth: str = "{}"  # f_both points per depth (independent check)
     # A8: points the Pareto-ES counted as new (local, non-dominated among local) vs. new points
-    # left in the final f_both after merging with the DSDE pool; *_list: JSON [[FC, OC], ...]
+    # left in the final f_ev after merging with the DSDE pool; *_list: JSON [[FC, OC], ...]
     es_accepted_total: int = 0  # accepted offers, incl. members removed later
     es_new_points: int = 0  # ES active set at the stop, DSDE routes excluded
-    final_new_points: int = 0  # local points in f_both
+    final_new_points: int = 0  # local points in f_ev
     es_new_kept_in_final: int = 0
     es_new_same_as_dsde: int = 0
     es_new_dominated_by_dsde: int = 0
@@ -285,16 +288,24 @@ class RunRecord:
     es_new_dominated_by_dsde_list: str = "[]"
     es_new_same_as_dsde_list: str = "[]"
     # A9: settings of the run, so every row is self-describing (None: not applicable, e.g. Original DSDE)
-    es_feasibility: str | None = None  # Pareto-ES criterion; headline metrics are always "both"
+    es_feasibility: str | None = None  # Pareto-ES criterion; headline metrics are always the evaluator
     k: int | None = None  # granular k actually used (DSDE + EC: N - 1)
     max_depth: int | None = None
     max_evals: int | None = None  # local budget per seed
     es_target: int | None = None  # Pareto-ES target (None: no early stop)
     shared_cache: bool = True
+    # main reference and its independent checks
+    headline_feasibility: str = HEADLINE_FEASIBILITY
+    pareto_by_depth: str = "{}"  # f_ev points per depth (0 = DSDE pool)
+    hv_both: float = float("nan")  # f_both, independent check
+    fc_min_both: float = float("nan")
+    oc_min_both: float = float("nan")
+    pareto_points_both: tuple = ()
+    final_new_points_both: int = 0  # local points in f_both
 
     def row(self) -> dict:
         d = asdict(self)
-        for k in ("pareto_points", "pareto_points_evaluator", "pareto_points_model"):
+        for k in ("pareto_points", "pareto_points_evaluator", "pareto_points_model", "pareto_points_both"):
             d[k] = json.dumps([list(p) for p in getattr(self, k)])
         return d
 
@@ -307,12 +318,18 @@ class BenchmarkRun:
     pool: tuple
     final_evaluator: tuple
     final_model: tuple
-    final_both: tuple  # headline feasible Pareto set
-    constrained: tuple  # constrained front 1 under "both" (A4)
+    final_both: tuple  # f_both, independent check
+    constrained: tuple  # source NDSort front 1 (evaluator, main reference)
     progression: tuple  # (total evaluations so far, best CV so far, feasible Pareto size so far)
     dsde_logs: dict  # source logs (relaxed windows at the time): hv_log, cv_log per generation
     seed_of: dict = field(default_factory=dict)  # local route2 -> seed PoolEntry
-    constrained_evaluator: tuple = ()  # source NDSort front 1 (CV only), comparison (A4)
+    constrained_evaluator: tuple = ()  # = constrained (old name)
+    constrained_both: tuple = ()  # front under "both" (A4), independent check
+
+    @property
+    def final(self) -> tuple:
+        """Headline feasible Pareto set (source evaluator)."""
+        return self.final_evaluator
 
 
 @dataclass
@@ -359,11 +376,12 @@ def _progression(dsde_fe, dsde_entries, local_entries, mode) -> tuple:
 
 
 def _representative(final, pool):
+    """Source evaluator only: feasible Pareto member with the lowest OC, else the lowest CV."""
     if final:
         e = min(final, key=lambda e: (e.objs[1], e.objs[0]))
         return "feasible_min_OC", e
-    e = min(pool, key=lambda e: (e.evaluation.cv, len(e.validation.violations), e.objs[0] + e.objs[1]))
-    return "min_CV_not_both_feasible", e
+    e = min(pool, key=lambda e: (e.evaluation.cv, e.objs[0] + e.objs[1]))
+    return "min_CV_infeasible", e
 
 
 def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, dsde_pool,
@@ -378,7 +396,7 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
     pop_entries = [by_key[s.route2] for s in out.population if s.route2 in by_key]
     cv_dsde = min((e.evaluation.cv for e in dsde_pool), default=math.nan)
     cv_pool = min((e.evaluation.cv for e in pool), default=math.nan)
-    kind, rep = _representative(f_both, pool)
+    kind, rep = _representative(f_ev, pool)
     both = lambda e: e.evaluator_feasible and e.model_feasible
     rec = RunRecord(
         instance=inst.name, num_cus=inst.num_cus, seed=seed, variant=variant,
@@ -402,9 +420,9 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         pool_evaluator_only=sum(e.evaluator_feasible and not e.model_feasible for e in pool),
         pool_model_only=sum(e.model_feasible and not e.evaluator_feasible for e in pool),
         unique_pareto_both=len(f_both), unique_pareto_evaluator=len(f_ev), unique_pareto_model=len(f_mo),
-        fc_min=min((e.objs[0] for e in f_both), default=math.nan),
-        oc_min=min((e.objs[1] for e in f_both), default=math.nan),
-        hv=_hv(f_both, optimum) if optimum is not None else math.nan,
+        fc_min=min((e.objs[0] for e in f_ev), default=math.nan),
+        oc_min=min((e.objs[1] for e in f_ev), default=math.nan),
+        hv=_hv(f_ev, optimum) if optimum is not None else math.nan,
         hv_evaluator=_hv(f_ev, optimum) if optimum is not None else math.nan,
         hv_model=_hv(f_mo, optimum) if optimum is not None else math.nan,
         igd_plus=math.nan,
@@ -413,7 +431,7 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         rep_kind=kind, rep_fc=rep.objs[0], rep_oc=rep.objs[1], rep_cv=rep.evaluation.cv,
         truck_distance_km=float(rep.validation.metrics["truck_distance_km"]),
         drone_energy_Wh=float(rep.validation.metrics["drone_energy_Wh"]),
-        pareto_points=tuple(sorted(e.objs for e in f_both)),
+        pareto_points=tuple(sorted(e.objs for e in f_ev)),
         pareto_points_evaluator=tuple(sorted(e.objs for e in f_ev)),
         pareto_points_model=tuple(sorted(e.objs for e in f_mo)),
         seed_order=cfg.seed_order,
@@ -425,8 +443,14 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         pareto_both_by_depth=json.dumps(_pareto_depths(f_both, extra.get("by_depth", {}))),
         es_accepted_total=int(extra.get("es_accepted_total", 0)),
         **_settings(inst, variant, cfg),
-        **_new_point_fields(new_point_split(extra.get("es_active", ()), f_both, dsde_pool, "both",
+        **_new_point_fields(new_point_split(extra.get("es_active", ()), f_ev, dsde_pool, HEADLINE_FEASIBILITY,
                                             extra.get("es_tol", OBJ_TOL))),
+        pareto_by_depth=json.dumps(_pareto_depths(f_ev, extra.get("by_depth", {}))),
+        hv_both=_hv(f_both, optimum) if optimum is not None else math.nan,
+        fc_min_both=min((e.objs[0] for e in f_both), default=math.nan),
+        oc_min_both=min((e.objs[1] for e in f_both), default=math.nan),
+        pareto_points_both=tuple(sorted(e.objs for e in f_both)),
+        final_new_points_both=sum(e.origin == "local" for e in f_both),
         rep_evaluator_feasible=rep.evaluator_feasible, rep_model_feasible=rep.model_feasible,
         rep_model_violations=";".join(sorted({v.code for v in rep.validation.violations})),
         pool_cv0_model_violating=sum(e.evaluator_only_feasible for e in pool),
@@ -440,11 +464,12 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
     )
     seed_of = {e.key: by_key.get(e.seed_key) or next((p for p in pool if p.key == e.seed_key), None)
                for e in local_entries}
-    return BenchmarkRun(rec, inst, pool, f_ev, f_mo, f_both, constrained_front_both(list(pool), ViolationScales.of(inst)),
-                        _progression(int(dsde.fe), dsde_pool, local_entries, "both"),
+    front_ev = constrained_front(list(pool))
+    return BenchmarkRun(rec, inst, pool, f_ev, f_mo, f_both, front_ev,
+                        _progression(int(dsde.fe), dsde_pool, local_entries, HEADLINE_FEASIBILITY),
                         {"hv_log": list(dsde.hv_log), "cv_log": list(dsde.cv_log),
                          "note": "source logs: values as stored (relaxed windows), see discrepancy_log #8/#12"},
-                        seed_of, constrained_front(list(pool)))
+                        seed_of, front_ev, constrained_front_both(list(pool), ViolationScales.of(inst)))
 
 
 def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult | None = None,
@@ -507,7 +532,7 @@ def _jsonable(v):
 
 
 def _pareto_depths(front, by_depth) -> dict:
-    """A7: number of f_both points per origin depth (0 = DSDE pool)."""
+    """A7: number of Pareto points (f_ev or f_both) per origin depth (0 = DSDE pool)."""
     out = {str(d): 0 for d in [0, *by_depth]}
     for e in front:
         d = str(e.depth if e.origin == "local" else 0)
@@ -576,8 +601,8 @@ def run_benchmark(cfg: BenchmarkConfig = quick_config(), dsde_cache: dict | None
             runs.extend(new)
             if log:
                 log(f"{name} seed {seed}: " + ", ".join(
-                    f"{r.record.variant} feas(both/ev/mo)={r.record.has_feasible_both:d}/"
-                    f"{r.record.has_feasible_evaluator:d}/{r.record.has_feasible_model:d} "
+                    f"{r.record.variant} feas(ev | both/mo)={r.record.has_feasible_evaluator:d} | "
+                    f"{r.record.has_feasible_both:d}/{r.record.has_feasible_model:d} "
                     f"cv={r.record.cv_min_pool:.4g}" for r in new))
     add_igd_plus(runs)
     return BenchmarkResult(cfg, runs)
@@ -606,18 +631,21 @@ def summarize(records) -> list:
                 "feasible_run_rate_both": _rate(r.has_feasible_both for r in g),
                 "feasible_run_rate_evaluator": _rate(r.has_feasible_evaluator for r in g),
                 "feasible_run_rate_model": _rate(r.has_feasible_model for r in g),
-                "dsde_pop_feasible_rate": _mean(r.dsde_pop_feasible_rate_both for r in g)[0],
+                "dsde_pop_feasible_rate": _mean(r.dsde_pop_feasible_rate_evaluator for r in g)[0],
+                "dsde_pop_feasible_rate_both": _mean(r.dsde_pop_feasible_rate_both for r in g)[0],
                 "pool_feasible_rate_both": _mean(r.pool_feasible_rate_both for r in g)[0],
                 "pool_feasible_rate_evaluator": _mean(r.pool_feasible_rate_evaluator for r in g)[0],
                 "pool_feasible_rate_model": _mean(r.pool_feasible_rate_model for r in g)[0],
                 "pool_evaluator_only": _mean(r.pool_evaluator_only for r in g)[0],
                 "pool_model_only": _mean(r.pool_model_only for r in g)[0],
-                "unique_pareto": _mean(r.unique_pareto_both for r in g)[0],
+                "unique_pareto": _mean(r.unique_pareto_evaluator for r in g)[0],
+                "unique_pareto_both": _mean(r.unique_pareto_both for r in g)[0],
                 "unique_pareto_evaluator": _mean(r.unique_pareto_evaluator for r in g)[0],
                 "unique_pareto_model": _mean(r.unique_pareto_model for r in g)[0],
                 "hv_mean_feasible_runs": hv, "hv_runs": n_hv, "igd_plus_mean": igd,
                 "hv_evaluator_mean": _mean(r.hv_evaluator for r in g)[0],
                 "hv_model_mean": _mean(r.hv_model for r in g)[0],
+                "hv_both_mean": _mean(r.hv_both for r in g)[0],
                 "fc_min_mean": _mean(r.fc_min for r in g)[0], "oc_min_mean": _mean(r.oc_min for r in g)[0],
                 "cv_min_dsde": _mean(r.cv_min_dsde for r in g)[0],
                 "cv_min_pool": _mean(r.cv_min_pool for r in g)[0],
@@ -625,7 +653,7 @@ def summarize(records) -> list:
                 "local_evaluations": _mean(r.local_evaluations for r in g)[0],
                 "total_evaluations": _mean(r.total_evaluations for r in g)[0],
                 "runtime_s": _mean(r.runtime_s for r in g)[0],
-                # A8: ES new points vs. new points left in the final f_both
+                # A8: ES new points vs. new points left in the final f_ev
                 "es_new_points": _mean(r.es_new_points for r in g)[0],
                 "final_new_points": _mean(r.final_new_points for r in g)[0],
                 "es_new_same_as_dsde": _mean(r.es_new_same_as_dsde for r in g)[0],
@@ -635,9 +663,9 @@ def summarize(records) -> list:
 
 
 def format_summary(rows) -> str:
-    head = ("| Örnek | Varyant | Koşu | Uygun koşu (both / eval / model) | DSDE pop. uygun (both) "
-            "| Havuz uygun (both / eval / model) | Yalnız eval / yalnız model uygun "
-            "| Tekil Pareto (both / eval / model) | HV both (uygun koşular) | HV eval / model | IGD+ "
+    head = ("| Örnek | Varyant | Koşu | Uygun koşu (eval / both / model) | DSDE pop. uygun (eval) "
+            "| Havuz uygun (eval / both / model) | Yalnız eval / yalnız model uygun "
+            "| Tekil Pareto (eval / both / model) | HV eval (uygun koşular) | HV both / model | IGD+ "
             "| min FC / min OC | min CV DSDE → havuz | CV düşüşü | Yerel değ. | Toplam değ. | Süre (s) "
             "| ES yeni → nihai yeni (DSDE eşit / DSDE baskın) |")
     out = [head, "|" + "---|" * 18]
@@ -645,15 +673,15 @@ def format_summary(rows) -> str:
     for r in rows:
         out.append(
             f"| {r['instance']} | {r['variant']} | {r['runs']} "
-            f"| {r['feasible_run_rate_both']:.0%} / {r['feasible_run_rate_evaluator']:.0%} "
+            f"| {r['feasible_run_rate_evaluator']:.0%} / {r['feasible_run_rate_both']:.0%} "
             f"/ {r['feasible_run_rate_model']:.0%} "
             f"| {r['dsde_pop_feasible_rate']:.0%} "
-            f"| {r['pool_feasible_rate_both']:.1%} / {r['pool_feasible_rate_evaluator']:.1%} "
+            f"| {r['pool_feasible_rate_evaluator']:.1%} / {r['pool_feasible_rate_both']:.1%} "
             f"/ {r['pool_feasible_rate_model']:.1%} "
             f"| {f(r['pool_evaluator_only'], 3)} / {f(r['pool_model_only'], 3)} "
-            f"| {f(r['unique_pareto'], 3)} / {f(r['unique_pareto_evaluator'], 3)} / {f(r['unique_pareto_model'], 3)} "
+            f"| {f(r['unique_pareto'], 3)} / {f(r['unique_pareto_both'], 3)} / {f(r['unique_pareto_model'], 3)} "
             f"| {f(r['hv_mean_feasible_runs'])} ({r['hv_runs']}) "
-            f"| {f(r['hv_evaluator_mean'])} / {f(r['hv_model_mean'])} "
+            f"| {f(r['hv_both_mean'])} / {f(r['hv_model_mean'])} "
             f"| {f(r['igd_plus_mean'])} | {f(r['fc_min_mean'])} / {f(r['oc_min_mean'])} "
             f"| {f(r['cv_min_dsde'])} → {f(r['cv_min_pool'])} | {r['cv_reduction_rel']:.1%} "
             f"| {f(r['local_evaluations'], 5)} | {f(r['total_evaluations'], 5)} | {f(r['runtime_s'], 3)} "
@@ -663,11 +691,12 @@ def format_summary(rows) -> str:
 
 
 SUMMARY_NOTE = (
-    "Uygun = both (evaluator ve model birlikte). FC/OC, HV, IGD+, Pareto noktaları ve ES yeni → nihai yeni "
-    "ayrımı f_both üzerinden; eval/model sütunları yalnızca teknik karşılaştırma içindir. Pareto-ES ölçütü "
+    "Uygun = kaynak (GitHub DSDE) evaluator, c1..c4 <= 0: ana referans. FC/OC, HV, IGD+, Pareto noktaları ve "
+    "ES yeni → nihai yeni ayrımı f_ev üzerinden; both/model sütunları fiziksel modelle bağımsız kontroldür ve "
+    "kabul kararına girmez. Pareto-ES ölçütü "
     "(es_feasibility) yalnızca sayacın neyi yeni nokta sayacağını belirler.\n"
     "ES yeni = Pareto-ES'in durduğu anda aktif kümesindeki yerel noktalar (sayaç bunları görür); "
-    "nihai yeni = DSDE havuzuyla birleştirmeden sonra f_both'ta kalan yerel noktalar; parantez: "
+    "nihai yeni = DSDE havuzuyla birleştirmeden sonra f_ev'de kalan yerel noktalar; parantez: "
     "DSDE noktasıyla aynı amaç vektörüne sahip / bir DSDE noktası tarafından domine edilen ES yeni noktaları.\n"
     "Kurallar: A = A1 rota eleme, B = A2 yük/enerji duyarlı sıra, C = A3 normalize kısıt rehberliği.\n\n"
     "DÖNÜLECEK!! (hocaya sorulacak açık kararlar):\n" + "\n".join(f"- {d}" for d in OPEN_DECISIONS))
@@ -679,7 +708,7 @@ def format_config(cfg: BenchmarkConfig) -> str:
     return (f"Ayarlar: örnekler {', '.join(cfg.instances)} | seed {seeds} | varyantlar {', '.join(cfg.variants)} "
             f"| K={cfg.k} (DSDE + EC: N-1) | max_depth={cfg.max_depth} | yerel bütçe={cfg.max_evals} "
             f"| Pareto-ES hedefi={cfg.target_count} (yalnız Proposed Method) | ES ölçütü={cfg.feasibility} "
-            f"| başlık ölçütü=both | seed sırası={cfg.seed_order} | kurallar={rules_label(cfg)} "
+            f"| başlık ölçütü={HEADLINE_FEASIBILITY} (model/both: bağımsız kontrol) | seed sırası={cfg.seed_order} | kurallar={rules_label(cfg)} "
             f"| θ={cfg.dsde.theta:g} | ortak önbellek={'açık' if cfg.shared_cache else 'kapalı'}")
 
 
@@ -731,14 +760,15 @@ def write_results(res: BenchmarkResult, outdir) -> dict:
 
 
 def depth_rows(recs) -> list:
-    """A7: one row per (run, depth) from RunRecord.by_depth, plus the run's f_both points
-    of that depth; runs without a local search have no rows."""
+    """A7: one row per (run, depth) from RunRecord.by_depth, plus the run's f_ev (headline) and
+    f_both (check) points of that depth; runs without a local search have no rows."""
     rows = []
     for r in recs:
-        pareto = json.loads(r.pareto_both_by_depth)
+        pareto, pareto_both = json.loads(r.pareto_by_depth), json.loads(r.pareto_both_by_depth)
         for d, st in sorted(json.loads(r.by_depth).items(), key=lambda x: int(x[0])):
             rows.append({"instance": r.instance, "seed": r.seed, "variant": r.variant, "rules": r.rules,
-                         "depth": int(d), **st, "pareto_both_points": pareto.get(d, 0)})
+                         "depth": int(d), **st, "pareto_points": pareto.get(d, 0),
+                         "pareto_both_points": pareto_both.get(d, 0)})
     return rows
 
 
@@ -757,7 +787,7 @@ def config_dict(cfg: BenchmarkConfig) -> dict:
     d = asdict(cfg)
     d["dsde"] = {k: v for k, v in asdict(cfg.dsde).items() if isinstance(v, (int, float, str, bool, type(None)))}
     d["rules"] = cfg.egecs_config(cfg.k).ejection().rules
-    d["headline_feasibility"] = "both"
+    d["headline_feasibility"] = HEADLINE_FEASIBILITY
     return d
 
 
@@ -776,7 +806,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description=__doc__.split("\n")[0],
         epilog="Nothing long runs by default: choose --quick, --full or --instances. Headline metrics "
-               "(f_both, HV, IGD+, FC/OC) are always under 'both'.")
+               "(f_ev, HV, IGD+, FC/OC) are always under the source evaluator; model / both are reported "
+               "as independent checks.")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--quick", action="store_true", help="smoke run: Ca1-2,3,15, seed 1, local budget 100 "
                                                           "(unless --max-evals is given)")
@@ -792,8 +823,9 @@ def build_parser() -> argparse.ArgumentParser:
                                                                "default 500, --quick 100")
     p.add_argument("--target", type=int, default=3, help="Pareto-ES target: new feasible non-dominated points "
                                                          "(Proposed Method only)")
-    p.add_argument("--feasibility", default="both", choices=("evaluator", "model", "both"),
-                   help="Pareto-ES criterion only; headline metrics stay 'both'")
+    p.add_argument("--feasibility", default=REFERENCE_FEASIBILITY, choices=("evaluator", "model", "both"),
+                   help="Pareto-ES criterion only (default: the source evaluator); headline metrics stay "
+                        "'evaluator'")
     p.add_argument("--seed-order", default="cv", choices=("cv", "as_is", "pareto_balanced"))
     p.add_argument("--rules", default="", help="local-search rules to switch on: A = A1 route elimination, "
                                               "B = A2 load-/energy-aware order, C = A3 constraint guidance "

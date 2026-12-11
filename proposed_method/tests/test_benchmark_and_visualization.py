@@ -87,13 +87,19 @@ def test_metrics_are_consistent(bench):
         assert r.cv_reduction_abs == pytest.approx(r.cv_min_dsde - r.cv_min_pool)
         pts = r.pareto_points
         assert not any(dominates(p, q) for p in pts for q in pts)
-        if r.has_feasible_both:
+        assert r.headline_feasibility == "evaluator" and pts == r.pareto_points_evaluator
+        assert r.hv == r.hv_evaluator or (math.isnan(r.hv) and math.isnan(r.hv_evaluator))
+        assert r.unique_pareto_both == len(run.final_both) == len(r.pareto_points_both)
+        if r.has_feasible_evaluator:
             assert r.fc_min == min(p[0] for p in pts) and r.oc_min == min(p[1] for p in pts)
             assert 0 <= r.hv <= 1 and r.igd_plus >= 0 and r.rep_kind == "feasible_min_OC"
-        else:  # no cost / HV / IGD+ for runs without a feasible ("both") solution
+        else:  # no cost / HV / IGD+ for runs without an evaluator-feasible solution
             for v in (r.fc_min, r.oc_min, r.hv, r.igd_plus):
                 assert math.isnan(v)
-            assert r.rep_kind == "min_CV_not_both_feasible" and r.rep_cv == r.cv_min_pool
+            assert r.rep_kind == "min_CV_infeasible" and r.rep_cv == r.cv_min_pool
+        if not r.has_feasible_both:  # the independent check has its own NaN figures
+            for v in (r.fc_min_both, r.oc_min_both, r.hv_both):
+                assert math.isnan(v)
         assert r.truck_distance_km > 0 and r.drone_energy_Wh > 0
         prog = run.progression
         assert prog[0][0] == r.dsde_fe and len(prog) == 1 + sum(e.origin == "local" for e in pool)
@@ -120,19 +126,20 @@ def test_headline_front_is_both_feasible(bench):
         if r.pool_feasible_rate_both < 1:
             assert any(not (e.evaluator_feasible and e.model_feasible) for e in run.pool)
         row = r.row()
-        for k in ("pareto_points", "pareto_points_evaluator", "pareto_points_model"):
+        for k in ("pareto_points", "pareto_points_evaluator", "pareto_points_model", "pareto_points_both"):
             assert json.loads(row[k]) == [list(p) for p in getattr(r, k)]
 
 
-def test_feasibility_defaults_are_both(monkeypatch):
+def test_feasibility_defaults_are_the_source_evaluator(monkeypatch):
     from proposed_method.hybrid import HybridConfig
-    from proposed_method.pareto_es import ParetoESConfig
-    assert ParetoESConfig().feasibility == "both"
-    assert HybridConfig().es.feasibility == "both"
+    from proposed_method.pareto_es import REFERENCE_FEASIBILITY, ParetoESConfig
+    assert REFERENCE_FEASIBILITY == bm.HEADLINE_FEASIBILITY == "evaluator"
+    assert ParetoESConfig().feasibility == "evaluator"
+    assert HybridConfig().es.feasibility == "evaluator"
     cfg = bm.BenchmarkConfig()
-    assert cfg.feasibility == "both"
+    assert cfg.feasibility == "evaluator"
     inst = load_instance(NAME)
-    assert all(cfg.hybrid_config(v, inst, 1).es.feasibility == "both" for v in bm.VARIANTS[1:])
+    assert all(cfg.hybrid_config(v, inst, 1).es.feasibility == "evaluator" for v in bm.VARIANTS[1:])
     seen = {}
 
     def fake(c, **kw):
@@ -141,7 +148,7 @@ def test_feasibility_defaults_are_both(monkeypatch):
     monkeypatch.setattr(bm, "run_benchmark", fake)
     with pytest.raises(SystemExit):
         bm.main(["--quick"])
-    assert seen["cfg"].feasibility == "both"
+    assert seen["cfg"].feasibility == "evaluator"
     with pytest.raises(SystemExit):
         bm.main(["--quick", "--feasibility", "evaluator"])
     assert seen["cfg"].feasibility == "evaluator"

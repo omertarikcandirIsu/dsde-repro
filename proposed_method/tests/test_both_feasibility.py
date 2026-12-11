@@ -1,8 +1,11 @@
-"""ENS001 Final Correction A4: both feasibility in search and output.
+"""ENS001 Final Correction A4 views, now as independent checks.
 
-A candidate whose source CV is 0 but that the physical validator rejects
-(``evaluator_only_feasible``) must never count, be chosen or be shown as
-feasible; evaluator and model verdicts stay reported apart.
+The source (GitHub DSDE) evaluator is the main acceptance reference. The
+physical model (validate_solution) and "both" are computed and reported
+apart: a candidate whose source CV is 0 but that the validator rejects
+(``evaluator_only_feasible``) is feasible for the evaluator and is counted
+as evaluator-only; the "both" counters, fronts and improves_base_both stay
+correct, but never decide acceptance.
 """
 from __future__ import annotations
 
@@ -98,43 +101,48 @@ def test_no_feasible_left_front_uses_both_violation_axes(chain):
     assert all(not m.both_feasible for m in front)
 
 
-def test_improves_base_needs_both_views(chain):
-    m = next(m for m in chain.moves if m.deltas["CV"] <= 0 and m.d_norm_model <= 0 and m.improves_base) \
-        if any(m.improves_base for m in chain.moves) else None
-    fake = SimpleNamespace(deltas={"CV": -10.0, "FC": 0.0, "OC": 0.0}, d_norm_model=+0.2)
+def test_improves_base_is_the_source_view_and_both_is_a_check(chain):
     from proposed_method.ejection_chain import EjectionMove
-    assert EjectionMove.improves_base.fget(fake) is False  # CV fell, physical violation grew
-    fake_ev = SimpleNamespace(deltas={"CV": -10.0, "FC": 0.0, "OC": 0.0})
-    assert EjectionMove.improves_base_evaluator.fget(fake_ev) is True  # source view still says yes
-    fake2 = SimpleNamespace(deltas={"CV": 0.0, "FC": 0.0, "OC": 0.0}, d_norm_model=-0.1)
-    assert EjectionMove.improves_base.fget(fake2) is True  # model violation fell, CV unchanged
     for mv in chain.moves:
-        if mv.improves_base:
+        assert mv.improves_base == mv.improves_base_evaluator
+        assert mv.feasible == mv.evaluator_feasible
+        if mv.improves_base_both:
             assert mv.deltas["CV"] <= 1e-12 and mv.d_norm_model <= 1e-12
-    assert m is None or m.improves_base
+    fake = SimpleNamespace(deltas={"CV": -10.0, "FC": 0.0, "OC": 0.0}, d_norm_model=+0.2)
+    fake.improves_base_evaluator = EjectionMove.improves_base_evaluator.fget(fake)
+    assert EjectionMove.improves_base.fget(fake) is True  # CV fell: the source evaluator decides
+    assert EjectionMove.improves_base_both.fget(fake) is False  # check: physical violation grew
+    fake2 = SimpleNamespace(deltas={"CV": 0.0, "FC": 0.0, "OC": 0.0}, d_norm_model=-0.1)
+    fake2.improves_base_evaluator = EjectionMove.improves_base_evaluator.fget(fake2)
+    assert EjectionMove.improves_base.fget(fake2) is False  # CV and costs equal: no source improvement
+    assert EjectionMove.improves_base_both.fget(fake2) is True
 
 
-def test_egecs_feasible_sets_are_both(run30):
+def test_egecs_feasible_sets_are_evaluator_and_both_is_reported(run30):
     inst, b = run30[0], run30[2].population[4]
     res = egecs_result(start_egecs(inst, b, DEFAULT_CONFIG, EGECSConfig(k=5, max_depth=2, max_evals=800)).run())
     s = res.summary()
-    assert [m.index for m in res.feasible] == [m.index for m in res.candidates if m.both_feasible]
-    assert s["both_feasible"] == len(res.feasible)
+    idx = lambda ms: [m.index for m in ms]  # noqa: E731
+    assert idx(res.feasible) == idx(m for m in res.candidates if m.evaluator_feasible)
+    assert idx(res.feasible_both) == idx(m for m in res.candidates if m.both_feasible)
+    assert s["feasible"] == s["evaluator_feasible"] == len(res.feasible)
+    assert s["both_feasible"] == len(res.feasible_both)
     assert s["evaluator_feasible"] == s["both_feasible"] + s["evaluator_only"]
-    assert s["evaluator_only"] >= 1
-    assert all(m.both_feasible for m in res.feasible_nondominated)
-    assert all(m.both_feasible for m in res.nondominated)
-    assert not {m.index for m in res.evaluator_only} & {m.index for m in res.nondominated}
+    assert s["evaluator_only"] >= 1  # this case has CV-0 candidates with a physical violation
+    assert all(m.evaluator_feasible for m in res.feasible_nondominated)
+    assert idx(res.nondominated) == idx(res.nondominated_evaluator)
+    assert all(m.both_feasible for m in res.nondominated_both)  # the A4 check front
     best = res.best_by_cv
-    assert best.evaluation.cv == 0 and best.both_feasible and s["best_both_feasible"]
+    assert best.evaluation.cv == 0 and best.feasible and s["best_feasible"]
+    assert s["best_both_feasible"] == best.both_feasible
 
 
-def test_best_by_cv_prefers_both_feasible_on_equal_cv(chain):
+def test_best_by_cv_uses_the_source_evaluator_only(chain):
     from proposed_method.egecs import EGECSResult
     good = next(m for m in chain.moves if m.both_feasible)
     bad = replace(_broken(good), index=-1, norm_model=0.5)  # earlier index, same CV and objectives
     fake = SimpleNamespace(candidates=(bad, good))
-    assert EGECSResult.best_by_cv.fget(fake) is good
+    assert EGECSResult.best_by_cv.fget(fake) is bad  # the model verdict plays no part (index breaks the tie)
 
 
 def test_seed_order_and_representative_never_pick_cv0_violators(chain, run30):
@@ -144,11 +152,12 @@ def test_seed_order_and_representative_never_pick_cv0_violators(chain, run30):
     e_bad = replace(e_bad, snapshot=replace(e_bad.snapshot, source="population", index=0))
     e_good = replace(e_good, snapshot=replace(e_good.snapshot, source="population", index=1))
     order = _seed_order([e_bad, e_good], HybridConfig())
-    assert [e.key for e in order] == [good.route2, ("bad",)]
+    assert [e.key for e in order] == [("bad",), good.route2]  # source CV, then FC + OC, then index
     kind, rep = bm._representative((), [e_bad])
-    assert kind == "min_CV_not_both_feasible" and not rep.model_feasible
-    kind, rep = bm._representative(pareto_set([e_bad, e_good], "both"), [e_bad, e_good])
-    assert kind == "feasible_min_OC" and rep.key == good.route2
+    assert kind == "min_CV_infeasible" and not rep.model_feasible
+    kind, rep = bm._representative(pareto_set([e_bad, e_good], "evaluator"), [e_bad, e_good])
+    assert kind == "feasible_min_OC" and rep.evaluator_feasible
+    assert [e.key for e in pareto_set([e_bad, e_good], "both")] == [good.route2]  # the check rejects the violator
 
 
 def test_feasibility_counters_once_per_route(run30):
@@ -182,16 +191,20 @@ def hyb30():
     return run_hybrid(inst, DEFAULT_CONFIG, cfg)
 
 
-def test_hybrid_reports_both_and_keeps_evaluator_view(hyb30):
+def test_hybrid_uses_evaluator_and_reports_both(hyb30):
     s = hyb30.summary()
     assert s["pool_evaluator_feasible"] == s["pool_both_feasible"] + s["pool_evaluator_only"]
     lm = hyb30.local_metrics
-    assert lm["feasible_candidates"] == sum(r.both_feasible for r in hyb30.seeds)
-    assert lm["evaluator_feasible_candidates"] == sum(r.evaluator_feasible for r in hyb30.seeds)
-    assert all(e.both_feasible for e in hyb30.final_pareto_set)
-    assert all(e.both_feasible for e in hyb30.final_constrained_front)
-    assert hyb30.final_constrained_front_evaluator
-    assert "both-feasible" in describe_hybrid(hyb30)
+    assert lm["feasible_candidates"] == lm["evaluator_feasible_candidates"] == sum(
+        r.evaluator_feasible for r in hyb30.seeds)
+    assert lm["both_feasible_candidates"] == sum(r.both_feasible for r in hyb30.seeds)
+    assert all(e.evaluator_feasible for e in hyb30.final_pareto_set)
+    assert [e.key for e in hyb30.final_constrained_front] == [e.key for e in hyb30.final_constrained_front_evaluator]
+    assert all(e.both_feasible for e in hyb30.final_constrained_front_both) or not any(
+        e.both_feasible for e in hyb30.pool)
+    assert s["final_constrained_front_both"] == len(hyb30.final_constrained_front_both)
+    text = describe_hybrid(hyb30)
+    assert "evaluator-feasible" in text and "checks: both-feasible" in text
 
 
 def test_inputs_not_mutated(run30):

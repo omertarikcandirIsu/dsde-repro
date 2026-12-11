@@ -267,17 +267,22 @@ def test_es_counter_is_kept_across_seeds(inst, feasible_dsde):
         assert res.es_stop_reason == "exhausted" and len(res.seeds) == res.seeds_available
 
 
-def test_default_final_set_is_both_feasible_but_search_uses_infeasible(inst, hyb, feasible_dsde):
-    """Task 5: feasibility "both" by default; infeasible seeds and candidates still
-    drive the search, only both-feasible ones reach the final Pareto set."""
-    assert hyb.hybrid.es.feasibility == "both"
+def test_default_final_set_is_evaluator_feasible_but_search_uses_infeasible(inst, hyb, feasible_dsde):
+    """Feasibility = the source evaluator by default (both / model are reported as checks);
+    infeasible seeds and candidates still drive the search, only evaluator-feasible ones reach
+    the final Pareto set."""
+    assert hyb.hybrid.es.feasibility == "evaluator"
     assert hyb.summary()["pool_both_feasible"] == sum(
         e.evaluator_feasible and e.model_feasible for e in hyb.pool)
     assert any(not s.seed_evaluator_feasible for s in hyb.seeds)  # infeasible seeds searched
     assert any(e.origin == "local" and not e.evaluator_feasible for e in hyb.pool)
     res = run_hybrid(inst, DEFAULT_CONFIG, replace(FAST, es=ParetoESConfig()), dsde_result=feasible_dsde)
-    assert res.hybrid.es.feasibility == "both" and res.final_pareto_set
+    assert res.hybrid.es.feasibility == "evaluator" and res.final_pareto_set
     for e in res.final_pareto_set + res.baseline_pareto_set:
+        assert e.evaluator_feasible
+    both = run_hybrid(inst, DEFAULT_CONFIG, replace(FAST, es=ParetoESConfig(feasibility="both")),
+                      dsde_result=feasible_dsde)  # "both" stays selectable
+    for e in both.final_pareto_set:
         assert e.evaluator_feasible and e.model_feasible
 
 

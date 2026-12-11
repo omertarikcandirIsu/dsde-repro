@@ -21,9 +21,12 @@ Rules for one candidate, in this order:
 The counter is the size of the active set, not the number of candidates seen.
 
 Feasibility criterion (``feasibility``), never mixed implicitly:
-  "evaluator": the source evaluator, c1..c4 <= 0 (original windows, cfg.theta);
-  "model":     route_validation.validate_solution model_feasible;
-  "both":      both verdicts must be True (default, ENS001 Task 5).
+  "evaluator": the source (GitHub DSDE) evaluator, c1..c4 <= 0 (original
+               windows, cfg.theta); the main reference and the default
+               (``REFERENCE_FEASIBILITY``);
+  "model":     route_validation.validate_solution model_feasible (independent check);
+  "both":      both verdicts must be True (independent check / report; it was
+               the default from ENS001 Task 5 to Final Correction A9).
 Both verdicts are stored on every candidate whatever the mode. Infeasible
 candidates are still generated, evaluated and used as search states; the
 criterion only decides what may enter the active (final) feasible set.
@@ -73,6 +76,7 @@ from .route_interface import (
 from .route_validation import validate_solution
 
 FEASIBILITY_MODES = ("evaluator", "model", "both")
+REFERENCE_FEASIBILITY = "evaluator"  # main acceptance: the source evaluator; "model" / "both" are reports
 STOP_REASONS = ("pareto_target", "budget", "exhausted")
 OUTCOMES = ("duplicate_route", "infeasible", "duplicate_objectives", "dominated", "accepted")
 OBJ_TOL = 1e-9
@@ -98,7 +102,7 @@ def dominates_tol(a, b, tol: float = OBJ_TOL) -> bool:
 class ParetoESConfig:
     target_count: int = 3
     max_evals: int | None = None
-    feasibility: str = "both"
+    feasibility: str = REFERENCE_FEASIBILITY
     obj_tol: float = OBJ_TOL
 
     def __post_init__(self):

@@ -89,16 +89,19 @@ def test_nondominated_set_is_both_aware(grid):
 def test_feasible_and_improving_sets(grid):
     for r in grid.values():
         idx = lambda ms: [m.index for m in ms]  # noqa: E731 (EjectionMove is not hashable)
-        assert idx(r.feasible) == idx(m for m in r.candidates if m.evaluation.feasible and m.model_feasible)
+        assert idx(r.feasible) == idx(m for m in r.candidates if m.evaluation.feasible)  # source evaluator
+        assert idx(r.feasible_both) == idx(m for m in r.candidates if m.evaluation.feasible and m.model_feasible)
         assert idx(r.evaluator_only) == idx(m for m in r.candidates if m.evaluation.feasible and not m.model_feasible)
         for m in r.feasible_nondominated:
-            assert m.evaluator_feasible and m.model_feasible
+            assert m.evaluator_feasible
             assert not any(dominates(o.evaluation.objs, m.evaluation.objs) for o in r.feasible)
-        for m in r.improving_evaluator:  # source view (pre-A4 improving)
+        assert idx(r.improving) == idx(r.improving_evaluator)  # main view = source view
+        assert idx(r.nondominated) == idx(r.nondominated_evaluator)
+        for m in r.improving:  # source view
             assert _cdp_dominates(m.evaluation, r.base_evaluation) or (
                 m.evaluation.cv == r.base_evaluation.cv
                 and dominates(m.evaluation.objs, r.base_evaluation.objs))
-        for m in r.improving:  # A4: neither the CV nor the normalised model violation got worse
+        for m in r.improving_both:  # independent check (A4): neither CV nor model violation got worse
             assert m.deltas["CV"] <= 1e-12 and m.d_norm_model <= 1e-12
         for m in r.candidates:  # both verdicts are carried for every candidate
             assert m.validation.evaluator_feasible == m.evaluator_feasible

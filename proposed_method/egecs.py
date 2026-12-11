@@ -12,20 +12,18 @@ The result keeps both objectives (FC, OC) and feasibility and reports:
 * generated / duplicate / evaluated candidates (per depth and in total),
 * local evaluations used: the base re-evaluation plus one per candidate
   (``max_evals`` caps the candidate evaluations),
-* the local non-dominated set of {base} U candidates under "both" (ENS001
-  Final Correction A4, ejection_chain.both_constrained_front): the
-  both-feasible (FC, OC) front, or, if nothing is both-feasible, the
-  candidates non-dominated in (evaluator CV, normalised model violation);
-  the source's NDSort front 1 (feasible = CV 0, then CV, as NDSort.m; cons
-  c1..c5 count every violation twice, discrepancy row 4) is kept as
-  ``nondominated_evaluator`` for comparison,
-* the feasible set and its (FC, OC) Pareto front: candidates feasible for
-  both the source evaluator (c1..c4 <= 0) and validate_solution; evaluator
-  and model counts are still reported apart (``evaluator_only``: CV 0 but a
-  physical violation, never counted as feasible),
-* improving candidates: EjectionMove.improves_base (evaluator CV and
-  normalised model violation, A4); ``improving_evaluator`` keeps the source
-  view.
+* the local non-dominated set of {base} U candidates: the source's NDSort
+  front 1 (feasible = CV 0, then CV, as NDSort.m; cons c1..c5 count every
+  violation twice, discrepancy row 4); the source evaluator is the main
+  reference (``nondominated_evaluator`` is the same set under its old name),
+* the feasible set (source evaluator, c1..c4 <= 0) and its (FC, OC) Pareto
+  front,
+* improving candidates: EjectionMove.improves_base (source evaluator).
+The physical model (validate_solution) is an independent check, reported
+apart and never used to accept: model / both counts, ``evaluator_only`` (CV 0
+but a physical violation), ``feasible_both``, ``nondominated_both`` (the A4
+front under "both", ejection_chain.both_constrained_front) and
+``improving_both`` (EjectionMove.improves_base_both).
 
 Nothing is written back: the base snapshot, the DSDE Solution objects and
 the instance are only read. Early stopping and the DSDE hybrid are not here.
@@ -108,24 +106,27 @@ class EGECSResult:
     evaluated: int  # candidate evaluations
     local_evaluations: int  # real evaluate_route2 calls: base (unless cached) + candidates
     truncated: bool  # max_evals reached
-    base_nondominated: bool  # base is in the constrained front 1 of {base} U candidates
-    nondominated: tuple  # candidates in that front ("both", A4)
-    feasible: tuple  # both-feasible candidates (A4)
+    base_nondominated: bool  # base is in the source NDSort front 1 of {base} U candidates
+    nondominated: tuple  # candidates in that front (source evaluator, main reference)
+    feasible: tuple  # evaluator-feasible candidates (main reference)
     feasible_nondominated: tuple  # (FC, OC) Pareto front of the feasible candidates
-    improving: tuple  # EjectionMove.improves_base (both views)
-    base_nondominated_evaluator: bool = False  # source NDSort view (CV only)
-    nondominated_evaluator: tuple = ()
-    evaluator_only: tuple = ()  # CV 0 but model-infeasible
-    improving_evaluator: tuple = ()  # EjectionMove.improves_base_evaluator
+    improving: tuple  # EjectionMove.improves_base (source evaluator)
+    base_nondominated_evaluator: bool = False  # = base_nondominated (old name)
+    nondominated_evaluator: tuple = ()  # = nondominated (old name)
+    evaluator_only: tuple = ()  # CV 0 but model-infeasible (independent check)
+    improving_evaluator: tuple = ()  # = improving (old name)
+    # independent checks with the physical model (reported only)
+    feasible_both: tuple = ()
+    base_nondominated_both: bool = False
+    nondominated_both: tuple = ()  # A4 front under "both"
+    improving_both: tuple = ()  # EjectionMove.improves_base_both
 
     @property
     def best_by_cv(self) -> EjectionMove | None:
         if not self.candidates:
             return None
-        # A4: among equal CV the one with the smaller normalised model violation, so a
-        # CV-0 candidate with a physical violation is not picked over a both-feasible one
-        return min(self.candidates, key=lambda m: (m.evaluation.cv, m.norm_model, m.evaluation.fc + m.evaluation.oc,
-                                                   m.index))
+        # source evaluator only: CV, then FC + OC
+        return min(self.candidates, key=lambda m: (m.evaluation.cv, m.evaluation.fc + m.evaluation.oc, m.index))
 
     def summary(self) -> MappingProxyType:
         best = self.best_by_cv
@@ -151,24 +152,28 @@ class EGECSResult:
             "nd_model_feasible": sum(m.model_feasible for m in nd),
             "nd_both_feasible": sum(m.both_feasible for m in nd),
             "nd_size_evaluator": len(self.nondominated_evaluator) + int(self.base_nondominated_evaluator),
+            "nd_size_both": len(self.nondominated_both) + int(self.base_nondominated_both),
+            "feasible": len(self.feasible),
             "evaluator_feasible": sum(m.evaluator_feasible for m in self.candidates),
             "model_feasible": sum(m.model_feasible for m in self.candidates),
-            "both_feasible": len(self.feasible),
+            "both_feasible": len(self.feasible_both),
             "evaluator_only": len(self.evaluator_only),
             "feasible_nd": len(self.feasible_nondominated),
             "improving": len(self.improving),
             "improving_evaluator": len(self.improving_evaluator),
+            "improving_both": len(self.improving_both),
             "base_CV": self.base_evaluation.cv,
             "best_CV": best.evaluation.cv if best else math.nan,
             "best_dCV": best.deltas["CV"] if best else math.nan,
             "best_depth": best.depth if best else 0,
+            "best_feasible": bool(best and best.feasible),
             "best_both_feasible": bool(best and best.both_feasible),
             "best_model_violations": len(best.validation.violations) if best else 0,
         })
 
 
 def _both_front1(inst, base_ev: Evaluation, base_rep: ValidationReport, moves) -> tuple[bool, tuple]:
-    """A4: {base} U candidates, constrained front 1 under "both"."""
+    """A4: {base} U candidates, constrained front 1 under "both" (independent check)."""
     base = object()
     front = both_constrained_front([base, *moves], ViolationScales.of(inst),
                                    lambda it: (base_ev.objs, base_ev, base_rep) if it is base else
@@ -208,8 +213,8 @@ def egecs_result(search: ChainSearch, config: EGECSConfig | None = None,
     chain = search.result(base_validation)
     moves = chain.moves
     base_nd_ev, nd_ev = _constrained_front1(chain.base_evaluation, moves)
-    base_nd, nd = _both_front1(search.inst, chain.base_evaluation, chain.base_validation, moves)
-    feasible = tuple(m for m in moves if m.both_feasible)
+    base_nd_both, nd_both = _both_front1(search.inst, chain.base_evaluation, chain.base_validation, moves)
+    feasible = tuple(m for m in moves if m.feasible)
     return EGECSResult(
         base=search.base,
         base_evaluation=chain.base_evaluation,
@@ -223,8 +228,8 @@ def egecs_result(search: ChainSearch, config: EGECSConfig | None = None,
         evaluated=len(moves),
         local_evaluations=chain.evaluator_calls,
         truncated=chain.truncated,
-        base_nondominated=base_nd,
-        nondominated=nd,
+        base_nondominated=base_nd_ev,
+        nondominated=nd_ev,
         feasible=feasible,
         feasible_nondominated=_pareto(feasible),
         improving=tuple(m for m in moves if m.improves_base),
@@ -232,6 +237,10 @@ def egecs_result(search: ChainSearch, config: EGECSConfig | None = None,
         nondominated_evaluator=nd_ev,
         evaluator_only=tuple(m for m in moves if m.evaluator_only_feasible),
         improving_evaluator=tuple(m for m in moves if m.improves_base_evaluator),
+        feasible_both=tuple(m for m in moves if m.both_feasible),
+        base_nondominated_both=base_nd_both,
+        nondominated_both=nd_both,
+        improving_both=tuple(m for m in moves if m.improves_base_both),
     )
 
 
@@ -243,7 +252,7 @@ def run_egecs(inst: Instance, base: SolutionSnapshot, cfg: BaselineConfig = DEFA
 def format_egecs_table(results) -> str:
     """results: iterable of (label, EGECSResult)."""
     head = ("| Ayar | k | max_depth | Üretilen | Tekrar | Değerlendirilen | Yerel değ. | Kesildi "
-            "| ND (aday+taban) | ND evaluator/model uygun | Uygun (eval/model/both) | Uygun ND (both) | İyileştiren "
+            "| ND (aday+taban) | ND evaluator/model uygun | Uygun (eval/model/both) | Uygun ND (evaluator) | İyileştiren "
             "| Taban CV | En iyi CV (derinlik) |")
     out = [head, "|" + "---|" * 15]
     for label, r in results:

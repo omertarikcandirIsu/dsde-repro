@@ -46,7 +46,8 @@ def test_cli_modes_and_defaults():
     i = _cfg(["--instances", "Ca1-2,3,30", "--seeds", "1-3", "--rules", "ABC", "--no-shared-cache"])
     assert i.instances == ("Ca1-2,3,30",) and i.seeds == (1, 2, 3) and not i.shared_cache
     assert i.route_elimination and i.load_aware and i.constraint_guided
-    assert (i.k, i.max_depth, i.target_count, i.feasibility) == (5, 2, 3, "both")
+    assert (i.k, i.max_depth, i.target_count, i.feasibility) == (5, 2, 3, "evaluator")
+    assert _cfg(["--quick", "--feasibility", "both"]).feasibility == "both"  # still selectable
     with pytest.raises(SystemExit):
         bm.build_parser().parse_args(["--quick", "--full"])
 
@@ -58,7 +59,7 @@ def test_settings_per_variant():
     ec = bm._settings(inst, "DSDE + EC", cfg)
     assert ec["k"] == inst.num_cus - 1 and ec["es_target"] is None and ec["max_evals"] == 40
     pm = bm._settings(inst, "Proposed Method", cfg)
-    assert (pm["k"], pm["max_depth"], pm["es_target"], pm["es_feasibility"]) == (5, 2, 3, "both")
+    assert (pm["k"], pm["max_depth"], pm["es_target"], pm["es_feasibility"]) == (5, 2, 3, "evaluator")
 
 
 @pytest.fixture(scope="module")
@@ -79,7 +80,7 @@ def test_cli_output_and_files(cli_run):
     for name in ("runs.csv", "runs.json", "summary.md", "depth_stats.csv", "satellite_events.csv", "config.json"):
         assert (out / name).exists() and f"{out / name}" in text
     cfg = json.loads((out / "config.json").read_text())
-    assert cfg["rules"] == "A+B+C" and cfg["headline_feasibility"] == "both" and cfg["max_evals"] == 40
+    assert cfg["rules"] == "A+B+C" and cfg["headline_feasibility"] == "evaluator" and cfg["max_evals"] == 40
 
 
 def test_csv_json_fields_match_the_record(cli_run):
@@ -92,11 +93,14 @@ def test_csv_json_fields_match_the_record(cli_run):
         if p["variant"] == "Original DSDE":
             assert p["k"] is None and p["es_target"] is None and p["rules"] == "A+B+C"
             continue
-        assert (p["k"], p["max_depth"], p["max_evals"], p["es_feasibility"]) == (5, 2, 40, "both")
+        assert (p["k"], p["max_depth"], p["max_evals"], p["es_feasibility"]) == (5, 2, 40, "evaluator")
+        assert p["headline_feasibility"] == "evaluator"
         assert p["es_target"] == (3 if p["variant"] == "Proposed Method" else None)
         rc = json.loads(p["rule_counts"])
         assert set(RULE_KEYS + ROUTE_ELIM_KEYS + FEAS_KEYS) <= set(rc)  # A1-A4 counters all present
-        assert p["final_new_points"] == sum(v for d, v in json.loads(p["pareto_both_by_depth"]).items() if d != "0")
+        assert p["final_new_points"] == sum(v for d, v in json.loads(p["pareto_by_depth"]).items() if d != "0")
+        assert p["final_new_points_both"] == sum(v for d, v in json.loads(p["pareto_both_by_depth"]).items()
+                                                 if d != "0")
 
 
 def test_docstring_names_existing_fields():
@@ -113,8 +117,8 @@ def test_summary_states_settings_rules_and_open_decisions(cli_run):
     _, _, out = cli_run
     text = (out / "summary.md").read_text()
     first = text.splitlines()[0]
-    for part in ("K=5", "max_depth=2", "yerel bütçe=40", "Pareto-ES hedefi=3", "ES ölçütü=both",
-                 "başlık ölçütü=both", "A (A1", "B (A2", "C (A3", "θ=5", "ortak önbellek=açık"):
+    for part in ("K=5", "max_depth=2", "yerel bütçe=40", "Pareto-ES hedefi=3", "ES ölçütü=evaluator",
+                 "başlık ölçütü=evaluator", "A (A1", "B (A2", "C (A3", "θ=5", "ortak önbellek=açık"):
         assert part in first
     assert "DÖNÜLECEK!!" in text
     for d in bm.OPEN_DECISIONS:
@@ -128,7 +132,8 @@ def test_describe_hybrid_labels():
                                                      es=ParetoESConfig(target_count=3, feasibility="both")))
     text = describe_hybrid(h)
     assert "ES criterion both" in text and "final Pareto (both)" in text
-    assert text.count("both-feasible=") == 2 and "load-skipped" in text
+    assert text.count("evaluator-feasible=") == 2 and "load-skipped" in text
+    assert "checks: both-feasible" in text and "constrained front (evaluator)" in text
     assert "computed" in text and "shared-cache hits" in text
     s = h.summary()
     assert s["final_pareto_local"] == s["final_new_points"]
