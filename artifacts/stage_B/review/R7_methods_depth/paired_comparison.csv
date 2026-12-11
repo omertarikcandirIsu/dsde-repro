@@ -1,0 +1,7 @@
+challenger,incumbent,better,reason,hv_mean_delta,cv_rel_delta,decided_by
+Proposed Method,Original DSDE,False,mean HV delta -0.00698 on 6 feasible pairs,-0.0069778907742283,-0.4416812991643974,hv
+DSDE + EGECS,Original DSDE,False,mean HV delta -0.00696 on 6 feasible pairs,-0.0069591650508387904,-0.4416812991643974,hv
+DSDE + EC,Original DSDE,False,mean HV delta -0.00699 on 6 feasible pairs,-0.006990523702239138,-0.35340351683533583,hv
+Proposed Method,DSDE + EGECS,True,tie on feasibility / HV / CV; mean local_evaluations delta -458.9 on 12 pairs,-1.8725723389509858e-05,0.0,local_evaluations
+Proposed Method,DSDE + EC,True,mean min CV -13.7% on 6 infeasible pairs,1.2632928010838004e-05,-0.13652685195100342,cv
+DSDE + EGECS,DSDE + EC,True,mean min CV -13.7% on 6 infeasible pairs,3.135865140034786e-05,-0.13652685195100342,cv

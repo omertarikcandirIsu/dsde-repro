@@ -1,0 +1,1 @@
+[00:48:46] R7: 48 runs, config {'seed_order': 'pareto_balanced', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2, 'es_mode': 'local'}
