@@ -1,0 +1,5 @@
+[22:24:29] B9 selection: base {'seed_order': 'cv', 'seed_schedule': 'sequential', 'seed_source': 'population', 'k': 5, 'max_depth': 2}
+[22:24:33] arm depth1: 6 runs 3.4s
+[22:24:36] arm depth2: 6 runs 3.6s
+[22:24:40] arm depth3: 6 runs 3.7s
+[22:24:40] B9 winner: depth2

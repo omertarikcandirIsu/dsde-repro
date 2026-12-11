@@ -268,3 +268,19 @@ def test_b8_arms_share_dsde_and_budget(dsde_store):
         assert r.record.k == int(a[1:]) and r.record.max_depth == 2
         assert r.record.total_evaluations <= 2000 and r.record.local_evaluations <= 1000
         assert r.hybrid.hybrid.egecs.k == int(a[1:])
+
+
+# ------------------------------------------------------------------ B9: chain depth
+def test_b9_depth_arms(dsde_store):
+    arms = {f"depth{d}": BASELINE.with_(max_depth=d) for d in (1, 2, 3)}
+    runs = {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
+    for a, r in runs.items():
+        d = int(a[-1])
+        egecs = r.hybrid.hybrid.egecs
+        assert egecs.max_depth == d and egecs.max_ejections_per_step == 1 and r.record.max_depth == d
+        depths = {e.depth for e in r.pool if e.origin == "local"}
+        assert depths <= set(range(1, d + 1))
+        by_depth = json.loads(r.record.by_depth)
+        assert set(map(int, by_depth)) == set(range(1, d + 1))
+        assert sum(v["evaluated"] for v in by_depth.values()) == r.record.local_evaluations <= 1000
+    assert any(e.depth == 3 for e in runs["depth3"].pool if e.origin == "local")

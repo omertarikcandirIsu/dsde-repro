@@ -18,5 +18,10 @@
   "task": "B8",
   "value": 5,
   "arm": "K5"
+ },
+ "max_depth": {
+  "task": "B9",
+  "value": 2,
+  "arm": "depth2"
  }
 }
