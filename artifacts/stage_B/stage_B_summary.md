@@ -48,3 +48,21 @@
 **Açık konu (DÖNÜLECEK)**
 - Yerel aramanın katkısı θ = 5'te çok sınırlı. Proposed Method'un asıl avantajı aynı kaliteye çok daha az değerlendirmeyle ulaşması.
 - Bütçe dağılımının (DSDE payı) kalite üzerindeki etkisi, yerel arama ayarlarının etkisinden çok daha büyük.
+
+## Final review (before Stage D)
+
+Details are in `review/<item>/summary.md`. The stored B5–B10 folders were not changed.
+
+| Item | Folder | Result | Commit |
+|---|---|---|---|
+| 4 Drone capacity guard | `review/R4_capacity_guard/` | The source evaluator never penalises payload (c1 = 0); K2 is enforced only in the decoder. `decoder_capacity_ok` now rejects over-K2 local candidates as feasible solutions, ES points and final Pareto points; their chains continue. No over-K2 candidate had CV = 0 in the B runs, so the B results are unchanged. | `6418a46` |
+| 5 Runtime accounting | (code) | Reused DSDE runs report their real run time (`dsde_time_source = stored`); unknown times stay NaN. Logical FE, real calls, cache hits, final re-evaluations and time parts are reported separately. Runtime comparisons use `shared_cache = False`. | `a5fdc0c` |
+| 6 Common IGD+ | `review/R6_common_igd/` | Per-instance reference from every B5–B9 configuration. The values coincide with the stored ones, so no ranking changes. | `14acdee` |
+| 3 Selection rule | `review/R3_selection_rule/` | Ties are now broken by FC, OC, IGD+, Pareto points and FE efficiency. **B5 → `pareto_balanced`**: same quality, 80 vs 156 local evaluations at 50 customers. B6–B9 were re-run from that base and are unchanged: `sequential`, `population`, K 5, depth 2. | `14acdee` |
+| 1 ES alternative | `review/R1_es_mode/` | The DSDE-reference ES never finds 3 truly new points and uses the full 1000 FE for the same final set. 8 of the 9 "new" points of the existing ES were dominated by DSDE points, but its early stop costs no quality. The default stays `local`. | `5fe240c` |
+| 2 Budget split | `review/R2_budget_split/` | Seeds 1–3; seed 1 reused. The local gain is at most +0.0007 HV. Split differences come from the DSDE `max_fe` schedule and DSDE variance and are not monotonic. 30/70 wins on HV at 50 customers but is about 70 % worse in CV at 100. 50/50 is kept. | `0fd9223` |
+| 7 Methods / depth | `review/R7_methods_depth/` | Seeds 1–6, no shared cache. Proposed Method gives the same result as DSDE + EGECS with 82 vs 1000 local evaluations. Granular EGECS cuts min CV much more than the full neighbourhood (−311 vs −69 at 100 customers). The hybrids' HV gap to Original DSDE (−0.007) lies entirely in the 1000-FE DSDE pool. All final local points come from depth 1. | `6e9ede2` |
+
+**Updated final configuration (`final_config.yaml`):** `seed_order=pareto_balanced`, `seed_schedule=sequential`, `seed_source=population`, `k=5`, `max_depth=2`, `es_mode=local`, `max_ejections_per_step=1`, 50/50 shared budget. The stored rule-v1 decisions are kept under `decisions_stage_b_v1`.
+
+**What D must settle:** at θ = 5 the local search is small next to the DSDE run itself. A fair Proposed Method vs Original DSDE comparison needs enough seeds to separate the DSDE `max_fe` schedule effect from run-to-run DSDE variance.

@@ -155,6 +155,10 @@ def _metrics(runs) -> dict:
 
 
 def final_arm() -> StageBArm:
+    """B5-B9 winners; after the final review, the configuration the revised rule selected."""
+    from .stage_b_review import REVIEW, selected_arm
+    if (REVIEW / "R3_selection_rule" / "rerun" / "decisions.json").exists():
+        return selected_arm()
     return current_base()
 
 

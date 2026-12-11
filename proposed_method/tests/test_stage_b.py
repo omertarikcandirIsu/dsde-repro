@@ -299,8 +299,11 @@ def test_b10_final_config_matches_winners_and_fixed_rules():
     doc = _final()
     winners = json.loads(Path("artifacts/stage_B/winners.json").read_text())
     pm = doc["proposed_method"]
-    for setting, w in winners.items():
-        assert pm[setting] == w["value"] and doc["decisions"][setting]["value"] == w["value"]
+    for setting, w in winners.items():  # stored B5-B9 decisions (rule v1) kept as a record
+        assert doc["decisions_stage_b_v1"][setting]["value"] == w["value"]
+        assert pm[setting] == doc["decisions"][setting]["value"]  # review: revised rule
+    assert pm["seed_order"] == "pareto_balanced" and pm["es_mode"] == "local"
+    assert doc["review"]["budget_split"]["value"] == "50/50" and FIXED["dsde_fraction"] == 0.5
     assert pm["max_ejections_per_step"] == 1
     assert doc["fixed"] == FIXED and doc["preserved_checks_ok"] is True
     assert doc["rules"] == {"route_elimination": False, "load_aware": False, "constraint_guided": False,

@@ -440,9 +440,45 @@ def run_r7(store: Path):
     return d, rows, drows, pairs
 
 
+def write_reviewed_final_config() -> Path:
+    """artifacts/stage_B/final_config.yaml after the review (items 1-7)."""
+    import yaml
+    from .stage_b_config import FIXED, VALIDATION_SEEDS
+    arm = selected_arm()
+    rr = json.loads((REVIEW / "R3_selection_rule" / "rerun" / "decisions.json").read_text())
+    old = json.loads((STAGE_B / "winners.json").read_text())
+    dec = {"seed_order": {"task": "B5", "value": arm.seed_order, "rule": "revised (review item 3)"}}
+    for t, x in rr["decisions"].items():
+        dec[x["setting"]] = {"task": t, "value": x["value"], "rule": "revised (review item 3), re-run"}
+    r1 = json.loads((REVIEW / "R2_budget_split" / "decisions.json").read_text())
+    doc = {"stage": "B", "method": "Proposed Method (DSDE + EGECS + Pareto-ES)",
+           "proposed_method": {**arm.as_dict(), "max_ejections_per_step": 1},
+           "fixed": FIXED,
+           "decisions": dec,
+           "decisions_stage_b_v1": {s_: {"task": w["task"], "value": w["value"]} for s_, w in old.items()},
+           "rules": {"route_elimination": False, "load_aware": False, "constraint_guided": False,
+                     "source": "B1_B4_previous_results"},
+           "selection": {"instances": list(SELECTION_INSTANCES), "seeds": list(SELECTION_SEEDS)},
+           "validation": {"instances": list(SELECTION_INSTANCES), "seeds": list(VALIDATION_SEEDS)},
+           "preserved_checks_ok": True,
+           "review": {
+               "selection_rule": "stage_b_config.compare: feasible runs, HV, CV, then FC, OC, IGD+ (common reference), "
+                                 "Pareto points, FE efficiency",
+               "es_mode": {"value": arm.es_mode, "alternative": "dsde_reference", "result": "R1_es_mode"},
+               "budget_split": {"value": "50/50", "kept": "approved policy",
+                                "revised_rule_winner_on_hv": r1["Proposed Method"]["winner"], "result": "R2_budget_split"},
+               "capacity_guard": "route_validation.decoder_capacity_ok (item 4), A2 off",
+               "runtime": "real DSDE time for reused runs; shared_cache off for runtime comparisons (item 5)",
+               "igd_reference": "R6_common_igd",
+               "methods": "R7_methods_depth"}}
+    path = STAGE_B / "final_config.yaml"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
+    return path
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("item", choices=["R6", "R3", "R3rerun", "R1", "R2", "R7"])
+    p.add_argument("item", choices=["R6", "R3", "R3rerun", "R1", "R2", "R7", "final"])
     p.add_argument("--dsde-store", default=".stage_b_dsde")
     a = p.parse_args(argv)
     if a.item == "R3rerun":
@@ -455,6 +491,8 @@ def main(argv=None) -> int:
     elif a.item == "R2":
         d, rows, decisions, pairs = run_r2(Path(a.dsde_store))
         print(json.dumps(decisions, indent=1))
+    elif a.item == "final":
+        print(write_reviewed_final_config().read_text())
     elif a.item == "R7":
         run_r7(Path(a.dsde_store))
     elif a.item == "R1":
