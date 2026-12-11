@@ -198,7 +198,7 @@ def test_benchmark_same_records_with_and_without_shared_cache(tmp_path):
               k=5, max_depth=2, max_evals=60, target_count=3, feasibility="both")
     off = bm.run_benchmark(bm.BenchmarkConfig(shared_cache=False, **kw))
     on = bm.run_benchmark(bm.BenchmarkConfig(**kw))
-    skip = {"runtime_s", "dsde_time_s", "local_time_s", "computed_evaluator_calls", "shared_cache_hits",
+    skip = {"runtime_s", "dsde_time_s", "local_time_s", "final_time_s", "dsde_access_s", "computed_evaluator_calls", "shared_cache_hits",
             "validations_computed", "validation_cache_hits", "shared_cache"}  # A9: setting itself
     import json
 

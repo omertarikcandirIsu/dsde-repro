@@ -5,6 +5,7 @@ import copy
 import csv
 import json
 import math
+import time
 
 import numpy as np
 import pytest
@@ -24,7 +25,12 @@ SEEDS = (1, 3)  # seed 1: no feasible solution anywhere; seed 3: local search fi
 @pytest.fixture(scope="module")
 def cache():
     inst = load_instance(NAME)
-    return {(NAME, s): run_dsde(inst, DEFAULT_CONFIG, seed=s) for s in SEEDS}
+    out = {}
+    for s in SEEDS:  # item 5: a reused DSDE result carries its real run time
+        t0 = time.perf_counter()
+        out[(NAME, s)] = run_dsde(inst, DEFAULT_CONFIG, seed=s)
+        setattr(out[(NAME, s)], bm.DSDE_WALL_TIME_ATTR, time.perf_counter() - t0)
+    return out
 
 
 @pytest.fixture(scope="module")

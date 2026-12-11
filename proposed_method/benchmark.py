@@ -251,8 +251,8 @@ class RunRecord:
     es_evaluations: int
     total_evaluations: int
     final_reevaluations: int
-    runtime_s: float
-    dsde_time_s: float
+    runtime_s: float  # dsde_time_s + local_time_s + final_time_s (NaN when the DSDE time is unknown)
+    dsde_time_s: float  # real DSDE run time, also for a reused DSDE result (dsde_time_source)
     local_time_s: float
     es_stop_reason: str
     seeds_processed: int
@@ -313,6 +313,10 @@ class RunRecord:
     # local_evaluations and the other counts above do not depend on the cache
     computed_evaluator_calls: int = 0
     shared_cache_hits: int = 0
+    # Stage B review item 5: runtime parts kept apart
+    final_time_s: float = 0.0  # final re-evaluation / validation of the pool (final_reevaluations)
+    dsde_time_source: str = "measured"  # measured | stored (reused result, original run time) | unknown
+    dsde_access_s: float = 0.0  # time to fetch a reused DSDE result (not counted as runtime)
     validations: int = 0
     validations_computed: int = 0
     validation_cache_hits: int = 0
@@ -461,7 +465,9 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         es_evaluations=extra.get("es_evaluations", 0),
         total_evaluations=int(dsde.fe) + extra.get("local_evaluations", 0),
         final_reevaluations=len(dsde_pool),
-        runtime_s=dsde_time + local_time + final_time, dsde_time_s=dsde_time, local_time_s=local_time,
+        runtime_s=dsde_time.seconds + local_time + final_time, dsde_time_s=dsde_time.seconds,
+        local_time_s=local_time, final_time_s=final_time, dsde_time_source=dsde_time.source,
+        dsde_access_s=dsde_time.access_s,
         es_stop_reason=extra.get("es_stop_reason", "none"),
         seeds_processed=extra.get("seeds_processed", 0), seeds_available=extra.get("seeds_available", 0),
         dsde_pop_feasible_rate_evaluator=_rate(e.evaluator_feasible for e in pop_entries),
@@ -531,11 +537,31 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
                         extra.get("hybrid"))
 
 
+DSDE_WALL_TIME_ATTR = "wall_time_s"  # real run time of a DSDEResult, kept when it is reused
+
+
+@dataclass(frozen=True)
+class _DSDETime:
+    seconds: float  # real DSDE run time (NaN: unknown)
+    source: str  # "measured" (run here) | "stored" (reused, time of the original run) | "unknown"
+    access_s: float  # time to get a reused result (not DSDE runtime)
+
+
 def _dsde_base(inst, seed, dcfg: BaselineConfig, dsde_result, cache):
     """One DSDE run (or the given one) with its captured output and re-evaluated pool."""
     t0 = time.perf_counter()
     dsde = run_dsde(inst, dcfg, seed=seed) if dsde_result is None else dsde_result
-    dsde_time = time.perf_counter() - t0
+    elapsed = time.perf_counter() - t0
+    # Stage B review item 5: a reused (cached / unpickled) DSDE result costs only the access
+    # time, which is not DSDE runtime. Its real run time travels with it (DSDE_WALL_TIME_ATTR,
+    # set where it was run) and is reported instead; unknown stays NaN, never the access time.
+    if dsde_result is None:
+        dsde_time, source = elapsed, "measured"
+        setattr(dsde, DSDE_WALL_TIME_ATTR, elapsed)
+    else:
+        stored = getattr(dsde_result, DSDE_WALL_TIME_ATTR, None)
+        dsde_time, source = (float(stored), "stored") if stored is not None else (math.nan, "unknown")
+    dsde_time = _DSDETime(dsde_time, source, elapsed if dsde_result is not None else 0.0)
     out = capture_dsde_output(dsde, inst, dcfg, seed)
     t1 = time.perf_counter()
     ev = RouteEvaluator(inst, dcfg, shared=cache)  # cache None: private, nothing shared

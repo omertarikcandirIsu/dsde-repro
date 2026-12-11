@@ -74,7 +74,13 @@ def eval_rows(arm_name: str, run) -> list:
              "es_stop_reason": r.es_stop_reason, "seeds_processed": r.seeds_processed,
              "seeds_available": r.seeds_available, "es_new_points": r.es_new_points,
              "final_new_points": r.final_new_points, "first_feasible_eval": getattr(h, "first_feasible_eval", None),
-             "local_time_s": r.local_time_s}]
+             "local_time_s": r.local_time_s,
+             # item 5: logical FE, real evaluator calls, cache hits and final re-evaluations apart
+             "logical_fe": r.total_evaluations, "real_evaluator_calls": r.computed_evaluator_calls,
+             "cache_hits": r.shared_cache_hits, "final_reevaluations": r.final_reevaluations,
+             "dsde_time_s": r.dsde_time_s, "dsde_time_source": r.dsde_time_source,
+             "dsde_access_s": r.dsde_access_s, "final_time_s": r.final_time_s, "runtime_s": r.runtime_s,
+             "shared_cache": r.shared_cache}]
     for i, s in enumerate(getattr(h, "seeds", ()) or ()):
         rows.append({**base, "level": "start", "start": i, "source": s.source, "source_index": s.index,
                      "seed_cv": s.seed_cv, "seed_evaluator_feasible": s.seed_evaluator_feasible,

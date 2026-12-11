@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import pickle
+import re
 import time
 from pathlib import Path
 
@@ -67,9 +68,23 @@ def current_base() -> StageBArm:
     return BASELINE.with_(**{k: v["value"] for k, v in w.items()})
 
 
+_LOGGED = re.compile(r"DSDE (\S+) seed (\d+) max_fe (\d+): fe=\d+ ([0-9.]+)s")
+
+
+def _logged_wall_times(store: Path) -> dict:
+    """Real run times of DSDE runs stored before item 5 (pickles without wall_time_s), read from
+    the task run logs that recorded them when they were run: {pickle stem: seconds}."""
+    out = {}
+    for log_file in sorted(STAGE_B.glob("*/run.log")) + sorted(STAGE_B.glob("*/*/run.log")):
+        for m in _LOGGED.finditer(log_file.read_text()):
+            out[f"{m[1].replace(',', '_')}__s{m[2]}__fe{m[3]}"] = float(m[4])
+    return out
+
+
 def dsde_runs(instances, seeds, max_fe: int, store: Path, logpath=None) -> dict:
     """{(instance, seed, max_fe): DSDEResult}, each run once and kept in store (pickle)."""
     store.mkdir(parents=True, exist_ok=True)
+    times = _logged_wall_times(store)
     cfg = DEFAULT_CONFIG if max_fe == DEFAULT_CONFIG.max_fe else bm.replace(DEFAULT_CONFIG, max_fe=max_fe)
     out = {}
     for name in instances:
@@ -77,11 +92,15 @@ def dsde_runs(instances, seeds, max_fe: int, store: Path, logpath=None) -> dict:
         for s in seeds:
             f = store / f"{name.replace(',', '_')}__s{s}__fe{max_fe}.pkl"
             if f.exists():
-                out[(name, s, max_fe)] = pickle.loads(f.read_bytes())
+                res = pickle.loads(f.read_bytes())
+                if getattr(res, bm.DSDE_WALL_TIME_ATTR, None) is None and f.stem in times:
+                    setattr(res, bm.DSDE_WALL_TIME_ATTR, times[f.stem])  # runs stored before item 5
+                out[(name, s, max_fe)] = res
                 continue
             inst = inst or load_instance(name)
             t0 = time.perf_counter()
             res = run_dsde(inst, cfg, seed=s)
+            setattr(res, bm.DSDE_WALL_TIME_ATTR, time.perf_counter() - t0)  # real run time travels with it
             f.write_bytes(pickle.dumps(res))
             out[(name, s, max_fe)] = res
             log(f"DSDE {name} seed {s} max_fe {max_fe}: fe={res.fe} {time.perf_counter() - t0:.1f}s", logpath)
