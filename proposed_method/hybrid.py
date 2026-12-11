@@ -49,7 +49,7 @@ from __future__ import annotations
 
 import math
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 
 import numpy as np
@@ -91,6 +91,12 @@ class HybridConfig:
     seed_cv_band: float = 0.0  # pareto_balanced: relative CV band width (0: equal CV only)
     max_seeds: int | None = None
     feasible_seeds_only: bool = False  # under es.feasibility
+    # Shared FE budget: local-search evaluations allowed over all seeds and depths together
+    # (None = no shared budget, each seed only capped by egecs.max_evals as before). Seed i of
+    # the n left gets ceil(remaining / n), at most egecs.max_evals; a share a seed does not use
+    # stays in ``remaining`` for the next seeds. Counted as RouteEvaluator.calls (distinct new
+    # routes, cache-independent), so cache hits never add budget.
+    local_budget: int | None = None
 
     def __post_init__(self):
         if self.seed_source not in SEED_SOURCES:
@@ -101,6 +107,8 @@ class HybridConfig:
             raise ValueError("seed_cv_band must be >= 0")
         if self.max_seeds is not None and (int(self.max_seeds) != self.max_seeds or self.max_seeds < 1):
             raise ValueError("max_seeds must be a positive integer or None")
+        if self.local_budget is not None and (int(self.local_budget) != self.local_budget or self.local_budget < 0):
+            raise ValueError("local_budget must be a non-negative integer or None")
 
 
 @dataclass(frozen=True)
@@ -155,6 +163,7 @@ class SeedRecord:
     search_time_s: float = 0.0
     both_feasible: int = 0  # both-feasible candidates (independent check)
     evaluator_only_feasible: int = 0  # CV = 0 but model-infeasible candidates
+    budget: int | None = None  # shared FE budget: candidate evaluations this seed was allowed
 
 
 @dataclass(frozen=True)
@@ -182,6 +191,12 @@ class HybridResult:
     final_constrained_front_evaluator: tuple = ()  # = final_constrained_front (old name)
     new_points: object = None  # A8: pareto_es.NewPointSplit (ES new points vs. final new points)
     final_constrained_front_both: tuple = ()  # front under "both" (A4), independent check
+    local_budget: int | None = None  # shared FE budget for the local search (None: none)
+
+    @property
+    def local_budget_unused(self) -> int | None:
+        """Shared FE budget left when the local search ended (never given back to DSDE)."""
+        return None if self.local_budget is None else self.local_budget - self.local_evaluations
 
     @property
     def total_evaluations(self) -> int:
@@ -195,6 +210,8 @@ class HybridResult:
             "dsde_seed": self.hybrid.dsde_seed,
             "dsde_fe": self.dsde_fe,
             "local_evaluations": self.local_evaluations,
+            "local_budget": self.local_budget,
+            "local_budget_unused": self.local_budget_unused,
             "es_evaluations": self.es_evaluations,
             "total_evaluations": self.total_evaluations,
             "final_reevaluations": self.final_reevaluations,
@@ -430,12 +447,21 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     stopper.register_known(e.key for e in dsde_pool if e.key not in seed_keys)
     seen = {e.key for e in dsde_pool}  # shared by all seeds: never evaluated again
     nbh = build_granular_neighborhood(inst, hybrid_cfg.egecs.granular())
-    stop = lambda: stopper.stop_reason() is not None  # noqa: E731
+    budget = hybrid_cfg.local_budget
+    used = lambda: evaluator.calls - final_reevals  # noqa: E731 (logical calls: cache hits count too)
+    spent = lambda: budget is not None and used() >= budget  # noqa: E731
+    stop = lambda: stopper.stop_reason() is not None or spent()  # noqa: E731
     local_entries, records, chains = [], [], []
     es_by_depth = {}
-    for seed in seeds:
+    for i, seed in enumerate(seeds):
         if stop():
             break
+        egecs_cfg, seed_budget = hybrid_cfg.egecs, None
+        if budget is not None:  # shared FE budget: this seed's share of what is left
+            seed_budget = math.ceil((budget - used()) / (len(seeds) - i))
+            if egecs_cfg.max_evals is not None:
+                seed_budget = min(seed_budget, egecs_cfg.max_evals)
+            egecs_cfg = replace(egecs_cfg, max_evals=seed_budget)
         taken_before = stopper.counts["pulled"]
         accepted_before = stopper.counts["accepted"]
         if hybrid_cfg.include_seed_in_pareto:
@@ -443,7 +469,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             stopper.offer(LazyCandidate(c.key, (lambda c=c: c)))
             if stop():
                 break
-        search = start_egecs(inst, seed.snapshot, cfg, hybrid_cfg.egecs, nbh=nbh, evaluator=evaluator,
+        search = start_egecs(inst, seed.snapshot, cfg, egecs_cfg, nbh=nbh, evaluator=evaluator,
                              seen=seen, should_stop=stop)
         moves = search.iter_moves()
         for m in moves:  # one evaluated candidate at a time
@@ -465,8 +491,10 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             stopper.counts["pulled"] - taken_before, stopper.counts["accepted"] - accepted_before,
             chain.evaluator_calls, chain.stopped, tuple(s.evaluated for s in chain.stats),
             sum(m.evaluator_feasible for m in chain.moves), chain.search_time_s,
-            sum(m.both_feasible for m in chain.moves), sum(m.evaluator_only_feasible for m in chain.moves)))
-    reason = stopper.stop_reason() or "exhausted"
+            sum(m.both_feasible for m in chain.moves), sum(m.evaluator_only_feasible for m in chain.moves),
+            seed_budget))
+    # "fe_budget": the shared FE budget is used up (the Pareto target, if any, was not reached)
+    reason = stopper.stop_reason() or ("fe_budget" if spent() else "exhausted")
     local_evals = evaluator.calls - final_reevals
     t2 = time.perf_counter()
 
@@ -498,7 +526,8 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "rules": _merge_rule_stats(chains),
             "cache": _cache_metrics(evaluator, cache0)}),
         new_points=new_points,
-        final_constrained_front_both=constrained_front_both(list(pool), ViolationScales.of(inst)))
+        final_constrained_front_both=constrained_front_both(list(pool), ViolationScales.of(inst)),
+        local_budget=budget)
 
 
 def new_point_split(es_active, final, dsde_pool, mode: str, tol: float = OBJ_TOL):
@@ -543,7 +572,9 @@ def describe_hybrid(res: HybridResult) -> str:
     lines = [
         f"{s['instance']} seed={s['dsde_seed']} | DSDE FE={s['dsde_fe']} local evals={s['local_evaluations']} "
         f"(ES took {s['es_evaluations']}) total={s['total_evaluations']} (+{s['final_reevaluations']} "
-        f"final re-evaluations) | time {s['time_total_s']:.2f}s",
+        f"final re-evaluations) | time {s['time_total_s']:.2f}s"
+        + (f" | shared FE budget: local {s['local_budget']} (unused {s['local_budget_unused']})"
+           if s['local_budget'] is not None else ""),
         f"  seeds {s['seeds_processed']}/{s['seeds_available']} | ES stop={s['es_stop_reason']} "
         f"active={s['es_active']}/{res.hybrid.es.target_count} (ES criterion {s['feasibility']})",
         f"  ES new points {s.get('es_new_points', 0)} (accepted in total {s['es_accepted_total']}) -> "

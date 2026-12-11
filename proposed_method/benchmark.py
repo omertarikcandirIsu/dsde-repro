@@ -49,6 +49,19 @@ Metrics, per run, kept apart on purpose:
   which; ``rep_evaluator_feasible``, ``rep_model_feasible`` and
   ``rep_model_violations`` keep both verdicts as an independent check).
 
+* Shared FE budget (``--total-fe`` / ``--dsde-fraction``; off by default):
+  every hybrid variant gets FE_DSDE + FE_local <= total_fe. Its DSDE runs
+  with BaselineConfig.max_fe = round(total_fe * dsde_fraction) (one run per
+  instance / seed / split, shared by the hybrid variants); the local search
+  gets total_fe - (DSDE FE actually used) as HybridConfig.local_budget, one
+  cap over all seeds and depths (seed i of n left: ceil(remaining / n), at
+  most max_evals). Original DSDE keeps cfg.dsde (2000 FE). The Pareto-ES only
+  stops the local search; an unused share is never given back to DSDE
+  (``local_fe_unused``); DSDE + EGECS has no Pareto stop but the same cap.
+  Final re-evaluations of the DSDE routes (original windows) are reporting
+  work and stay outside the budget (``final_reevaluations``). Fields:
+  fe_total_budget, dsde_fraction, dsde_fe_budget, local_fe_budget,
+  local_fe_unused, seed_budgets.
 * Pareto-ES criterion (``--feasibility`` / ``es_feasibility``): what the
   stopper may count as a new point (default "evaluator"). It does not change
   the headline: f_ev, HV, IGD+, FC / OC and the new-point split are always
@@ -153,8 +166,22 @@ class BenchmarkConfig:
     constraint_guided: bool = False
     dsde: BaselineConfig = DEFAULT_CONFIG
     shared_cache: bool = True  # A6: one evaluation / validation cache for all runs (same results)
+    # Shared FE budget of the hybrid variants (both None: off, DSDE uses dsde.max_fe and each
+    # seed max_evals as before): FE_DSDE + FE_local <= total_fe, FE_DSDE = round(total_fe *
+    # dsde_fraction). Original DSDE always runs with dsde (2000 FE).
+    total_fe: int | None = None
+    dsde_fraction: float | None = None
 
     def __post_init__(self):
+        if (self.total_fe is None) != (self.dsde_fraction is None):
+            raise ValueError("total_fe and dsde_fraction go together (both set or both None)")
+        if self.total_fe is not None:
+            if int(self.total_fe) != self.total_fe or self.total_fe < 1:
+                raise ValueError("total_fe must be a positive integer")
+            if not 0 < self.dsde_fraction < 1:
+                raise ValueError("dsde_fraction must be in (0, 1)")
+            if self.dsde_fe_budget < self.dsde.N:
+                raise ValueError(f"DSDE budget {self.dsde_fe_budget} is below one generation (N={self.dsde.N})")
         bad = [v for v in self.variants if v not in VARIANTS]
         if bad:
             raise ValueError(f"unknown variants {bad}; choose from {VARIANTS}")
@@ -164,19 +191,37 @@ class BenchmarkConfig:
         ParetoESConfig(target_count=self.target_count, feasibility=self.feasibility)
         HybridConfig(seed_order=self.seed_order)
 
+    @property
+    def shared_budget(self) -> bool:
+        return self.total_fe is not None
+
+    @property
+    def dsde_fe_budget(self) -> int:
+        """DSDE FE of the hybrid variants (dsde.max_fe without a shared budget)."""
+        return int(round(self.total_fe * self.dsde_fraction)) if self.shared_budget else self.dsde.max_fe
+
+    def hybrid_dsde_config(self) -> BaselineConfig:
+        """BaselineConfig of the hybrid variants' DSDE: only max_fe differs (DEFAULT_CONFIG untouched)."""
+        return replace(self.dsde, max_fe=self.dsde_fe_budget) if self.shared_budget else self.dsde
+
+    def local_fe_budget(self, dsde_fe: int) -> int | None:
+        """Local FE left by a DSDE run that used dsde_fe evaluations (never negative)."""
+        return max(0, self.total_fe - int(dsde_fe)) if self.shared_budget else None
+
     def egecs_config(self, k: int) -> EGECSConfig:
         return EGECSConfig(k=k, max_depth=self.max_depth, max_evals=self.max_evals,
                            route_elimination=self.route_elimination, load_aware=self.load_aware,
                            constraint_guided=self.constraint_guided)
 
-    def hybrid_config(self, variant: str, inst: Instance, seed) -> HybridConfig | None:
+    def hybrid_config(self, variant: str, inst: Instance, seed, local_budget: int | None = None) -> HybridConfig | None:
         if variant == "Original DSDE":
             return None
         k = inst.num_cus - 1 if variant == "DSDE + EC" else self.k
         target = self.target_count if variant == "Proposed Method" else NO_STOP
         return HybridConfig(dsde_seed=seed, seed_order=self.seed_order,
                             egecs=self.egecs_config(k),
-                            es=ParetoESConfig(target_count=target, feasibility=self.feasibility))
+                            es=ParetoESConfig(target_count=target, feasibility=self.feasibility),
+                            local_budget=local_budget)
 
 
 def quick_config(**kw) -> BenchmarkConfig:
@@ -302,6 +347,13 @@ class RunRecord:
     oc_min_both: float = float("nan")
     pareto_points_both: tuple = ()
     final_new_points_both: int = 0  # local points in f_both
+    # shared FE budget (None: off; Original DSDE: its own 2000 FE, no local budget)
+    fe_total_budget: int | None = None
+    dsde_fraction: float | None = None
+    dsde_fe_budget: int | None = None  # BaselineConfig.max_fe of this run's DSDE
+    local_fe_budget: int | None = None  # total_fe - DSDE FE used
+    local_fe_unused: int | None = None  # local_fe_budget - local_evaluations (not given back to DSDE)
+    seed_budgets: str = "[]"  # JSON: candidate evaluations allowed per processed seed
 
     def row(self) -> dict:
         d = asdict(self)
@@ -455,6 +507,7 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
         rep_model_violations=";".join(sorted({v.code for v in rep.validation.violations})),
         pool_cv0_model_violating=sum(e.evaluator_only_feasible for e in pool),
         **extra.get("cache", {}),
+        **extra.get("budget", {}),
         rep_satellite_events=json.dumps(satellite_records(rep.validation)),
         rep_satellite_delivery_events=int(rep.validation.metrics.get("satellite_delivery_events", 0)),
         rep_satellite_supply_shortfalls=int(rep.validation.metrics.get("satellite_supply_shortfalls", 0)),
@@ -472,31 +525,51 @@ def _make_run(inst, seed, variant, cfg: BenchmarkConfig, dsde, dsde_time, out, d
                         seed_of, front_ev, constrained_front_both(list(pool), ViolationScales.of(inst)))
 
 
-def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult | None = None,
-             cache: SharedEvaluationCache | None = None) -> list:
-    """All configured variants on one shared DSDE run. cache (A6): shared evaluation /
-    validation cache; None = no sharing between runs (each run computes its own routes, as before A6)."""
+def _dsde_base(inst, seed, dcfg: BaselineConfig, dsde_result, cache):
+    """One DSDE run (or the given one) with its captured output and re-evaluated pool."""
     t0 = time.perf_counter()
-    dsde = run_dsde(inst, cfg.dsde, seed=seed) if dsde_result is None else dsde_result
+    dsde = run_dsde(inst, dcfg, seed=seed) if dsde_result is None else dsde_result
     dsde_time = time.perf_counter() - t0
-    out = capture_dsde_output(dsde, inst, cfg.dsde, seed)
+    out = capture_dsde_output(dsde, inst, dcfg, seed)
     t1 = time.perf_counter()
-    ev = RouteEvaluator(inst, cfg.dsde, shared=cache)  # cache None: private, nothing shared
-    dsde_pool = _dsde_entries_cached(inst, out, cfg.dsde, ("population", "archive"), ev)
-    base_cache = _record_cache(ev.cache_stats())
-    base_final_time = time.perf_counter() - t1
+    ev = RouteEvaluator(inst, dcfg, shared=cache)  # cache None: private, nothing shared
+    dsde_pool = _dsde_entries_cached(inst, out, dcfg, ("population", "archive"), ev)
+    return dsde, dsde_time, out, dsde_pool, _record_cache(ev.cache_stats()), time.perf_counter() - t1
+
+
+def run_seed(inst: Instance, seed, cfg: BenchmarkConfig, dsde_result: DSDEResult | None = None,
+             cache: SharedEvaluationCache | None = None, hybrid_dsde_result: DSDEResult | None = None) -> list:
+    """All configured variants on one shared DSDE run. cache (A6): shared evaluation /
+    validation cache; None = no sharing between runs (each run computes its own routes, as before A6).
+    With a shared FE budget the hybrid variants share one DSDE run with cfg.hybrid_dsde_config()
+    (hybrid_dsde_result, if given) and Original DSDE keeps its cfg.dsde run (dsde_result)."""
+    need_full = not cfg.shared_budget or "Original DSDE" in cfg.variants
+    need_hybrid = cfg.shared_budget and any(v != "Original DSDE" for v in cfg.variants)
+    full = _dsde_base(inst, seed, cfg.dsde, dsde_result, cache) if need_full else None
+    hyb = _dsde_base(inst, seed, cfg.hybrid_dsde_config(), hybrid_dsde_result, cache) if need_hybrid else full
     runs = []
     for variant in cfg.variants:
-        hcfg = cfg.hybrid_config(variant, inst, seed)
-        if hcfg is None:
+        if variant == "Original DSDE":
+            dsde, dsde_time, out, dsde_pool, base_cache, base_final_time = full
+            budget = ({"fe_total_budget": cfg.total_fe, "dsde_fe_budget": cfg.dsde.max_fe}
+                      if cfg.shared_budget else {})
             runs.append(_make_run(inst, seed, variant, cfg, dsde, dsde_time, out, dsde_pool, (), 0.0,
-                                  base_final_time, {"cache": base_cache}))
+                                  base_final_time, {"cache": base_cache, "budget": budget}))
             continue
-        h = run_hybrid(inst, cfg.dsde, hcfg, dsde_result=dsde, shared_cache=cache)
+        dsde, dsde_time, out, dsde_pool, base_cache, base_final_time = hyb
+        local_budget = cfg.local_fe_budget(dsde.fe)
+        hcfg = cfg.hybrid_config(variant, inst, seed, local_budget)
+        h = run_hybrid(inst, cfg.hybrid_dsde_config(), hcfg, dsde_result=dsde, shared_cache=cache)
+        budget = {} if local_budget is None else {
+            "fe_total_budget": cfg.total_fe, "dsde_fraction": cfg.dsde_fraction,
+            "dsde_fe_budget": cfg.dsde_fe_budget, "local_fe_budget": local_budget,
+            "local_fe_unused": h.local_budget_unused,
+            "seed_budgets": json.dumps([r.budget for r in h.seeds])}
         c = h.local_metrics["cache"]
         local = [e for e in h.pool if e.origin == "local"]
         runs.append(_make_run(inst, seed, variant, cfg, dsde, dsde_time, out, dsde_pool, local,
                               h.times["local"], h.times["final"] + base_final_time, {
+                                  "budget": budget,
                                   "local_evaluations": h.local_evaluations,
                                   "es_evaluations": h.es_evaluations,
                                   "es_stop_reason": h.es_stop_reason,
@@ -516,6 +589,7 @@ def _settings(inst, variant, cfg: BenchmarkConfig) -> dict:
     h = cfg.hybrid_config(variant, inst, None)
     if h is None:
         return {"shared_cache": cfg.shared_cache}
+    # max_evals: per-seed cap (with a shared FE budget each seed gets min(cap, its share))
     return {"es_feasibility": h.es.feasibility, "k": h.egecs.k, "max_depth": h.egecs.max_depth,
             "max_evals": h.egecs.max_evals,
             "es_target": None if h.es.target_count == NO_STOP else h.es.target_count,
@@ -588,7 +662,8 @@ def add_igd_plus(runs: list) -> dict:
 
 def run_benchmark(cfg: BenchmarkConfig = quick_config(), dsde_cache: dict | None = None,
                   log=None) -> BenchmarkResult:
-    """dsde_cache: optional {(instance, seed): DSDEResult} to reuse (read only).
+    """dsde_cache: optional {(instance, seed): DSDEResult} to reuse (read only); with a shared FE
+    budget also {(instance, seed, dsde_fe_budget): DSDEResult} for the hybrid variants' DSDE.
     cfg.shared_cache (A6): one SharedEvaluationCache for every run; its context key keeps
     instances / theta / windows apart."""
     runs = []
@@ -597,7 +672,8 @@ def run_benchmark(cfg: BenchmarkConfig = quick_config(), dsde_cache: dict | None
         inst = load_instance(name)
         for seed in cfg.seeds:
             cached = (dsde_cache or {}).get((name, seed))
-            new = run_seed(inst, seed, cfg, cached, cache)
+            cached_h = (dsde_cache or {}).get((name, seed, cfg.dsde_fe_budget)) if cfg.shared_budget else None
+            new = run_seed(inst, seed, cfg, cached, cache, cached_h)
             runs.extend(new)
             if log:
                 log(f"{name} seed {seed}: " + ", ".join(
@@ -709,7 +785,9 @@ def format_config(cfg: BenchmarkConfig) -> str:
             f"| K={cfg.k} (DSDE + EC: N-1) | max_depth={cfg.max_depth} | yerel bütçe={cfg.max_evals} "
             f"| Pareto-ES hedefi={cfg.target_count} (yalnız Proposed Method) | ES ölçütü={cfg.feasibility} "
             f"| başlık ölçütü={HEADLINE_FEASIBILITY} (model/both: bağımsız kontrol) | seed sırası={cfg.seed_order} | kurallar={rules_label(cfg)} "
-            f"| θ={cfg.dsde.theta:g} | ortak önbellek={'açık' if cfg.shared_cache else 'kapalı'}")
+            f"| θ={cfg.dsde.theta:g} | ortak önbellek={'açık' if cfg.shared_cache else 'kapalı'}"
+            + (f" | ortak FE bütçesi={cfg.total_fe} (hibrit DSDE {cfg.dsde_fe_budget} + yerel kalan; "
+               f"Original DSDE {cfg.dsde.max_fe})" if cfg.shared_budget else ""))
 
 
 def rules_label(cfg) -> str:
@@ -830,6 +908,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rules", default="", help="local-search rules to switch on: A = A1 route elimination, "
                                               "B = A2 load-/energy-aware order, C = A3 constraint guidance "
                                               "(e.g. A, BC, ABC; default off)")
+    p.add_argument("--total-fe", type=int, default=None,
+                   help="shared FE budget of the hybrid variants: DSDE FE + local evaluations <= this "
+                        "(needs --dsde-fraction; Original DSDE keeps 2000 FE)")
+    p.add_argument("--dsde-fraction", type=float, default=None,
+                   help="share of --total-fe for the hybrid variants' DSDE, e.g. 0.5 (1000/1000), 0.3, 0.7")
     p.add_argument("--no-shared-cache", action="store_true", help="A6: no evaluation cache shared between runs "
                                                                   "(same results, more evaluator work)")
     p.add_argument("--out", default=None, help="folder for runs.csv / runs.json / summary.md / depth_stats.csv "
@@ -842,7 +925,8 @@ def build_config(a: argparse.Namespace) -> BenchmarkConfig:
     if not (a.quick or a.full or a.instances):
         raise ValueError("choose --quick, --full or --instances (nothing long runs by default)")
     kw = dict(k=a.k, max_depth=a.max_depth, target_count=a.target, feasibility=a.feasibility,
-              seed_order=a.seed_order, shared_cache=not a.no_shared_cache, **parse_rules(a.rules))
+              seed_order=a.seed_order, shared_cache=not a.no_shared_cache, total_fe=a.total_fe,
+              dsde_fraction=a.dsde_fraction, **parse_rules(a.rules))
     if a.max_evals is not None:
         kw["max_evals"] = a.max_evals
     if a.variants:
