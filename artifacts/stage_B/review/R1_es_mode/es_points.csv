@@ -1,0 +1,13 @@
+arm,instance,seed,es_stop_reason,local_evaluations,es_new_points,final_new_points,es_new_kept_in_final,es_new_same_as_dsde,es_new_dominated_by_dsde,hv,unique_pareto_evaluator
+es_local,"Ca1-2,3,50",1,pareto_target,92,3,0,0,0,3,0.08721773984884547,2
+es_local,"Ca1-2,3,50",2,pareto_target,87,3,0,0,0,3,0.08721773984884547,2
+es_local,"Ca1-2,3,50",3,pareto_target,62,3,1,1,0,2,0.0896466608961946,3
+es_local,"Ca1-2,3,100",1,fe_budget,1000,0,0,0,0,0,nan,0
+es_local,"Ca1-2,3,100",2,fe_budget,1000,0,0,0,0,0,nan,0
+es_local,"Ca1-2,3,100",3,fe_budget,1000,0,0,0,0,0,nan,0
+es_dsde_reference,"Ca1-2,3,50",1,fe_budget,1000,0,0,0,0,0,0.08721773984884547,2
+es_dsde_reference,"Ca1-2,3,50",2,fe_budget,1000,0,0,0,0,0,0.08721773984884547,2
+es_dsde_reference,"Ca1-2,3,50",3,fe_budget,1000,1,1,1,0,0,0.0896466608961946,3
+es_dsde_reference,"Ca1-2,3,100",1,fe_budget,1000,0,0,0,0,0,nan,0
+es_dsde_reference,"Ca1-2,3,100",2,fe_budget,1000,0,0,0,0,0,nan,0
+es_dsde_reference,"Ca1-2,3,100",3,fe_budget,1000,0,0,0,0,0,nan,0

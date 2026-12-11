@@ -78,7 +78,15 @@ from .route_validation import decoder_capacity_ok, validate_solution
 FEASIBILITY_MODES = ("evaluator", "model", "both")
 REFERENCE_FEASIBILITY = "evaluator"  # main acceptance: the source evaluator; "model" / "both" are reports
 STOP_REASONS = ("pareto_target", "budget", "exhausted")
-OUTCOMES = ("duplicate_route", "infeasible", "duplicate_objectives", "dominated", "accepted")
+OUTCOMES = ("duplicate_route", "infeasible", "duplicate_objectives", "dominated", "accepted",
+            "same_as_reference", "dominated_by_reference")
+# Stage B review item 1: what the counter of target_count counts
+#   "local" (default, unchanged): local candidates non-dominated among the local candidates;
+#   "dsde_reference": the DSDE Pareto set (register_reference) is a dominance reference only:
+#     a candidate equal to or dominated by a reference point is not counted, so the counter
+#     holds local points that would really enter the merged (DSDE + local) final Pareto set.
+#     Reference points never enter the counter themselves.
+ES_MODES = ("local", "dsde_reference")
 OBJ_TOL = 1e-9
 
 
@@ -104,8 +112,11 @@ class ParetoESConfig:
     max_evals: int | None = None
     feasibility: str = REFERENCE_FEASIBILITY
     obj_tol: float = OBJ_TOL
+    mode: str = "local"  # ES_MODES
 
     def __post_init__(self):
+        if self.mode not in ES_MODES:
+            raise ValueError(f"mode must be one of {ES_MODES}, got {self.mode!r}")
         if not (self.obj_tol >= 0):
             raise ValueError(f"obj_tol must be >= 0, got {self.obj_tol!r}")
         if int(self.target_count) != self.target_count or self.target_count < 1:
@@ -175,6 +186,7 @@ class ParetoEarlyStopper:
         self.config = config
         self.active: list = []
         self.seen_keys: set = set()
+        self.reference: list = []  # objective vectors (mode "dsde_reference")
         self.events: list = []
         self.counts = {"pulled": 0, "evaluations": 0, "removed": 0}
         self.counts.update({o: 0 for o in OUTCOMES})
@@ -201,6 +213,11 @@ class ParetoEarlyStopper:
         and they are never counted (pulled/evaluations/active)."""
         self.seen_keys.update(keys)
 
+    def register_reference(self, objs) -> None:
+        """Mode "dsde_reference": objective vectors of the DSDE Pareto set (feasible under the
+        stopper's criterion). Used only for dominance; never counted, never active."""
+        self.reference.extend(tuple(map(float, o)) for o in objs)
+
     # -- one candidate -------------------------------------------------------
     def offer(self, lazy: LazyCandidate) -> str:
         if self.stop_reason() is not None:
@@ -226,6 +243,11 @@ class ParetoEarlyStopper:
         if not cand.feasible(self.config.feasibility):
             return "infeasible", ()
         objs, tol = tuple(cand.objs), self.config.obj_tol
+        if self.config.mode == "dsde_reference":
+            if any(same_objectives(r, objs, tol) for r in self.reference):
+                return "same_as_reference", ()
+            if any(dominates_tol(r, objs, tol) for r in self.reference):
+                return "dominated_by_reference", ()
         if any(same_objectives(a.objs, objs, tol) for a in self.active):
             return "duplicate_objectives", ()
         if any(dominates_tol(a.objs, objs, tol) for a in self.active):

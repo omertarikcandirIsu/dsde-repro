@@ -83,3 +83,54 @@ def test_stored_records_v1_decisions_reproduced_and_common_reference():
         if row["pareto_points"]:
             assert row["igd_plus_common"] >= 0
     assert rv.reevaluate("B5", refs)["winner_v2"] == "pareto_balanced"
+
+
+# ------------------------------------------------------------------ item 1: DSDE-reference ES mode
+from proposed_method.pareto_es import (  # noqa: E402
+    ESCandidate, LazyCandidate, ParetoEarlyStopper, ParetoESConfig,
+)
+
+
+def _offer(es, key, objs, feas=True):
+    return es.offer(LazyCandidate(key, lambda: ESCandidate(key, objs, feas, feas)))
+
+
+def test_es_default_mode_unchanged():
+    assert ParetoESConfig().mode == "local"
+    es = ParetoEarlyStopper(ParetoESConfig(target_count=2))
+    es.register_reference([(1.0, 1.0)])  # ignored in the default mode
+    assert _offer(es, "a", (2.0, 2.0)) == "accepted" and _offer(es, "b", (1.5, 3.0)) == "accepted"
+    assert es.stop_reason() == "pareto_target"
+
+
+def test_es_dsde_reference_counts_only_points_that_enter_the_merged_front():
+    es = ParetoEarlyStopper(ParetoESConfig(target_count=2, mode="dsde_reference"))
+    es.register_reference([(1.0, 5.0), (5.0, 1.0)])
+    assert _offer(es, "a", (2.0, 6.0)) == "dominated_by_reference"
+    assert _offer(es, "b", (1.0, 5.0)) == "same_as_reference"
+    assert _offer(es, "c", (3.0, 3.0), feas=False) == "infeasible"
+    assert _offer(es, "d", (3.0, 3.0)) == "accepted"
+    assert es.stop_reason() is None and len(es.active) == 1  # reference points never counted
+    assert _offer(es, "e", (0.5, 6.0)) == "accepted"
+    assert es.stop_reason() == "pareto_target"
+    assert {a.key for a in es.active} == {"d", "e"}
+    with pytest.raises(ValueError):
+        ParetoESConfig(mode="other")
+
+
+def test_es_dsde_reference_in_the_hybrid(tmp_path):
+    from proposed_method import stage_b_runner as sbr
+    from proposed_method.stage_b_config import BASELINE
+    arms = {"loc": BASELINE, "ref": BASELINE.with_(es_mode="dsde_reference")}
+    runs = sbr.run_arms(arms, ("Ca1-2,3,15",), (1,), tmp_path)
+    for a, rs in runs.items():
+        r = rs[0]
+        assert r.hybrid.hybrid.es.mode == {"loc": "local", "ref": "dsde_reference"}[a]
+        assert r.record.es_mode == r.hybrid.hybrid.es.mode
+        assert r.record.total_evaluations <= 2000
+        dsde_keys = {e.key for e in r.pool if e.origin != "local"}
+        assert all(c.key not in dsde_keys for c in r.hybrid.es_active)
+    ref = runs["ref"][0]
+    if ref.record.es_stop_reason == "pareto_target":  # every counted point is in the final front
+        assert ref.record.es_new_kept_in_final == ref.record.es_new_points == 3
+    assert ref.record.es_new_dominated_by_dsde == ref.record.es_new_same_as_dsde == 0

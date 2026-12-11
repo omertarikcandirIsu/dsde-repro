@@ -208,9 +208,50 @@ def rerun_chain(store: Path, start: StageBArm, tasks=("B6", "B7", "B8", "B9")) -
     return {"final": base.as_dict(), "decisions": decisions}
 
 
+def selected_arm() -> StageBArm:
+    """Configuration selected by the revised rule (review/R3_selection_rule/rerun/decisions.json)."""
+    path = REVIEW / "R3_selection_rule" / "rerun" / "decisions.json"
+    return StageBArm(**json.loads(path.read_text())["final"])
+
+
+def run_comparison(folder: str, title: str, question: str, arms: dict, incumbent: str, store: Path,
+                   instances=SELECTION_INSTANCES, seeds=SELECTION_SEEDS):
+    """Paired arms on the stored DSDE runs, revised rule, Stage B task outputs under review/<folder>."""
+    from .stage_b_analysis import write_task
+    from .stage_b_runner import log, run_arms
+    d = REVIEW / folder
+    d.mkdir(parents=True, exist_ok=True)
+    logpath = d / "run.log"
+    arm_runs = run_arms(arms, instances, seeds, store, logpath)
+    winner, scores = choose_winner(run_metrics(arm_runs), incumbent)
+    meta = {"task": folder, "title": title, "question": question, "instances": list(instances),
+            "seeds": list(seeds), "arms": {a: x.as_dict() for a, x in arms.items()},
+            "rule": "stage_b_config.compare (review item 3)"}
+    write_task(d, meta, arm_runs, incumbent, winner, scores, arms)
+    log(f"{folder} winner: {winner}", logpath)
+    return d, arm_runs, winner, scores
+
+
+ES_KEYS = ("es_stop_reason", "local_evaluations", "es_new_points", "final_new_points", "es_new_kept_in_final",
+           "es_new_same_as_dsde", "es_new_dominated_by_dsde", "hv", "unique_pareto_evaluator")
+
+
+def run_r1(store: Path):
+    base = selected_arm()
+    arms = {"es_local": base.with_(es_mode="local"), "es_dsde_reference": base.with_(es_mode="dsde_reference")}
+    d, arm_runs, winner, scores = run_comparison(
+        "R1_es_mode", "ES alternatifi: yerel sayaç vs. DSDE referanslı sayaç",
+        "DSDE Pareto kümesini baskınlık referansı olarak kullanan, nihai ortak kümeye gerçekten giren 3 yeni "
+        "fizibil noktada duran ES, mevcut ES'e göre daha iyi mi?", arms, "es_local", store)
+    rows = [{"arm": a, "instance": r.record.instance, "seed": r.record.seed,
+             **{k: getattr(r.record, k) for k in ES_KEYS}} for a, runs in arm_runs.items() for r in runs]
+    _write_csv(d / "es_points.csv", rows)
+    return d, rows, winner, scores
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("item", choices=["R6", "R3", "R3rerun"])
+    p.add_argument("item", choices=["R6", "R3", "R3rerun", "R1"])
     p.add_argument("--dsde-store", default=".stage_b_dsde")
     a = p.parse_args(argv)
     if a.item == "R3rerun":
@@ -220,6 +261,11 @@ def main(argv=None) -> int:
         out["B5"] = {"setting": "seed_order", "arm": res["B5"]["winner_v2"], "value": start.seed_order}
         (REVIEW / "R3_selection_rule" / "rerun" / "decisions.json").write_text(json.dumps(out, indent=1, default=str))
         print(json.dumps({t: d.get("arm") for t, d in out["decisions"].items()}), out["final"])
+    elif a.item == "R1":
+        d, rows, winner, _ = run_r1(Path(a.dsde_store))
+        for r in rows:
+            print(r)
+        print("winner", winner)
     else:
         {"R6": run_r6, "R3": run_r3}[a.item]()
     return 0

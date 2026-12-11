@@ -173,6 +173,7 @@ class BenchmarkConfig:
     dsde_fraction: float | None = None
     seed_source: str = "population"  # hybrid.SEED_SOURCES: DSDE routes the local search starts from
     seed_schedule: str = "sequential"  # hybrid.SEED_SCHEDULES
+    es_mode: str = "local"  # pareto_es.ES_MODES (review item 1): what the ES counter counts
 
     def __post_init__(self):
         if (self.total_fe is None) != (self.dsde_fraction is None):
@@ -190,7 +191,7 @@ class BenchmarkConfig:
         if not self.instances or not self.seeds:
             raise ValueError("instances and seeds must not be empty")
         self.egecs_config(self.k)
-        ParetoESConfig(target_count=self.target_count, feasibility=self.feasibility)
+        ParetoESConfig(target_count=self.target_count, feasibility=self.feasibility, mode=self.es_mode)
         HybridConfig(seed_order=self.seed_order, seed_source=self.seed_source, seed_schedule=self.seed_schedule)
 
     @property
@@ -222,7 +223,7 @@ class BenchmarkConfig:
         target = self.target_count if variant == "Proposed Method" else NO_STOP
         return HybridConfig(dsde_seed=seed, seed_order=self.seed_order, seed_source=self.seed_source,
                             seed_schedule=self.seed_schedule, egecs=self.egecs_config(k),
-                            es=ParetoESConfig(target_count=target, feasibility=self.feasibility),
+                            es=ParetoESConfig(target_count=target, feasibility=self.feasibility, mode=self.es_mode),
                             local_budget=local_budget)
 
 
@@ -362,6 +363,7 @@ class RunRecord:
     seed_budgets: str = "[]"  # JSON: candidate evaluations allowed per processed seed
     seed_source: str | None = None  # DSDE routes used as seeds (None: Original DSDE)
     seed_schedule: str | None = None
+    es_mode: str | None = None
 
     def row(self) -> dict:
         d = asdict(self)
@@ -624,7 +626,7 @@ def _settings(inst, variant, cfg: BenchmarkConfig) -> dict:
         return {"shared_cache": cfg.shared_cache}
     # max_evals: per-seed cap (with a shared FE budget each seed gets min(cap, its share))
     return {"es_feasibility": h.es.feasibility, "k": h.egecs.k, "max_depth": h.egecs.max_depth,
-            "seed_source": h.seed_source, "seed_schedule": h.seed_schedule,
+            "seed_source": h.seed_source, "seed_schedule": h.seed_schedule, "es_mode": h.es.mode,
             "max_evals": h.egecs.max_evals,
             "es_target": None if h.es.target_count == NO_STOP else h.es.target_count,
             "shared_cache": cfg.shared_cache}

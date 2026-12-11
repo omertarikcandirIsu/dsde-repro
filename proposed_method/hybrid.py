@@ -459,6 +459,9 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     stopper = ParetoEarlyStopper(hybrid_cfg.es)
     seed_keys = {e.key for e in seeds} if hybrid_cfg.include_seed_in_pareto else set()
     stopper.register_known(e.key for e in dsde_pool if e.key not in seed_keys)
+    if hybrid_cfg.es.mode == "dsde_reference":  # review item 1: DSDE Pareto set as dominance reference
+        stopper.register_reference(e.objs for e in pareto_set(dsde_pool, hybrid_cfg.es.feasibility,
+                                                               hybrid_cfg.es.obj_tol))
     seen = {e.key for e in dsde_pool}  # shared by all seeds: never evaluated again
     nbh = build_granular_neighborhood(inst, hybrid_cfg.egecs.granular())
     budget = hybrid_cfg.local_budget

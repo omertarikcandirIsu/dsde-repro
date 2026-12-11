@@ -60,12 +60,13 @@ class StageBArm:
     seed_source: str = "population"
     k: int = 5
     max_depth: int = 2
+    es_mode: str = "local"  # review item 1: pareto_es.ES_MODES
 
     def benchmark_kwargs(self) -> dict:
         """BenchmarkConfig keywords of this arm plus the fixed settings."""
         return dict(k=self.k, max_depth=self.max_depth, max_evals=FIXED["max_evals_per_seed"],
                     target_count=FIXED["target_count"], feasibility=FIXED["headline_feasibility"],
-                    seed_order=self.seed_order, seed_schedule=self.seed_schedule, seed_source=self.seed_source,
+                    seed_order=self.seed_order, seed_schedule=self.seed_schedule, seed_source=self.seed_source, es_mode=self.es_mode,
                     route_elimination=False, load_aware=False, constraint_guided=False,
                     shared_cache=FIXED["shared_cache"], total_fe=TOTAL_FE, dsde_fraction=DSDE_FRACTION,
                     variants=(FIXED["variant"],))

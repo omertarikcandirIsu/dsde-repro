@@ -1,0 +1,70 @@
+{
+ "task": "R1_es_mode",
+ "title": "ES alternatifi: yerel saya\u00e7 vs. DSDE referansl\u0131 saya\u00e7",
+ "question": "DSDE Pareto k\u00fcmesini bask\u0131nl\u0131k referans\u0131 olarak kullanan, nihai ortak k\u00fcmeye ger\u00e7ekten giren 3 yeni fizibil noktada duran ES, mevcut ES'e g\u00f6re daha iyi mi?",
+ "instances": [
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "arms": {
+  "es_local": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "local"
+  },
+  "es_dsde_reference": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "dsde_reference"
+  }
+ },
+ "rule": "stage_b_config.compare (review item 3)",
+ "fixed": {
+  "headline_feasibility": "evaluator",
+  "total_fe": 2000,
+  "dsde_fraction": 0.5,
+  "max_evals_per_seed": 500,
+  "route_elimination": false,
+  "load_aware": false,
+  "constraint_guided": false,
+  "target_count": 3,
+  "include_seed_in_pareto": false,
+  "theta": 5.0,
+  "N": 20,
+  "shared_cache": true,
+  "variant": "Proposed Method"
+ },
+ "incumbent": "es_local",
+ "winner": "es_local",
+ "winner_arm": {
+  "seed_order": "pareto_balanced",
+  "seed_schedule": "sequential",
+  "seed_source": "population",
+  "k": 5,
+  "max_depth": 2,
+  "es_mode": "local"
+ },
+ "scores": {
+  "es_dsde_reference": {
+   "feasible_runs": 3,
+   "feasible_runs_incumbent": 3,
+   "hv_pairs": 3,
+   "hv_mean_delta": 0.0,
+   "cv_pairs": 3,
+   "cv_rel_delta": 0.0,
+   "better": false,
+   "reason": "tie on feasibility / HV / CV; mean local_evaluations delta +459.8 on 6 pairs"
+  }
+ }
+}
