@@ -1,0 +1,14 @@
+[15:55:18] DSDE Ca1-2,3,15 seed 2 max_fe 1000: fe=1000 2.2s
+[15:55:21] DSDE Ca1-2,3,15 seed 3 max_fe 1000: fe=1000 2.4s
+[15:55:37] DSDE Ca1-2,3,30 seed 1 max_fe 1000: fe=1000 16.5s
+[15:55:50] DSDE Ca1-2,3,30 seed 2 max_fe 1000: fe=1000 12.9s
+[15:56:06] DSDE Ca1-2,3,30 seed 3 max_fe 1000: fe=1000 15.9s
+[15:56:10] DSDE Ca1-2,3,15 seed 2 max_fe 2000: fe=2000 4.0s
+[15:56:14] DSDE Ca1-2,3,15 seed 3 max_fe 2000: fe=2000 4.2s
+[15:56:43] DSDE Ca1-2,3,30 seed 1 max_fe 2000: fe=2000 28.8s
+[15:57:12] DSDE Ca1-2,3,30 seed 2 max_fe 2000: fe=2000 28.4s
+[15:57:41] DSDE Ca1-2,3,30 seed 3 max_fe 2000: fe=2000 29.7s
+[15:57:41] DSDE runs ready (145s)
+[15:57:46] Original DSDE + Current Proposed Method done
+[15:57:52] Updated Proposed Method done
+[15:57:52] seed_1_3 done (156s)

@@ -1,0 +1,33 @@
+Technical verification before the seed 1-3 experiments (commit f23c5d7)
+
+Full pytest (PYTHONPATH=. python -m pytest -q):
+  680 passed, 46 skipped, 0 failed (7 min 08 s)
+  Skipped: 46 MATLAB parity tests in baseline_py/tests (need DSDE_MATLAB_PARITY=1 and MATLAB; not run).
+
+New tests (proposed_method/tests/test_route_elimination.py, 18):
+  A1: successful full elimination removes one sortie and lowers F1 (12.5 x truck trips + 3.36 x sorties);
+      target sortie never refilled, no new sortie, no customer lost or duplicated;
+      K2 and flight-only battery bounds on every evaluated attempt;
+      failed elimination: base unchanged (rollback), FE stays spent, route never evaluated again;
+      CV > 0 completed elimination is not a success and is never offered / pooled;
+      F1-down / F2-up success goes through the Pareto set (kept or dominated);
+      FE share / budget stop (0 share evaluates nothing, local FE <= budget);
+      EGECS continues after failed eliminations (local FE = elimination FE + EGECS FE);
+      ES counts / elimination summary consistent; A1 off -> no elimination phase;
+      two-echelon: truck deliveries per satellite equal the drones' delivery demand after elimination.
+  A2: estimate equals the validator's sortie energy / lateness on the base; dOC uses the source
+      coefficients (0.001 drone Wh, 0.1286 truck km); elimination places ordered by estimated dF2;
+      final F1/F2/CV of every pool member are the evaluator's values (estimate never used);
+      F1-unchanged / F2-lower EGECS moves are accepted by the Pareto-ES or dominated by a better candidate;
+      A1+A2 integration (budget, ES <= 3, only successes pooled); A1/A2 off identical runs;
+      infeasible seeds keep the current CV search (per-seed EGECS configuration).
+Changed existing test: test_ejection_chain.py::test_a2_insertions_ordered_by_load_and_energy now checks
+  the new A2 key (within K2, estimated violation, estimated dF2).
+
+Other checks:
+  git diff ens001-pre-a1a2 -- baseline_py DSDE-2EVRPLDTW-main artifacts/stage_B/final_config.yaml: empty.
+  Experiment: Current Proposed Method reproduces the committed final_seed_order_comparison records
+  (F1, F2, HV, CV, local FE) on Ca1-2,3,50 / 100 seeds 1-3; Original DSDE too (runs.csv matches_prior_record).
+  Start pools of Methods 2 and 3 identical in 12/12 runs (routes, objectives, CV).
+  constraint_validation.csv: 58/58 checked solutions serve every customer once, return to the nearest
+  satellite and have truck deliveries matching the drones' satellite demand.
