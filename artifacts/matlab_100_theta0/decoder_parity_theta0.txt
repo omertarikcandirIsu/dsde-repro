@@ -1,0 +1,5 @@
+Decoder parity at tau_load = 0 / theta = 0 on Ca1-2,3,100 (original windows), 24 vectors, x(9) in {0.1,0.5,0.9}
+MATLAB used patched time_violate.m: True
+max |dO| = 3.552713678800501e-15  max |dC| = 0.0
+c4 range (MATLAB): 0.15376344547387077 - 46.685712736791686 | rows with all cons <= 0: 0 / 24
+PASS

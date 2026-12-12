@@ -1,0 +1,26 @@
+ssss.................................................................... [ 17%]
+..ssssssssssssssssssssssssss..........sss...........s................... [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 68%]
+........................................................................ [ 85%]
+........................ssssssssssss...........................          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] baseline_py/tests/test_decoder_matlab.py:28: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [3] baseline_py/tests/test_decoder_matlab.py:35: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [17] baseline_py/tests/test_envsel_edge_cases.py:259: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [9] baseline_py/tests/test_envsel_edge_cases.py:268: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [3] baseline_py/tests/test_gen_rng_parity.py:60: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_hv_source.py:142: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_instance_parity.py:178: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:220: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:229: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:237: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:244: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:252: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:260: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:267: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:281: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:290: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:301: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:317: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+377 passed, 46 skipped in 3.89s
