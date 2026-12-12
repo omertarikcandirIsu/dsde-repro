@@ -1,0 +1,27 @@
+{
+ "figures": 25,
+ "route_checks": {
+  "f1_eq_record": "31/31",
+  "f2_eq_record": "31/31",
+  "cv_eq_record": "31/31",
+  "sorties_eq_record": "27/27",
+  "trucks_eq_record": "27/27",
+  "each_customer_once": "31/31",
+  "route2_order_kept": "31/31",
+  "costed_drones_eq_routes": "31/31",
+  "feasible_has_cv0": "31/31"
+ },
+ "timeline_checks": {
+  "lateness_eq_c4": "4/4",
+  "times_non_decreasing_per_vehicle": "4/4",
+  "drone_departs_after_satellite_ready": "4/4",
+  "visit_order_eq_route": "4/4"
+ },
+ "a1_checks": {
+  "matches_attempt_record": "12/12",
+  "eliminated_route_found_in_before": "12/12",
+  "eliminated_customers_served_after": "12/12",
+  "both_feasible": "12/12"
+ },
+ "a1_successes": 12
+}

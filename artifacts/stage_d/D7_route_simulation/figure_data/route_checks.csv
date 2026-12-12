@@ -1,0 +1,32 @@
+figure,solution_id,instance,seed,method,f1_eq_record,f2_eq_record,cv_eq_record,sorties_eq_record,trucks_eq_record,each_customer_once,route2_order_kept,costed_drones_eq_routes,feasible_has_cv0
+compare_30_seed4_min_f1,D5-25,"Ca1-2,3,30",4,orig,True,True,True,True,True,True,True,True,True
+compare_30_seed4_min_f1,D5-29,"Ca1-2,3,30",4,final,True,True,True,True,True,True,True,True,True
+compare_30_seed4_min_f2,D5-25,"Ca1-2,3,30",4,orig,True,True,True,True,True,True,True,True,True
+compare_30_seed4_min_f2,D5-26,"Ca1-2,3,30",4,final,True,True,True,True,True,True,True,True,True
+compare_30_seed4_trade_off,D5-25,"Ca1-2,3,30",4,orig,True,True,True,True,True,True,True,True,True
+compare_30_seed4_trade_off,D5-27,"Ca1-2,3,30",4,final,True,True,True,True,True,True,True,True,True
+compare_30_seed2_min_f1,D5-17,"Ca1-2,3,30",2,orig,True,True,True,True,True,True,True,True,True
+compare_30_seed2_min_f1,D5-19,"Ca1-2,3,30",2,final,True,True,True,True,True,True,True,True,True
+compare_30_seed2_min_f2,D5-16,"Ca1-2,3,30",2,orig,True,True,True,True,True,True,True,True,True
+compare_30_seed2_min_f2,D5-21,"Ca1-2,3,30",2,final,True,True,True,True,True,True,True,True,True
+compare_30_seed2_trade_off,D5-16,"Ca1-2,3,30",2,orig,True,True,True,True,True,True,True,True,True
+compare_30_seed2_trade_off,D5-20,"Ca1-2,3,30",2,final,True,True,True,True,True,True,True,True,True
+compare_50_seed6_min_f1,D5-69,"Ca1-2,3,50",6,orig,True,True,True,True,True,True,True,True,True
+compare_50_seed6_min_f1,D5-73,"Ca1-2,3,50",6,final,True,True,True,True,True,True,True,True,True
+compare_50_seed6_min_f2,D5-70,"Ca1-2,3,50",6,orig,True,True,True,True,True,True,True,True,True
+compare_50_seed6_min_f2,D5-71,"Ca1-2,3,50",6,final,True,True,True,True,True,True,True,True,True
+compare_50_seed6_trade_off,D5-70,"Ca1-2,3,50",6,orig,True,True,True,True,True,True,True,True,True
+compare_50_seed6_trade_off,D5-74,"Ca1-2,3,50",6,final,True,True,True,True,True,True,True,True,True
+compare_50_seed3_min_f1,D5-53,"Ca1-2,3,50",3,orig,True,True,True,True,True,True,True,True,True
+compare_50_seed3_min_f1,D5-55,"Ca1-2,3,50",3,final,True,True,True,True,True,True,True,True,True
+compare_50_seed3_min_f2,D5-50,"Ca1-2,3,50",3,orig,True,True,True,True,True,True,True,True,True
+compare_50_seed3_min_f2,D5-54,"Ca1-2,3,50",3,final,True,True,True,True,True,True,True,True,True
+compare_50_seed3_trade_off,D5-51,"Ca1-2,3,50",3,orig,True,True,True,True,True,True,True,True,True
+compare_50_seed3_trade_off,D5-57,"Ca1-2,3,50",3,final,True,True,True,True,True,True,True,True,True
+map_15_seed3_final,D5-6,"Ca1-2,3,15",3,final,True,True,True,True,True,True,True,True,True
+diagnostic_100_seed1_min_cv_infeasible,D5-75,"Ca1-2,3,100",1,orig,True,True,True,True,True,True,True,True,True
+diagnostic_100_seed1_min_cv_infeasible,D5-76,"Ca1-2,3,100",1,final,True,True,True,True,True,True,True,True,True
+v1_30_seed2,A1+A2 seed 2 min F2,"Ca1-2,3,30",2,A1+A2,True,True,True,,,True,True,True,True
+v1_30_seed4,A1+A2 seed 4 min F2,"Ca1-2,3,30",4,A1+A2,True,True,True,,,True,True,True,True
+v1_50_seed4,A1+A2 seed 4 min F2,"Ca1-2,3,50",4,A1+A2,True,True,True,,,True,True,True,True
+v1_50_seed6,A1+A2 seed 6 min F2,"Ca1-2,3,50",6,A1+A2,True,True,True,,,True,True,True,True

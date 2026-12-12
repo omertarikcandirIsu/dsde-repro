@@ -1,0 +1,5 @@
+solution_id,instance,seed,method,events,lateness_eq_c4,lateness,c4,times_non_decreasing_per_vehicle,drone_departs_after_satellite_ready,visit_order_eq_route,derived_events
+D5-25,"Ca1-2,3,30",4,orig,88,True,0,0,True,True,True,9
+D5-27,"Ca1-2,3,30",4,final,91,True,0,0,True,True,True,10
+D5-70,"Ca1-2,3,50",6,orig,152,True,0,0,True,True,True,17
+D5-74,"Ca1-2,3,50",6,final,149,True,0,0,True,True,True,16

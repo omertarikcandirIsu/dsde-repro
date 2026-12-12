@@ -1,0 +1,52 @@
+figure,instance,seed,method,solution_id,category,criterion,f1,f2,cv,feasible,active_trucks,truck_trips,costed_drones,drone_routes,truck_served_satellites,drone_only_satellites,customers_served,hv_change_pct,a1_id
+compare_30_seed4_min_f1,"Ca1-2,3,30",4,orig,D5-25,min-F1,largest HV gain of the final method; min-F1 of the method's final Pareto set,39.38,2.41991447683,0,True,1,1,8,8,1,2,30,17.36300768,
+compare_30_seed4_min_f1,"Ca1-2,3,30",4,final,D5-29,min-F1,largest HV gain of the final method; min-F1 of the method's final Pareto set,36.02,2.77772160815,0,True,1,1,7,7,1,2,30,17.36300768,
+compare_30_seed4_min_f2,"Ca1-2,3,30",4,orig,D5-25,min-F2,largest HV gain of the final method; min-F2 of the method's final Pareto set,39.38,2.41991447683,0,True,1,1,8,8,1,2,30,17.36300768,
+compare_30_seed4_min_f2,"Ca1-2,3,30",4,final,D5-26,min-F2,largest HV gain of the final method; min-F2 of the method's final Pareto set,46.1,2.46160287845,0,True,1,1,10,10,1,2,30,17.36300768,
+compare_30_seed4_trade_off,"Ca1-2,3,30",4,orig,D5-25,trade-off,largest HV gain of the final method; trade-off of the method's final Pareto set,39.38,2.41991447683,0,True,1,1,8,8,1,2,30,17.36300768,
+compare_30_seed4_trade_off,"Ca1-2,3,30",4,final,D5-27,trade-off,largest HV gain of the final method; trade-off of the method's final Pareto set,42.74,2.51680515608,0,True,1,1,9,9,1,2,30,17.36300768,
+compare_30_seed2_min_f1,"Ca1-2,3,30",2,orig,D5-17,min-F1,weakest HV result of the final method; min-F1 of the method's final Pareto set,36.02,2.72760162684,0,True,1,1,7,7,1,2,30,-0.4157406657,
+compare_30_seed2_min_f1,"Ca1-2,3,30",2,final,D5-19,min-F1,weakest HV result of the final method; min-F1 of the method's final Pareto set,36.02,2.72760162684,0,True,1,1,7,7,1,2,30,-0.4157406657,
+compare_30_seed2_min_f2,"Ca1-2,3,30",2,orig,D5-16,min-F2,weakest HV result of the final method; min-F2 of the method's final Pareto set,39.38,2.49429341994,0,True,1,1,8,8,1,2,30,-0.4157406657,
+compare_30_seed2_min_f2,"Ca1-2,3,30",2,final,D5-21,min-F2,weakest HV result of the final method; min-F2 of the method's final Pareto set,46.1,2.46404803474,0,True,1,1,10,10,1,2,30,-0.4157406657,
+compare_30_seed2_trade_off,"Ca1-2,3,30",2,orig,D5-16,trade-off,weakest HV result of the final method; trade-off of the method's final Pareto set,39.38,2.49429341994,0,True,1,1,8,8,1,2,30,-0.4157406657,
+compare_30_seed2_trade_off,"Ca1-2,3,30",2,final,D5-20,trade-off,weakest HV result of the final method; trade-off of the method's final Pareto set,39.38,2.59140924033,0,True,1,1,8,8,1,2,30,-0.4157406657,
+compare_50_seed6_min_f1,"Ca1-2,3,50",6,orig,D5-69,min-F1,largest HV gain of the final method; min-F1 of the method's final Pareto set,62.9,4.79188685768,0,True,1,1,15,15,1,2,50,48.4556915,
+compare_50_seed6_min_f1,"Ca1-2,3,50",6,final,D5-73,min-F1,largest HV gain of the final method; min-F1 of the method's final Pareto set,56.18,4.87707278392,0,True,1,1,13,13,1,2,50,48.4556915,
+compare_50_seed6_min_f2,"Ca1-2,3,50",6,orig,D5-70,min-F2,largest HV gain of the final method; min-F2 of the method's final Pareto set,66.26,4.5512588116,0,True,1,1,16,16,1,2,50,48.4556915,
+compare_50_seed6_min_f2,"Ca1-2,3,50",6,final,D5-71,min-F2,largest HV gain of the final method; min-F2 of the method's final Pareto set,66.26,4.46884723358,0,True,1,1,16,16,1,2,50,48.4556915,
+compare_50_seed6_trade_off,"Ca1-2,3,50",6,orig,D5-70,trade-off,largest HV gain of the final method; trade-off of the method's final Pareto set,66.26,4.5512588116,0,True,1,1,16,16,1,2,50,48.4556915,
+compare_50_seed6_trade_off,"Ca1-2,3,50",6,final,D5-74,trade-off,largest HV gain of the final method; trade-off of the method's final Pareto set,62.9,4.50694899051,0,True,1,1,15,15,1,2,50,48.4556915,
+compare_50_seed3_min_f1,"Ca1-2,3,50",3,orig,D5-53,min-F1,weakest HV result of the final method; min-F1 of the method's final Pareto set,56.18,4.56478486341,0,True,1,1,13,13,1,2,50,-17.59262627,
+compare_50_seed3_min_f1,"Ca1-2,3,50",3,final,D5-55,min-F1,weakest HV result of the final method; min-F1 of the method's final Pareto set,59.54,4.73241577037,0,True,1,1,14,14,1,2,50,-17.59262627,
+compare_50_seed3_min_f2,"Ca1-2,3,50",3,orig,D5-50,min-F2,weakest HV result of the final method; min-F2 of the method's final Pareto set,66.26,4.36309608698,0,True,1,1,16,16,1,2,50,-17.59262627,
+compare_50_seed3_min_f2,"Ca1-2,3,50",3,final,D5-54,min-F2,weakest HV result of the final method; min-F2 of the method's final Pareto set,69.62,4.40753064616,0,True,1,1,17,17,1,2,50,-17.59262627,
+compare_50_seed3_trade_off,"Ca1-2,3,50",3,orig,D5-51,trade-off,weakest HV result of the final method; trade-off of the method's final Pareto set,59.54,4.50528982033,0,True,1,1,14,14,1,2,50,-17.59262627,
+compare_50_seed3_trade_off,"Ca1-2,3,50",3,final,D5-57,trade-off,weakest HV result of the final method; trade-off of the method's final Pareto set,62.9,4.51683253426,0,True,1,1,15,15,1,2,50,-17.59262627,
+map_15_seed3_final,"Ca1-2,3,15",3,final,D5-6,only feasible solution,only feasible solution at 15 customers,25.94,1.61148293692,0,True,1,1,4,4,1,0,15,,
+diagnostic_100_seed1_min_cv_infeasible,"Ca1-2,3,100",1,orig,D5-75,diagnostic min CV (INFEASIBLE),minimum CV of seed 1; no feasible solution exists,89.78,8.76650262022,1908.34063123,False,1,1,23,23,1,2,100,,
+diagnostic_100_seed1_min_cv_infeasible,"Ca1-2,3,100",1,final,D5-76,diagnostic min CV (INFEASIBLE),minimum CV of seed 1; no feasible solution exists,89.78,9.80023086457,1611.89589411,False,1,1,23,23,2,1,100,,
+a1_30_seed5,"Ca1-2,3,30",5,final,A1-2 before,A1 before,stored A1 attempt record (outcome success),42.74,2.57455336449,0,True,1,1,9,9,1,2,30,,A1-2
+a1_30_seed5,"Ca1-2,3,30",5,final,A1-2 after,A1 after,stored A1 attempt record (outcome success),39.38,2.49429341994,0,True,1,1,8,8,1,2,30,,A1-2
+a1_30_seed6,"Ca1-2,3,30",6,final,A1-4 before,A1 before,stored A1 attempt record (outcome success),42.74,2.51542041613,0,True,1,1,9,9,1,2,30,,A1-4
+a1_30_seed6,"Ca1-2,3,30",6,final,A1-4 after,A1 after,stored A1 attempt record (outcome success),39.38,2.58845290741,0,True,1,1,8,8,1,2,30,,A1-4
+a1_50_seed3,"Ca1-2,3,50",3,final,A1-7 before,A1 before,stored A1 attempt record (outcome success),62.9,4.59422953061,0,True,1,1,15,15,1,2,50,,A1-7
+a1_50_seed3,"Ca1-2,3,50",3,final,A1-7 after,A1 after,stored A1 attempt record (outcome success),59.54,4.73241577037,0,True,1,1,14,14,1,2,50,,A1-7
+a1_50_seed1,"Ca1-2,3,50",1,final,A1-5 before,A1 before,stored A1 attempt record (outcome success),62.9,4.79188685768,0,True,1,1,15,15,1,2,50,,A1-5
+a1_50_seed1,"Ca1-2,3,50",1,final,A1-5 after,A1 after,stored A1 attempt record (outcome success),59.54,5.06275015509,0,True,1,1,14,14,1,2,50,,A1-5
+a1_50_seed4_chain,"Ca1-2,3,50",4,final,A1-8 before,A1 before,stored A1 attempt record (outcome success),69.62,4.69651735169,0,True,1,1,17,17,1,2,50,,A1-8
+a1_50_seed4_chain,"Ca1-2,3,50",4,final,A1-8 after,A1 after,stored A1 attempt record (outcome success),66.26,4.89097644133,0,True,1,1,16,16,1,2,50,,A1-8
+a1_50_seed4_chain,"Ca1-2,3,50",4,final,A1-9 after,A1 after,stored A1 attempt record (outcome success),62.9,4.80024201636,0,True,1,1,15,15,1,2,50,,A1-9
+a1_50_seed4_chain,"Ca1-2,3,50",4,final,A1-10 after,A1 after,stored A1 attempt record (outcome success),59.54,5.1277964724,0,True,1,1,14,14,1,2,50,,A1-10
+v1_30_seed2,"Ca1-2,3,30",2,A1+A2,A1+A2 seed 2 min F2,A1+A2 min F2,largest F2 gain of the final method's min F2 vs A1+A2's min F2 (seeds 1-6),42.74,2.57274195554,0,True,1,1,9,9,1,2,30,,
+v1_30_seed2,"Ca1-2,3,30",2,final,D5-21,Final min F2,largest F2 gain of the final method's min F2 vs A1+A2's min F2 (seeds 1-6),46.1,2.46404803474,0,True,1,1,10,10,1,2,30,,
+v1_30_seed4,"Ca1-2,3,30",4,A1+A2,A1+A2 seed 4 min F2,A1+A2 min F2,weakest F2 result of the final method's min F2 vs A1+A2's min F2 (seeds 1-6),42.74,2.43414691477,0,True,1,1,9,9,1,2,30,,
+v1_30_seed4,"Ca1-2,3,30",4,final,D5-26,Final min F2,weakest F2 result of the final method's min F2 vs A1+A2's min F2 (seeds 1-6),46.1,2.46160287845,0,True,1,1,10,10,1,2,30,,
+v1_50_seed4,"Ca1-2,3,50",4,A1+A2,A1+A2 seed 4 min F2,A1+A2 min F2,largest F2 gain of the final method's min F2 vs A1+A2's min F2 (seeds 1-6),69.62,4.69651735169,0,True,1,1,17,17,1,2,50,,
+v1_50_seed4,"Ca1-2,3,50",4,final,D5-63,Final min F2,largest F2 gain of the final method's min F2 vs A1+A2's min F2 (seeds 1-6),72.98,4.62514078043,0,True,1,1,18,18,1,2,50,,
+v1_50_seed6,"Ca1-2,3,50",6,A1+A2,A1+A2 seed 6 min F2,A1+A2 min F2,weakest F2 result of the final method's min F2 vs A1+A2's min F2 (seeds 1-6),66.26,4.46884723358,0,True,1,1,16,16,1,2,50,,
+v1_50_seed6,"Ca1-2,3,50",6,final,D5-71,Final min F2,weakest F2 result of the final method's min F2 vs A1+A2's min F2 (seeds 1-6),66.26,4.46884723358,0,True,1,1,16,16,1,2,50,,
+simulation_30_seed4,"Ca1-2,3,30",4,orig,D5-25,trade-off (simulation),trade-off solution of the comparison seed with the largest HV gain,39.38,2.41991447683,0,True,1,1,8,8,1,2,30,,
+simulation_30_seed4,"Ca1-2,3,30",4,final,D5-27,trade-off (simulation),trade-off solution of the comparison seed with the largest HV gain,42.74,2.51680515608,0,True,1,1,9,9,1,2,30,,
+simulation_50_seed6,"Ca1-2,3,50",6,orig,D5-70,trade-off (simulation),trade-off solution of the comparison seed with the largest HV gain,66.26,4.5512588116,0,True,1,1,16,16,1,2,50,,
+simulation_50_seed6,"Ca1-2,3,50",6,final,D5-74,trade-off (simulation),trade-off solution of the comparison seed with the largest HV gain,62.9,4.50694899051,0,True,1,1,15,15,1,2,50,,

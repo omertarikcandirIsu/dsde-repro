@@ -1,0 +1,2 @@
+a1_id,instance,seed,level,eliminated_route_start_sat,eliminated_customers,f1_before,f1_after,f2_before,f2_after,cv_before,cv_after,drone_routes_before,drone_routes_after,costed_drones_before,costed_drones_after,trucks_before,trucks_after,after_in_final_pareto,eliminated_route_found_in_before,eliminated_customers_served_after,receiving_routes_after,matches_attempt_record,both_feasible
+A1-5,"Ca1-2,3,50",1,0,2,9 26 21,62.9,59.54,4.79188685768,5.06275015509,0,0,15,14,15,14,1,1,True,True,True,D6 D11 D12,True,True
