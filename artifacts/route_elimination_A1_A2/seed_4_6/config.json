@@ -1,0 +1,90 @@
+{
+ "instances": [
+  "Ca1-2,3,15",
+  "Ca1-2,3,30",
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "customer_scales_in_data": [
+  15,
+  30,
+  50,
+  100
+ ],
+ "seeds": [
+  4,
+  5,
+  6
+ ],
+ "theta": 5,
+ "N": 20,
+ "methods": {
+  "Original DSDE": "baseline_py.run_dsde, 2000 FE (stored run, real run time)",
+  "Current Proposed Method": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "local",
+   "route_elimination": false,
+   "load_aware": false
+  },
+  "Updated Proposed Method": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "local",
+   "route_elimination": true,
+   "load_aware": true
+  }
+ },
+ "common": {
+  "total_fe": 2000,
+  "dsde_fe": 1000,
+  "local_fe_max": 1000,
+  "k": 5,
+  "max_depth": 2,
+  "max_ejections_per_step": 1,
+  "max_evals_per_seed": 500,
+  "es_target": 3,
+  "es_mode": "local",
+  "include_seed_in_pareto": false,
+  "constraint_guided": false,
+  "feasibility": "evaluator",
+  "drone_capacity_guard": true,
+  "shared_cache": false
+ },
+ "same_start_pool_checked": {
+  "Ca1-2,3,15 s4": true,
+  "Ca1-2,3,15 s5": true,
+  "Ca1-2,3,15 s6": true,
+  "Ca1-2,3,30 s4": true,
+  "Ca1-2,3,30 s5": true,
+  "Ca1-2,3,30 s6": true,
+  "Ca1-2,3,50 s4": true,
+  "Ca1-2,3,50 s5": true,
+  "Ca1-2,3,50 s6": true,
+  "Ca1-2,3,100 s4": true,
+  "Ca1-2,3,100 s5": true,
+  "Ca1-2,3,100 s6": true
+ },
+ "hv": "source Problem.optimum normalisation (same for all methods)",
+ "igd_plus_reference": "per instance: non-dominated feasible points of all runs in this report",
+ "prior_record_check": {
+  "Original DSDE | Ca1-2,3,50 s4": true,
+  "Current Proposed Method | Ca1-2,3,50 s4": true,
+  "Original DSDE | Ca1-2,3,50 s5": true,
+  "Current Proposed Method | Ca1-2,3,50 s5": true,
+  "Original DSDE | Ca1-2,3,50 s6": true,
+  "Current Proposed Method | Ca1-2,3,50 s6": true,
+  "Original DSDE | Ca1-2,3,100 s4": true,
+  "Current Proposed Method | Ca1-2,3,100 s4": true,
+  "Original DSDE | Ca1-2,3,100 s5": true,
+  "Current Proposed Method | Ca1-2,3,100 s5": true,
+  "Original DSDE | Ca1-2,3,100 s6": true,
+  "Current Proposed Method | Ca1-2,3,100 s6": true
+ }
+}

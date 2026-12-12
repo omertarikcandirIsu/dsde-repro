@@ -1,0 +1,12 @@
+Seed 4-6 was run on the same code as seed 1-3 (commit f23c5d7 + the seed 1-3 artifact commit 051aeac;
+no code change in between). Technical verification: see seed_1_3/test_results.txt
+(full pytest 680 passed, 46 skipped = MATLAB parity tests, DSDE_MATLAB_PARITY=1, not run).
+
+Seed 4-6 run checks:
+  Start pools of Methods 2 and 3 identical in 12/12 runs (routes, objectives, CV).
+  Original DSDE and Current Proposed Method reproduce the committed final_seed_order_comparison records
+  (F1, F2, HV, CV, local FE) on Ca1-2,3,50 / 100 seeds 4-6 (12/12, runs.csv matches_prior_record).
+  Total FE <= 2000 in every run.
+  constraint_validation.csv: 61/61 checked solutions (incl. 9 successful eliminations) serve every customer
+  once, return to the nearest satellite and have truck deliveries matching the drones' satellite demand;
+  no model-check violation codes on the eliminated solutions.

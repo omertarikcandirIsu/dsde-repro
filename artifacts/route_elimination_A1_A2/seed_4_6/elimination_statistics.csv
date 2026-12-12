@@ -1,0 +1,25 @@
+method,scale,instance,seed,attempts,evaluated_attempts,successful_eliminations,routes_removed,truck_change_success,f1_down_f2_down,f1_down_f2_equal,f1_down_f2_up,outcome_infeasible,outcome_no_insertion,outcome_known_route,outcome_fc_not_reduced,outcome_no_route_removed,rejected_battery,rejected_time_window,rejected_truck,rejected_capacity_guard,rejected_sync_model,pruned_capacity,pruned_battery,chain_ops,direct_ops,elimination_fe,elimination_time_s,elimination_fe_share_of_local,f1_before_first_success,f1_after_last_success,f2_before_first_success,f2_after_successes,successes_in_final_pareto,f2_only_egecs_moves,failure_reasons
+Current Proposed Method,15,"Ca1-2,3,15",4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,15,"Ca1-2,3,15",5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,15,"Ca1-2,3,15",6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,30,"Ca1-2,3,30",4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,30,"Ca1-2,3,30",5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,30,"Ca1-2,3,30",6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,50,"Ca1-2,3,50",4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,50,"Ca1-2,3,50",5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,50,"Ca1-2,3,50",6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,1,{}
+Current Proposed Method,100,"Ca1-2,3,100",4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,100,"Ca1-2,3,100",5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Current Proposed Method,100,"Ca1-2,3,100",6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Updated Proposed Method,15,"Ca1-2,3,15",4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Updated Proposed Method,15,"Ca1-2,3,15",5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Updated Proposed Method,15,"Ca1-2,3,15",6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Updated Proposed Method,30,"Ca1-2,3,30",4,15,15,2,2,0,1,0,1,13,0,0,0,0,1,13,0,0,0,0,40,0,53,15,0.10687937476905063,0.2459016393442623,39.379999999999995,36.019999999999996,2.6608247349266128,"[2.777722, 2.434147]",2,0,"{""c4_time"": 12, ""c2_battery;c4_time"": 1}"
+Updated Proposed Method,30,"Ca1-2,3,30",5,35,32,2,2,0,2,0,0,30,0,3,0,0,4,30,0,0,0,11,153,1,123,32,0.20109992107609287,0.032,42.739999999999995,39.379999999999995,2.5745533644868477,"[2.494293, 2.494293]",1,0,"{""c4_time"": 26, ""c2_battery;c4_time"": 4, ""known_route"": 3}"
+Updated Proposed Method,30,"Ca1-2,3,30",6,20,18,2,2,0,0,0,2,16,0,2,0,0,1,16,0,0,0,0,40,4,62,18,0.10301041411003098,0.018,42.739999999999995,39.379999999999995,2.515420416126521,"[2.588453, 2.588453]",1,0,"{""c4_time"": 15, ""known_route"": 2, ""c2_battery;c4_time"": 1}"
+Updated Proposed Method,50,"Ca1-2,3,50",4,15,15,1,1,0,0,0,1,14,0,0,0,0,1,14,0,0,0,0,87,4,47,15,0.12150937301339582,0.1485148514851485,69.62,66.25999999999999,4.696517351690898,[4.890976],1,0,"{""c4_time"": 13, ""c2_battery;c4_time"": 1}"
+Updated Proposed Method,50,"Ca1-2,3,50",5,22,22,1,1,0,0,0,1,21,0,0,0,0,3,21,0,0,0,0,212,4,65,22,0.10977416700916365,0.5238095238095238,62.9,59.54,4.79188685767813,[5.06275],1,0,"{""c4_time"": 18, ""c2_battery;c4_time"": 3}"
+Updated Proposed Method,50,"Ca1-2,3,50",6,19,19,1,1,0,0,0,1,18,0,0,0,0,2,18,0,0,0,9,89,1,60,19,0.14416566723957658,0.2923076923076923,66.25999999999999,62.9,4.468847233578717,[4.506949],1,0,"{""c4_time"": 16, ""c2_battery;c4_time"": 2}"
+Updated Proposed Method,100,"Ca1-2,3,100",4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Updated Proposed Method,100,"Ca1-2,3,100",5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
+Updated Proposed Method,100,"Ca1-2,3,100",6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,nan,nan,nan,[],0,0,{}
