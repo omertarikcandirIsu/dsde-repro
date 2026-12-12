@@ -1,0 +1,14 @@
+check,status,detail
+HV recomputed from the stored Pareto points equals the recorded HV,PASS,"70 feasible runs, max |diff| 0.00e+00"
+"same HV normalisation in every source (HV.m, Problem.optimum x 1.1, reference point (1,1))",PASS,HV recomputed with one function for all sources; recorded values agree (check above)
+stored Pareto point list length = Pareto count,PASS,0 mismatches
+total FE <= 2000 in every run,PASS,max 2000 over 132 runs
+total FE = DSDE FE + local FE,PASS,max |diff| 0
+total runtime = DSDE + local + final time,PASS,max |diff| 0.00e+00 s
+A1 elimination time is part of the local time,PASS,0 runs where it is larger
+cross-check: DSDE + EGECS + Pareto-ES = Proposed Method in artifacts/stage_B/review/R7_methods_depth/runs.csv,PASS,"12 runs, 0 differences"
+cross-check: Original DSDE = Original DSDE in artifacts/stage_B/review/R7_methods_depth/runs.csv,PASS,"12 runs, 0 differences"
+cross-check: Original DSDE = Original DSDE in artifacts/route_elimination_A1_A2/seed_1_3/runs.csv,PASS,"12 runs, 0 differences"
+cross-check: Original DSDE = Original DSDE in artifacts/route_elimination_A1_A2/seed_4_6/runs.csv,PASS,"12 runs, 0 differences"
+cross-check: DSDE + EGECS + Pareto-ES + A1 + A2 = Updated Proposed Method in artifacts/route_elimination_A1_A2/seed_1_3/runs.csv,PASS,"12 runs, 0 differences"
+cross-check: DSDE + EGECS + Pareto-ES + A1 + A2 = Updated Proposed Method in artifacts/route_elimination_A1_A2/seed_4_6/runs.csv,PASS,"12 runs, 0 differences"

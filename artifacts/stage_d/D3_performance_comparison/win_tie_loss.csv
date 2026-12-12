@@ -1,0 +1,715 @@
+phase,challenger,baseline,metric,scale,wins,ties,losses,undefined,valid_pairs
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f1,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f1,30,1,5,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f1,50,3,1,2,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f1,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f1,all,4,6,2,12,12
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f2,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f2,30,5,0,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f2,50,3,2,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f2,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,f2,all,8,2,2,12,12
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,hv,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,hv,30,5,0,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,hv,50,3,0,3,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,hv,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,hv,all,8,0,4,12,12
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,igd_plus,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,igd_plus,30,5,0,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,igd_plus,50,3,0,3,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,igd_plus,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,igd_plus,all,8,0,4,12,12
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,cv,15,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,cv,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,cv,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,cv,100,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,cv,all,12,12,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,feasible,15,1,5,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,feasible,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,feasible,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,feasible,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,feasible,all,1,23,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,unique_pareto,15,1,5,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,unique_pareto,30,5,1,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,unique_pareto,50,3,3,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,unique_pareto,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,unique_pareto,all,9,15,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f1,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f1,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f1,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f1,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f1,all,0,12,0,12,12
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f1,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f1,30,1,5,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f1,50,3,1,2,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f1,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f1,all,4,6,2,12,12
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f2,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f2,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f2,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f2,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,trucks_at_min_f2,all,0,12,0,12,12
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f2,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f2,30,0,0,6,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f2,50,0,4,2,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f2,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,drones_at_min_f2,all,0,4,8,12,12
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_fe,15,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_fe,30,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_fe,50,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_fe,100,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_fe,all,24,0,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_fe,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_fe,30,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_fe,50,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_fe,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_fe,all,0,0,0,24,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,total_fe,15,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,total_fe,30,3,3,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,total_fe,50,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,total_fe,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,total_fe,all,9,15,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_time_s,15,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_time_s,30,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_time_s,50,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_time_s,100,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,dsde_time_s,all,24,0,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_time_s,15,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_time_s,30,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_time_s,50,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_time_s,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,local_time_s,all,0,0,0,24,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,runtime_s,15,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,runtime_s,30,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,runtime_s,50,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,runtime_s,100,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,Original DSDE,runtime_s,all,24,0,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f1,15,0,1,0,5,1
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f1,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f1,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f1,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f1,all,0,13,0,11,13
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f2,15,0,1,0,5,1
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f2,30,5,0,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f2,50,1,5,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f2,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,f2,all,6,6,1,11,13
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,hv,15,0,1,0,5,1
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,hv,30,5,0,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,hv,50,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,hv,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,hv,all,11,1,1,11,13
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,15,0,1,0,5,1
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,30,5,0,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,50,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,all,11,1,1,11,13
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,cv,15,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,cv,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,cv,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,cv,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,cv,all,0,24,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,feasible,15,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,feasible,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,feasible,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,feasible,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,feasible,all,0,24,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,15,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,30,6,0,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,50,2,4,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,all,8,16,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,15,0,1,0,5,1
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,all,0,13,0,11,13
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,15,0,1,0,5,1
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,all,0,13,0,11,13
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,15,0,1,0,5,1
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,all,0,13,0,11,13
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,15,0,1,0,5,1
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,30,0,0,6,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,50,0,5,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,100,0,0,0,6,0
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,all,0,6,7,11,13
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,15,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,all,0,24,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,15,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,30,3,3,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,50,4,1,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,all,7,16,1,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,15,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,30,3,3,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,50,4,1,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,all,7,16,1,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,15,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,30,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,all,0,24,0,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,15,4,0,2,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,30,2,0,4,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,50,0,0,6,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,100,3,0,3,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,all,9,0,15,0,24
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,15,1,3,2,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,30,1,4,1,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,50,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,100,0,6,0,0,6
+development,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,all,2,19,3,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f1,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f1,30,1,5,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f1,50,3,1,2,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f1,all,4,6,2,12,12
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f2,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f2,30,2,1,3,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f2,50,2,3,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,f2,all,4,4,4,12,12
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,hv,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,hv,30,2,1,3,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,hv,50,3,0,3,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,hv,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,hv,all,5,1,6,12,12
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,igd_plus,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,igd_plus,30,3,0,3,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,igd_plus,50,3,0,3,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,igd_plus,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,igd_plus,all,6,0,6,12,12
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,cv,15,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,cv,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,cv,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,cv,100,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,cv,all,12,12,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,feasible,15,1,5,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,feasible,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,feasible,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,feasible,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,feasible,all,1,23,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,unique_pareto,15,1,5,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,unique_pareto,30,3,2,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,unique_pareto,50,3,2,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,unique_pareto,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,unique_pareto,all,7,15,2,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f1,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f1,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f1,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f1,all,0,12,0,12,12
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f1,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f1,30,1,5,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f1,50,3,1,2,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f1,all,4,6,2,12,12
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f2,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f2,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f2,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,trucks_at_min_f2,all,0,12,0,12,12
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f2,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f2,30,1,2,3,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f2,50,0,5,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,drones_at_min_f2,all,1,7,4,12,12
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_fe,15,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_fe,30,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_fe,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_fe,100,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_fe,all,24,0,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_fe,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_fe,30,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_fe,50,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_fe,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_fe,all,0,0,0,24,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,total_fe,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,total_fe,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,total_fe,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,total_fe,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,total_fe,all,8,16,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_time_s,15,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_time_s,30,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_time_s,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_time_s,100,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,dsde_time_s,all,24,0,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_time_s,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_time_s,30,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_time_s,50,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_time_s,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,local_time_s,all,0,0,0,24,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,runtime_s,15,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,runtime_s,30,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,runtime_s,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,runtime_s,100,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,Original DSDE,runtime_s,all,24,0,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f1,15,0,1,0,5,1
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f1,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f1,50,4,2,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f1,all,6,7,0,11,13
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f2,15,0,1,0,5,1
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f2,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f2,50,0,5,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,f2,all,2,10,1,11,13
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,hv,15,0,1,0,5,1
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,hv,30,3,3,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,hv,50,5,1,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,hv,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,hv,all,8,5,0,11,13
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,igd_plus,15,0,1,0,5,1
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,igd_plus,30,3,3,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,igd_plus,50,5,1,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,igd_plus,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,igd_plus,all,8,5,0,11,13
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,cv,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,cv,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,cv,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,cv,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,cv,all,0,24,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,feasible,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,feasible,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,feasible,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,feasible,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,feasible,all,0,24,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,unique_pareto,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,unique_pareto,30,1,4,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,unique_pareto,50,4,1,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,unique_pareto,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,unique_pareto,all,5,17,2,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f1,15,0,1,0,5,1
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f1,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f1,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f1,all,0,13,0,11,13
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f1,15,0,1,0,5,1
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f1,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f1,50,4,2,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f1,all,6,7,0,11,13
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f2,15,0,1,0,5,1
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f2,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f2,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,trucks_at_min_f2,all,0,13,0,11,13
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f2,15,0,1,0,5,1
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f2,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f2,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,drones_at_min_f2,all,2,11,0,11,13
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_fe,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_fe,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_fe,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_fe,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_fe,all,0,24,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_fe,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_fe,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_fe,50,5,0,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_fe,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_fe,all,7,16,1,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,total_fe,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,total_fe,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,total_fe,50,5,0,1,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,total_fe,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,total_fe,all,7,16,1,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_time_s,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_time_s,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_time_s,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_time_s,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,dsde_time_s,all,0,24,0,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_time_s,15,4,0,2,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_time_s,30,0,0,6,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_time_s,50,0,0,6,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_time_s,100,5,1,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,local_time_s,all,9,1,14,0,24
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,runtime_s,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,runtime_s,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,runtime_s,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,runtime_s,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES + A1 + A2,DSDE + EGECS + Pareto-ES,runtime_s,all,0,24,0,0,24
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f1,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f1,30,0,5,1,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f1,50,2,1,3,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f1,all,2,6,4,12,12
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f2,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f2,30,1,1,4,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f2,50,2,3,1,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,f2,all,3,4,5,12,12
+development,DSDE + EGECS + Pareto-ES,Original DSDE,hv,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,hv,30,0,1,5,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,hv,50,3,0,3,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,hv,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,hv,all,3,1,8,12,12
+development,DSDE + EGECS + Pareto-ES,Original DSDE,igd_plus,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,igd_plus,30,1,0,5,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,igd_plus,50,3,0,3,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,igd_plus,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,igd_plus,all,4,0,8,12,12
+development,DSDE + EGECS + Pareto-ES,Original DSDE,cv,15,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,cv,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,cv,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,cv,100,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,cv,all,12,12,0,0,24
+development,DSDE + EGECS + Pareto-ES,Original DSDE,feasible,15,1,5,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,feasible,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,feasible,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,feasible,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,feasible,all,1,23,0,0,24
+development,DSDE + EGECS + Pareto-ES,Original DSDE,unique_pareto,15,1,5,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,unique_pareto,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,unique_pareto,50,2,1,3,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,unique_pareto,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,unique_pareto,all,5,16,3,0,24
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f1,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f1,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f1,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f1,all,0,12,0,12,12
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f1,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f1,30,0,5,1,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f1,50,2,1,3,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f1,all,2,6,4,12,12
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f2,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f2,30,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f2,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,trucks_at_min_f2,all,0,12,0,12,12
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f2,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f2,30,0,3,3,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f2,50,0,5,1,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,drones_at_min_f2,all,0,8,4,12,12
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_fe,15,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_fe,30,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_fe,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_fe,100,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_fe,all,24,0,0,0,24
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_fe,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_fe,30,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_fe,50,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_fe,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_fe,all,0,0,0,24,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,total_fe,15,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,total_fe,30,2,4,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,total_fe,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,total_fe,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,total_fe,all,8,16,0,0,24
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_time_s,15,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_time_s,30,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_time_s,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_time_s,100,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,dsde_time_s,all,24,0,0,0,24
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_time_s,15,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_time_s,30,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_time_s,50,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_time_s,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,local_time_s,all,0,0,0,24,0
+development,DSDE + EGECS + Pareto-ES,Original DSDE,runtime_s,15,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,runtime_s,30,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,runtime_s,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,runtime_s,100,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,Original DSDE,runtime_s,all,24,0,0,0,24
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,f1,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,f1,all,0,6,0,6,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,f2,50,0,5,1,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,f2,all,0,5,1,6,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,hv,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,hv,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,hv,all,0,6,0,6,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,igd_plus,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,igd_plus,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,igd_plus,all,0,6,0,6,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,cv,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,cv,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,cv,all,0,12,0,0,12
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,feasible,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,feasible,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,feasible,all,0,12,0,0,12
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,unique_pareto,50,0,4,2,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,unique_pareto,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,unique_pareto,all,0,10,2,0,12
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,trucks_at_min_f1,50,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,trucks_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,trucks_at_min_f1,all,0,0,0,12,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,drones_at_min_f1,50,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,drones_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,drones_at_min_f1,all,0,0,0,12,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,trucks_at_min_f2,50,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,trucks_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,trucks_at_min_f2,all,0,0,0,12,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,drones_at_min_f2,50,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,drones_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,drones_at_min_f2,all,0,0,0,12,0
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,dsde_fe,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,dsde_fe,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,dsde_fe,all,0,12,0,0,12
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,local_fe,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,local_fe,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,local_fe,all,6,6,0,0,12
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,total_fe,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,total_fe,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,total_fe,all,6,6,0,0,12
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,dsde_time_s,50,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,dsde_time_s,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,dsde_time_s,all,0,12,0,0,12
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,local_time_s,50,6,0,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,local_time_s,100,2,0,4,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,local_time_s,all,8,0,4,0,12
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,runtime_s,50,3,3,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,runtime_s,100,0,6,0,0,6
+development,DSDE + EGECS + Pareto-ES,DSDE + EGECS,runtime_s,all,3,9,0,0,12
+development,DSDE + EGECS,Original DSDE,f1,50,2,1,3,0,6
+development,DSDE + EGECS,Original DSDE,f1,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,f1,all,2,1,3,6,6
+development,DSDE + EGECS,Original DSDE,f2,50,2,3,1,0,6
+development,DSDE + EGECS,Original DSDE,f2,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,f2,all,2,3,1,6,6
+development,DSDE + EGECS,Original DSDE,hv,50,3,0,3,0,6
+development,DSDE + EGECS,Original DSDE,hv,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,hv,all,3,0,3,6,6
+development,DSDE + EGECS,Original DSDE,igd_plus,50,3,0,3,0,6
+development,DSDE + EGECS,Original DSDE,igd_plus,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,igd_plus,all,3,0,3,6,6
+development,DSDE + EGECS,Original DSDE,cv,50,0,6,0,0,6
+development,DSDE + EGECS,Original DSDE,cv,100,6,0,0,0,6
+development,DSDE + EGECS,Original DSDE,cv,all,6,6,0,0,12
+development,DSDE + EGECS,Original DSDE,feasible,50,0,6,0,0,6
+development,DSDE + EGECS,Original DSDE,feasible,100,0,6,0,0,6
+development,DSDE + EGECS,Original DSDE,feasible,all,0,12,0,0,12
+development,DSDE + EGECS,Original DSDE,unique_pareto,50,2,1,3,0,6
+development,DSDE + EGECS,Original DSDE,unique_pareto,100,0,6,0,0,6
+development,DSDE + EGECS,Original DSDE,unique_pareto,all,2,7,3,0,12
+development,DSDE + EGECS,Original DSDE,trucks_at_min_f1,50,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,trucks_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,trucks_at_min_f1,all,0,0,0,12,0
+development,DSDE + EGECS,Original DSDE,drones_at_min_f1,50,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,drones_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,drones_at_min_f1,all,0,0,0,12,0
+development,DSDE + EGECS,Original DSDE,trucks_at_min_f2,50,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,trucks_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,trucks_at_min_f2,all,0,0,0,12,0
+development,DSDE + EGECS,Original DSDE,drones_at_min_f2,50,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,drones_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,drones_at_min_f2,all,0,0,0,12,0
+development,DSDE + EGECS,Original DSDE,dsde_fe,50,6,0,0,0,6
+development,DSDE + EGECS,Original DSDE,dsde_fe,100,6,0,0,0,6
+development,DSDE + EGECS,Original DSDE,dsde_fe,all,12,0,0,0,12
+development,DSDE + EGECS,Original DSDE,local_fe,50,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,local_fe,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,local_fe,all,0,0,0,12,0
+development,DSDE + EGECS,Original DSDE,total_fe,50,0,6,0,0,6
+development,DSDE + EGECS,Original DSDE,total_fe,100,0,6,0,0,6
+development,DSDE + EGECS,Original DSDE,total_fe,all,0,12,0,0,12
+development,DSDE + EGECS,Original DSDE,dsde_time_s,50,6,0,0,0,6
+development,DSDE + EGECS,Original DSDE,dsde_time_s,100,6,0,0,0,6
+development,DSDE + EGECS,Original DSDE,dsde_time_s,all,12,0,0,0,12
+development,DSDE + EGECS,Original DSDE,local_time_s,50,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,local_time_s,100,0,0,0,6,0
+development,DSDE + EGECS,Original DSDE,local_time_s,all,0,0,0,12,0
+development,DSDE + EGECS,Original DSDE,runtime_s,50,6,0,0,0,6
+development,DSDE + EGECS,Original DSDE,runtime_s,100,6,0,0,0,6
+development,DSDE + EGECS,Original DSDE,runtime_s,all,12,0,0,0,12
+development,DSDE + EC,Original DSDE,f1,50,2,1,3,0,6
+development,DSDE + EC,Original DSDE,f1,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,f1,all,2,1,3,6,6
+development,DSDE + EC,Original DSDE,f2,50,3,2,1,0,6
+development,DSDE + EC,Original DSDE,f2,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,f2,all,3,2,1,6,6
+development,DSDE + EC,Original DSDE,hv,50,3,0,3,0,6
+development,DSDE + EC,Original DSDE,hv,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,hv,all,3,0,3,6,6
+development,DSDE + EC,Original DSDE,igd_plus,50,3,0,3,0,6
+development,DSDE + EC,Original DSDE,igd_plus,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,igd_plus,all,3,0,3,6,6
+development,DSDE + EC,Original DSDE,cv,50,0,6,0,0,6
+development,DSDE + EC,Original DSDE,cv,100,4,1,1,0,6
+development,DSDE + EC,Original DSDE,cv,all,4,7,1,0,12
+development,DSDE + EC,Original DSDE,feasible,50,0,6,0,0,6
+development,DSDE + EC,Original DSDE,feasible,100,0,6,0,0,6
+development,DSDE + EC,Original DSDE,feasible,all,0,12,0,0,12
+development,DSDE + EC,Original DSDE,unique_pareto,50,2,1,3,0,6
+development,DSDE + EC,Original DSDE,unique_pareto,100,0,6,0,0,6
+development,DSDE + EC,Original DSDE,unique_pareto,all,2,7,3,0,12
+development,DSDE + EC,Original DSDE,trucks_at_min_f1,50,0,0,0,6,0
+development,DSDE + EC,Original DSDE,trucks_at_min_f1,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,trucks_at_min_f1,all,0,0,0,12,0
+development,DSDE + EC,Original DSDE,drones_at_min_f1,50,0,0,0,6,0
+development,DSDE + EC,Original DSDE,drones_at_min_f1,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,drones_at_min_f1,all,0,0,0,12,0
+development,DSDE + EC,Original DSDE,trucks_at_min_f2,50,0,0,0,6,0
+development,DSDE + EC,Original DSDE,trucks_at_min_f2,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,trucks_at_min_f2,all,0,0,0,12,0
+development,DSDE + EC,Original DSDE,drones_at_min_f2,50,0,0,0,6,0
+development,DSDE + EC,Original DSDE,drones_at_min_f2,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,drones_at_min_f2,all,0,0,0,12,0
+development,DSDE + EC,Original DSDE,dsde_fe,50,6,0,0,0,6
+development,DSDE + EC,Original DSDE,dsde_fe,100,6,0,0,0,6
+development,DSDE + EC,Original DSDE,dsde_fe,all,12,0,0,0,12
+development,DSDE + EC,Original DSDE,local_fe,50,0,0,0,6,0
+development,DSDE + EC,Original DSDE,local_fe,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,local_fe,all,0,0,0,12,0
+development,DSDE + EC,Original DSDE,total_fe,50,0,6,0,0,6
+development,DSDE + EC,Original DSDE,total_fe,100,0,6,0,0,6
+development,DSDE + EC,Original DSDE,total_fe,all,0,12,0,0,12
+development,DSDE + EC,Original DSDE,dsde_time_s,50,6,0,0,0,6
+development,DSDE + EC,Original DSDE,dsde_time_s,100,6,0,0,0,6
+development,DSDE + EC,Original DSDE,dsde_time_s,all,12,0,0,0,12
+development,DSDE + EC,Original DSDE,local_time_s,50,0,0,0,6,0
+development,DSDE + EC,Original DSDE,local_time_s,100,0,0,0,6,0
+development,DSDE + EC,Original DSDE,local_time_s,all,0,0,0,12,0
+development,DSDE + EC,Original DSDE,runtime_s,50,6,0,0,0,6
+development,DSDE + EC,Original DSDE,runtime_s,100,6,0,0,0,6
+development,DSDE + EC,Original DSDE,runtime_s,all,12,0,0,0,12
+development,DSDE + EGECS,DSDE + EC,f1,50,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,f1,100,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,f1,all,0,6,0,6,6
+development,DSDE + EGECS,DSDE + EC,f2,50,1,4,1,0,6
+development,DSDE + EGECS,DSDE + EC,f2,100,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,f2,all,1,4,1,6,6
+development,DSDE + EGECS,DSDE + EC,hv,50,1,4,1,0,6
+development,DSDE + EGECS,DSDE + EC,hv,100,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,hv,all,1,4,1,6,6
+development,DSDE + EGECS,DSDE + EC,igd_plus,50,1,4,1,0,6
+development,DSDE + EGECS,DSDE + EC,igd_plus,100,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,igd_plus,all,1,4,1,6,6
+development,DSDE + EGECS,DSDE + EC,cv,50,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,cv,100,6,0,0,0,6
+development,DSDE + EGECS,DSDE + EC,cv,all,6,6,0,0,12
+development,DSDE + EGECS,DSDE + EC,feasible,50,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,feasible,100,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,feasible,all,0,12,0,0,12
+development,DSDE + EGECS,DSDE + EC,unique_pareto,50,3,3,0,0,6
+development,DSDE + EGECS,DSDE + EC,unique_pareto,100,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,unique_pareto,all,3,9,0,0,12
+development,DSDE + EGECS,DSDE + EC,trucks_at_min_f1,50,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,trucks_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,trucks_at_min_f1,all,0,0,0,12,0
+development,DSDE + EGECS,DSDE + EC,drones_at_min_f1,50,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,drones_at_min_f1,100,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,drones_at_min_f1,all,0,0,0,12,0
+development,DSDE + EGECS,DSDE + EC,trucks_at_min_f2,50,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,trucks_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,trucks_at_min_f2,all,0,0,0,12,0
+development,DSDE + EGECS,DSDE + EC,drones_at_min_f2,50,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,drones_at_min_f2,100,0,0,0,6,0
+development,DSDE + EGECS,DSDE + EC,drones_at_min_f2,all,0,0,0,12,0
+development,DSDE + EGECS,DSDE + EC,dsde_fe,50,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,dsde_fe,100,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,dsde_fe,all,0,12,0,0,12
+development,DSDE + EGECS,DSDE + EC,local_fe,50,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,local_fe,100,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,local_fe,all,0,12,0,0,12
+development,DSDE + EGECS,DSDE + EC,total_fe,50,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,total_fe,100,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,total_fe,all,0,12,0,0,12
+development,DSDE + EGECS,DSDE + EC,dsde_time_s,50,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,dsde_time_s,100,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,dsde_time_s,all,0,12,0,0,12
+development,DSDE + EGECS,DSDE + EC,local_time_s,50,2,0,4,0,6
+development,DSDE + EGECS,DSDE + EC,local_time_s,100,4,0,2,0,6
+development,DSDE + EGECS,DSDE + EC,local_time_s,all,6,0,6,0,12
+development,DSDE + EGECS,DSDE + EC,runtime_s,50,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,runtime_s,100,0,6,0,0,6
+development,DSDE + EGECS,DSDE + EC,runtime_s,all,0,12,0,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f1,15,0,1,0,2,1
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f1,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f1,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f1,100,0,0,0,3,0
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f1,all,0,7,0,5,7
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f2,15,0,1,0,2,1
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f2,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f2,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f2,100,0,0,0,3,0
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,f2,all,0,7,0,5,7
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,hv,15,0,1,0,2,1
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,hv,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,hv,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,hv,100,0,0,0,3,0
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,hv,all,0,7,0,5,7
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,15,0,1,0,2,1
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,100,0,0,0,3,0
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,igd_plus,all,0,7,0,5,7
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,cv,15,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,cv,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,cv,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,cv,100,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,cv,all,0,12,0,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,feasible,15,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,feasible,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,feasible,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,feasible,100,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,feasible,all,0,12,0,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,15,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,100,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,unique_pareto,all,0,12,0,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,15,0,1,0,2,1
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,100,0,0,0,3,0
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f1,all,0,7,0,5,7
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,15,0,1,0,2,1
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,100,0,0,0,3,0
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f1,all,0,7,0,5,7
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,15,0,1,0,2,1
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,100,0,0,0,3,0
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,trucks_at_min_f2,all,0,7,0,5,7
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,15,0,1,0,2,1
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,100,0,0,0,3,0
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,drones_at_min_f2,all,0,7,0,5,7
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,15,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,100,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_fe,all,0,12,0,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,15,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,30,1,2,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,100,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_fe,all,1,11,0,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,15,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,30,1,2,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,100,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,total_fe,all,1,11,0,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,15,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,100,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,dsde_time_s,all,0,12,0,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,15,1,0,2,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,30,2,1,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,50,0,0,3,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,100,2,0,1,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,local_time_s,all,5,1,6,0,12
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,15,0,2,1,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,30,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,50,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,100,0,3,0,0,3
+development,V2 intra-route (eliminated),DSDE + EGECS + Pareto-ES + A1 + A2,runtime_s,all,0,11,1,0,12

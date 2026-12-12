@@ -1,0 +1,70 @@
+phase,scale,metric,label,better,scope,original_n,original_mean,original_std,original_median,original_min,original_max,original_feasible_runs,final_n,final_mean,final_std,final_median,final_min,final_max,final_feasible_runs,valid_pairs,pct_pairs,pct_paired_mean,pct_raw_mean,baseline_mean,challenger_mean,wins,ties,losses,undefined,note
+development,15,f1,F1 fixed cost (min over the feasible Pareto set),lower,feasible,0,,,,,,0/6,1,25.94,,25.94,25.94,25.94,1/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,15,f2,F2 operational cost (min over the feasible Pareto set),lower,feasible,0,,,,,,0/6,1,1.611482937,,1.611482937,1.611482937,1.611482937,1/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,15,hv,"HV (HV.m normalisation, per-instance optimum)",higher,feasible,0,,,,,,0/6,1,0.1355849206,,0.1355849206,0.1355849206,0.1355849206,1/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,15,igd_plus,IGD+ (common reference per phase and instance),lower,feasible,0,,,,,,0/6,1,0,,0,0,0,1/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,15,cv,minimum CV of the pool,lower,all,6,466.408522,314.0283255,514.9646441,2.46683046,736.1257252,0/6,6,149.6260117,75.85094413,170.983981,0,211.3763953,1/6,6,6,66.14962679,67.91953736,466.408522,149.6260117,6,0,0,0,
+development,15,feasible,evaluator-feasible run (1/0),higher,all,6,0,0,0,0,0,0/6,6,0.1666666667,0.4082482905,0,0,1,1/6,6,0,,,0,0.1666666667,1,5,0,0,
+development,15,unique_pareto,feasible Pareto solutions,higher,all,6,0,0,0,0,0,0/6,6,0.1666666667,0.4082482905,0,0,1,1/6,6,0,,,0,0.1666666667,1,5,0,0,
+development,15,trucks_at_min_f1,trucks of the min-F1 solution,lower,feasible,0,,,,,,0/6,1,1,,1,1,1,1/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,15,drones_at_min_f1,drone routes of the min-F1 solution,lower,feasible,0,,,,,,0/6,1,4,,4,4,4,1/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,15,trucks_at_min_f2,trucks of the min-F2 solution,lower,feasible,0,,,,,,0/6,1,1,,1,1,1,1/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,15,drones_at_min_f2,drone routes of the min-F2 solution,lower,feasible,0,,,,,,0/6,1,4,,4,4,4,1/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,15,dsde_fe,DSDE FE,lower,all,6,2000,0,2000,2000,2000,0/6,6,1000,0,1000,1000,1000,1/6,6,6,50,50,2000,1000,6,0,0,0,
+development,15,local_fe,local FE,lower,all,6,0,0,0,0,0,0/6,6,1000,0,1000,1000,1000,1/6,0,0,,,,,0,0,0,6,
+development,15,total_fe,total FE,lower,all,6,2000,0,2000,2000,2000,0/6,6,2000,0,2000,2000,2000,1/6,6,6,0,0,2000,2000,0,6,0,0,
+development,15,dsde_time_s,DSDE runtime (s),lower,all,6,4.354820806,0.3358515566,4.319152854,4.018085125,4.884444667,0/6,6,2.270259327,0.1089228381,2.234770375,2.145070584,2.408042125,1/6,6,6,47.61107086,47.86790484,4.354820806,2.270259327,6,0,0,0,
+development,15,local_time_s,local-search runtime (s),lower,all,6,0,0,0,0,0,0/6,6,0.264419389,0.08183536134,0.2154817295,0.206000334,0.37384675,1/6,0,0,,,,,0,0,0,6,
+development,15,runtime_s,total runtime (s),lower,all,6,4.355658139,0.3357102885,4.320307313,4.01912075,4.885104083,0/6,6,2.536130708,0.1154839785,2.589211729,2.352261502,2.63009925,1/6,6,6,41.51211492,41.7738806,4.355658139,2.536130708,6,0,0,0,
+development,20,(all),,,,,,,,,,,,,,,,,,,,,,,,,,,,no benchmark instance with this customer count exists (D1); no result produced
+development,30,f1,F1 fixed cost (min over the feasible Pareto set),lower,feasible,6,39.94,2.529316113,39.38,36.02,42.74,6/6,6,39.38,3.005275362,39.38,36.02,42.74,6/6,6,6,1.422041646,1.402103155,39.94,39.38,1,5,0,0,quality metric: only pairs where both runs are feasible
+development,30,f2,F2 operational cost (min over the feasible Pareto set),lower,feasible,6,2.49833742,0.03999576506,2.51400231,2.419914477,2.527999405,6/6,6,2.458758552,0.02701286357,2.462825457,2.410771393,2.494146006,6/6,6,6,1.561712652,1.58420828,2.49833742,2.458758552,5,0,1,0,quality metric: only pairs where both runs are feasible
+development,30,hv,"HV (HV.m normalisation, per-instance optimum)",higher,feasible,6,0.1697306373,0.02829256672,0.174999082,0.1380009137,0.2125134857,6/6,6,0.1759880283,0.0320981566,0.1769527344,0.1381553748,0.2116299807,6/6,6,6,3.594120863,3.686659692,0.1697306373,0.1759880283,5,0,1,0,quality metric: only pairs where both runs are feasible
+development,30,igd_plus,IGD+ (common reference per phase and instance),lower,feasible,6,0.03824823514,0.02411513971,0.03349292455,0.007974796463,0.06685167851,6/6,6,0.03569386995,0.0228752035,0.02903428246,0.01135209117,0.06633397445,6/6,6,6,1.590027226,6.678387072,0.03824823514,0.03569386995,5,0,1,0,quality metric: only pairs where both runs are feasible
+development,30,cv,minimum CV of the pool,lower,all,6,0,0,0,0,0,6/6,6,0,0,0,0,0,6/6,6,0,,,0,0,0,6,0,0,
+development,30,feasible,evaluator-feasible run (1/0),higher,all,6,1,0,1,1,1,6/6,6,1,0,1,1,1,6/6,6,0,,,1,1,0,6,0,0,
+development,30,unique_pareto,feasible Pareto solutions,higher,all,6,1.333333333,0.5163977795,1,1,2,6/6,6,2.833333333,0.9831920803,2.5,2,4,6/6,6,6,133.3333333,112.5,1.333333333,2.833333333,5,1,0,0,
+development,30,trucks_at_min_f1,trucks of the min-F1 solution,lower,feasible,6,1,0,1,1,1,6/6,6,1,0,1,1,1,6/6,6,6,0,0,1,1,0,6,0,0,quality metric: only pairs where both runs are feasible
+development,30,drones_at_min_f1,drone routes of the min-F1 solution,lower,feasible,6,8.166666667,0.7527726527,8,7,9,6/6,6,8,0.894427191,8,7,9,6/6,6,6,2.083333333,2.040816327,8.166666667,8,1,5,0,0,quality metric: only pairs where both runs are feasible
+development,30,trucks_at_min_f2,trucks of the min-F2 solution,lower,feasible,6,1,0,1,1,1,6/6,6,1,0,1,1,1,6/6,6,6,0,0,1,1,0,6,0,0,quality metric: only pairs where both runs are feasible
+development,30,drones_at_min_f2,drone routes of the min-F2 solution,lower,feasible,6,8.5,0.5477225575,8.5,8,9,6/6,6,10,0,10,10,10,6/6,6,6,-18.05555556,-17.64705882,8.5,10,0,0,6,0,quality metric: only pairs where both runs are feasible
+development,30,dsde_fe,DSDE FE,lower,all,6,2000,0,2000,2000,2000,6/6,6,1000,0,1000,1000,1000,6/6,6,6,50,50,2000,1000,6,0,0,0,
+development,30,local_fe,local FE,lower,all,6,0,0,0,0,0,6/6,6,521.5,524.9189461,547,14,1000,6/6,0,0,,,,,0,0,0,6,
+development,30,total_fe,total FE,lower,all,6,2000,0,2000,2000,2000,6/6,6,1521.5,524.9189461,1547,1014,2000,6/6,6,6,23.925,23.925,2000,1521.5,3,3,0,0,
+development,30,dsde_time_s,DSDE runtime (s),lower,all,6,31.62518753,3.594672596,30.1427945,28.44496221,37.08190433,6/6,6,16.65746413,2.279201845,16.8127889,12.89239429,19.81791754,6/6,6,6,47.29434314,47.328489,31.62518753,16.65746413,6,0,0,0,
+development,30,local_time_s,local-search runtime (s),lower,all,6,0,0,0,0,0,6/6,6,0.3713765832,0.299107988,0.304189312,0.09308341698,0.788795708,6/6,0,0,,,,,0,0,0,6,
+development,30,runtime_s,total runtime (s),lower,all,6,31.62680168,3.594878884,30.14439317,28.44690646,37.08449221,6/6,6,17.03441217,2.376801056,17.08571002,13.06364608,20.46853283,6/6,6,6,46.09913731,46.13931456,31.62680168,17.03441217,6,0,0,0,
+development,50,f1,F1 fixed cost (min over the feasible Pareto set),lower,feasible,6,60.1,3.30352539,61.22,56.18,62.9,6/6,6,58.98,1.371714256,59.54,56.18,59.54,6/6,6,6,1.567616241,1.863560732,60.1,58.98,3,1,2,0,quality metric: only pairs where both runs are feasible
+development,50,f2,F2 operational cost (min over the feasible Pareto set),lower,feasible,6,4.556859477,0.1114765499,4.551374985,4.363096087,4.696517352,6/6,6,4.525882516,0.07621582608,4.551258812,4.407530646,4.62514078,6/6,6,6,0.6609182817,0.6797875009,4.556859477,4.525882516,3,2,1,0,quality metric: only pairs where both runs are feasible
+development,50,hv,"HV (HV.m normalisation, per-instance optimum)",higher,feasible,6,0.1037746465,0.02200448502,0.0973580969,0.08273918287,0.1341642632,6/6,6,0.1102497492,0.009682987873,0.1059002862,0.1037566919,0.1294796988,6/6,6,6,10.4354752,6.239580555,0.1037746465,0.1102497492,3,0,3,0,quality metric: only pairs where both runs are feasible
+development,50,igd_plus,IGD+ (common reference per phase and instance),lower,feasible,6,0.04165796145,0.02385765978,0.04568905592,0,0.0704492522,6/6,6,0.03849149378,0.01297986325,0.04501110088,0.02023993326,0.05163812597,6/6,6,5,12.20614643,7.60111045,0.04165796145,0.03849149378,3,0,3,0,quality metric: only pairs where both runs are feasible
+development,50,cv,minimum CV of the pool,lower,all,6,0,0,0,0,0,6/6,6,0,0,0,0,0,6/6,6,0,,,0,0,0,6,0,0,
+development,50,feasible,evaluator-feasible run (1/0),higher,all,6,1,0,1,1,1,6/6,6,1,0,1,1,1,6/6,6,0,,,1,1,0,6,0,0,
+development,50,unique_pareto,feasible Pareto solutions,higher,all,6,2.666666667,0.8164965809,2.5,2,4,6/6,6,3.5,0.5477225575,3.5,3,4,6/6,6,6,41.66666667,31.25,2.666666667,3.5,3,3,0,0,
+development,50,trucks_at_min_f1,trucks of the min-F1 solution,lower,feasible,6,1,0,1,1,1,6/6,6,1,0,1,1,1,6/6,6,6,0,0,1,1,0,6,0,0,quality metric: only pairs where both runs are feasible
+development,50,drones_at_min_f1,drone routes of the min-F1 solution,lower,feasible,6,14.16666667,0.9831920803,14.5,13,15,6/6,6,13.83333333,0.4082482905,14,13,14,6/6,6,6,1.88034188,2.352941176,14.16666667,13.83333333,3,1,2,0,quality metric: only pairs where both runs are feasible
+development,50,trucks_at_min_f2,trucks of the min-F2 solution,lower,feasible,6,1,0,1,1,1,6/6,6,1,0,1,1,1,6/6,6,6,0,0,1,1,0,6,0,0,quality metric: only pairs where both runs are feasible
+development,50,drones_at_min_f2,drone routes of the min-F2 solution,lower,feasible,6,16.16666667,0.4082482905,16,16,17,6/6,6,16.5,0.8366600265,16,16,18,6/6,6,6,-2.022058824,-2.06185567,16.16666667,16.5,0,4,2,0,quality metric: only pairs where both runs are feasible
+development,50,dsde_fe,DSDE FE,lower,all,6,2000,0,2000,2000,2000,6/6,6,1000,0,1000,1000,1000,6/6,6,6,50,50,2000,1000,6,0,0,0,
+development,50,local_fe,local FE,lower,all,6,0,0,0,0,0,6/6,6,51.66666667,41.33118274,32,19,130,6/6,0,0,,,,,0,0,0,6,
+development,50,total_fe,total FE,lower,all,6,2000,0,2000,2000,2000,6/6,6,1051.666667,41.33118274,1032,1019,1130,6/6,6,6,47.41666667,47.41666667,2000,1051.666667,6,0,0,0,
+development,50,dsde_time_s,DSDE runtime (s),lower,all,6,101.130699,7.192625247,101.45,90.5,110.5966143,6/6,6,53.86666667,9.028104268,52.35,41.5,68.9,6/6,6,6,46.88879381,46.73559346,101.130699,53.86666667,6,0,0,0,
+development,50,local_time_s,local-search runtime (s),lower,all,6,0,0,0,0,0,6/6,6,0.2453304305,0.09258313529,0.1945341665,0.175620208,0.40059125,6/6,0,0,,,,,0,0,0,6,
+development,50,runtime_s,total runtime (s),lower,all,6,101.1361145,7.192354055,101.4554326,90.50622204,110.6014639,6/6,6,54.11739865,8.976114982,52.54501206,41.90523329,69.08100133,6/6,6,6,46.63931587,46.4905302,101.1361145,54.11739865,6,0,0,0,
+development,100,f1,F1 fixed cost (min over the feasible Pareto set),lower,feasible,0,,,,,,0/6,0,,,,,,0/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,100,f2,F2 operational cost (min over the feasible Pareto set),lower,feasible,0,,,,,,0/6,0,,,,,,0/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,100,hv,"HV (HV.m normalisation, per-instance optimum)",higher,feasible,0,,,,,,0/6,0,,,,,,0/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,100,igd_plus,IGD+ (common reference per phase and instance),lower,feasible,0,,,,,,0/6,0,,,,,,0/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,100,cv,minimum CV of the pool,lower,all,6,2735.681035,1452.153928,1859.118377,1689.654769,4680.171874,0/6,6,1527.381881,85.97757799,1540.809826,1406.755529,1616.516723,0/6,6,6,32.84013981,44.16812992,2735.681035,1527.381881,6,0,0,0,
+development,100,feasible,evaluator-feasible run (1/0),higher,all,6,0,0,0,0,0,0/6,6,0,0,0,0,0,0/6,6,0,,,0,0,0,6,0,0,
+development,100,unique_pareto,feasible Pareto solutions,higher,all,6,0,0,0,0,0,0/6,6,0,0,0,0,0,0/6,6,0,,,0,0,0,6,0,0,
+development,100,trucks_at_min_f1,trucks of the min-F1 solution,lower,feasible,0,,,,,,0/6,0,,,,,,0/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,100,drones_at_min_f1,drone routes of the min-F1 solution,lower,feasible,0,,,,,,0/6,0,,,,,,0/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,100,trucks_at_min_f2,trucks of the min-F2 solution,lower,feasible,0,,,,,,0/6,0,,,,,,0/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,100,drones_at_min_f2,drone routes of the min-F2 solution,lower,feasible,0,,,,,,0/6,0,,,,,,0/6,0,0,,,,,0,0,0,6,quality metric: only pairs where both runs are feasible
+development,100,dsde_fe,DSDE FE,lower,all,6,2000,0,2000,2000,2000,0/6,6,1000,0,1000,1000,1000,0/6,6,6,50,50,2000,1000,6,0,0,0,
+development,100,local_fe,local FE,lower,all,6,0,0,0,0,0,0/6,6,1000,0,1000,1000,1000,0/6,0,0,,,,,0,0,0,6,
+development,100,total_fe,total FE,lower,all,6,2000,0,2000,2000,2000,0/6,6,2000,0,2000,2000,2000,0/6,6,6,0,0,2000,2000,0,6,0,0,
+development,100,dsde_time_s,DSDE runtime (s),lower,all,6,249.3771652,79.55657919,225.4733204,178.4369038,378.5,0/6,6,161.1333333,56.92527265,138.4,108.1,244.9,0/6,6,6,35.76299794,35.38569051,249.3771652,161.1333333,6,0,0,0,
+development,100,local_time_s,local-search runtime (s),lower,all,6,0,0,0,0,0,0/6,6,0.8787293403,0.1106008872,0.866923979,0.775018834,0.998902958,0/6,0,0,,,,,0,0,0,6,
+development,100,runtime_s,total runtime (s),lower,all,6,249.3890934,79.55682518,225.4857424,178.4488015,378.5123272,0/6,6,162.0253117,56.88640516,139.1937226,109.1131226,245.6897612,0/6,6,6,35.37791347,35.03111566,249.3890934,162.0253117,6,0,0,0,

@@ -1,0 +1,13 @@
+item,reported,recomputed_paired_mean_pct,pairs,raw_mean_scale_avg_pct,status
+F1 vs Original,1.49,1.494828943,12,1.632831943,PASS
+F2 vs Original,1.11,1.111315467,12,1.131997891,PASS
+HV vs Original,7.01,7.014798032,12,4.963120124,PASS
+Pareto points vs A1+A2,37,37.17948718,13,21.69059011,PASS
+Total FE reduction vs A1+A2,2.7,2.663404717,24,2.831689193,PASS
+Feasible runs (final),13/24,13/24,,,PASS
+Solution integrity (all checked solutions),91/91,91/91,"{""A1+A2 (6ebc25c)"": 33, ""V1 F2-ordered EGECS"": 43, ""V2 intra-route F2"": 15}",,PASS
+Solution integrity (final method only),,43/43,,,INFO
+runtime_s saving of the final method vs Original DSDE,,42.40712039,24,42.35871026,INFO
+runtime_s saving of the final method vs DSDE + EGECS + Pareto-ES + A1 + A2,,-0.5132997633,24,-0.488698052,INFO
+total_fe saving of the final method vs Original DSDE,,17.83541667,24,17.83541667,INFO
+total_fe saving of the final method vs DSDE + EGECS + Pareto-ES + A1 + A2,,2.663404717,24,2.831689193,INFO

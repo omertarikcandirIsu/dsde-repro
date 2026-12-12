@@ -1,0 +1,35 @@
+phase,metric,better,pct_method,15,pairs_15,30,pairs_30,50,pairs_50,100,pairs_100,overall,overall_definition,overall_scales_used,overall_valid_pairs,overall_pct_pairs,wins,ties,losses
+development,f1,lower,paired_mean_pct,,0,1.422041646,6,1.567616241,6,,0,1.494828943,mean of all valid seed-level paired % (scales pooled),30;50,12,12,4,6,2
+development,f1,lower,raw_mean_pct,,0,1.402103155,6,1.863560732,6,,0,1.632831943,mean over scales of the per-scale raw-mean %,30;50,12,2,4,6,2
+development,f2,lower,paired_mean_pct,,0,1.561712652,6,0.6609182817,6,,0,1.111315467,mean of all valid seed-level paired % (scales pooled),30;50,12,12,8,2,2
+development,f2,lower,raw_mean_pct,,0,1.58420828,6,0.6797875009,6,,0,1.131997891,mean over scales of the per-scale raw-mean %,30;50,12,2,8,2,2
+development,hv,higher,paired_mean_pct,,0,3.594120863,6,10.4354752,6,,0,7.014798032,mean of all valid seed-level paired % (scales pooled),30;50,12,12,8,0,4
+development,hv,higher,raw_mean_pct,,0,3.686659692,6,6.239580555,6,,0,4.963120124,mean over scales of the per-scale raw-mean %,30;50,12,2,8,0,4
+development,igd_plus,lower,paired_mean_pct,,0,1.590027226,6,12.20614643,6,,0,6.415535957,mean of all valid seed-level paired % (scales pooled),30;50,12,11,8,0,4
+development,igd_plus,lower,raw_mean_pct,,0,6.678387072,6,7.60111045,6,,0,7.139748761,mean over scales of the per-scale raw-mean %,30;50,12,2,8,0,4
+development,cv,lower,paired_mean_pct,66.14962679,6,,6,,6,32.84013981,6,49.4948833,mean of all valid seed-level paired % (scales pooled),15;30;50;100,24,12,12,12,0
+development,cv,lower,raw_mean_pct,67.91953736,6,,6,,6,44.16812992,6,56.04383364,mean over scales of the per-scale raw-mean %,15;30;50;100,24,4,12,12,0
+development,feasible,higher,paired_mean_pct,,6,,6,,6,,6,,mean of all valid seed-level paired % (scales pooled),15;30;50;100,24,0,1,23,0
+development,feasible,higher,raw_mean_pct,,6,,6,,6,,6,,mean over scales of the per-scale raw-mean %,15;30;50;100,24,4,1,23,0
+development,unique_pareto,higher,paired_mean_pct,,6,133.3333333,6,41.66666667,6,,6,87.5,mean of all valid seed-level paired % (scales pooled),15;30;50;100,24,12,9,15,0
+development,unique_pareto,higher,raw_mean_pct,,6,112.5,6,31.25,6,,6,71.875,mean over scales of the per-scale raw-mean %,15;30;50;100,24,4,9,15,0
+development,trucks_at_min_f1,lower,paired_mean_pct,,0,0,6,0,6,,0,0,mean of all valid seed-level paired % (scales pooled),30;50,12,12,0,12,0
+development,trucks_at_min_f1,lower,raw_mean_pct,,0,0,6,0,6,,0,0,mean over scales of the per-scale raw-mean %,30;50,12,2,0,12,0
+development,drones_at_min_f1,lower,paired_mean_pct,,0,2.083333333,6,1.88034188,6,,0,1.981837607,mean of all valid seed-level paired % (scales pooled),30;50,12,12,4,6,2
+development,drones_at_min_f1,lower,raw_mean_pct,,0,2.040816327,6,2.352941176,6,,0,2.196878752,mean over scales of the per-scale raw-mean %,30;50,12,2,4,6,2
+development,trucks_at_min_f2,lower,paired_mean_pct,,0,0,6,0,6,,0,0,mean of all valid seed-level paired % (scales pooled),30;50,12,12,0,12,0
+development,trucks_at_min_f2,lower,raw_mean_pct,,0,0,6,0,6,,0,0,mean over scales of the per-scale raw-mean %,30;50,12,2,0,12,0
+development,drones_at_min_f2,lower,paired_mean_pct,,0,-18.05555556,6,-2.022058824,6,,0,-10.03880719,mean of all valid seed-level paired % (scales pooled),30;50,12,12,0,4,8
+development,drones_at_min_f2,lower,raw_mean_pct,,0,-17.64705882,6,-2.06185567,6,,0,-9.854457247,mean over scales of the per-scale raw-mean %,30;50,12,2,0,4,8
+development,dsde_fe,lower,paired_mean_pct,50,6,50,6,50,6,50,6,50,mean of all valid seed-level paired % (scales pooled),15;30;50;100,24,24,24,0,0
+development,dsde_fe,lower,raw_mean_pct,50,6,50,6,50,6,50,6,50,mean over scales of the per-scale raw-mean %,15;30;50;100,24,4,24,0,0
+development,local_fe,lower,paired_mean_pct,,0,,0,,0,,0,,mean of all valid seed-level paired % (scales pooled),,0,0,0,0,0
+development,local_fe,lower,raw_mean_pct,,0,,0,,0,,0,,mean over scales of the per-scale raw-mean %,,0,0,0,0,0
+development,total_fe,lower,paired_mean_pct,0,6,23.925,6,47.41666667,6,0,6,17.83541667,mean of all valid seed-level paired % (scales pooled),15;30;50;100,24,24,9,15,0
+development,total_fe,lower,raw_mean_pct,0,6,23.925,6,47.41666667,6,0,6,17.83541667,mean over scales of the per-scale raw-mean %,15;30;50;100,24,4,9,15,0
+development,dsde_time_s,lower,paired_mean_pct,47.61107086,6,47.29434314,6,46.88879381,6,35.76299794,6,44.38930144,mean of all valid seed-level paired % (scales pooled),15;30;50;100,24,24,24,0,0
+development,dsde_time_s,lower,raw_mean_pct,47.86790484,6,47.328489,6,46.73559346,6,35.38569051,6,44.32941945,mean over scales of the per-scale raw-mean %,15;30;50;100,24,4,24,0,0
+development,local_time_s,lower,paired_mean_pct,,0,,0,,0,,0,,mean of all valid seed-level paired % (scales pooled),,0,0,0,0,0
+development,local_time_s,lower,raw_mean_pct,,0,,0,,0,,0,,mean over scales of the per-scale raw-mean %,,0,0,0,0,0
+development,runtime_s,lower,paired_mean_pct,41.51211492,6,46.09913731,6,46.63931587,6,35.37791347,6,42.40712039,mean of all valid seed-level paired % (scales pooled),15;30;50;100,24,24,24,0,0
+development,runtime_s,lower,raw_mean_pct,41.7738806,6,46.13931456,6,46.4905302,6,35.03111566,6,42.35871026,mean over scales of the per-scale raw-mean %,15;30;50;100,24,4,24,0,0

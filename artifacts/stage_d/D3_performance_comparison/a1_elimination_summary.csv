@@ -1,0 +1,5 @@
+scale,runs,attempts,successful_eliminations,routes_removed,successes_in_final_pareto,elimination_fe,runs_with_success
+15,6,0,0,0,0,0,0
+30,6,148,6,6,4,133,3
+50,6,117,6,6,6,117,6
+100,6,0,0,0,0,0,0
