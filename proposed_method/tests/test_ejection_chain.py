@@ -647,7 +647,8 @@ def test_a2_estimate_is_the_validator_flight_energy(run30, b30):
 
 
 def test_a2_insertions_ordered_by_load_and_energy(run30):
-    """Existing-sortie insertions of one ejected customer: within K2 first, then estimated energy change."""
+    """Existing-sortie insertions of one ejected customer: within K2 first, no estimated timing violation
+    first, then the estimated F2 change (ENS001 A1+A2: oc_estimate.OperationalEstimate.delta_oc)."""
     inst, b = run30[0], run30[2].population[4]
     s = start_ejection_chain(inst, b, DEFAULT_CONFIG, B_ON)
     seen_reorder = 0
@@ -660,8 +661,8 @@ def test_a2_insertions_ordered_by_load_and_energy(run30):
                 continue
             sat, cs = state[st.to_sortie]
             new_cs = new[st.to_sortie][1]
-            keys.append((sortie_max_load(inst, new_cs) > s.k2 + 1e-9,
-                         sortie_flight_energy(inst, sat, new_cs) - sortie_flight_energy(inst, sat, cs)))
+            keys.append((sortie_max_load(inst, new_cs) > s.k2 + 1e-9, s.oc_est.flagged(sat, new_cs),
+                         s._oc_change(state, st.to_sortie, new_cs)))
         assert keys == sorted(keys)
         plain = start_ejection_chain(inst, b, DEFAULT_CONFIG, FULL2)
         order_plain = [c[1][-1] for c in plain.insertions(item)]

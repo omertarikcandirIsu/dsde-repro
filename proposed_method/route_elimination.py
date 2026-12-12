@@ -53,27 +53,25 @@ Only evaluator-feasible seeds are worked on: a successful elimination needs
 CV = 0, and an infeasible seed's share stays with the existing CV-reducing
 EGECS search (A1 does not change that search's budget there).
 
-``SortieEstimator`` (A2 hook) holds the per-sortie estimates; ranking keys:
-A1 only: (estimated lateness > 0, plain order); with A2 the estimated
-operational-cost change comes before the plain order (``OperationalEstimate``).
+Estimates come from ``oc_estimate`` and only order candidates. Ranking keys of a
+place: A1 only (estimated violation of the receiving sortie, plain order); with
+A2 (``load_aware``) (estimated violation, estimated F2 change
+``OperationalEstimate.delta_oc``, plain order). A2 also ranks the customer to
+eject in a chain operation by its estimated F2 saving (after the K2 / battery
+repair rule of ``_eject_choices``) and, among target sorties of the same size,
+tries first the one whose complete elimination has the lowest estimated F2
+change (every elimination removes one sortie, so F1 falls alike).
 """
 from __future__ import annotations
 
 import math
 import time
 from dataclasses import dataclass, field
-from types import SimpleNamespace
-
-from baseline_py.instance import Instance
-from baseline_py.routing import nearest_sat
-
 from .ejection_chain import (
-    ChainStep, ChainSearch, _eject_choices, _insert, _locate, _remove, base_sorties, route2_of,
-    sortie_flight_energy, sortie_max_load, start_ejection_chain,
+    ChainStep, _eject_choices, _insert, _locate, _remove, route2_of, start_ejection_chain,
 )
-from .route_validation import _check_sortie
+from .oc_estimate import LATE_TOL, OperationalEstimate, SortieEstimator, satellite_demand  # noqa: F401
 
-LATE_TOL = 1e-9
 OBJ_REL_TOL = 1e-9  # same relative tolerance as the Pareto-ES (pareto_es.OBJ_TOL)
 OUTCOMES = ("success", "infeasible", "fc_not_reduced", "no_route_removed", "no_insertion", "known_route")
 CATEGORIES = ("f1_down_f2_down", "f1_down_f2_equal", "f1_down_f2_up")
@@ -82,60 +80,6 @@ TAG = "route_elimination"
 
 def _close(a: float, b: float) -> bool:
     return abs(a - b) <= OBJ_REL_TOL * max(1.0, abs(a), abs(b))
-
-
-@dataclass(frozen=True)
-class SortieEst:
-    energy: float  # Wh, flight + hovering, base satellite ready times (estimate)
-    late: float  # summed lateness (min), base satellite ready times (estimate)
-    flight: float  # Wh, flight legs only (timing-free lower bound of the energy)
-    peak: float  # max payload (Eq. 33)
-
-
-class SortieEstimator:
-    """Per-sortie estimates on one base solution, for ordering and timing-free bounds.
-
-    The trace is route_validation._check_sortie (the validator's own load profile,
-    drone power, hovering at early arrival, theta loading, nearest-satellite return)
-    with the base's satellite ready times; the decoder recomputes the real times."""
-
-    def __init__(self, inst: Instance, theta: float, base_report):
-        self.inst, self.theta = inst, float(theta)
-        self.ready = dict(base_report.metrics["satellite_ready"])
-        self.k2, self.E = float(inst.fleet[1, 0]), float(inst.E)
-        self._cache: dict = {}
-
-    def sortie(self, sat: int, cs: tuple) -> SortieEst:
-        key = (sat, cs)
-        hit = self._cache.get(key)
-        if hit is None:
-            if not cs:
-                hit = SortieEst(0.0, 0.0, 0.0, 0.0)
-            else:
-                inst, ns = self.inst, self.inst.num_sat
-                d = SimpleNamespace(start_sat=sat, end_sat=nearest_sat(inst, ns + cs[-1]), customers=cs,
-                                    types=tuple(inst.types[c - 1] for c in cs),
-                                    demands=tuple(float(inst.demand[ns + c - 1]) for c in cs))
-                tr = _check_sortie(inst, inst.windows, 0, d, self.ready, self.theta, [])
-                hit = SortieEst(tr.energy, float(sum(tr.lateness)), sortie_flight_energy(inst, sat, cs),
-                                sortie_max_load(inst, cs))
-            self._cache[key] = hit
-        return hit
-
-    def flagged(self, sat: int, cs: tuple) -> bool:
-        """Estimated timing-dependent violation (lateness > 0 or energy with hovering > E) with
-        the base's ready times; ranks places only, never rejects one."""
-        e = self.sortie(sat, cs)
-        return e.late > LATE_TOL or e.energy > self.E + 1e-9
-
-    def admissible(self, sat: int, cs: tuple) -> tuple:
-        """(ok, reason): timing-free bounds only (K2 peak load, flight-only energy <= E)."""
-        e = self.sortie(sat, cs)
-        if e.peak > self.k2 + 1e-9:
-            return False, "capacity"
-        if e.flight > self.E + 1e-9:
-            return False, "battery"
-        return True, ""
 
 
 @dataclass(frozen=True)
@@ -192,25 +136,22 @@ class EliminationAttempt:
 
 
 class RouteEliminator:
-    """Elimination attempts for one seed (see module docstring).
+    """Elimination attempts for one seed (see module docstring); load_aware: A2 ordering."""
 
-    rank_key(est, x, state, rj, new_cs, n) -> tuple: ordering of admissible places
-    (A1 default: estimated lateness first, then plain order); A2 passes its own."""
-
-    def __init__(self, inst, cfg, ecfg, nbh, evaluator, seen, tried: set | None = None, rank_key=None,
-                 eject_saving=None):
+    def __init__(self, inst, cfg, ecfg, nbh, evaluator, seen, tried: set | None = None, load_aware=None):
         self.inst, self.cfg, self.ecfg, self.nbh = inst, cfg, ecfg, nbh
         self.evaluator, self.seen = evaluator, seen
         self.tried = set() if tried is None else tried
-        self.rank_key = rank_key
-        self.eject_saving = eject_saving
+        self.a2 = ecfg.load_aware if load_aware is None else bool(load_aware)
         self.searches = []  # ChainSearch per elimination base (their moves = evaluated attempts)
+        self.unattempted_build_s = 0.0  # A2 pre-builds never attempted (added to the phase time)
         self.results = []  # EjectionResult per base, taken when the base is left (evaluator calls of that base only)
 
     # ---------------------------------------------------------------- placement
     def _places(self, est, state, x, closed, counts):
         """Admissible direct places of x, best first: (key, rj, pos, anchor, new_state)."""
         out, n = [], 0
+        dem = satellite_demand(self.inst, state) if self.a2 else None
         for j in self.nbh.of(x):
             try:
                 rj = _locate(state, j)
@@ -229,19 +170,44 @@ class RouteEliminator:
                     if counts is not None:
                         counts["pruned_" + why] += 1
                     continue
-                out.append((self._key(est, x, state, rj, new_cs, n), rj, pos, j, _insert(state, rj, pos, x)))
+                out.append((self._key(est, x, state, rj, new_cs, n, dem), rj, pos, j, _insert(state, rj, pos, x)))
         out.sort(key=lambda t: t[0])
         return out
 
-    def _key(self, est, x, state, rj, new_cs, n):
-        """First element: estimated violation of the receiving sortie (est.flagged), in every key."""
-        if self.rank_key is not None:
-            return self.rank_key(est, x, state, rj, new_cs, n)
-        return (est.flagged(state[rj][0], new_cs), n)
+    def _key(self, est, x, state, rj, new_cs, n, dem=None):
+        """First element: estimated violation of the receiving sortie (est.flagged), in every key;
+        A2: then the estimated F2 change of the insertion."""
+        sat, cs = state[rj]
+        if not self.a2:
+            return (est.flagged(sat, new_cs), n)
+        return (est.flagged(sat, new_cs), self._d_oc(est, x, sat, cs, new_cs, dem), n)
+
+    def _d_oc(self, est, x, sat, cs, new_cs, dem):
+        """A2: estimated F2 change of putting x into sortie (sat, cs) -> new_cs."""
+        inst = self.inst
+        after = dem
+        if inst.types[x - 1] == "delivery":
+            after = dict(dem)
+            after[sat] = after.get(sat, 0.0) + float(inst.demand[inst.num_sat + x - 1])
+        return est.delta_oc(((sat, cs, new_cs),), dem, after)
+
+    def _removal_saving(self, est, state, r, y) -> float:
+        """A2: estimated F2 saved by taking y out of sortie r."""
+        inst = self.inst
+        sat, cs = state[r]
+        new_cs = tuple(c for c in cs if c != y)
+        dem = satellite_demand(inst, state)
+        after = dict(dem)
+        if inst.types[y - 1] == "delivery":
+            after[sat] -= float(inst.demand[inst.num_sat + y - 1])
+            if after[sat] <= 1e-12:
+                del after[sat]
+        return -est.delta_oc(((sat, cs, new_cs),), dem, after)
 
     def _all_places(self, est, state, x, closed):
         """Every granular place of x outside closed (admissible or not), best first."""
         out, n = [], 0
+        dem = satellite_demand(self.inst, state) if self.a2 else None
         for j in self.nbh.of(x):
             try:
                 rj = _locate(state, j)
@@ -256,7 +222,7 @@ class RouteEliminator:
                 new_cs = cs[:pos] + (x,) + cs[pos:]
                 n += 1
                 ok, _ = est.admissible(sat, new_cs)
-                out.append(((not ok,) + self._key(est, x, state, rj, new_cs, n), rj, pos, j))
+                out.append(((not ok,) + self._key(est, x, state, rj, new_cs, n, dem), rj, pos, j))
         out.sort(key=lambda t: t[0])
         return out
 
@@ -270,9 +236,9 @@ class RouteEliminator:
             def fixes(y, new=new, rj=rj, sat=sat):
                 return est.admissible(sat, tuple(c for c in new[rj][1] if c != y))[0]
             saving = None
-            if self.eject_saving is not None:
+            if self.a2:
                 def saving(y, new=new, rj=rj):
-                    return self.eject_saving(est, new, rj, y)
+                    return self._removal_saving(est, new, rj, y)
             ys = _eject_choices(new, rj, moved | {x}, self.nbh, self.ecfg.max_ejections_per_step, fixes, saving)
             for y in ys:
                 if not fixes(y):
@@ -340,18 +306,33 @@ class RouteEliminator:
 
     def _attempts(self, search, seed_key, level, may_continue):
         """Attempts on one base, smallest sortie first; returns the first successful move or None."""
-        est = SortieEstimator(self.inst, self.cfg.theta, search.base_report)
+        if self.a2:
+            est = OperationalEstimate(self.inst, self.cfg.theta, search.base_report, search.base.truck_routes)
+        else:
+            est = SortieEstimator(self.inst, self.cfg.theta, search.base_report)
         state0 = search.base_state
-        order = sorted(range(len(state0)), key=lambda r: (len(state0[r][1]), r))
+        builds, build_time = {}, {}
+        if self.a2:  # same size: lowest estimated F2 change of the complete elimination first
+            dem0 = satellite_demand(self.inst, state0)
+            for r in range(len(state0)):
+                if (search.base_route, r) not in self.tried:
+                    tb = time.perf_counter()
+                    builds[r] = self.build(est, state0, r)
+                    build_time[r] = time.perf_counter() - tb
+            order = sorted(range(len(state0)), key=lambda r: (len(state0[r][1]), self._build_oc(est, state0, dem0,
+                                                                                               builds.get(r)), r))
+        else:
+            order = sorted(range(len(state0)), key=lambda r: (len(state0[r][1]), r))
         for rt in order:
             key = (search.base_route, rt)
             if key in self.tried:
                 continue
             if not may_continue():
+                self.unattempted_build_s += sum(build_time.values())
                 return None
             self.tried.add(key)
-            t0 = time.perf_counter()
-            built, missing, counts = self.build(est, state0, rt)
+            t0 = time.perf_counter() - build_time.pop(rt, 0.0)  # an A2 pre-built attempt keeps its build time
+            built, missing, counts = builds.pop(rt) if rt in builds else self.build(est, state0, rt)
             b = search.base_eval
             common = dict(seed_key=seed_key, level=level, target_sortie=rt, target_sat=state0[rt][0],
                           target_customers=state0[rt][1], direct_ops=counts["direct"],
@@ -374,10 +355,20 @@ class RouteEliminator:
                 continue
             att = self._classify(move, common, self.evaluator.calls - calls0, time.perf_counter() - t0)
             if att.success:
+                self.unattempted_build_s += sum(build_time.values())  # A2 builds of targets not attempted
                 yield att, move
                 return move
             yield att, None
+        self.unattempted_build_s += sum(build_time.values())
         return None
+
+    def _build_oc(self, est, state0, dem0, got) -> float:
+        """A2: estimated F2 change of a complete elimination (inf when it could not be built)."""
+        if got is None or got[0] is None:
+            return math.inf
+        new, _ = got[0]
+        changes = tuple((s0, c0, c1) for (s0, c0), (_, c1) in zip(state0, new) if c0 != c1)
+        return est.delta_oc(changes, dem0, satellite_demand(self.inst, new))
 
     @staticmethod
     def _classify(move, common, fe, dt) -> EliminationAttempt:
@@ -409,13 +400,15 @@ class RouteEliminator:
                                   time_s=dt, **common, **after)
 
 
-def elimination_summary(attempts) -> dict:
-    """Counters over a run's attempts (hybrid.local_metrics["route_elimination"])."""
+def elimination_summary(attempts, overhead_s: float = 0.0) -> dict:
+    """Counters over a run's attempts (hybrid.local_metrics["route_elimination"]);
+    overhead_s: A2 pre-builds of targets never attempted (part of the phase time)."""
     att = list(attempts)
     ok = [a for a in att if a.success]
     out = {"attempts": len(att), "evaluated_attempts": sum(a.evaluated for a in att),
            "successful_eliminations": len(ok), "routes_removed": sum(a.routes_removed for a in ok),
-           "elimination_fe": sum(a.fe for a in att), "elimination_time_s": sum(a.time_s for a in att),
+           "elimination_fe": sum(a.fe for a in att),
+           "elimination_time_s": sum(a.time_s for a in att) + overhead_s,
            "chain_ops": sum(a.chain_ops for a in att), "direct_ops": sum(a.direct_ops for a in att),
            "pruned_capacity": sum(a.pruned_capacity for a in att),
            "pruned_battery": sum(a.pruned_battery for a in att),

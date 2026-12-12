@@ -64,17 +64,20 @@ B ``load_aware`` (ENS001 Final Correction A2): an insertion that puts the
   may still continue from it by ejecting a customer of that sortie
   (overloaded route repair), and a customer whose removal brings the sortie
   back under K2 is ejected first. Besides, B orders the existing-sortie
-  insertions of one ejected customer by (within K2 first, estimated flight
-  energy change of the receiving sortie, its peak load, original order),
-  and ranks the customers to eject by (repairs K2 first, largest estimated
-  flight energy saving, then the plain rule). New-sortie insertions keep
-  their place (last). The estimate is ``sortie_flight_energy``: the
-  validator's own terms (load profile Eq. 33, drone_power, drone speed,
-  return to the nearest satellite) over the flight legs only; hovering,
-  waiting and theta are left out on purpose (DÖNÜLECEK!!: theta, the exact
-  energy/hover formulas and the two-echelon synchronisation are not fixed
-  yet). It only orders candidates: FC, OC, battery, time windows and
-  feasibility still come from evaluate_route2 and validate_solution.
+  insertions of one ejected customer by (within K2 first, no estimated
+  timing violation of the receiving sortie first, estimated F2 change, its
+  peak load, original order) and ranks the customers to eject by (repairs K2
+  first, largest estimated F2 saving, then the plain rule). New-sortie
+  insertions keep their place (last). ENS001 A1+A2 integration: the F2
+  estimate is ``oc_estimate.OperationalEstimate.delta_oc`` (source objective
+  coefficients: drone energy with the changing load, flight and hovering, from
+  the validator's sortie trace with the base's satellite ready times and theta,
+  plus the truck km change when a satellite starts / stops receiving
+  deliveries); the violation flag is its estimated lateness or energy > E.
+  Earlier B used the flight-only ``sortie_flight_energy`` (still reported in
+  ``est_energy_delta``). It only orders candidates: FC, OC, battery, time
+  windows and feasibility still come from evaluate_route2 and
+  validate_solution on the decoded solution.
 C ``constraint_guided`` (ENS001 Final Correction A3): guidance by
   normalised violations, never by summing minutes, Wh and kg. Each
   violation is divided by its own reference (``ViolationScales``):
@@ -678,6 +681,23 @@ class ChainSearch:
         self.base_norm = normalized_violations(self.scales, self.base_eval, self.base_report)
         self.violation_score = self._violation_scores() if ecfg.constraint_guided else {}
         self.base_flight_energy = state_flight_energy(inst, self.base_state)
+        self._oc_est = None
+
+    @property
+    def oc_est(self):
+        """A2 estimator on this base (oc_estimate.OperationalEstimate), built on first use."""
+        if self._oc_est is None:
+            from .oc_estimate import OperationalEstimate
+            self._oc_est = OperationalEstimate(self.inst, self.cfg.theta, self.base_report, self.base.truck_routes)
+        return self._oc_est
+
+    def _oc_change(self, state, r, new_cs) -> float:
+        """A2: estimated F2 change when sortie r of state becomes new_cs (oc_estimate)."""
+        from .oc_estimate import satellite_demand
+        sat, cs = state[r]
+        before = satellite_demand(self.inst, state)
+        after = satellite_demand(self.inst, state[:r] + ((sat, new_cs),) + state[r + 1:])
+        return self.oc_est.delta_oc(((sat, cs, new_cs),), before, after)
 
     @property
     def base_report(self) -> ValidationReport:
@@ -865,10 +885,8 @@ class ChainSearch:
                         return sortie_max_load(self.inst, tuple(c for c in new[rj][1] if c != y)) \
                             <= self.k2 + 1e-9
                 if e.load_aware:
-                    def saving(y, new=new, rj=rj):
-                        sat, cs = new[rj]
-                        return sortie_flight_energy(self.inst, sat, cs) - \
-                            sortie_flight_energy(self.inst, sat, tuple(c for c in cs if c != y))
+                    def saving(y, new=new, rj=rj):  # estimated F2 saved by ejecting y
+                        return -self._oc_change(new, rj, tuple(c for c in new[rj][1] if c != y))
                 lim = e.max_ejections_per_step
                 plain = _eject_choices(new, rj, moved | {x}, self.nbh, lim)
                 if e.load_aware:
@@ -895,16 +913,14 @@ class ChainSearch:
                 yield (new, steps + (ChainStep(x, from_r, from_sat, r_new, s, 0, None, True),), [], over, tags, {})
 
     def _load_energy_order(self, state, x, specs):
-        """A2: existing-sortie insertions of x ordered by (within K2, estimated flight
-        energy change of the receiving sortie, its peak load, plain order)."""
-        inst, base_e, keyed = self.inst, {}, []
+        """A2: existing-sortie insertions of x ordered by (within K2, no estimated timing
+        violation, estimated F2 change, peak load of the receiving sortie, plain order)."""
+        inst, keyed, est = self.inst, [], self.oc_est
         for n, (rj, pos, j) in enumerate(specs):
             sat, cs = state[rj]
-            if rj not in base_e:
-                base_e[rj] = sortie_flight_energy(inst, sat, cs)
             new_cs = cs[:pos] + (x,) + cs[pos:]
             peak = sortie_max_load(inst, new_cs)
-            keyed.append((peak > self.k2 + 1e-9, sortie_flight_energy(inst, sat, new_cs) - base_e[rj], peak, n))
+            keyed.append((peak > self.k2 + 1e-9, est.flagged(sat, new_cs), self._oc_change(state, rj, new_cs), peak, n))
         order = sorted(range(len(specs)), key=lambda i: keyed[i])
         return [specs[i] for i in order], order != list(range(len(specs)))
 

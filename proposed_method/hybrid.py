@@ -507,7 +507,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     def new_state():
         return {"taken": 0, "accepted": 0, "first_feasible": None}
 
-    eliminations, elim_tried = [], set()
+    eliminations, elim_tried, elim_overhead = [], set(), [0.0]
     elim_on = hybrid_cfg.egecs.route_elimination  # ENS001 A1 (route_elimination module docstring)
 
     def eliminate(seed, st, cap):
@@ -525,6 +525,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             if move is not None:
                 offer(seed, move, st)
         chains.extend(elim.results)
+        elim_overhead[0] += elim.unattempted_build_s
         return seed_stop
 
     def offer_seed(seed, st) -> bool:
@@ -619,7 +620,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "evaluator_only_candidates": sum(r.evaluator_only_feasible for r in records),
             "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth, es_by_depth),
             "rules": _merge_rule_stats(chains),
-            "route_elimination": MappingProxyType(elimination_summary(eliminations)),
+            "route_elimination": MappingProxyType(elimination_summary(eliminations, elim_overhead[0])),
             "cache": _cache_metrics(evaluator, cache0)}),
         new_points=new_points,
         final_constrained_front_both=constrained_front_both(list(pool), ViolationScales.of(inst)),
@@ -627,8 +628,8 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
 
 
 def _a2_hooks(hybrid_cfg) -> dict:
-    """Ranking hooks of the A1 phase (none: route_elimination defaults; A2 adds its own)."""
-    return {}
+    """A2 (load_aware) orders the A1 phase by the estimated F2 change (route_elimination docstring)."""
+    return {"load_aware": hybrid_cfg.egecs.load_aware}
 
 
 def new_point_split(es_active, final, dsde_pool, mode: str, tol: float = OBJ_TOL):

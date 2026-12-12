@@ -19,7 +19,7 @@ from proposed_method.ejection_chain import (
 from proposed_method.granular_search import build_granular_neighborhood
 from proposed_method.hybrid import HybridConfig, run_hybrid
 from proposed_method.pareto_es import ParetoESConfig, dominates_tol, same_objectives
-from proposed_method.route_elimination import RouteEliminator, SortieEstimator, elimination_summary
+from proposed_method.route_elimination import RouteEliminator, SortieEstimator, elimination_summary  # noqa: F401
 from proposed_method.route_interface import run_and_capture
 
 CFG = replace(DEFAULT_CONFIG, max_fe=1000)
@@ -221,3 +221,120 @@ def test_a1_two_echelon_recomputed(run50, runs):
         for s, q in need.items():
             assert got[s] == pytest.approx(q)
         assert "SYNC_NO_TRUCK" not in a.model_codes
+
+
+# ---------------------------------------------------------------- A2
+from baseline_py.routing import DRONE_ENERGY_COST, TRUCK_ENERGY_COST  # noqa: E402
+from proposed_method.ejection_chain import ChainSearch  # noqa: E402
+from proposed_method.oc_estimate import OperationalEstimate, satellite_demand  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def a2runs(run50):
+    return {"A2": _hybrid(run50, load_aware=True),
+            "A1A2": _hybrid(run50, route_elimination=True, load_aware=True),
+            "A1A2_nostop": _hybrid(run50, target=10**9, route_elimination=True, load_aware=True)}
+
+
+def _est(run50, seed):
+    inst = run50[0]
+    s = ChainSearch(inst, seed, CFG, EGECSConfig().ejection(), build_granular_neighborhood(inst, EGECSConfig().granular()))
+    return s, OperationalEstimate(inst, CFG.theta, s.base_report, seed.truck_routes)
+
+
+def test_a2_estimate_uses_the_validator_trace_and_source_coefficients(run50):
+    """On the base itself the sortie estimate is the validator's energy; dOC uses the source's own
+    coefficients (no new weights): drone energy * 0.001 + truck km * 0.1286."""
+    seed = _feasible_seed(run50)
+    s, est = _est(run50, seed)
+    for (sat, cs), tr in zip(s.base_state, s.base_report.traces):
+        assert est.sortie(sat, cs).energy == pytest.approx(tr.energy, rel=1e-9)
+        assert est.sortie(sat, cs).late == pytest.approx(sum(tr.lateness), abs=1e-9)
+    assert (DRONE_ENERGY_COST, TRUCK_ENERGY_COST) == (0.001, 0.1286)
+    (sat, cs), (sat2, cs2) = s.base_state[0], s.base_state[1]
+    dem = satellite_demand(run50[0], s.base_state)
+    moved = cs[:-1], cs2 + cs[-1:]
+    new = ((sat, moved[0]), (sat2, moved[1])) + s.base_state[2:]
+    d = est.delta_oc(((sat, cs, moved[0]), (sat2, cs2, moved[1])), dem, satellite_demand(run50[0], new))
+    de = (est.sortie(sat, moved[0]).energy - est.sortie(sat, cs).energy
+          + est.sortie(sat2, moved[1]).energy - est.sortie(sat2, cs2).energy)
+    assert d == pytest.approx(DRONE_ENERGY_COST * de + TRUCK_ENERGY_COST * est.truck_km_delta(
+        dem, satellite_demand(run50[0], new)))
+    # a satellite that starts receiving deliveries adds truck km, one that stops saves them
+    served = sorted(dem)
+    other = [x for x in range(1, run50[0].num_sat + 1) if x not in dem]
+    if other:
+        assert est.truck_km_delta(dem, {**dem, other[0]: 1.0}) > 0
+    assert est.truck_km_delta(dem, {k: v for k, v in dem.items() if k != served[0]}) <= 0
+
+
+def test_a2_orders_elimination_places_by_estimated_f2(run50):
+    seed = _feasible_seed(run50)
+    elim, _ = _eliminator(run50, load_aware=True)
+    s, est = _est(run50, seed)
+    state = s.base_state
+    checked = 0
+    for rt in range(len(state)):
+        emptied = state[:rt] + ((state[rt][0], ()),) + state[rt + 1:]
+        for x in state[rt][1]:
+            places = elim._places(est, emptied, x, {rt}, None)
+            keys = [p[0] for p in places]
+            assert keys == sorted(keys)
+            for (flag, d_oc, n), rj, pos, j, new in places:
+                assert flag == est.flagged(new[rj][0], new[rj][1])
+                assert d_oc == pytest.approx(est.delta_oc(((new[rj][0], emptied[rj][1], new[rj][1]),),
+                                                          satellite_demand(run50[0], emptied),
+                                                          satellite_demand(run50[0], new)))
+                checked += 1
+    assert checked
+
+
+def test_a2_final_objectives_come_from_the_evaluator(run50, a2runs):
+    """The estimate only orders: every pool member's F1 / F2 / CV are the source evaluator's values."""
+    inst = run50[0]
+    h = a2runs["A1A2_nostop"]
+    ev = RouteEvaluator(inst, CFG)
+    for e in [e for e in h.pool if e.origin == "local"][:60]:
+        got, _, _ = ev(e.key)
+        assert (got.fc, got.oc, got.cv) == (e.evaluation.fc, e.evaluation.oc, e.evaluation.cv)
+    for a in h.eliminations:
+        if a.evaluated:
+            got, _, _ = ev(a.route2)
+            assert (a.fc_after, a.oc_after, a.cv_after) == (got.fc, got.oc, got.cv)
+
+
+def test_a2_f2_only_improvements_kept(run50, a2runs):
+    """Normal EGECS moves with F1 unchanged and F2 lower (feasible) reach the pool / Pareto-ES."""
+    h = a2runs["A1A2_nostop"]
+    seed_objs = {r.key: r.seed_objs for r in h.seeds}
+    f2_only = [e for e in h.pool if e.origin == "local" and e.evaluator_feasible and e.seed_key in seed_objs
+               and same_objectives((e.objs[0],), (seed_objs[e.seed_key][0],)) and e.objs[1] < seed_objs[e.seed_key][1]]
+    assert f2_only
+    final = {e.key for e in h.final_pareto_set}
+    feas = [e for e in h.pool if e.evaluator_feasible]
+    for e in f2_only:
+        assert e.key in final or any(dominates_tol(o.objs, e.objs) or (same_objectives(o.objs, e.objs) and
+                                                                       o.key != e.key) for o in feas)
+
+
+def test_a1_a2_integration_budget_es_and_rollback(run50, a2runs):
+    h = a2runs["A1A2"]
+    assert h.local_evaluations <= 1000 and h.dsde_fe + h.local_evaluations <= 2000
+    assert len(h.es_active) <= 3
+    m = h.local_metrics["route_elimination"]
+    assert m["elimination_fe"] == sum(a.fe for a in h.eliminations)
+    keys = {e.key for e in h.pool}
+    for a in h.eliminations:
+        assert (a.route2 in keys) == a.success or not a.evaluated
+    nostop = a2runs["A1A2_nostop"]
+    assert any(a.success for a in nostop.eliminations)
+    assert nostop.local_evaluations == 1000 or nostop.es_stop_reason == "exhausted"
+
+
+def test_a1_a2_off_identical_to_rules_off(run50, runs):
+    """A1 and A2 off: the run is the current method's (same pool, same Pareto set, no elimination)."""
+    again = _hybrid(run50)
+    off = runs["off"]
+    assert [e.key for e in again.pool] == [e.key for e in off.pool]
+    assert again.local_evaluations == off.local_evaluations and again.eliminations == ()
+    assert sorted(e.objs for e in again.final_pareto_set) == sorted(e.objs for e in off.final_pareto_set)
