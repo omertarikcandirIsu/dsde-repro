@@ -631,10 +631,13 @@ def _egecs_for_seed(egecs_cfg: EGECSConfig, seed) -> EGECSConfig:
     """ENS001 A1+A2: configuration of a seed's normal EGECS search. A1 is the elimination phase
     (route_elimination module); the earlier A1 start-order rule of the chain search is not used.
     A2 orders the search of an evaluator-feasible seed (F2 is compared among feasible solutions);
-    an infeasible seed keeps the current CV-reducing search unchanged. Both off: unchanged."""
-    if not (egecs_cfg.route_elimination or egecs_cfg.load_aware):
+    an infeasible seed keeps the current CV-reducing search unchanged. V1 (f2_order, ejection_chain
+    rule D) likewise orders feasible seeds only. All off: unchanged."""
+    if not (egecs_cfg.route_elimination or egecs_cfg.load_aware or egecs_cfg.f2_order):
         return egecs_cfg
-    return replace(egecs_cfg, route_elimination=False, load_aware=egecs_cfg.load_aware and seed.evaluator_feasible)
+    ok = seed.evaluator_feasible
+    return replace(egecs_cfg, route_elimination=False, load_aware=egecs_cfg.load_aware and ok,
+                   f2_order=egecs_cfg.f2_order and ok)
 
 
 def _a2_hooks(hybrid_cfg) -> dict:

@@ -74,6 +74,7 @@ class EGECSConfig:
     route_elimination: bool = False  # Task 7 rule A (ejection_chain docstring)
     load_aware: bool = False  # rule B
     constraint_guided: bool = False  # rule C
+    f2_order: bool = False  # rule D (ENS001 F2 experiment, Variant 1)
 
     def granular(self) -> GranularConfig:
         return GranularConfig(k=self.k, sat_k=self.sat_k)
@@ -85,7 +86,7 @@ class EGECSConfig:
             max_ejections_per_step=self.max_ejections_per_step,
             allow_new_sortie=self.allow_new_sortie, new_sortie_sat_k=self.new_sortie_sat_k,
             max_evaluations=self.max_evals, route_elimination=self.route_elimination,
-            load_aware=self.load_aware, constraint_guided=self.constraint_guided)
+            load_aware=self.load_aware, constraint_guided=self.constraint_guided, f2_order=self.f2_order)
 
     def __post_init__(self):  # validate through the component configs
         self.granular()

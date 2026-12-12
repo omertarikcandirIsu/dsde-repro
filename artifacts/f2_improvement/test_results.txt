@@ -1,0 +1,20 @@
+F2 improvement experiment, branch experiment/f2-improvement (from 6ebc25c), code commit 1d2187d.
+
+Full pytest (PYTHONPATH=. python -m pytest -q): 690 passed, 46 skipped, 0 failed (8 min 14 s).
+  Skipped: 46 MATLAB parity tests in baseline_py/tests (need DSDE_MATLAB_PARITY=1 and MATLAB; not run).
+New tests: proposed_method/tests/test_f2_variants.py (10)
+  V1: same depth-1 candidate set as the plain search, only the order changes; evaluated in
+      (within K2, no estimated violation, estimated dF2) order; F1-equal / F2-lower moves met earlier;
+      objectives are the evaluator's; feasible seeds only; flags off -> unchanged; budget / ES.
+  V2: reorders keep the sortie's customers; candidates within K2, not flagged, estimated dF2 < 0, ordered;
+      accepted = evaluator-feasible, F1 not higher, F2 lower, pooled; rejected never pooled; FE counted
+      (base already evaluated, no extra FE); integrity of every evaluated reorder; flags off -> A1+A2 run
+      route-for-route identical.
+Run checks (both seed folders):
+  A1+A2 rerun on this branch equals the committed 6ebc25c records (F1, F2, HV, CV, local FE, Pareto points,
+  ES reason) in 24/24 runs; identical start pools for A1+A2 / V1 / V2 in every run; total FE <= 2000;
+  every evaluator-feasible Pareto / elimination solution checked (49 + 42) serves each customer once,
+  returns to the nearest satellite and has truck deliveries matching the drones' satellite demand.
+Seed collision check: the 48 stored DSDE runs (4 instances x 6 seeds x 1000/2000 FE) are pairwise different;
+  fresh run_dsde(seed=1) and (seed=4) on Ca1-2,3,15 reproduce the stored files exactly. Seeds that end with
+  equal fronts (e.g. 50: seeds 1, 2, 5) are different DSDE runs whose populations share decoded routes.
