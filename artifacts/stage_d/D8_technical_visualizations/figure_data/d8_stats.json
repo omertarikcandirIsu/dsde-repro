@@ -1,0 +1,9 @@
+{
+ "drawn solutions: sortie energy = msecond.m": "38/38 (assert)",
+ "F2 = truck + flight + hover cost": "38/38",
+ "F1 = 12.5 trips + 3.36 drone routes": "38/38",
+ "legs within K2": "3377/3377",
+ "drawn feasible routes within E": "38/38",
+ "time-window rows with lateness 0": "160/160",
+ "drones delayed by the loading queue (msecond vs time_violate departure)": "4/48"
+}

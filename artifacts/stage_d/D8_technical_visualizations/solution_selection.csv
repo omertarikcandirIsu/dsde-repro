@@ -1,0 +1,72 @@
+figure,instance,seed,method,solution_id,route_id,reason
+drone_payload_profiles / battery_energy_profiles,"Ca1-2,3,30",4,orig,D5-25,D5,D7 trade-off solution of the largest-HV-gain seed; mixed delivery/pickup route with most customers
+drone_payload_profiles / battery_energy_profiles,"Ca1-2,3,30",4,final,D5-27,D8,D7 trade-off solution of the largest-HV-gain seed; mixed delivery/pickup route with most customers
+drone_payload_profiles / battery_energy_profiles,"Ca1-2,3,50",6,orig,D5-70,D9,D7 trade-off solution of the largest-HV-gain seed; mixed delivery/pickup route with most customers
+drone_payload_profiles / battery_energy_profiles,"Ca1-2,3,50",6,final,D5-74,D5,D7 trade-off solution of the largest-HV-gain seed; mixed delivery/pickup route with most customers
+truck_payload,"Ca1-2,3,15",3,final,D5-6,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",4,orig,D5-25,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",4,final,D5-29,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",4,final,D5-26,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",4,final,D5-27,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",2,orig,D5-17,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",2,final,D5-19,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",2,orig,D5-16,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",2,final,D5-21,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,30",2,final,D5-20,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",6,orig,D5-69,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",6,final,D5-73,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",6,orig,D5-70,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",6,final,D5-71,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",6,final,D5-74,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",3,orig,D5-53,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",3,final,D5-55,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",3,orig,D5-50,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",3,final,D5-54,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",3,orig,D5-51,T1,solution drawn in D7
+truck_payload,"Ca1-2,3,50",3,final,D5-57,T1,solution drawn in D7
+time_windows_30_seed4,"Ca1-2,3,30",4,orig,D5-25,all,D7 trade-off pair animated in D7
+time_windows_30_seed4,"Ca1-2,3,30",4,final,D5-27,all,D7 trade-off pair animated in D7
+time_windows_50_seed6,"Ca1-2,3,50",6,orig,D5-70,all,D7 trade-off pair animated in D7
+time_windows_50_seed6,"Ca1-2,3,50",6,final,D5-74,all,D7 trade-off pair animated in D7
+operation_timeline_30_seed4,"Ca1-2,3,30",4,orig,D5-25,all,same pair as the D7 animation
+operation_timeline_30_seed4,"Ca1-2,3,30",4,final,D5-27,all,same pair as the D7 animation
+operation_timeline_50_seed6,"Ca1-2,3,50",6,orig,D5-70,all,same pair as the D7 animation
+operation_timeline_50_seed6,"Ca1-2,3,50",6,final,D5-74,all,same pair as the D7 animation
+technical_comparison,"Ca1-2,3,30",4,orig,D5-25,all,D7 comparison: largest HV gain of the final method; min-F1
+technical_comparison,"Ca1-2,3,30",4,final,D5-29,all,D7 comparison: largest HV gain of the final method; min-F1
+technical_comparison,"Ca1-2,3,30",4,orig,D5-25,all,D7 comparison: largest HV gain of the final method; min-F2
+technical_comparison,"Ca1-2,3,30",4,final,D5-26,all,D7 comparison: largest HV gain of the final method; min-F2
+technical_comparison,"Ca1-2,3,30",4,orig,D5-25,all,D7 comparison: largest HV gain of the final method; trade-off
+technical_comparison,"Ca1-2,3,30",4,final,D5-27,all,D7 comparison: largest HV gain of the final method; trade-off
+technical_comparison,"Ca1-2,3,30",2,orig,D5-17,all,D7 comparison: weakest HV result of the final method; min-F1
+technical_comparison,"Ca1-2,3,30",2,final,D5-19,all,D7 comparison: weakest HV result of the final method; min-F1
+technical_comparison,"Ca1-2,3,30",2,orig,D5-16,all,D7 comparison: weakest HV result of the final method; min-F2
+technical_comparison,"Ca1-2,3,30",2,final,D5-21,all,D7 comparison: weakest HV result of the final method; min-F2
+technical_comparison,"Ca1-2,3,30",2,orig,D5-16,all,D7 comparison: weakest HV result of the final method; trade-off
+technical_comparison,"Ca1-2,3,30",2,final,D5-20,all,D7 comparison: weakest HV result of the final method; trade-off
+technical_comparison,"Ca1-2,3,50",6,orig,D5-69,all,D7 comparison: largest HV gain of the final method; min-F1
+technical_comparison,"Ca1-2,3,50",6,final,D5-73,all,D7 comparison: largest HV gain of the final method; min-F1
+technical_comparison,"Ca1-2,3,50",6,orig,D5-70,all,D7 comparison: largest HV gain of the final method; min-F2
+technical_comparison,"Ca1-2,3,50",6,final,D5-71,all,D7 comparison: largest HV gain of the final method; min-F2
+technical_comparison,"Ca1-2,3,50",6,orig,D5-70,all,D7 comparison: largest HV gain of the final method; trade-off
+technical_comparison,"Ca1-2,3,50",6,final,D5-74,all,D7 comparison: largest HV gain of the final method; trade-off
+technical_comparison,"Ca1-2,3,50",3,orig,D5-53,all,D7 comparison: weakest HV result of the final method; min-F1
+technical_comparison,"Ca1-2,3,50",3,final,D5-55,all,D7 comparison: weakest HV result of the final method; min-F1
+technical_comparison,"Ca1-2,3,50",3,orig,D5-50,all,D7 comparison: weakest HV result of the final method; min-F2
+technical_comparison,"Ca1-2,3,50",3,final,D5-54,all,D7 comparison: weakest HV result of the final method; min-F2
+technical_comparison,"Ca1-2,3,50",3,orig,D5-51,all,D7 comparison: weakest HV result of the final method; trade-off
+technical_comparison,"Ca1-2,3,50",3,final,D5-57,all,D7 comparison: weakest HV result of the final method; trade-off
+a1_impact,"Ca1-2,3,30",5,final,A1-2 before,all,"stored A1 record (30 customers, seed 5 (A1-2))"
+a1_impact,"Ca1-2,3,30",5,final,A1-2 after,all,"stored A1 record (30 customers, seed 5 (A1-2))"
+a1_impact,"Ca1-2,3,50",4,final,A1-8 before,all,"stored A1 record (50 customers, seed 4 (A1-8, A1-9, A1-10))"
+a1_impact,"Ca1-2,3,50",4,final,A1-8 after,all,"stored A1 record (50 customers, seed 4 (A1-8, A1-9, A1-10))"
+a1_impact,"Ca1-2,3,50",4,final,A1-9 after,all,"stored A1 record (50 customers, seed 4 (A1-8, A1-9, A1-10))"
+a1_impact,"Ca1-2,3,50",4,final,A1-10 after,all,"stored A1 record (50 customers, seed 4 (A1-8, A1-9, A1-10))"
+v1_cost_components,"Ca1-2,3,30",2,A1+A2,A1+A2 s2 min F2,all,D7 V1 pair (largest F2 gain)
+v1_cost_components,"Ca1-2,3,30",2,Final (A1+A2/V1),D5-21,all,D7 V1 pair (largest F2 gain)
+v1_cost_components,"Ca1-2,3,30",4,A1+A2,A1+A2 s4 min F2,all,D7 V1 pair (weakest F2 result)
+v1_cost_components,"Ca1-2,3,30",4,Final (A1+A2/V1),D5-26,all,D7 V1 pair (weakest F2 result)
+v1_cost_components,"Ca1-2,3,50",4,A1+A2,A1+A2 s4 min F2,all,D7 V1 pair (largest F2 gain)
+v1_cost_components,"Ca1-2,3,50",4,Final (A1+A2/V1),D5-63,all,D7 V1 pair (largest F2 gain)
+v1_cost_components,"Ca1-2,3,50",6,A1+A2,A1+A2 s6 min F2,all,D7 V1 pair (weakest F2 result)
+v1_cost_components,"Ca1-2,3,50",6,Final (A1+A2/V1),D5-71,all,D7 V1 pair (weakest F2 result)
