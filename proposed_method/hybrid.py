@@ -551,8 +551,8 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             if not offer_seed(seed, st):
                 break
             seed_stop = eliminate(seed, st, egecs_cfg.max_evals)
-            search = start_egecs(inst, seed.snapshot, cfg, egecs_cfg, nbh=nbh, evaluator=evaluator,
-                                 seen=seen, should_stop=seed_stop)
+            search = start_egecs(inst, seed.snapshot, cfg, _egecs_for_seed(egecs_cfg, seed), nbh=nbh,
+                                 evaluator=evaluator, seen=seen, should_stop=seed_stop)
             moves = search.iter_moves()
             for m in moves:  # one evaluated candidate at a time
                 offer(seed, m, st)
@@ -573,8 +573,8 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             if not offer_seed(seed, st):
                 break
             eliminate(seed, st, egecs_cfg.max_evals)  # A1 phase first; the seed's turns follow
-            search = start_egecs(inst, seed.snapshot, cfg, egecs_cfg, nbh=nbh, evaluator=evaluator,
-                                 seen=seen, should_stop=stop)
+            search = start_egecs(inst, seed.snapshot, cfg, _egecs_for_seed(egecs_cfg, seed), nbh=nbh,
+                                 evaluator=evaluator, seen=seen, should_stop=stop)
             active.append([seed, search, search.iter_moves(), st, True])
         while not stop() and any(a[4] for a in active):
             for a in active:
@@ -625,6 +625,16 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
         new_points=new_points,
         final_constrained_front_both=constrained_front_both(list(pool), ViolationScales.of(inst)),
         local_budget=budget, first_feasible_eval=first_feasible[0], eliminations=tuple(eliminations))
+
+
+def _egecs_for_seed(egecs_cfg: EGECSConfig, seed) -> EGECSConfig:
+    """ENS001 A1+A2: configuration of a seed's normal EGECS search. A1 is the elimination phase
+    (route_elimination module); the earlier A1 start-order rule of the chain search is not used.
+    A2 orders the search of an evaluator-feasible seed (F2 is compared among feasible solutions);
+    an infeasible seed keeps the current CV-reducing search unchanged. Both off: unchanged."""
+    if not (egecs_cfg.route_elimination or egecs_cfg.load_aware):
+        return egecs_cfg
+    return replace(egecs_cfg, route_elimination=False, load_aware=egecs_cfg.load_aware and seed.evaluator_feasible)
 
 
 def _a2_hooks(hybrid_cfg) -> dict:

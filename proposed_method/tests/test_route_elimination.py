@@ -303,18 +303,27 @@ def test_a2_final_objectives_come_from_the_evaluator(run50, a2runs):
             assert (a.fc_after, a.oc_after, a.cv_after) == (got.fc, got.oc, got.cv)
 
 
-def test_a2_f2_only_improvements_kept(run50, a2runs):
-    """Normal EGECS moves with F1 unchanged and F2 lower (feasible) reach the pool / Pareto-ES."""
-    h = a2runs["A1A2_nostop"]
-    seed_objs = {r.key: r.seed_objs for r in h.seeds}
-    f2_only = [e for e in h.pool if e.origin == "local" and e.evaluator_feasible and e.seed_key in seed_objs
-               and same_objectives((e.objs[0],), (seed_objs[e.seed_key][0],)) and e.objs[1] < seed_objs[e.seed_key][1]]
+def test_a2_f2_only_improvements_kept(run50):
+    """EGECS moves (A2 order) with F1 unchanged and F2 lower are feasible candidates the Pareto-ES
+    accepts (or a better local candidate dominates); nothing rejects them for keeping F1."""
+    from proposed_method.ejection_chain import EjectionConfig, run_ejection_chain
+    from proposed_method.pareto_es import LazyCandidate, ParetoEarlyStopper, candidate_from_move
+    inst = run50[0]
+    seed = _feasible_seed(run50)
+    res = run_ejection_chain(inst, seed, CFG, EjectionConfig(max_depth=2, max_evaluations=400, load_aware=True))
+    f2_only = [m for m in res.moves if m.feasible and abs(m.delta_fc) <= 1e-9 and m.delta_oc < -1e-9]
     assert f2_only
-    final = {e.key for e in h.final_pareto_set}
-    feas = [e for e in h.pool if e.evaluator_feasible]
-    for e in f2_only:
-        assert e.key in final or any(dominates_tol(o.objs, e.objs) or (same_objectives(o.objs, e.objs) and
-                                                                       o.key != e.key) for o in feas)
+    es = ParetoEarlyStopper(ParetoESConfig(target_count=10**9))
+    outcomes = {}
+    for m in res.moves:
+        c = candidate_from_move(m)
+        outcomes[m.route2] = es.offer(LazyCandidate(c.key, (lambda c=c: c)))
+    for m in f2_only:
+        assert outcomes[m.route2] in ("accepted", "dominated", "duplicate_objectives")
+        if outcomes[m.route2] != "accepted":
+            assert any(o.feasible and (dominates_tol(o.evaluation.objs, m.evaluation.objs) or
+                                       same_objectives(o.evaluation.objs, m.evaluation.objs))
+                       for o in res.moves if o.route2 != m.route2)
 
 
 def test_a1_a2_integration_budget_es_and_rollback(run50, a2runs):
@@ -338,3 +347,16 @@ def test_a1_a2_off_identical_to_rules_off(run50, runs):
     assert [e.key for e in again.pool] == [e.key for e in off.pool]
     assert again.local_evaluations == off.local_evaluations and again.eliminations == ()
     assert sorted(e.objs for e in again.final_pareto_set) == sorted(e.objs for e in off.final_pareto_set)
+
+
+def test_infeasible_seed_keeps_the_current_cv_search():
+    """A1+A2 on: an infeasible seed's EGECS search is the current one (no A2 order, no old A1 start order);
+    a feasible seed gets the A2 order; A1 / A2 off: the configuration is returned unchanged."""
+    from types import SimpleNamespace
+    from proposed_method.hybrid import _egecs_for_seed
+    on = EGECSConfig(route_elimination=True, load_aware=True)
+    off = EGECSConfig()
+    bad, good = SimpleNamespace(evaluator_feasible=False), SimpleNamespace(evaluator_feasible=True)
+    assert _egecs_for_seed(on, bad) == off
+    assert _egecs_for_seed(on, good) == EGECSConfig(load_aware=True)
+    assert _egecs_for_seed(off, bad) is off and _egecs_for_seed(off, good) is off
