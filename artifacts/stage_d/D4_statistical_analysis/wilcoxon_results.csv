@@ -1,0 +1,145 @@
+phase,comparison,metric,level,test,valid_pairs,n_nonzero,zero_differences,w_plus,w_minus,p_value,min_attainable_p,p_holm,holm_family,significant_raw,significant_holm,wins,ties,losses,levels_used,na_reason
+development,Final vs Original DSDE,f1,15,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,f1,30,exact Wilcoxon signed-rank,6,1,5,1,0,1,1,1,P1 quality,False,False,1,5,0,30,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,Final vs Original DSDE,f1,50,exact Wilcoxon signed-rank,6,5,1,10,5,0.75,0.0625,1,P1 quality,False,False,3,1,2,50,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,Final vs Original DSDE,f1,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,f1,overall,exact Wilcoxon signed-rank (stratified by level),12,6,6,11,5,0.53125,0.03125,1,P1 quality,False,False,4,6,2,30;50,
+development,Final vs Original DSDE,f2,15,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,f2,30,exact Wilcoxon signed-rank,6,6,0,18,3,0.15625,0.03125,1,P1 quality,False,False,5,0,1,30,
+development,Final vs Original DSDE,f2,50,exact Wilcoxon signed-rank,6,5,1,13,2,0.1875,0.0625,1,P1 quality,False,False,3,2,1,50,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,Final vs Original DSDE,f2,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,f2,overall,exact Wilcoxon signed-rank (stratified by level),12,11,1,31,5,0.0341796875,0.0009765625,0.41015625,P1 quality,True,False,8,2,2,30;50,
+development,Final vs Original DSDE,hv,15,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,hv,30,exact Wilcoxon signed-rank,6,6,0,19,2,0.09375,0.03125,1,P1 quality,False,False,5,0,1,30,
+development,Final vs Original DSDE,hv,50,exact Wilcoxon signed-rank,6,6,0,13,8,0.6875,0.03125,1,P1 quality,False,False,3,0,3,50,
+development,Final vs Original DSDE,hv,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,hv,overall,exact Wilcoxon signed-rank (stratified by level),12,12,0,32,10,0.1220703125,0.00048828125,1,P1 quality,False,False,8,0,4,30;50,
+development,Final vs Original DSDE,igd_plus,15,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,igd_plus,30,exact Wilcoxon signed-rank,6,6,0,18,3,0.15625,0.03125,1,P1 quality,False,False,5,0,1,30,
+development,Final vs Original DSDE,igd_plus,50,exact Wilcoxon signed-rank,6,6,0,12,9,0.84375,0.03125,1,P1 quality,False,False,3,0,3,50,
+development,Final vs Original DSDE,igd_plus,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,igd_plus,overall,exact Wilcoxon signed-rank (stratified by level),12,12,0,30,12,0.2158203125,0.00048828125,1,P1 quality,False,False,8,0,4,30;50,
+development,Final vs Original DSDE,cv,15,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.34375,P2 resources,True,False,6,0,0,15,
+development,Final vs Original DSDE,cv,30,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,30,all paired differences are zero (identical values)
+development,Final vs Original DSDE,cv,50,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,50,all paired differences are zero (identical values)
+development,Final vs Original DSDE,cv,100,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.34375,P2 resources,True,False,6,0,0,100,
+development,Final vs Original DSDE,cv,overall,exact Wilcoxon signed-rank (stratified by level),24,12,12,42,0,0.00048828125,0.00048828125,0.0068359375,P2 resources,True,True,12,12,0,15;30;50;100,
+development,Final vs Original DSDE,total_fe,15,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,15,all paired differences are zero (identical values)
+development,Final vs Original DSDE,total_fe,30,exact Wilcoxon signed-rank,6,3,3,6,0,0.25,0.25,0.75,P2 resources,False,False,3,3,0,30,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,Final vs Original DSDE,total_fe,50,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.34375,P2 resources,True,False,6,0,0,50,
+development,Final vs Original DSDE,total_fe,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,Final vs Original DSDE,total_fe,overall,exact Wilcoxon signed-rank (stratified by level),24,9,15,27,0,0.00390625,0.00390625,0.05078125,P2 resources,True,False,9,15,0,15;30;50;100,
+development,Final vs Original DSDE,runtime_s,15,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.34375,P2 resources,True,False,6,0,0,15,
+development,Final vs Original DSDE,runtime_s,30,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.34375,P2 resources,True,False,6,0,0,30,
+development,Final vs Original DSDE,runtime_s,50,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.34375,P2 resources,True,False,6,0,0,50,
+development,Final vs Original DSDE,runtime_s,100,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.34375,P2 resources,True,False,6,0,0,100,
+development,Final vs Original DSDE,runtime_s,overall,exact Wilcoxon signed-rank (stratified by level),24,24,0,84,0,1.192092896e-07,1.192092896e-07,1.788139343e-06,P2 resources,True,True,24,0,0,15;30;50;100,
+development,Final vs Original DSDE,unique_pareto,15,exact Wilcoxon signed-rank,6,1,5,1,0,1,1,1,P2 resources,False,False,1,5,0,15,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,Final vs Original DSDE,unique_pareto,30,exact Wilcoxon signed-rank,6,5,1,15,0,0.0625,0.0625,0.34375,P2 resources,False,False,5,1,0,30,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,Final vs Original DSDE,unique_pareto,50,exact Wilcoxon signed-rank,6,3,3,6,0,0.25,0.25,0.75,P2 resources,False,False,3,3,0,50,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,Final vs Original DSDE,unique_pareto,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,Final vs Original DSDE,unique_pareto,overall,exact Wilcoxon signed-rank (stratified by level),24,9,15,22,0,0.00390625,0.00390625,0.05078125,P2 resources,True,False,9,15,0,15;30;50;100,
+development,ES on vs ES off (DSDE + EGECS),f1,50,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,50,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),f1,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,ES on vs ES off (DSDE + EGECS),f1,overall,exact Wilcoxon signed-rank (stratified by level),6,0,6,0,0,,,,not tested (N/A),,,0,6,0,50,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),f2,50,exact Wilcoxon signed-rank,6,1,5,0,1,1,1,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,5,1,50,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),f2,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,ES on vs ES off (DSDE + EGECS),f2,overall,exact Wilcoxon signed-rank (stratified by level),6,1,5,0,1,1,1,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,5,1,50,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),hv,50,exact Wilcoxon signed-rank,6,2,4,0,3,0.5,0.5,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,6,0,50,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),hv,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,ES on vs ES off (DSDE + EGECS),hv,overall,exact Wilcoxon signed-rank (stratified by level),6,2,4,0,3,0.5,0.5,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,6,0,50,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),igd_plus,50,exact Wilcoxon signed-rank,6,1,5,0,1,1,1,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,6,0,50,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),igd_plus,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,ES on vs ES off (DSDE + EGECS),igd_plus,overall,exact Wilcoxon signed-rank (stratified by level),6,1,5,0,1,1,1,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,6,0,50,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),cv,50,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,50,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),cv,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),cv,overall,exact Wilcoxon signed-rank (stratified by level),12,0,12,0,0,,,,not tested (N/A),,,0,12,0,50;100,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),total_fe,50,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.40625,M1 ES on vs ES off (DSDE + EGECS),True,False,6,0,0,50,
+development,ES on vs ES off (DSDE + EGECS),total_fe,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),total_fe,overall,exact Wilcoxon signed-rank (stratified by level),12,6,6,21,0,0.03125,0.03125,0.40625,M1 ES on vs ES off (DSDE + EGECS),True,False,6,6,0,50;100,
+development,ES on vs ES off (DSDE + EGECS),runtime_s,50,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.40625,M1 ES on vs ES off (DSDE + EGECS),True,False,3,3,0,50,
+development,ES on vs ES off (DSDE + EGECS),runtime_s,100,exact Wilcoxon signed-rank,6,6,0,8,13,0.6875,0.03125,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,6,0,100,
+development,ES on vs ES off (DSDE + EGECS),runtime_s,overall,exact Wilcoxon signed-rank (stratified by level),12,12,0,29,13,0.2763671875,0.00048828125,1,M1 ES on vs ES off (DSDE + EGECS),False,False,3,9,0,50;100,
+development,ES on vs ES off (DSDE + EGECS),unique_pareto,50,exact Wilcoxon signed-rank,6,2,4,0,3,0.5,0.5,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,4,2,50,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),unique_pareto,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),unique_pareto,overall,exact Wilcoxon signed-rank (stratified by level),12,2,10,0,3,0.5,0.5,1,M1 ES on vs ES off (DSDE + EGECS),False,False,0,10,2,50;100,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,f1,15,exact Wilcoxon signed-rank,1,0,1,0,0,,,,not tested (N/A),,,0,1,0,15,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,f1,30,exact Wilcoxon signed-rank,6,2,4,3,0,0.5,0.5,1,M2 after A1+A2 vs before A1+A2,False,False,2,4,0,30,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,f1,50,exact Wilcoxon signed-rank,6,4,2,10,0,0.125,0.125,1,M2 after A1+A2 vs before A1+A2,False,False,4,2,0,50,"test computed, but the smallest attainable p (0.1250) is above alpha: significance is impossible with 4 non-zero differences"
+development,after A1+A2 vs before A1+A2,f1,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,after A1+A2 vs before A1+A2,f1,overall,exact Wilcoxon signed-rank (stratified by level),13,6,7,13,0,0.03125,0.03125,0.65625,M2 after A1+A2 vs before A1+A2,True,False,6,7,0,15;30;50,
+development,after A1+A2 vs before A1+A2,f2,15,exact Wilcoxon signed-rank,1,0,1,0,0,,,,not tested (N/A),,,0,1,0,15,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,f2,30,exact Wilcoxon signed-rank,6,2,4,3,0,0.5,0.5,1,M2 after A1+A2 vs before A1+A2,False,False,2,4,0,30,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,f2,50,exact Wilcoxon signed-rank,6,1,5,0,1,1,1,1,M2 after A1+A2 vs before A1+A2,False,False,0,5,1,50,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,after A1+A2 vs before A1+A2,f2,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,after A1+A2 vs before A1+A2,f2,overall,exact Wilcoxon signed-rank (stratified by level),13,3,10,3,1,0.75,0.25,1,M2 after A1+A2 vs before A1+A2,False,False,2,10,1,15;30;50,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,after A1+A2 vs before A1+A2,hv,15,exact Wilcoxon signed-rank,1,0,1,0,0,,,,not tested (N/A),,,0,1,0,15,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,hv,30,exact Wilcoxon signed-rank,6,3,3,6,0,0.25,0.25,1,M2 after A1+A2 vs before A1+A2,False,False,3,3,0,30,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,after A1+A2 vs before A1+A2,hv,50,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.65625,M2 after A1+A2 vs before A1+A2,True,False,5,1,0,50,
+development,after A1+A2 vs before A1+A2,hv,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,after A1+A2 vs before A1+A2,hv,overall,exact Wilcoxon signed-rank (stratified by level),13,9,4,27,0,0.00390625,0.00390625,0.08984375,M2 after A1+A2 vs before A1+A2,True,False,8,5,0,15;30;50,
+development,after A1+A2 vs before A1+A2,igd_plus,15,exact Wilcoxon signed-rank,1,0,1,0,0,,,,not tested (N/A),,,0,1,0,15,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,igd_plus,30,exact Wilcoxon signed-rank,6,3,3,6,0,0.25,0.25,1,M2 after A1+A2 vs before A1+A2,False,False,3,3,0,30,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,after A1+A2 vs before A1+A2,igd_plus,50,exact Wilcoxon signed-rank,6,5,1,15,0,0.0625,0.0625,0.9375,M2 after A1+A2 vs before A1+A2,False,False,5,1,0,50,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,after A1+A2 vs before A1+A2,igd_plus,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,after A1+A2 vs before A1+A2,igd_plus,overall,exact Wilcoxon signed-rank (stratified by level),13,8,5,21,0,0.0078125,0.0078125,0.171875,M2 after A1+A2 vs before A1+A2,True,False,8,5,0,15;30;50,
+development,after A1+A2 vs before A1+A2,cv,15,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,15,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,cv,30,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,30,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,cv,50,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,50,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,cv,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,cv,overall,exact Wilcoxon signed-rank (stratified by level),24,0,24,0,0,,,,not tested (N/A),,,0,24,0,15;30;50;100,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,total_fe,15,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,15,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,total_fe,30,exact Wilcoxon signed-rank,6,2,4,3,0,0.5,0.5,1,M2 after A1+A2 vs before A1+A2,False,False,2,4,0,30,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,total_fe,50,exact Wilcoxon signed-rank,6,6,0,19,2,0.09375,0.03125,1,M2 after A1+A2 vs before A1+A2,False,False,5,0,1,50,
+development,after A1+A2 vs before A1+A2,total_fe,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,total_fe,overall,exact Wilcoxon signed-rank (stratified by level),24,8,16,22,2,0.046875,0.0078125,0.75,M2 after A1+A2 vs before A1+A2,True,False,7,16,1,15;30;50;100,
+development,after A1+A2 vs before A1+A2,runtime_s,15,exact Wilcoxon signed-rank,6,6,0,13,8,0.6875,0.03125,1,M2 after A1+A2 vs before A1+A2,False,False,0,6,0,15,
+development,after A1+A2 vs before A1+A2,runtime_s,30,exact Wilcoxon signed-rank,6,6,0,0,21,0.03125,0.03125,0.65625,M2 after A1+A2 vs before A1+A2,True,False,0,6,0,30,
+development,after A1+A2 vs before A1+A2,runtime_s,50,exact Wilcoxon signed-rank,6,6,0,0,21,0.03125,0.03125,0.65625,M2 after A1+A2 vs before A1+A2,True,False,0,6,0,50,
+development,after A1+A2 vs before A1+A2,runtime_s,100,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.65625,M2 after A1+A2 vs before A1+A2,True,False,0,6,0,100,
+development,after A1+A2 vs before A1+A2,runtime_s,overall,exact Wilcoxon signed-rank (stratified by level),24,24,0,34,50,0.4379887581,1.192092896e-07,1,M2 after A1+A2 vs before A1+A2,False,False,0,24,0,15;30;50;100,
+development,after A1+A2 vs before A1+A2,unique_pareto,15,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,15,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,unique_pareto,30,exact Wilcoxon signed-rank,6,2,4,1.5,1.5,1,0.5,1,M2 after A1+A2 vs before A1+A2,False,False,1,4,1,30,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,unique_pareto,50,exact Wilcoxon signed-rank,6,5,1,12,3,0.375,0.0625,1,M2 after A1+A2 vs before A1+A2,False,False,4,1,1,50,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,after A1+A2 vs before A1+A2,unique_pareto,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,unique_pareto,overall,exact Wilcoxon signed-rank (stratified by level),24,7,17,13.5,4.5,0.296875,0.015625,1,M2 after A1+A2 vs before A1+A2,False,False,5,17,2,15;30;50;100,
+development,V1 (final) vs A1+A2,f1,15,exact Wilcoxon signed-rank,1,0,1,0,0,,,,not tested (N/A),,,0,1,0,15,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f1,30,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,30,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f1,50,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,50,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f1,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,V1 (final) vs A1+A2,f1,overall,exact Wilcoxon signed-rank (stratified by level),13,0,13,0,0,,,,not tested (N/A),,,0,13,0,15;30;50,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f2,15,exact Wilcoxon signed-rank,1,0,1,0,0,,,,not tested (N/A),,,0,1,0,15,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f2,30,exact Wilcoxon signed-rank,6,6,0,20,1,0.0625,0.03125,0.75,M3 V1 (final) vs A1+A2,False,False,5,0,1,30,
+development,V1 (final) vs A1+A2,f2,50,exact Wilcoxon signed-rank,6,1,5,1,0,1,1,1,M3 V1 (final) vs A1+A2,False,False,1,5,0,50,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,V1 (final) vs A1+A2,f2,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,V1 (final) vs A1+A2,f2,overall,exact Wilcoxon signed-rank (stratified by level),13,7,6,21,1,0.046875,0.015625,0.609375,M3 V1 (final) vs A1+A2,True,False,6,6,1,15;30;50,
+development,V1 (final) vs A1+A2,hv,15,exact Wilcoxon signed-rank,1,0,1,0,0,,,,not tested (N/A),,,0,1,0,15,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,hv,30,exact Wilcoxon signed-rank,6,6,0,18,3,0.15625,0.03125,1,M3 V1 (final) vs A1+A2,False,False,5,0,1,30,
+development,V1 (final) vs A1+A2,hv,50,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.53125,M3 V1 (final) vs A1+A2,True,False,6,0,0,50,
+development,V1 (final) vs A1+A2,hv,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,V1 (final) vs A1+A2,hv,overall,exact Wilcoxon signed-rank (stratified by level),13,12,1,39,3,0.00537109375,0.00048828125,0.1020507812,M3 V1 (final) vs A1+A2,True,False,11,1,1,15;30;50,
+development,V1 (final) vs A1+A2,igd_plus,15,exact Wilcoxon signed-rank,1,0,1,0,0,,,,not tested (N/A),,,0,1,0,15,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,igd_plus,30,exact Wilcoxon signed-rank,6,6,0,20,1,0.0625,0.03125,0.75,M3 V1 (final) vs A1+A2,False,False,5,0,1,30,
+development,V1 (final) vs A1+A2,igd_plus,50,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.53125,M3 V1 (final) vs A1+A2,True,False,6,0,0,50,
+development,V1 (final) vs A1+A2,igd_plus,100,N/A,0,,,,,,,,not tested (N/A),,,,,,,no pair where both runs are feasible
+development,V1 (final) vs A1+A2,igd_plus,overall,exact Wilcoxon signed-rank (stratified by level),13,12,1,41,1,0.0009765625,0.00048828125,0.01953125,M3 V1 (final) vs A1+A2,True,True,11,1,1,15;30;50,
+development,V1 (final) vs A1+A2,cv,15,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,15,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,cv,30,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,30,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,cv,50,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,50,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,cv,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,cv,overall,exact Wilcoxon signed-rank (stratified by level),24,0,24,0,0,,,,not tested (N/A),,,0,24,0,15;30;50;100,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,total_fe,15,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,15,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,total_fe,30,exact Wilcoxon signed-rank,6,3,3,6,0,0.25,0.25,1,M3 V1 (final) vs A1+A2,False,False,3,3,0,30,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,V1 (final) vs A1+A2,total_fe,50,exact Wilcoxon signed-rank,6,5,1,10,5,0.5625,0.0625,1,M3 V1 (final) vs A1+A2,False,False,4,1,1,50,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,V1 (final) vs A1+A2,total_fe,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,total_fe,overall,exact Wilcoxon signed-rank (stratified by level),24,8,16,16,5,0.2421875,0.0078125,1,M3 V1 (final) vs A1+A2,False,False,7,16,1,15;30;50;100,
+development,V1 (final) vs A1+A2,runtime_s,15,exact Wilcoxon signed-rank,6,6,0,10,11,1,0.03125,1,M3 V1 (final) vs A1+A2,False,False,1,3,2,15,
+development,V1 (final) vs A1+A2,runtime_s,30,exact Wilcoxon signed-rank,6,6,0,8,13,0.6875,0.03125,1,M3 V1 (final) vs A1+A2,False,False,1,4,1,30,
+development,V1 (final) vs A1+A2,runtime_s,50,exact Wilcoxon signed-rank,6,6,0,0,21,0.03125,0.03125,0.53125,M3 V1 (final) vs A1+A2,True,False,0,6,0,50,
+development,V1 (final) vs A1+A2,runtime_s,100,exact Wilcoxon signed-rank,6,6,0,10,11,1,0.03125,1,M3 V1 (final) vs A1+A2,False,False,0,6,0,100,
+development,V1 (final) vs A1+A2,runtime_s,overall,exact Wilcoxon signed-rank (stratified by level),24,24,0,28,56,0.1593506336,1.192092896e-07,1,M3 V1 (final) vs A1+A2,False,False,2,19,3,15;30;50;100,
+development,V1 (final) vs A1+A2,unique_pareto,15,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,15,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,unique_pareto,30,exact Wilcoxon signed-rank,6,6,0,21,0,0.03125,0.03125,0.53125,M3 V1 (final) vs A1+A2,True,False,6,0,0,30,
+development,V1 (final) vs A1+A2,unique_pareto,50,exact Wilcoxon signed-rank,6,2,4,3,0,0.5,0.5,1,M3 V1 (final) vs A1+A2,False,False,2,4,0,50,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,V1 (final) vs A1+A2,unique_pareto,100,exact Wilcoxon signed-rank,6,0,6,0,0,,,,not tested (N/A),,,0,6,0,100,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,unique_pareto,overall,exact Wilcoxon signed-rank (stratified by level),24,8,16,24,0,0.0078125,0.0078125,0.140625,M3 V1 (final) vs A1+A2,True,False,8,16,0,15;30;50;100,

@@ -1,0 +1,19 @@
+phase,comparison,metric,level,test,valid_pairs,both_feasible,neither_feasible,discordant_challenger_only,discordant_baseline_only,p_value,min_attainable_p,p_holm,holm_family,significant_holm,na_reason
+development,Final vs Original DSDE,feasible,15,exact McNemar,6,0,5,1,0,1,1,1,P3 feasibility,False,
+development,Final vs Original DSDE,feasible,30,exact McNemar,6,6,0,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,Final vs Original DSDE,feasible,50,exact McNemar,6,6,0,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,Final vs Original DSDE,feasible,100,exact McNemar,6,0,6,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,Final vs Original DSDE,feasible,overall,exact McNemar,24,12,11,1,0,1,1,1,P3 feasibility,False,
+development,ES on vs ES off (DSDE + EGECS),feasible,50,exact McNemar,6,6,0,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,ES on vs ES off (DSDE + EGECS),feasible,100,exact McNemar,6,0,6,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,ES on vs ES off (DSDE + EGECS),feasible,overall,exact McNemar,12,6,6,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,after A1+A2 vs before A1+A2,feasible,15,exact McNemar,6,1,5,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,after A1+A2 vs before A1+A2,feasible,30,exact McNemar,6,6,0,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,after A1+A2 vs before A1+A2,feasible,50,exact McNemar,6,6,0,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,after A1+A2 vs before A1+A2,feasible,100,exact McNemar,6,0,6,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,after A1+A2 vs before A1+A2,feasible,overall,exact McNemar,24,13,11,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,V1 (final) vs A1+A2,feasible,15,exact McNemar,6,1,5,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,V1 (final) vs A1+A2,feasible,30,exact McNemar,6,6,0,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,V1 (final) vs A1+A2,feasible,50,exact McNemar,6,6,0,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,V1 (final) vs A1+A2,feasible,100,exact McNemar,6,0,6,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)
+development,V1 (final) vs A1+A2,feasible,overall,exact McNemar,24,13,11,0,0,,,,not tested (N/A),,no discordant pairs (feasibility identical in every pair)

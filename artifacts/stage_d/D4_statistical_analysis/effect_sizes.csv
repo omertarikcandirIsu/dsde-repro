@@ -1,0 +1,145 @@
+phase,comparison,metric,level,valid_pairs,n_nonzero,w_plus,w_minus,rank_biserial,effect_magnitude,effect_direction,wins,ties,losses,pct_paired_mean,na_reason
+development,Final vs Original DSDE,f1,15,0,,,,,,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,f1,30,6,1,1,0,1,large,challenger better,1,5,0,1.422041646,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,Final vs Original DSDE,f1,50,6,5,10,5,0.3333333333,medium,challenger better,3,1,2,1.567616241,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,Final vs Original DSDE,f1,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,f1,overall,12,6,11,5,0.375,medium,challenger better,4,6,2,1.494828943,
+development,Final vs Original DSDE,f2,15,0,,,,,,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,f2,30,6,6,18,3,0.7142857143,large,challenger better,5,0,1,1.561712652,
+development,Final vs Original DSDE,f2,50,6,5,13,2,0.7333333333,large,challenger better,3,2,1,0.6609182817,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,Final vs Original DSDE,f2,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,f2,overall,12,11,31,5,0.7222222222,large,challenger better,8,2,2,1.111315467,
+development,Final vs Original DSDE,hv,15,0,,,,,,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,hv,30,6,6,19,2,0.8095238095,large,challenger better,5,0,1,3.594120863,
+development,Final vs Original DSDE,hv,50,6,6,13,8,0.2380952381,small,challenger better,3,0,3,10.4354752,
+development,Final vs Original DSDE,hv,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,hv,overall,12,12,32,10,0.5238095238,large,challenger better,8,0,4,7.014798032,
+development,Final vs Original DSDE,igd_plus,15,0,,,,,,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,igd_plus,30,6,6,18,3,0.7142857143,large,challenger better,5,0,1,1.590027226,
+development,Final vs Original DSDE,igd_plus,50,6,6,12,9,0.1428571429,small,challenger better,3,0,3,12.20614643,
+development,Final vs Original DSDE,igd_plus,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,Final vs Original DSDE,igd_plus,overall,12,12,30,12,0.4285714286,medium,challenger better,8,0,4,6.415535957,
+development,Final vs Original DSDE,cv,15,6,6,21,0,1,large,challenger better,6,0,0,66.14962679,
+development,Final vs Original DSDE,cv,30,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,Final vs Original DSDE,cv,50,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,Final vs Original DSDE,cv,100,6,6,21,0,1,large,challenger better,6,0,0,32.84013981,
+development,Final vs Original DSDE,cv,overall,24,12,42,0,1,large,challenger better,12,12,0,49.4948833,
+development,Final vs Original DSDE,total_fe,15,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,Final vs Original DSDE,total_fe,30,6,3,6,0,1,large,challenger better,3,3,0,23.925,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,Final vs Original DSDE,total_fe,50,6,6,21,0,1,large,challenger better,6,0,0,47.41666667,
+development,Final vs Original DSDE,total_fe,100,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,Final vs Original DSDE,total_fe,overall,24,9,27,0,1,large,challenger better,9,15,0,17.83541667,
+development,Final vs Original DSDE,runtime_s,15,6,6,21,0,1,large,challenger better,6,0,0,41.51211492,
+development,Final vs Original DSDE,runtime_s,30,6,6,21,0,1,large,challenger better,6,0,0,46.09913731,
+development,Final vs Original DSDE,runtime_s,50,6,6,21,0,1,large,challenger better,6,0,0,46.63931587,
+development,Final vs Original DSDE,runtime_s,100,6,6,21,0,1,large,challenger better,6,0,0,35.37791347,
+development,Final vs Original DSDE,runtime_s,overall,24,24,84,0,1,large,challenger better,24,0,0,42.40712039,
+development,Final vs Original DSDE,unique_pareto,15,6,1,1,0,1,large,challenger better,1,5,0,,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,Final vs Original DSDE,unique_pareto,30,6,5,15,0,1,large,challenger better,5,1,0,133.3333333,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,Final vs Original DSDE,unique_pareto,50,6,3,6,0,1,large,challenger better,3,3,0,41.66666667,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,Final vs Original DSDE,unique_pareto,100,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,Final vs Original DSDE,unique_pareto,overall,24,9,22,0,1,large,challenger better,9,15,0,87.5,
+development,ES on vs ES off (DSDE + EGECS),f1,50,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),f1,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,ES on vs ES off (DSDE + EGECS),f1,overall,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),f2,50,6,1,0,1,-1,large,baseline better,0,5,1,-0.02738265034,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),f2,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,ES on vs ES off (DSDE + EGECS),f2,overall,6,1,0,1,-1,large,baseline better,0,5,1,-0.02738265034,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),hv,50,6,2,0,3,-1,large,baseline better,0,6,0,-0.01573332161,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),hv,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,ES on vs ES off (DSDE + EGECS),hv,overall,6,2,0,3,-1,large,baseline better,0,6,0,-0.01573332161,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),igd_plus,50,6,1,0,1,-1,large,baseline better,0,6,0,-0.02375952313,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),igd_plus,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,ES on vs ES off (DSDE + EGECS),igd_plus,overall,6,1,0,1,-1,large,baseline better,0,6,0,-0.02375952313,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),cv,50,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),cv,100,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),cv,overall,12,0,0,0,,N/A,N/A,0,12,0,0,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),total_fe,50,6,6,21,0,1,large,challenger better,6,0,0,45.89166667,
+development,ES on vs ES off (DSDE + EGECS),total_fe,100,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),total_fe,overall,12,6,21,0,1,large,challenger better,6,6,0,22.94583333,
+development,ES on vs ES off (DSDE + EGECS),runtime_s,50,6,6,21,0,1,large,challenger better,3,3,0,1.018061962,
+development,ES on vs ES off (DSDE + EGECS),runtime_s,100,6,6,8,13,-0.2380952381,small,baseline better,0,6,0,-0.03819737985,
+development,ES on vs ES off (DSDE + EGECS),runtime_s,overall,12,12,29,13,0.380952381,medium,challenger better,3,9,0,0.4899322908,
+development,ES on vs ES off (DSDE + EGECS),unique_pareto,50,6,2,0,3,-1,large,baseline better,0,4,2,-7.5,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,ES on vs ES off (DSDE + EGECS),unique_pareto,100,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,ES on vs ES off (DSDE + EGECS),unique_pareto,overall,12,2,0,3,-1,large,baseline better,0,10,2,-7.5,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,f1,15,1,0,0,0,,N/A,N/A,0,1,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,f1,30,6,2,3,0,1,large,challenger better,2,4,0,2.732289657,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,f1,50,6,4,10,0,1,large,challenger better,4,2,0,3.561208267,"test computed, but the smallest attainable p (0.1250) is above alpha: significance is impossible with 4 non-zero differences"
+development,after A1+A2 vs before A1+A2,f1,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,after A1+A2 vs before A1+A2,f1,overall,13,6,13,0,1,large,challenger better,6,7,0,2.904691349,
+development,after A1+A2 vs before A1+A2,f2,15,1,0,0,0,,N/A,N/A,0,1,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,f2,30,6,2,3,0,1,large,challenger better,2,4,0,0.7054668512,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,f2,50,6,1,0,1,-1,large,baseline better,0,5,1,-0.0434047727,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,after A1+A2 vs before A1+A2,f2,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,after A1+A2 vs before A1+A2,f2,overall,13,3,3,1,0.5,large,challenger better,2,10,1,0.3055671131,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,after A1+A2 vs before A1+A2,hv,15,1,0,0,0,,N/A,N/A,0,1,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,hv,30,6,3,6,0,1,large,challenger better,3,3,0,8.456449514,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,after A1+A2 vs before A1+A2,hv,50,6,6,21,0,1,large,challenger better,5,1,0,14.42447472,
+development,after A1+A2 vs before A1+A2,hv,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,after A1+A2 vs before A1+A2,hv,overall,13,9,27,0,1,large,challenger better,8,5,0,10.56042657,
+development,after A1+A2 vs before A1+A2,igd_plus,15,1,0,0,0,,N/A,N/A,0,1,0,,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,igd_plus,30,6,3,6,0,1,large,challenger better,3,3,0,23.34020463,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,after A1+A2 vs before A1+A2,igd_plus,50,6,5,15,0,1,large,challenger better,5,1,0,11.74845525,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,after A1+A2 vs before A1+A2,igd_plus,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,after A1+A2 vs before A1+A2,igd_plus,overall,13,8,21,0,1,large,challenger better,8,5,0,17.54432994,
+development,after A1+A2 vs before A1+A2,cv,15,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,cv,30,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,cv,50,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,cv,100,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,cv,overall,24,0,0,0,,N/A,N/A,0,24,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,total_fe,15,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,total_fe,30,6,2,3,0,1,large,challenger better,2,4,0,1.344673966,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,total_fe,50,6,6,19,2,0.8095238095,large,challenger better,5,0,1,2.54993901,
+development,after A1+A2 vs before A1+A2,total_fe,100,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,total_fe,overall,24,8,22,2,0.8333333333,large,challenger better,7,16,1,0.973653244,
+development,after A1+A2 vs before A1+A2,runtime_s,15,6,6,13,8,0.2380952381,small,challenger better,0,6,0,0.2143928291,
+development,after A1+A2 vs before A1+A2,runtime_s,30,6,6,0,21,-1,large,baseline better,0,6,0,-0.4811310204,
+development,after A1+A2 vs before A1+A2,runtime_s,50,6,6,0,21,-1,large,baseline better,0,6,0,-0.167676126,
+development,after A1+A2 vs before A1+A2,runtime_s,100,6,6,21,0,1,large,challenger better,0,6,0,0.03288942621,
+development,after A1+A2 vs before A1+A2,runtime_s,overall,24,24,34,50,-0.1904761905,small,baseline better,0,24,0,-0.1003812228,
+development,after A1+A2 vs before A1+A2,unique_pareto,15,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,unique_pareto,30,6,2,1.5,1.5,0,negligible,none,1,4,1,8.333333333,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,after A1+A2 vs before A1+A2,unique_pareto,50,6,5,12,3,0.6,large,challenger better,4,1,1,26.38888889,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,after A1+A2 vs before A1+A2,unique_pareto,100,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,after A1+A2 vs before A1+A2,unique_pareto,overall,24,7,13.5,4.5,0.5,large,challenger better,5,17,2,16.02564103,
+development,V1 (final) vs A1+A2,f1,15,1,0,0,0,,N/A,N/A,0,1,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f1,30,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f1,50,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f1,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,V1 (final) vs A1+A2,f1,overall,13,0,0,0,,N/A,N/A,0,13,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f2,15,1,0,0,0,,N/A,N/A,0,1,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,f2,30,6,6,20,1,0.9047619048,large,challenger better,5,0,1,2.133199964,
+development,V1 (final) vs A1+A2,f2,50,6,1,1,0,1,large,challenger better,1,5,0,0.2532960984,"test computed, but the smallest attainable p (1.0000) is above alpha: significance is impossible with 1 non-zero differences"
+development,V1 (final) vs A1+A2,f2,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,V1 (final) vs A1+A2,f2,overall,13,7,21,1,0.9090909091,large,challenger better,6,6,1,1.101459721,
+development,V1 (final) vs A1+A2,hv,15,1,0,0,0,,N/A,N/A,0,1,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,hv,30,6,6,18,3,0.7142857143,large,challenger better,5,0,1,0.8500602604,
+development,V1 (final) vs A1+A2,hv,50,6,6,21,0,1,large,challenger better,6,0,0,0.6976515425,
+development,V1 (final) vs A1+A2,hv,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,V1 (final) vs A1+A2,hv,overall,13,12,39,3,0.8571428571,large,challenger better,11,1,1,0.7143285244,
+development,V1 (final) vs A1+A2,igd_plus,15,1,0,0,0,,N/A,N/A,0,1,0,,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,igd_plus,30,6,6,20,1,0.9047619048,large,challenger better,5,0,1,8.807093349,
+development,V1 (final) vs A1+A2,igd_plus,50,6,6,21,0,1,large,challenger better,6,0,0,10.64443898,
+development,V1 (final) vs A1+A2,igd_plus,100,0,,,,,,,,,,,no pair where both runs are feasible
+development,V1 (final) vs A1+A2,igd_plus,overall,13,12,41,1,0.9523809524,large,challenger better,11,1,1,9.725766163,
+development,V1 (final) vs A1+A2,cv,15,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,cv,30,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,cv,50,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,cv,100,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,cv,overall,24,0,0,0,,N/A,N/A,0,24,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,total_fe,15,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,total_fe,30,6,3,6,0,1,large,challenger better,3,3,0,10.35511832,"test computed, but the smallest attainable p (0.2500) is above alpha: significance is impossible with 3 non-zero differences"
+development,V1 (final) vs A1+A2,total_fe,50,6,5,10,5,0.3333333333,medium,challenger better,4,1,1,0.2985005493,"test computed, but the smallest attainable p (0.0625) is above alpha: significance is impossible with 5 non-zero differences"
+development,V1 (final) vs A1+A2,total_fe,100,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,total_fe,overall,24,8,16,5,0.5238095238,large,challenger better,7,16,1,2.663404717,
+development,V1 (final) vs A1+A2,runtime_s,15,6,6,10,11,-0.04761904762,negligible,baseline better,1,3,2,-1.708008606,
+development,V1 (final) vs A1+A2,runtime_s,30,6,6,8,13,-0.2380952381,small,baseline better,1,4,1,-0.11319166,
+development,V1 (final) vs A1+A2,runtime_s,50,6,6,0,21,-1,large,baseline better,0,6,0,-0.2145072458,
+development,V1 (final) vs A1+A2,runtime_s,100,6,6,10,11,-0.04761904762,negligible,baseline better,0,6,0,-0.01749154132,
+development,V1 (final) vs A1+A2,runtime_s,overall,24,24,28,56,-0.3333333333,medium,baseline better,2,19,3,-0.5132997633,
+development,V1 (final) vs A1+A2,unique_pareto,15,6,0,0,0,,N/A,N/A,0,6,0,0,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,unique_pareto,30,6,6,21,0,1,large,challenger better,6,0,0,69.44444444,
+development,V1 (final) vs A1+A2,unique_pareto,50,6,2,3,0,1,large,challenger better,2,4,0,11.11111111,"test computed, but the smallest attainable p (0.5000) is above alpha: significance is impossible with 2 non-zero differences"
+development,V1 (final) vs A1+A2,unique_pareto,100,6,0,0,0,,N/A,N/A,0,6,0,,all paired differences are zero (identical values)
+development,V1 (final) vs A1+A2,unique_pareto,overall,24,8,24,0,1,large,challenger better,8,16,0,37.17948718,

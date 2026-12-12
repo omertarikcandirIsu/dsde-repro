@@ -1,0 +1,86 @@
+phase,holm_family,family_size,comparison,metric,level,test,p_value,p_holm,significant_raw,significant_holm,min_attainable_p
+development,P1 quality,12,Final vs Original DSDE,f1,30,exact Wilcoxon signed-rank,1,1,False,False,1
+development,P1 quality,12,Final vs Original DSDE,f1,50,exact Wilcoxon signed-rank,0.75,1,False,False,0.0625
+development,P1 quality,12,Final vs Original DSDE,f1,overall,exact Wilcoxon signed-rank (stratified by level),0.53125,1,False,False,0.03125
+development,P1 quality,12,Final vs Original DSDE,f2,30,exact Wilcoxon signed-rank,0.15625,1,False,False,0.03125
+development,P1 quality,12,Final vs Original DSDE,f2,50,exact Wilcoxon signed-rank,0.1875,1,False,False,0.0625
+development,P1 quality,12,Final vs Original DSDE,f2,overall,exact Wilcoxon signed-rank (stratified by level),0.0341796875,0.41015625,True,False,0.0009765625
+development,P1 quality,12,Final vs Original DSDE,hv,30,exact Wilcoxon signed-rank,0.09375,1,False,False,0.03125
+development,P1 quality,12,Final vs Original DSDE,hv,50,exact Wilcoxon signed-rank,0.6875,1,False,False,0.03125
+development,P1 quality,12,Final vs Original DSDE,hv,overall,exact Wilcoxon signed-rank (stratified by level),0.1220703125,1,False,False,0.00048828125
+development,P1 quality,12,Final vs Original DSDE,igd_plus,30,exact Wilcoxon signed-rank,0.15625,1,False,False,0.03125
+development,P1 quality,12,Final vs Original DSDE,igd_plus,50,exact Wilcoxon signed-rank,0.84375,1,False,False,0.03125
+development,P1 quality,12,Final vs Original DSDE,igd_plus,overall,exact Wilcoxon signed-rank (stratified by level),0.2158203125,1,False,False,0.00048828125
+development,P2 resources,15,Final vs Original DSDE,cv,15,exact Wilcoxon signed-rank,0.03125,0.34375,True,False,0.03125
+development,P2 resources,15,Final vs Original DSDE,cv,100,exact Wilcoxon signed-rank,0.03125,0.34375,True,False,0.03125
+development,P2 resources,15,Final vs Original DSDE,cv,overall,exact Wilcoxon signed-rank (stratified by level),0.00048828125,0.0068359375,True,True,0.00048828125
+development,P2 resources,15,Final vs Original DSDE,total_fe,30,exact Wilcoxon signed-rank,0.25,0.75,False,False,0.25
+development,P2 resources,15,Final vs Original DSDE,total_fe,50,exact Wilcoxon signed-rank,0.03125,0.34375,True,False,0.03125
+development,P2 resources,15,Final vs Original DSDE,total_fe,overall,exact Wilcoxon signed-rank (stratified by level),0.00390625,0.05078125,True,False,0.00390625
+development,P2 resources,15,Final vs Original DSDE,runtime_s,15,exact Wilcoxon signed-rank,0.03125,0.34375,True,False,0.03125
+development,P2 resources,15,Final vs Original DSDE,runtime_s,30,exact Wilcoxon signed-rank,0.03125,0.34375,True,False,0.03125
+development,P2 resources,15,Final vs Original DSDE,runtime_s,50,exact Wilcoxon signed-rank,0.03125,0.34375,True,False,0.03125
+development,P2 resources,15,Final vs Original DSDE,runtime_s,100,exact Wilcoxon signed-rank,0.03125,0.34375,True,False,0.03125
+development,P2 resources,15,Final vs Original DSDE,runtime_s,overall,exact Wilcoxon signed-rank (stratified by level),1.192092896e-07,1.788139343e-06,True,True,1.192092896e-07
+development,P2 resources,15,Final vs Original DSDE,unique_pareto,15,exact Wilcoxon signed-rank,1,1,False,False,1
+development,P2 resources,15,Final vs Original DSDE,unique_pareto,30,exact Wilcoxon signed-rank,0.0625,0.34375,False,False,0.0625
+development,P2 resources,15,Final vs Original DSDE,unique_pareto,50,exact Wilcoxon signed-rank,0.25,0.75,False,False,0.25
+development,P2 resources,15,Final vs Original DSDE,unique_pareto,overall,exact Wilcoxon signed-rank (stratified by level),0.00390625,0.05078125,True,False,0.00390625
+development,P3 feasibility,2,Final vs Original DSDE,feasible,15,exact McNemar,1,1,False,False,1
+development,P3 feasibility,2,Final vs Original DSDE,feasible,overall,exact McNemar,1,1,False,False,1
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),f2,50,exact Wilcoxon signed-rank,1,1,False,False,1
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),f2,overall,exact Wilcoxon signed-rank (stratified by level),1,1,False,False,1
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),hv,50,exact Wilcoxon signed-rank,0.5,1,False,False,0.5
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),hv,overall,exact Wilcoxon signed-rank (stratified by level),0.5,1,False,False,0.5
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),igd_plus,50,exact Wilcoxon signed-rank,1,1,False,False,1
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),igd_plus,overall,exact Wilcoxon signed-rank (stratified by level),1,1,False,False,1
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),total_fe,50,exact Wilcoxon signed-rank,0.03125,0.40625,True,False,0.03125
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),total_fe,overall,exact Wilcoxon signed-rank (stratified by level),0.03125,0.40625,True,False,0.03125
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),runtime_s,50,exact Wilcoxon signed-rank,0.03125,0.40625,True,False,0.03125
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),runtime_s,100,exact Wilcoxon signed-rank,0.6875,1,False,False,0.03125
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),runtime_s,overall,exact Wilcoxon signed-rank (stratified by level),0.2763671875,1,False,False,0.00048828125
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),unique_pareto,50,exact Wilcoxon signed-rank,0.5,1,False,False,0.5
+development,M1 ES on vs ES off (DSDE + EGECS),13,ES on vs ES off (DSDE + EGECS),unique_pareto,overall,exact Wilcoxon signed-rank (stratified by level),0.5,1,False,False,0.5
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,f1,30,exact Wilcoxon signed-rank,0.5,1,False,False,0.5
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,f1,50,exact Wilcoxon signed-rank,0.125,1,False,False,0.125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,f1,overall,exact Wilcoxon signed-rank (stratified by level),0.03125,0.65625,True,False,0.03125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,f2,30,exact Wilcoxon signed-rank,0.5,1,False,False,0.5
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,f2,50,exact Wilcoxon signed-rank,1,1,False,False,1
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,f2,overall,exact Wilcoxon signed-rank (stratified by level),0.75,1,False,False,0.25
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,hv,30,exact Wilcoxon signed-rank,0.25,1,False,False,0.25
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,hv,50,exact Wilcoxon signed-rank,0.03125,0.65625,True,False,0.03125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,hv,overall,exact Wilcoxon signed-rank (stratified by level),0.00390625,0.08984375,True,False,0.00390625
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,igd_plus,30,exact Wilcoxon signed-rank,0.25,1,False,False,0.25
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,igd_plus,50,exact Wilcoxon signed-rank,0.0625,0.9375,False,False,0.0625
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,igd_plus,overall,exact Wilcoxon signed-rank (stratified by level),0.0078125,0.171875,True,False,0.0078125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,total_fe,30,exact Wilcoxon signed-rank,0.5,1,False,False,0.5
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,total_fe,50,exact Wilcoxon signed-rank,0.09375,1,False,False,0.03125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,total_fe,overall,exact Wilcoxon signed-rank (stratified by level),0.046875,0.75,True,False,0.0078125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,runtime_s,15,exact Wilcoxon signed-rank,0.6875,1,False,False,0.03125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,runtime_s,30,exact Wilcoxon signed-rank,0.03125,0.65625,True,False,0.03125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,runtime_s,50,exact Wilcoxon signed-rank,0.03125,0.65625,True,False,0.03125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,runtime_s,100,exact Wilcoxon signed-rank,0.03125,0.65625,True,False,0.03125
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,runtime_s,overall,exact Wilcoxon signed-rank (stratified by level),0.4379887581,1,False,False,1.192092896e-07
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,unique_pareto,30,exact Wilcoxon signed-rank,1,1,False,False,0.5
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,unique_pareto,50,exact Wilcoxon signed-rank,0.375,1,False,False,0.0625
+development,M2 after A1+A2 vs before A1+A2,23,after A1+A2 vs before A1+A2,unique_pareto,overall,exact Wilcoxon signed-rank (stratified by level),0.296875,1,False,False,0.015625
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,f2,30,exact Wilcoxon signed-rank,0.0625,0.75,False,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,f2,50,exact Wilcoxon signed-rank,1,1,False,False,1
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,f2,overall,exact Wilcoxon signed-rank (stratified by level),0.046875,0.609375,True,False,0.015625
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,hv,30,exact Wilcoxon signed-rank,0.15625,1,False,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,hv,50,exact Wilcoxon signed-rank,0.03125,0.53125,True,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,hv,overall,exact Wilcoxon signed-rank (stratified by level),0.00537109375,0.1020507812,True,False,0.00048828125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,igd_plus,30,exact Wilcoxon signed-rank,0.0625,0.75,False,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,igd_plus,50,exact Wilcoxon signed-rank,0.03125,0.53125,True,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,igd_plus,overall,exact Wilcoxon signed-rank (stratified by level),0.0009765625,0.01953125,True,True,0.00048828125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,total_fe,30,exact Wilcoxon signed-rank,0.25,1,False,False,0.25
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,total_fe,50,exact Wilcoxon signed-rank,0.5625,1,False,False,0.0625
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,total_fe,overall,exact Wilcoxon signed-rank (stratified by level),0.2421875,1,False,False,0.0078125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,runtime_s,15,exact Wilcoxon signed-rank,1,1,False,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,runtime_s,30,exact Wilcoxon signed-rank,0.6875,1,False,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,runtime_s,50,exact Wilcoxon signed-rank,0.03125,0.53125,True,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,runtime_s,100,exact Wilcoxon signed-rank,1,1,False,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,runtime_s,overall,exact Wilcoxon signed-rank (stratified by level),0.1593506336,1,False,False,1.192092896e-07
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,unique_pareto,30,exact Wilcoxon signed-rank,0.03125,0.53125,True,False,0.03125
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,unique_pareto,50,exact Wilcoxon signed-rank,0.5,1,False,False,0.5
+development,M3 V1 (final) vs A1+A2,20,V1 (final) vs A1+A2,unique_pareto,overall,exact Wilcoxon signed-rank (stratified by level),0.0078125,0.140625,True,False,0.0078125
