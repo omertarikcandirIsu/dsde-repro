@@ -81,14 +81,28 @@ Differences, all reported and none changed:
 - A truck-count limit that exists only in the source.
 - Time-window relaxation without re-evaluation: 121 Original and 136 final-method DSDE solutions were "feasible" during search but are rejected by the final acceptance.
 
-## Not verified
-- **Literal paper power constant:** feasibility under Table 2's ζ = 10 cm² power formula.
-- **Multi-truck cases:** Eq. 3, strict Eq. 25 and multi-trip timing. They hold, but only single-trip solutions occur.
-- **Per-delivery satellite supply timing (DÖNÜLECEK).**
-- **Every intermediate candidate of a replayed run:** only the summaries were matched.
-- **D2 data.**
+## Closure of the open items (`closure/closure_report.md`, `closure/open_items_closure.csv`)
+The items left open above and every DÖNÜLECEK / NOT VERIFIED marker in the project were checked against the upstream MATLAB code.
 
-D5 is complete. D2 and D6–D8 were not started. The algorithm, `final_config.yaml` and the `ens001-final-v1` tag are unchanged.
+**MATLAB parity of the evaluator** (`reporting/d5_closure.py`, `reporting/matlab/eval_route2.m`):
+- **Routes compared:** 13,101 route vectors:
+  - the 86 audited solutions (80 distinct);
+  - 12,721 further intermediate candidates of the 48 replayed runs;
+  - 300 synthetic routes on multi-depot instances.
+- **Result:** the upstream chain (insert_sat → msecond → mfirst → time_violate) and the Python evaluator give equal objectives, c1..c5, seq_sat and cap_sat on all of them (rtol 1e-12).
+- **Stored values:** 12,557 values stored during the runs equal the fresh values.
+
+**Replay:** all 982 non-timing fields of the 24 final-method run records are equal.
+
+**Multi-trip timing:**
+- In the benchmark, multi-trip trucks cannot occur: the maximum delivery total is 80 kg against K1 = 100 kg, and `insert_sat` minimises the number of trips.
+- Their code path was still tested with K1 = 30 kg in both MATLAB and Python, as a test only: 300/300 routes are equal (240 multi-trip, 234 multi-depot).
+
+**Result:** 19 items closed: 14 PASS, 5 SOURCE LIMITATION, 0 FAIL, 0 NOT VERIFIED. No code of the algorithm, evaluator or final configuration needed a change.
+
+**Remaining, outside D5:** D2 (independent data).
+
+D5 is ready to close. D2 and D6–D8 were not started. The algorithm, `final_config.yaml` and the `ens001-final-v1` tag are unchanged.
 
 ## Files
 - **Required:** the 15 CSVs plus `source_model_discrepancies.md`, `limitations.md` and this summary.

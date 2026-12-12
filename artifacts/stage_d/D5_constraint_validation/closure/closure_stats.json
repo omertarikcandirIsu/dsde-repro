@@ -1,0 +1,83 @@
+{
+ "replay_runs_equal": 48,
+ "replay_runs": 48,
+ "parity": [
+  {
+   "set": "solutions",
+   "routes": 80,
+   "instances": 4,
+   "multi_trip_routes": 0,
+   "multi_depot_routes": 0,
+   "multi_satellite_trips": 10,
+   "routes_with_row5_ready_shift": 10,
+   "with_stored_values": 80,
+   "matlab_eq_python_objs": 80,
+   "matlab_eq_python_cons": 80,
+   "matlab_eq_python_seq_sat": 80,
+   "matlab_eq_python_cap_sat": 80,
+   "stored_eq_fresh": 80,
+   "c1_zero": 80,
+   "c5_is_sum": 80,
+   "independent_f1_eq": 80,
+   "independent_f2_eq": 80,
+   "independent_c2_eq": 80,
+   "flight_energy_lower_bound": 80
+  },
+  {
+   "set": "intermediate",
+   "routes": 12801,
+   "instances": 4,
+   "multi_trip_routes": 0,
+   "multi_depot_routes": 0,
+   "multi_satellite_trips": 1134,
+   "routes_with_row5_ready_shift": 1134,
+   "with_stored_values": 12557,
+   "matlab_eq_python_objs": 12801,
+   "matlab_eq_python_cons": 12801,
+   "matlab_eq_python_seq_sat": 12801,
+   "matlab_eq_python_cap_sat": 12801,
+   "stored_eq_fresh": 12801,
+   "c1_zero": 12801,
+   "c5_is_sum": 12801,
+   "independent_f1_eq": 12801,
+   "independent_f2_eq": 12801,
+   "independent_c2_eq": 12801,
+   "flight_energy_lower_bound": 12801
+  },
+  {
+   "set": "synthetic",
+   "routes": 300,
+   "instances": 5,
+   "multi_trip_routes": 0,
+   "multi_depot_routes": 0,
+   "multi_satellite_trips": 300,
+   "routes_with_row5_ready_shift": 300,
+   "with_stored_values": 0,
+   "matlab_eq_python_objs": 300,
+   "matlab_eq_python_cons": 300,
+   "matlab_eq_python_seq_sat": 300,
+   "matlab_eq_python_cap_sat": 300,
+   "stored_eq_fresh": 300,
+   "c1_zero": 300,
+   "c5_is_sum": 300,
+   "independent_f1_eq": 300,
+   "independent_f2_eq": 300,
+   "independent_c2_eq": 300,
+   "flight_energy_lower_bound": 300
+  }
+ ],
+ "record_fields": {
+  "runs": 24,
+  "fields_compared": 982,
+  "fields_different": 0
+ },
+ "multitrip_codepath": {
+  "routes": 300,
+  "multi_trip": 240,
+  "multi_depot": 234,
+  "objs_equal": 300,
+  "cons_equal": 300,
+  "seq_sat_equal": 300,
+  "cap_sat_equal": 300
+ }
+}

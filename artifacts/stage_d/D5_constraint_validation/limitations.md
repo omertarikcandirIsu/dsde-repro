@@ -28,3 +28,10 @@
    - "Order only" is shown by the result: every accepted local solution (957) has the fresh evaluator's objectives, and all final local points pass the audit.
    - The ordering code itself (`ejection_chain.py:1004`, rule D) was inspected, not mutation-tested.
 9. **Nothing was accepted or rejected anew.** The acceptance policy (evaluator, original windows, c1..c4 ≤ 0, K₂ guard) was not changed. The independent model verdicts are reports.
+
+## Update after the closure (`closure/closure_report.md`)
+- **Item 1:** the replay is now matched on every intermediate candidate (12,801 pool routes, MATLAB-equal) and on all 982 non-timing record fields, not only on the summaries.
+- **Item 2:** multi-trip timing is outside the source's data (maximum delivery total 80 kg ≤ K1). Its code path is MATLAB-equal under a test-only K1 of 30 kg.
+- **Item 3:** the literal Table 2 power constant is not implemented in the source (SOURCE LIMITATION). It would only lower energies.
+- **Item 7:** per-delivery supply timing has no rule in the source. With one truck trip per solution, every satellite receives one delivery, so the source rule and a per-delivery rule coincide.
+- **Still open:** D2 (independent instances / seeds) and the general limits of a 4-instance, 6-seed study.

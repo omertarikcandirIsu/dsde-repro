@@ -1,0 +1,80 @@
+ENS001 D5 closure — tests (2026-12-12, working tree = 0f5f091 + D5 closure files)
+
+1) Full suite: PYTHONPATH=. python -m pytest -q -rs   (started before reporting/d5_closure.py existed)
+720 passed, 46 skipped in 546.81s (0:09:06)
+exit=0
+   collected 766 = 740 (freeze reference: 694 passed + 46 MATLAB-only) + 26 reporting tests (D3 6, D4 12, D5 8)
+   46 skipped = MATLAB parity tests (need DSDE_MATLAB_PARITY=1), all run in 2)
+
+2) MATLAB parity: DSDE_MATLAB_PARITY=1 PYTHONPATH=. python -m pytest -q baseline_py/tests   (MATLAB R2026b)
+404 passed in 167.79s (0:02:47)
+exit=0
+=> 766/766 pass (720 + 46 MATLAB-only), 0 failed; previous reference 740/740 included. With the 6 closure tests (3): 772/772 collected now, 0 failed.
+
+3) New D5 closure tests: PYTHONPATH=. python -m pytest -q reporting/tests/test_d5_closure.py
+6 passed in 0.29s
+   reporting/tests all: 32 passed in 1.68s
+   New validation tests since the 740 reference: D5 8 + closure 6 = 14 (plus D3 6, D4 12).
+
+4) Closure checks (reporting.d5_closure): see closure_stats.json
+   replay runs equal: 48 / 48
+   parity solutions : routes 80 MATLAB=Python objs 80 cons 80 seq 80 cap 80 stored=fresh 80
+   parity intermediate : routes 12801 MATLAB=Python objs 12801 cons 12801 seq 12801 cap 12801 stored=fresh 12801
+   parity synthetic : routes 300 MATLAB=Python objs 300 cons 300 seq 300 cap 300 stored=fresh 300
+   record fields: {'runs': 24, 'fields_compared': 982, 'fields_different': 0}
+   multi-trip code path: {'routes': 300, 'multi_trip': 240, 'multi_depot': 234, 'objs_equal': 300, 'cons_equal': 300, 'seq_sat_equal': 300, 'cap_sat_equal': 300}
+
+--- skip lines (run 1)
+SKIPPED [1] baseline_py/tests/test_decoder_matlab.py:28: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [3] baseline_py/tests/test_decoder_matlab.py:35: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [17] baseline_py/tests/test_envsel_edge_cases.py:259: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [9] baseline_py/tests/test_envsel_edge_cases.py:268: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [3] baseline_py/tests/test_gen_rng_parity.py:60: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_hv_source.py:142: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_instance_parity.py:178: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:220: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:229: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:237: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:244: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:252: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:260: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:267: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:281: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:290: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:301: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:317: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+--- collected per file
+   4 baseline_py/tests/test_decoder_matlab.py
+  44 baseline_py/tests/test_dsde_baseline.py
+  59 baseline_py/tests/test_envsel_edge_cases.py
+   6 baseline_py/tests/test_gen_rng_parity.py
+  12 baseline_py/tests/test_hv_source.py
+ 260 baseline_py/tests/test_instance_parity.py
+  11 baseline_py/tests/test_operators_matlab.py
+   8 baseline_py/tests/test_safety_guards.py
+  19 dsde_clean_bench/tests/test_stage1_fixes.py
+  17 proposed_method/tests/test_benchmark_and_visualization.py
+  11 proposed_method/tests/test_both_feasibility.py
+   4 proposed_method/tests/test_capacity_guard.py
+   8 proposed_method/tests/test_cli_report.py
+   5 proposed_method/tests/test_depth_stats.py
+  18 proposed_method/tests/test_egecs.py
+  50 proposed_method/tests/test_ejection_chain.py
+   6 proposed_method/tests/test_eval_cache.py
+   6 proposed_method/tests/test_f2_variants.py
+  11 proposed_method/tests/test_fe_budget.py
+   8 proposed_method/tests/test_final_config.py
+  41 proposed_method/tests/test_granular_search.py
+  19 proposed_method/tests/test_hybrid.py
+   7 proposed_method/tests/test_new_points.py
+  13 proposed_method/tests/test_pareto_es.py
+  18 proposed_method/tests/test_route_elimination.py
+  25 proposed_method/tests/test_route_interface_and_validation.py
+   5 proposed_method/tests/test_runtime_accounting.py
+   6 proposed_method/tests/test_satellite_records.py
+  20 proposed_method/tests/test_stage_b.py
+  19 proposed_method/tests/test_stage_b_review.py
+   6 reporting/tests/test_d3_report.py
+  12 reporting/tests/test_d4_statistics.py
+   6 reporting/tests/test_d5_closure.py
+   8 reporting/tests/test_d5_constraint_validation.py

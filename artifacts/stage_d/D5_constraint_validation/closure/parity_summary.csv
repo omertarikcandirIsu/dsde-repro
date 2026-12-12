@@ -1,0 +1,4 @@
+set,routes,instances,multi_trip_routes,multi_depot_routes,multi_satellite_trips,routes_with_row5_ready_shift,with_stored_values,matlab_eq_python_objs,matlab_eq_python_cons,matlab_eq_python_seq_sat,matlab_eq_python_cap_sat,stored_eq_fresh,c1_zero,c5_is_sum,independent_f1_eq,independent_f2_eq,independent_c2_eq,flight_energy_lower_bound
+solutions,80,4,0,0,10,10,80,80,80,80,80,80,80,80,80,80,80,80
+intermediate,12801,4,0,0,1134,1134,12557,12801,12801,12801,12801,12801,12801,12801,12801,12801,12801,12801
+synthetic,300,5,0,0,300,300,0,300,300,300,300,300,300,300,300,300,300,300
