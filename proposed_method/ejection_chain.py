@@ -760,9 +760,11 @@ class ChainSearch:
             return True
         return False
 
-    def emit(self, state, steps, tags=frozenset()):
-        """Evaluate one candidate; None for a repeated or already known route."""
-        depth = len(steps)
+    def emit(self, state, steps, tags=frozenset(), depth=None):
+        """Evaluate one candidate; None for a repeated or already known route.
+        depth: chain depth of the candidate (default len(steps); a route elimination
+        made of several chain operations passes its deepest operation)."""
+        depth = len(steps) if depth is None else depth
         self._count(depth, "generated")
         route2 = route2_of(state, self.inst.num_sat)
         if route2 in self.local_seen:

@@ -74,6 +74,7 @@ from .route_interface import (
     DSDEOutputSnapshot, Evaluation, SolutionSnapshot, capture_dsde_output, reevaluate_routes,
 )
 from .route_validation import ValidationReport, decoder_capacity_ok, validate_solution
+from .route_elimination import RouteEliminator, elimination_summary
 
 SEED_SOURCES = ("population", "archive", "both")
 SEED_ORDERS = ("cv", "as_is", "pareto_balanced")
@@ -203,6 +204,7 @@ class HybridResult:
     final_constrained_front_both: tuple = ()  # front under "both" (A4), independent check
     local_budget: int | None = None  # shared FE budget for the local search (None: none)
     first_feasible_eval: int | None = None  # B6: local index of the first evaluator-feasible candidate
+    eliminations: tuple = ()  # route_elimination.EliminationAttempt, A1 phase, run order
 
     @property
     def local_budget_unused(self) -> int | None:
@@ -505,6 +507,26 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
     def new_state():
         return {"taken": 0, "accepted": 0, "first_feasible": None}
 
+    eliminations, elim_tried = [], set()
+    elim_on = hybrid_cfg.egecs.route_elimination  # ENS001 A1 (route_elimination module docstring)
+
+    def eliminate(seed, st, cap):
+        """A1 phase on an evaluator-feasible seed, inside the seed's FE share cap (None: no cap);
+        successes are offered like any local candidate, failed attempts only spend FE.
+        Returns the seed-level stop for the EGECS search that follows."""
+        c0 = evaluator.calls
+        seed_stop = lambda: stop() or (cap is not None and evaluator.calls - c0 >= cap)  # noqa: E731
+        if not (elim_on and seed.evaluator_feasible):
+            return stop
+        elim = RouteEliminator(inst, cfg, hybrid_cfg.egecs.ejection(), nbh, evaluator, seen, elim_tried,
+                               **_a2_hooks(hybrid_cfg))
+        for att, move in elim.run(seed.key, seed.snapshot, lambda: not seed_stop()):
+            eliminations.append(att)
+            if move is not None:
+                offer(seed, move, st)
+        chains.extend(elim.results)
+        return seed_stop
+
     def offer_seed(seed, st) -> bool:
         """include_seed_in_pareto: offer the seed itself; False when that stops the search."""
         if hybrid_cfg.include_seed_in_pareto:
@@ -527,12 +549,13 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             st = new_state()
             if not offer_seed(seed, st):
                 break
+            seed_stop = eliminate(seed, st, egecs_cfg.max_evals)
             search = start_egecs(inst, seed.snapshot, cfg, egecs_cfg, nbh=nbh, evaluator=evaluator,
-                                 seen=seen, should_stop=stop)
+                                 seen=seen, should_stop=seed_stop)
             moves = search.iter_moves()
             for m in moves:  # one evaluated candidate at a time
                 offer(seed, m, st)
-                if stop():
+                if seed_stop():
                     break
             close(seed, search, moves, st, seed_budget)
     else:  # "round_robin": one evaluated candidate per seed in turn; exhausted seeds drop out,
@@ -548,6 +571,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             st = new_state()
             if not offer_seed(seed, st):
                 break
+            eliminate(seed, st, egecs_cfg.max_evals)  # A1 phase first; the seed's turns follow
             search = start_egecs(inst, seed.snapshot, cfg, egecs_cfg, nbh=nbh, evaluator=evaluator,
                                  seen=seen, should_stop=stop)
             active.append([seed, search, search.iter_moves(), st, True])
@@ -595,10 +619,16 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "evaluator_only_candidates": sum(r.evaluator_only_feasible for r in records),
             "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth, es_by_depth),
             "rules": _merge_rule_stats(chains),
+            "route_elimination": MappingProxyType(elimination_summary(eliminations)),
             "cache": _cache_metrics(evaluator, cache0)}),
         new_points=new_points,
         final_constrained_front_both=constrained_front_both(list(pool), ViolationScales.of(inst)),
-        local_budget=budget, first_feasible_eval=first_feasible[0])
+        local_budget=budget, first_feasible_eval=first_feasible[0], eliminations=tuple(eliminations))
+
+
+def _a2_hooks(hybrid_cfg) -> dict:
+    """Ranking hooks of the A1 phase (none: route_elimination defaults; A2 adds its own)."""
+    return {}
 
 
 def new_point_split(es_active, final, dsde_pool, mode: str, tol: float = OBJ_TOL):
