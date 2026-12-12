@@ -260,7 +260,7 @@ def write_final_config(final: StageBArm, checks) -> Path:
            "selection": {"instances": list(SI), "seeds": list(SS)},
            "validation": {"instances": list(SI), "seeds": list(VS)},
            "preserved_checks_ok": all(not c["winner_better_than_final"] for c in checks)}
-    path = STAGE_B / "final_config.yaml"
+    path = STAGE_B / "final_config_stage_b.yaml"  # Stage B record; the ENS001 final is final_config.yaml
     path.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
     return path
 

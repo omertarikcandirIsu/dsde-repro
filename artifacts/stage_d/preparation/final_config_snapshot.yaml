@@ -1,0 +1,75 @@
+# ENS001 final verification — configuration snapshot (2026-12-12), commit b5df3c0.
+# This file is a snapshot for the record. It does NOT replace artifacts/stage_B/final_config.yaml,
+# which was not changed (see configuration_audit.md for the differences).
+snapshot_commit: b5df3c0acd1783da062694cb1e055930c9022e4a
+stage_b_final_config:
+  path: artifacts/stage_B/final_config.yaml
+  sha256: 1691d85059f2266e149a7f8489c72abfd5fc06387512df5ece1a7688b74f9964
+  last_commit: 1643948 (2026-12-12 00:55, "Stage B review: final configuration and summary updated")
+  differs_from_evaluated_final_method:
+    fixed.route_elimination: false      # evaluated final method: true (A1)
+    fixed.load_aware: false             # evaluated final method: true (A2)
+    rules.route_elimination: false
+    rules.load_aware: false
+    f2_order: absent                    # evaluated final method: true (V1)
+    fixed.shared_cache: true            # evaluated runs: false (identical results; runtime comparisons only)
+# Configuration of the final method as evaluated in artifacts/f2_improvement (V1 runs) and as built by
+# the code at b5df3c0 from selected_arm() + the three flags (values read from the objects, not typed in):
+evaluated_final_method:
+  name: "DSDE + A1 + EGECS (A2 + V1 order) + Pareto-ES"
+  original_dsde: baseline_py.run_dsde (source-faithful Python port; MATLAB parity suite)
+  dsde:
+    N: 20
+    theta: 5.0
+    max_fe_hybrid: 1000          # BenchmarkConfig.hybrid_dsde_config().max_fe
+    max_fe_original_dsde: 2000   # DEFAULT_CONFIG.max_fe (Method 1)
+  budget:
+    total_fe: 2000
+    dsde_fraction: 0.5
+    dsde_fe: 1000
+    local_fe_budget: 1000        # local_fe_budget(1000); per-seed share capped at max_evals
+    max_evals_per_seed: 500
+  hybrid:
+    seed_order: pareto_balanced
+    seed_schedule: sequential
+    seed_source: population
+    include_seed_in_pareto: false
+    seed_cv_band: 0.0
+    max_seeds: null
+    feasible_seeds_only: false
+  egecs:
+    k: 5
+    max_depth: 2
+    max_ejections_per_step: 1
+    positions: [before, after]
+    allow_new_sortie: true
+    sat_k: null
+    max_starts: null
+    max_neighbors: null
+    new_sortie_sat_k: null
+    route_elimination: true      # A1: elimination phase (route_elimination module); EGECS search itself runs with it off
+    load_aware: true             # A2 (feasible seeds only)
+    f2_order: true               # V1, ejection_chain rule D (feasible seeds only)
+    constraint_guided: false     # A3 off
+    intra_route: not present     # V2 removed from the code
+  pareto_es:
+    target_count: 3
+    mode: local
+    feasibility: evaluator
+    obj_tol: 1.0e-9
+    max_evals: null
+  evaluation:
+    feasibility: evaluator (CV = 0) + drone-capacity guard (decoder_capacity_ok)
+    shared_cache: false          # as in the evaluated runs
+  how_to_build: >-
+    BenchmarkConfig(instances=..., seeds=..., variants=("Original DSDE", "Proposed Method"), shared_cache=False,
+    **{k: v for k, v in selected_arm().benchmark_kwargs().items() if k not in ("variants", "shared_cache")},
+    route_elimination=True, load_aware=True, f2_order=True)
+# Resolved 2026-12-12 (ENS001 configuration freeze, approved): artifacts/stage_B/final_config.yaml now holds
+# the evaluated final method (written by proposed_method.final_config); the Stage B file above is kept
+# byte-identical as artifacts/stage_B/final_config_stage_b.yaml (same sha256).
+resolution:
+  final_config_yaml: artifacts/stage_B/final_config.yaml (ENS001 final, A1/A2/V1 on, shared_cache false)
+  stage_b_record: artifacts/stage_B/final_config_stage_b.yaml
+  writer: proposed_method/final_config.py
+  tests: proposed_method/tests/test_final_config.py

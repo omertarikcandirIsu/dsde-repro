@@ -1,5 +1,7 @@
-stage: B
-method: Proposed Method (DSDE + EGECS + Pareto-ES)
+# ENS001 final configuration (written by proposed_method.final_config; do not edit by hand)
+stage: ENS001 final
+method: 'Proposed Method: DSDE + A1 route elimination + EGECS (A2 load-aware, V1 F2
+  order) + Pareto-ES'
 proposed_method:
   seed_order: pareto_balanced
   seed_schedule: sequential
@@ -13,88 +15,100 @@ fixed:
   total_fe: 2000
   dsde_fraction: 0.5
   max_evals_per_seed: 500
-  route_elimination: false
-  load_aware: false
+  route_elimination: true
+  load_aware: true
+  f2_order: true
   constraint_guided: false
   target_count: 3
   include_seed_in_pareto: false
   theta: 5.0
   N: 20
-  shared_cache: true
+  shared_cache: false
   variant: Proposed Method
-decisions:
-  seed_order:
-    task: B5
-    value: pareto_balanced
-    rule: revised (review item 3)
-  seed_schedule:
-    task: B6
-    value: sequential
-    rule: revised (review item 3), re-run
-  seed_source:
-    task: B7
-    value: population
-    rule: revised (review item 3), re-run
-  k:
-    task: B8
-    value: 5
-    rule: revised (review item 3), re-run
-  max_depth:
-    task: B9
-    value: 2
-    rule: revised (review item 3), re-run
-decisions_stage_b_v1:
-  seed_order:
-    task: B5
-    value: cv
-  seed_schedule:
-    task: B6
-    value: sequential
-  seed_source:
-    task: B7
-    value: population
-  k:
-    task: B8
-    value: 5
-  max_depth:
-    task: B9
-    value: 2
-rules:
-  route_elimination: false
-  load_aware: false
-  constraint_guided: false
-  source: B1_B4_previous_results
-selection:
-  instances:
-  - Ca1-2,3,50
-  - Ca1-2,3,100
-  seeds:
-  - 1
-  - 2
-  - 3
-validation:
-  instances:
-  - Ca1-2,3,50
-  - Ca1-2,3,100
-  seeds:
-  - 4
-  - 5
-  - 6
-preserved_checks_ok: true
-review:
-  selection_rule: 'stage_b_config.compare: feasible runs, HV, CV, then FC, OC, IGD+
-    (common reference), Pareto points, FE efficiency'
-  es_mode:
-    value: local
-    alternative: dsde_reference
-    result: R1_es_mode
-  budget_split:
-    value: 50/50
-    kept: approved policy
-    revised_rule_winner_on_hv: 30/70
-    result: R2_budget_split
-  capacity_guard: route_validation.decoder_capacity_ok (item 4), A2 off
-  runtime: real DSDE time for reused runs; shared_cache off for runtime comparisons
-    (item 5)
-  igd_reference: R6_common_igd
-  methods: R7_methods_depth
+components:
+  original_dsde: baseline_py.run_dsde (source-faithful port, unchanged; MATLAB parity
+    suite)
+  A1_route_elimination: 'on: separate phase before EGECS (route_elimination module);
+    the EGECS search itself runs with it off'
+  A2_load_aware: 'on: ejection_chain rule B, evaluator-feasible seeds only'
+  V1_f2_order: 'on: ejection_chain rule D (global estimated-F2 order of the depth-1
+    candidates), evaluator-feasible seeds only'
+  A3_constraint_guided: 'off'
+  V2_intra_route: 'not in the code (archived: artifacts/f2_improvement, branch experiment/f2-improvement)'
+effective:
+  dsde:
+    N: 20
+    theta: 5.0
+    max_fe: 1000
+  original_dsde_max_fe: 2000
+  budget:
+    total_fe: 2000
+    dsde_fe: 1000
+    local_fe_budget: 1000
+    max_evals_per_seed: 500
+  hybrid:
+    seed_order: pareto_balanced
+    seed_schedule: sequential
+    seed_source: population
+    include_seed_in_pareto: false
+    seed_cv_band: 0.0
+    max_seeds: null
+    feasible_seeds_only: false
+  egecs:
+    k: 5
+    max_depth: 2
+    max_evals: 500
+    sat_k: null
+    max_starts: null
+    max_neighbors: null
+    positions:
+    - before
+    - after
+    max_ejections_per_step: 1
+    allow_new_sortie: true
+    new_sortie_sat_k: null
+    route_elimination: true
+    load_aware: true
+    constraint_guided: false
+    f2_order: true
+  pareto_es:
+    target_count: 3
+    max_evals: null
+    feasibility: evaluator
+    obj_tol: 1.0e-09
+    mode: local
+  shared_cache: false
+evidence:
+  v1_runs:
+  - config: artifacts/f2_improvement/seed_1_3/config.json
+    sha256: b46570ebb06f6a9eb1cf414c17a151a559e614f96e09a5a57e606836e907f973
+    seeds:
+    - 1
+    - 2
+    - 3
+    instances:
+    - Ca1-2,3,15
+    - Ca1-2,3,30
+    - Ca1-2,3,50
+    - Ca1-2,3,100
+  - config: artifacts/f2_improvement/seed_4_6/config.json
+    sha256: 6366015199a623df0198071b8d842e9d153508b40d993dfc94e65a83e009c94a
+    seeds:
+    - 4
+    - 5
+    - 6
+    instances:
+    - Ca1-2,3,15
+    - Ca1-2,3,30
+    - Ca1-2,3,50
+    - Ca1-2,3,100
+  v1_method_key: V1 F2-ordered EGECS
+  builder: 'artifacts/f2_improvement/run_f2.py config(seeds, {''f2_order'': True})
+    == proposed_method.final_config.final_benchmark_config (test_final_config.py)'
+  shared_cache: false in the evaluated runs (config.json common.shared_cache); results
+    are identical with the cache (A6), only runtime accounting differs
+history:
+  stage_b_final_config: artifacts/stage_B/final_config_stage_b.yaml
+  sha256: 1691d85059f2266e149a7f8489c72abfd5fc06387512df5ece1a7688b74f9964
+  note: Stage B configuration (A1/A2 off, shared_cache true), kept unchanged as a
+    record

@@ -1,0 +1,100 @@
+stage: B
+method: Proposed Method (DSDE + EGECS + Pareto-ES)
+proposed_method:
+  seed_order: pareto_balanced
+  seed_schedule: sequential
+  seed_source: population
+  k: 5
+  max_depth: 2
+  es_mode: local
+  max_ejections_per_step: 1
+fixed:
+  headline_feasibility: evaluator
+  total_fe: 2000
+  dsde_fraction: 0.5
+  max_evals_per_seed: 500
+  route_elimination: false
+  load_aware: false
+  constraint_guided: false
+  target_count: 3
+  include_seed_in_pareto: false
+  theta: 5.0
+  N: 20
+  shared_cache: true
+  variant: Proposed Method
+decisions:
+  seed_order:
+    task: B5
+    value: pareto_balanced
+    rule: revised (review item 3)
+  seed_schedule:
+    task: B6
+    value: sequential
+    rule: revised (review item 3), re-run
+  seed_source:
+    task: B7
+    value: population
+    rule: revised (review item 3), re-run
+  k:
+    task: B8
+    value: 5
+    rule: revised (review item 3), re-run
+  max_depth:
+    task: B9
+    value: 2
+    rule: revised (review item 3), re-run
+decisions_stage_b_v1:
+  seed_order:
+    task: B5
+    value: cv
+  seed_schedule:
+    task: B6
+    value: sequential
+  seed_source:
+    task: B7
+    value: population
+  k:
+    task: B8
+    value: 5
+  max_depth:
+    task: B9
+    value: 2
+rules:
+  route_elimination: false
+  load_aware: false
+  constraint_guided: false
+  source: B1_B4_previous_results
+selection:
+  instances:
+  - Ca1-2,3,50
+  - Ca1-2,3,100
+  seeds:
+  - 1
+  - 2
+  - 3
+validation:
+  instances:
+  - Ca1-2,3,50
+  - Ca1-2,3,100
+  seeds:
+  - 4
+  - 5
+  - 6
+preserved_checks_ok: true
+review:
+  selection_rule: 'stage_b_config.compare: feasible runs, HV, CV, then FC, OC, IGD+
+    (common reference), Pareto points, FE efficiency'
+  es_mode:
+    value: local
+    alternative: dsde_reference
+    result: R1_es_mode
+  budget_split:
+    value: 50/50
+    kept: approved policy
+    revised_rule_winner_on_hv: 30/70
+    result: R2_budget_split
+  capacity_guard: route_validation.decoder_capacity_ok (item 4), A2 off
+  runtime: real DSDE time for reused runs; shared_cache off for runtime comparisons
+    (item 5)
+  igd_reference: R6_common_igd
+  methods: R7_methods_depth

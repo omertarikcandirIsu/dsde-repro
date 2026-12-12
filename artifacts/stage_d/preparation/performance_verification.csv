@@ -1,0 +1,13 @@
+item,reported,recomputed,pairs,status,note
+F1 vs Original (per-seed mean %),1.49,1.4948,12,PASS,
+F2 vs Original (per-seed mean %),1.11,1.1113,12,PASS,
+HV vs Original (per-seed mean %),7.01,7.0148,12,PASS,
+Pareto points vs A1+A2 (per-seed mean %),37.0,37.1795,13,PASS,reported as approx.; exact 37.18
+Total FE reduction vs A1+A2 (per-seed mean %),2.7,2.6634,24,PASS,reported as approx.; exact 2.66
+"F1 vs Original (raw-mean %, scale average)",,1.6328,2,INFO,scales with defined pairs
+"F2 vs Original (raw-mean %, scale average)",,1.132,2,INFO,scales with defined pairs
+"HV vs Original (raw-mean %, scale average)",,4.9631,2,INFO,scales with defined pairs
+Feasible runs V1,13/24,13/24,24,PASS,"A1+A2 13/24, Original 12/24; infeasible runs are 15 (5 of 6 seeds) and 100 customers (all)"
+Solution integrity (feasible Pareto / elimination solutions),91/91,91/91,91,PASS,"by method: {""A1+A2 (6ebc25c)"": 33, ""V1 F2-ordered EGECS"": 43, ""V2 intra-route F2"": 15}; covers A1+A2, V1 and V2 (seed 1-3) runs, not Original DSDE"
+V1 vs A1+A2: feasibility and min CV identical in every run,,True,24,PASS,
+Total FE <= 2000 in every run,,2000.0,72,PASS,max over all methods

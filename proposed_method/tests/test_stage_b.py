@@ -287,7 +287,7 @@ def test_b9_depth_arms(dsde_store):
 
 
 # ------------------------------------------------------------------ B10: final configuration (regression)
-FINAL_YAML = Path("artifacts/stage_B/final_config.yaml")
+FINAL_YAML = Path("artifacts/stage_B/final_config_stage_b.yaml")  # Stage B record (ENS001 final: test_final_config.py)
 
 
 def _final():

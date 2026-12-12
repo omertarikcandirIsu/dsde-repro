@@ -1,0 +1,38 @@
+ENS001 Final Verification — TASK 1: commit and tag audit (checked 2026-12-12 19:00 +03)
+
+Local main                : b5df3c0acd1783da062694cb1e055930c9022e4a
+origin/main (after fetch) : b5df3c0acd1783da062694cb1e055930c9022e4a
+Result                    : identical -> PASS
+
+Tag ens001-final-v1       : NOT FOUND (git tag -l: only ens001-pre-a1a2 -> a4125e9;
+                            git ls-remote --tags origin: no tags at all) -> FAIL
+                            Not created here (instruction: do not change the final tag).
+                            Proposed, for your approval: git tag -a ens001-final-v1 b5df3c0 && git push origin ens001-final-v1
+
+Rollback version 6ebc25c  : 6ebc25c72e0baa7feaffed63467c63db32aff16a
+                            contained in: main, experiment/f2-improvement, origin/main, origin/experiment/f2-improvement -> PASS
+                            (no tag on it; reachable as the parent of b5df3c0)
+
+V1 integration complete   : PASS
+  git diff 1d2187d b5df3c0 -- proposed_method/ejection_chain.py  -> empty (rule D identical to the tested experiment code)
+  git diff dff67d4 b5df3c0 -- proposed_method: only V2 removed (intra_route.py, hybrid V2 phase, intra_route flags,
+  V2 tests) plus one test added (f2_order off == A1+A2). _egecs_for_seed applies f2_order to feasible seeds as tested.
+  Plumbing: BenchmarkConfig.f2_order -> EGECSConfig.f2_order -> EjectionConfig.f2_order (default False).
+
+V2 not active             : PASS
+  proposed_method/intra_route.py absent; no 'intra_route' / 'IntraRoute' in any .py under proposed_method or baseline_py;
+  0 tracked files named intra_route on main.
+
+V2 records kept           : PASS
+  artifacts/f2_improvement/ (tracked on main: seed_1_3 incl. intra_attempts.csv, seed_4_6, seed_1_6, test_results.txt,
+  README.md); full V2 code on branch experiment/f2-improvement (local and origin, 1d2187d / dff67d4).
+
+Working tree              : PASS for tracked files (git status: no modified/staged tracked file)
+  29 untracked entries, all pre-existing experiment outputs under artifacts/ (listed in the
+  session's starting git status); none of them is source code. This preparation folder is new and untracked until committed.
+
+Original DSDE / baseline  : PASS
+  baseline_py last changed in f2778ae (2026-12-09, MATLAB parity fix 423/423), before the proposed-method work;
+  DSDE-2EVRPLDTW-main last changed in d754e43 (2026-12-08).
+  git diff --stat f2778ae b5df3c0 -- baseline_py DSDE-2EVRPLDTW-main : empty; no untracked files in either folder.
+  Behaviour: see regression_results.txt (full suite + MATLAB parity suite).

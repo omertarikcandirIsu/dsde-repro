@@ -1,0 +1,81 @@
+ENS001 Final configuration freeze — regression (2026-12-12, working tree = b5df3c0 + configuration freeze commit)
+
+1) Full suite: PYTHONPATH=. python -m pytest -q -rs
+   collected 740 = 694 passed + 46 skipped + 0 failed (513.1 s)
+   Skipped (46), only reason "set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)":
+     test_envsel_edge_cases 26, test_operators_matlab 11, test_decoder_matlab 4, test_gen_rng_parity 3,
+     test_hv_source 1, test_instance_parity 1
+2) MATLAB parity: DSDE_MATLAB_PARITY=1 PYTHONPATH=. python -m pytest -q baseline_py/tests   (MATLAB R2026b)
+   404 passed + 0 skipped + 0 failed (163.7 s) = 358 baseline_py tests also in run 1 + the 46 skipped there
+=> 740 / 740 tests pass, 0 failed, none left unrun.
+
+What the counts cover
+   686  = full-suite passed count at b5df3c0 (before the freeze): 686 passed + 46 skipped = 732 collected.
+   732  = all collected tests at b5df3c0 (686 + 46 MATLAB parity tests that need DSDE_MATLAB_PARITY=1).
+   +8   = new proposed_method/tests/test_final_config.py (ENS001 final configuration):
+          yaml-from-code 1, required values 1, V1 config.json match 1, V1 run configuration 2 (seeds 1-3, 4-6),
+          defaults / no V2 1, Stage B record preserved 1, re-run reproduces stored V1 records 1.
+   694  = 686 + 8 passed now; 740 = 732 + 8 collected now.
+   test_stage_b.py: unchanged test count (20) and unchanged assertions; the B10 tests now read the preserved
+   Stage B record artifacts/stage_B/final_config_stage_b.yaml (byte-identical to the former final_config.yaml).
+   (Earlier "690" was the experiment branch with 5 V2 tests: 690 - 5 + 1 = 686.)
+
+Correction to the previous report: the 46 skips per file are as listed above (the earlier file gave a looser
+breakdown); the total 46 and the reason were correct.
+
+--- skip lines (run 1)
+SKIPPED [1] baseline_py/tests/test_decoder_matlab.py:28: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [3] baseline_py/tests/test_decoder_matlab.py:35: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [17] baseline_py/tests/test_envsel_edge_cases.py:259: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [9] baseline_py/tests/test_envsel_edge_cases.py:268: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [3] baseline_py/tests/test_gen_rng_parity.py:60: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_hv_source.py:142: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_instance_parity.py:178: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:220: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:229: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:237: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:244: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:252: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:260: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:267: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:281: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:290: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:301: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+SKIPPED [1] baseline_py/tests/test_operators_matlab.py:317: set DSDE_MATLAB_PARITY=1 to run MATLAB (slow)
+--- tail run 1
+694 passed, 46 skipped in 513.05s (0:08:33)
+exit=0
+--- tail run 2
+404 passed in 163.70s (0:02:43)
+exit=0
+--- collected per file
+   4 baseline_py/tests/test_decoder_matlab.py
+  44 baseline_py/tests/test_dsde_baseline.py
+  59 baseline_py/tests/test_envsel_edge_cases.py
+   6 baseline_py/tests/test_gen_rng_parity.py
+  12 baseline_py/tests/test_hv_source.py
+ 260 baseline_py/tests/test_instance_parity.py
+  11 baseline_py/tests/test_operators_matlab.py
+   8 baseline_py/tests/test_safety_guards.py
+  19 dsde_clean_bench/tests/test_stage1_fixes.py
+  17 proposed_method/tests/test_benchmark_and_visualization.py
+  11 proposed_method/tests/test_both_feasibility.py
+   4 proposed_method/tests/test_capacity_guard.py
+   8 proposed_method/tests/test_cli_report.py
+   5 proposed_method/tests/test_depth_stats.py
+  18 proposed_method/tests/test_egecs.py
+  50 proposed_method/tests/test_ejection_chain.py
+   6 proposed_method/tests/test_eval_cache.py
+   6 proposed_method/tests/test_f2_variants.py
+  11 proposed_method/tests/test_fe_budget.py
+   8 proposed_method/tests/test_final_config.py
+  41 proposed_method/tests/test_granular_search.py
+  19 proposed_method/tests/test_hybrid.py
+   7 proposed_method/tests/test_new_points.py
+  13 proposed_method/tests/test_pareto_es.py
+  18 proposed_method/tests/test_route_elimination.py
+  25 proposed_method/tests/test_route_interface_and_validation.py
+   5 proposed_method/tests/test_runtime_accounting.py
+   6 proposed_method/tests/test_satellite_records.py
+  20 proposed_method/tests/test_stage_b.py
+  19 proposed_method/tests/test_stage_b_review.py

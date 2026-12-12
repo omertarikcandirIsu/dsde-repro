@@ -441,7 +441,8 @@ def run_r7(store: Path):
 
 
 def write_reviewed_final_config() -> Path:
-    """artifacts/stage_B/final_config.yaml after the review (items 1-7)."""
+    """Stage B final configuration after the review (items 1-7): artifacts/stage_B/final_config_stage_b.yaml
+    (Stage B record; the ENS001 final configuration is artifacts/stage_B/final_config.yaml, proposed_method.final_config)."""
     import yaml
     from .stage_b_config import FIXED, VALIDATION_SEEDS
     arm = selected_arm()
@@ -471,7 +472,7 @@ def write_reviewed_final_config() -> Path:
                "runtime": "real DSDE time for reused runs; shared_cache off for runtime comparisons (item 5)",
                "igd_reference": "R6_common_igd",
                "methods": "R7_methods_depth"}}
-    path = STAGE_B / "final_config.yaml"
+    path = STAGE_B / "final_config_stage_b.yaml"  # Stage B record; the ENS001 final is final_config.yaml
     path.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True))
     return path
 
