@@ -1,0 +1,49 @@
+file,instance,seed,dsde_max_fe,used_by,sha256
+Ca1-2_3_15__s1__fe1000.pkl,"Ca1-2,3,15",1,1000,Final Proposed Method,6d3490471d967b381c876681e65b1262ca934df21f105ea5a27edd070977f361
+Ca1-2_3_15__s1__fe2000.pkl,"Ca1-2,3,15",1,2000,Original DSDE,86a0e29e2aff275faecaa526f86f0ea5f9da86b96e19b1e5aee5dd7d8336f02b
+Ca1-2_3_15__s2__fe1000.pkl,"Ca1-2,3,15",2,1000,Final Proposed Method,a145921349bd3237bea2ed7acaec760963a9767ad005c9aa5e6d86868c98e113
+Ca1-2_3_15__s2__fe2000.pkl,"Ca1-2,3,15",2,2000,Original DSDE,a7c6094dc2bcf3bcfc5d027808c765fc0e21e4b6628b66c9e495786290f258a9
+Ca1-2_3_15__s3__fe1000.pkl,"Ca1-2,3,15",3,1000,Final Proposed Method,bbf663166bfec849d4d7e8aaa84db6ec8cc205c518ebb728a6c6fc9800e9802d
+Ca1-2_3_15__s3__fe2000.pkl,"Ca1-2,3,15",3,2000,Original DSDE,1fabfa36d834b5f6f547ea5d8e3ee180c22e06d7d2da4c518555a1e94c8cec62
+Ca1-2_3_15__s4__fe1000.pkl,"Ca1-2,3,15",4,1000,Final Proposed Method,55a995a2437c6b9dd35ec3ff5225467d34c879dc63349d3af8d73ced5752e1fe
+Ca1-2_3_15__s4__fe2000.pkl,"Ca1-2,3,15",4,2000,Original DSDE,3d26b5e8d22bb6c9dab9042407f5aaa4c2e5a565d7c757db508e545fa63ebfa9
+Ca1-2_3_15__s5__fe1000.pkl,"Ca1-2,3,15",5,1000,Final Proposed Method,866fd4f80bf80d06b83bb27ab7a7766eb2b7fd49d8b83771f683ded777f87ac1
+Ca1-2_3_15__s5__fe2000.pkl,"Ca1-2,3,15",5,2000,Original DSDE,a5a03344d1b837164b04769914473bed5254e41ba5a5c118b80e630492149e25
+Ca1-2_3_15__s6__fe1000.pkl,"Ca1-2,3,15",6,1000,Final Proposed Method,c2e83fbf4444017b549487114aa807ae6a2179ee533a06e75fc21bfd3d2cc456
+Ca1-2_3_15__s6__fe2000.pkl,"Ca1-2,3,15",6,2000,Original DSDE,4ac7a5e52daf3a170a1d0b8892928979fd3789b2cca80c9f05519de2198e5785
+Ca1-2_3_30__s1__fe1000.pkl,"Ca1-2,3,30",1,1000,Final Proposed Method,f410abadab6eee2c9c6117f11ead8f87282fa9d7fbe6f200ebf563882229d6b0
+Ca1-2_3_30__s1__fe2000.pkl,"Ca1-2,3,30",1,2000,Original DSDE,c1b179375afa948ea8371664a771c8bc41af882b1ea5a1a21e3d271c32a2f4c8
+Ca1-2_3_30__s2__fe1000.pkl,"Ca1-2,3,30",2,1000,Final Proposed Method,3b3bfbdf1472097e6486a2f731d1e7f80e0a300b12bf8b8081b46b3242795f0e
+Ca1-2_3_30__s2__fe2000.pkl,"Ca1-2,3,30",2,2000,Original DSDE,40ebdec6665663308cab4bc41042ed5ac0c58323e95f7609d2f196cf2457624f
+Ca1-2_3_30__s3__fe1000.pkl,"Ca1-2,3,30",3,1000,Final Proposed Method,48111c02de42b4233347f7a93df110e5f86a44407dbc1fa05561392133c5aa1c
+Ca1-2_3_30__s3__fe2000.pkl,"Ca1-2,3,30",3,2000,Original DSDE,bf489e15229a5112de51bb2d7b800335701ea96483b0438ed5580d8a3dcdb92e
+Ca1-2_3_30__s4__fe1000.pkl,"Ca1-2,3,30",4,1000,Final Proposed Method,ec86bd28b2eadc37756c7d3b3ca50df8c06df5f862b5a1dfd397109371d43f9f
+Ca1-2_3_30__s4__fe2000.pkl,"Ca1-2,3,30",4,2000,Original DSDE,44198e7d2b6f8b9bf3da3e28af67ad472ff2020f42a16e1c8490f22cface1d58
+Ca1-2_3_30__s5__fe1000.pkl,"Ca1-2,3,30",5,1000,Final Proposed Method,e5007853ee286dcec875c0134c52093eafbaadc110ae4635be4a5a9ec1dfba59
+Ca1-2_3_30__s5__fe2000.pkl,"Ca1-2,3,30",5,2000,Original DSDE,be71fdfb5855ce52ef9a3863e5f10071a545ca810bb2cc144c9db7a20dd4c900
+Ca1-2_3_30__s6__fe1000.pkl,"Ca1-2,3,30",6,1000,Final Proposed Method,7bdb10394739a6a38051e9f1673ddd640f2b9f677bb6e1411dff52fca7c0c60a
+Ca1-2_3_30__s6__fe2000.pkl,"Ca1-2,3,30",6,2000,Original DSDE,72b73aadec44c81611e0b3c1b6f469da1d98d2da6e961782fe122dc54af2c4bc
+Ca1-2_3_50__s1__fe1000.pkl,"Ca1-2,3,50",1,1000,Final Proposed Method,48552c4873cd575d4682c429bd1ec73067e0df87cf72882cc5fcee15f7392411
+Ca1-2_3_50__s1__fe2000.pkl,"Ca1-2,3,50",1,2000,Original DSDE,3c876cbdb6604c94e7f7f84724e08b3a102f9cf5ae943dbbdbb086ca13968e40
+Ca1-2_3_50__s2__fe1000.pkl,"Ca1-2,3,50",2,1000,Final Proposed Method,82a8b0128c32fd0bfaa4956df0aed6edbb47e03b9e179524e639dd2f4c1379c4
+Ca1-2_3_50__s2__fe2000.pkl,"Ca1-2,3,50",2,2000,Original DSDE,b8ba38dabb9295c3de9fdc2a41c298ef2a5f6d93365b663563a6888d7bfcb6ab
+Ca1-2_3_50__s3__fe1000.pkl,"Ca1-2,3,50",3,1000,Final Proposed Method,f896aae243a3c657d58fe1c17e82ff0165052f9d0000492fddd8f7b3f3979864
+Ca1-2_3_50__s3__fe2000.pkl,"Ca1-2,3,50",3,2000,Original DSDE,36a6c1ce6c84c7fbbf8a323201afa2bd87d2792640b3f855290e075ed77bdfcc
+Ca1-2_3_50__s4__fe1000.pkl,"Ca1-2,3,50",4,1000,Final Proposed Method,93cab041b1d716c5f27900c68b8ce84e046fbb85073036abfd7fa9fcbe84c280
+Ca1-2_3_50__s4__fe2000.pkl,"Ca1-2,3,50",4,2000,Original DSDE,551352c958fa85b8e70483e2f31a6887bd53ad3efefdfc942d670244f3b0e049
+Ca1-2_3_50__s5__fe1000.pkl,"Ca1-2,3,50",5,1000,Final Proposed Method,dce727ff596ce7b12ec049db0b378d5ab7f9cd2c15b7de6e0f2c4013a5a7d27f
+Ca1-2_3_50__s5__fe2000.pkl,"Ca1-2,3,50",5,2000,Original DSDE,5f855d58f45e985c18c8820c84c7a7a6c0c41f7cee11f4c2ab7ed60c6ba644c3
+Ca1-2_3_50__s6__fe1000.pkl,"Ca1-2,3,50",6,1000,Final Proposed Method,fc65d38a0a568db0f176fd3bf62cc4ffedb88fb245a348c699197248e9625d00
+Ca1-2_3_50__s6__fe2000.pkl,"Ca1-2,3,50",6,2000,Original DSDE,adf9e82e9fd6dbe09e76bfbc15d13c7a32d1de47488554698058a6294da86986
+Ca1-2_3_100__s1__fe1000.pkl,"Ca1-2,3,100",1,1000,Final Proposed Method,60ce139b57831f2b92105de4e0ac316471c67d7d759d170c152d6e0a53a088cf
+Ca1-2_3_100__s1__fe2000.pkl,"Ca1-2,3,100",1,2000,Original DSDE,5d9f3994028075d8c1d703fb2d5d82e5eaafe80f3df9221a409f19f37aa47252
+Ca1-2_3_100__s2__fe1000.pkl,"Ca1-2,3,100",2,1000,Final Proposed Method,07097a2e098a912c1ff2c6ceb557a39b46e95ef6f076c84c8a715c1e16001d8d
+Ca1-2_3_100__s2__fe2000.pkl,"Ca1-2,3,100",2,2000,Original DSDE,2e4eedb72b18144acb3020fa1d0b57b0bef69681bd4067a4eb04eb3868d784d0
+Ca1-2_3_100__s3__fe1000.pkl,"Ca1-2,3,100",3,1000,Final Proposed Method,e98150e63aa15b22cbf5b70cb9112a5d5fc7fe28c0032f76a17d5b439dc06b1f
+Ca1-2_3_100__s3__fe2000.pkl,"Ca1-2,3,100",3,2000,Original DSDE,1d023d73e9f33b0a3db909e5f3ce0e84ce278b69cd4723d5d6fea408eb51ef0d
+Ca1-2_3_100__s4__fe1000.pkl,"Ca1-2,3,100",4,1000,Final Proposed Method,2b9d83739d718f245229c3d3b4e3740e36ddfaddbb8054540a5fa6f3eb9d4486
+Ca1-2_3_100__s4__fe2000.pkl,"Ca1-2,3,100",4,2000,Original DSDE,62e15e47ddeea1d4de3606ade8449f53b7d7e3bf4513538d0f340df7df151387
+Ca1-2_3_100__s5__fe1000.pkl,"Ca1-2,3,100",5,1000,Final Proposed Method,343447170ce00ed66aaf35cbc27fe165c27b22718dd63ef91d0adffcf0e25adc
+Ca1-2_3_100__s5__fe2000.pkl,"Ca1-2,3,100",5,2000,Original DSDE,3baffc34a2de45aa4744b2054ea027c9cb7886d8a56ff2fb5f3fea45c4c7776d
+Ca1-2_3_100__s6__fe1000.pkl,"Ca1-2,3,100",6,1000,Final Proposed Method,110cd3a9427143fc4da78e4a87a3206b1879a44caedc6e8da42d2e25f8ffbd08
+Ca1-2_3_100__s6__fe2000.pkl,"Ca1-2,3,100",6,2000,Original DSDE,ba87cebd8f7cc1776fb016a476b14c620c7718a29df504bcea5746d514eec9a9

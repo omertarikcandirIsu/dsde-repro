@@ -1,0 +1,33 @@
+id,paper_equation,type,expression,physical_meaning,independent_checks,status_over_evaluator_feasible_solutions
+OBJ1,(1),objective,f1 = sum_v h1 tau_v + sum_u h2 mu_u,fixed activation cost of truck trips and drone trips,f1,PASS
+OBJ2,(2),objective,f2 = sum c_v d_ij r_ij + sum c_u P_ij (d_ij/f_u + delta_j) q_ij,truck distance cost + load-dependent drone flight and hover energy cost,f2,PASS
+C3,(3),constraint,sum_v r_ij^v <= 1,a first-echelon arc is used by at most one truck,truck_arc_unique,PASS (paper only; no code checks it)
+C4-5,(4)-(5),constraint,sum r_pj = tau_v; sum r_ip = tau_v,an active truck leaves and returns to a depot once,truck_depot,PASS
+C6,(6),constraint,in-degree = out-degree = m_s^v,satellite visits are consistent with truck arcs,truck_degree,PASS
+C7,(7),constraint,r_ij^v <= tau_v,only active trucks travel,truck_activation,PASS
+C8-9,(8)-(9),constraint,MTZ phi for satellites,no subtours among satellites,truck_degree,PASS
+C10-13,(10)-(13),constraint,sum_u n_z^u = 1; in/out degree = n_z^u; n_z^u <= mu_u,every customer is served exactly once by one active drone,coverage,PASS
+C14-16,(14)-(16),constraint,one satellite->customer and one customer->satellite leg; no satellite->satellite,a drone trip is S -> customers -> S,sortie_structure,PASS
+C17-18,(17)-(18),constraint,sum_s w_z^s = 1; n_z^u <= w_z^s + 1 - sum q_sz,one launch/supply satellite per customer = its trip's launch satellite,coverage sortie_structure,PASS
+C19,(19),constraint,"q_zs <= kappa_zs (nearest satellite, ties allowed)",the drone returns to the nearest satellite of its last customer,nearest_return,PASS
+C20,(20),constraint,sum x_is^v >= sum_z Dd_z w_z^s,trucks bring every satellite at least the delivery load its drones take out,satellite_supply sync_supply,PASS
+C21-22,(21)-(22),constraint,MTZ pi for customers,no subtours among customers,sortie_structure,PASS
+C23-24,(23)-(24),definition,t^L = t^A + sigma; t_j^A >= t_i^L + d_ij/f_v,truck leave and arrival times,truck_timing,PASS
+C25,(25),constraint,"t_s^{u,L} >= t_s^{v,A} + sigma_s + theta sum_{Zd} n_z^u (each v visiting s)",a drone leaves only after the truck delivered and its parcels were prepared,sync_eq25 sync_eq25_strict sync_supply,"PASS (earliest truck, as implemented) / PASS (every visiting truck)"
+C26-31,(26)-(31),constraint,t^S = t^A + delta; e_z <= t^S <= l_z; delta >= e_z - t^A; t^L = t^S + sigma_z; t_j^A >= t_i^L + d/f_u,time windows with hovering before early service,time_window_model,PASS
+C32,(32),constraint,x_ij^v <= K1 r_ij^v,truck load at most 100 kg,truck_capacity,PASS
+C33,(33),constraint,y1 + y2 <= K2 q_ij,drone payload at most 10 kg on every leg,drone_capacity,PASS
+C34-35,(34)-(35),constraint,"delivery flow drops by Dd_z, pickup flow rises by Dp_z",pickup and delivery load balance,load_balance,PASS
+C36,(36),constraint,y2_sj = 0; y1_is = 0,"no pickup load leaving a satellite, no delivery load returning",load_boundary,PASS
+C37,(37),definition,P = (W + y)^(3/2) sqrt(g^3/(2 rho zeta n)),load-dependent power,battery_model f2,PASS
+C38-39,(38)-(39),constraint,b_s >= 1 at launch; 0 <= b <= 1,full battery at launch; battery state bounded,battery_model,PASS
+C40-41,(40)-(41),constraint,b_j = b_i - P (d/f + delta_j)/E; b_z >= P d_zs/(f E),"flight + hover energy within E, enough to return",battery_model,PASS
+CV43-44,(43)-(44),definition,"CV = sum max(g,0); feasible iff CV = 0",feasibility definition,evaluator,PASS
+A(1),Section 3.1 assumption,assumption,trucks do not wait for drones; pickups stay at recovery satellites (backhaul outside the model),trucks do not wait for drones; pickups stay at recovery satellites (backhaul outside the model),"pickup_delivery_validation: recovered pickups per satellite, no truck pickup flow",see checks
+A(2),Section 3.1 assumption,assumption,drone returns to the satellite nearest its last customer (cross-satellite recovery),drone returns to the satellite nearest its last customer (cross-satellite recovery),nearest_return,see checks
+A(3)-(4),Section 3.1 assumption,assumption,"trucks serve several satellites, drones several customers within load / flight limits","trucks serve several satellites, drones several customers within load / flight limits","truck_capacity, drone_capacity, battery_model",see checks
+A(5),Section 3.1 assumption,assumption,drones fully charged at launch; enough drones per satellite (no charging queue),drones fully charged at launch; enough drones per satellite (no charging queue),battery_model starts at E per sortie,see checks
+A(6)-(8),Section 3.1 assumption,assumption,"delivery or pickup per customer, one visit, one drone","delivery or pickup per customer, one visit, one drone","coverage, demand types",see checks
+A(9)-(10),Section 3.1 assumption,assumption,service no later than l_z; hover when early,service no later than l_z; hover when early,time_window_model,see checks
+A(11),Section 3.1 assumption,assumption,truck cost proportional to distance,truck cost proportional to distance,f2,see checks
+A(12),Section 3.1 assumption,assumption,"ground waiting before take-off, no energy; theta per delivery parcel (paper benchmark theta = 0, source 5)","ground waiting before take-off, no energy; theta per delivery parcel (paper benchmark theta = 0, source 5)","sortie timing, theta = 5",see checks

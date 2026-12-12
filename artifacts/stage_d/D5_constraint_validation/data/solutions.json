@@ -1,0 +1,18881 @@
+[
+{
+"solution_id": 1,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 1,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 22.58,
+"f2": 2.1123186470164295,
+"cons": [
+0.0,
+385.0317389632205,
+0.0,
+351.0939862529796,
+736.1257252162002
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+6,
+15,
+17,
+14,
+13,
+11,
+2,
+16,
+5,
+9,
+2,
+10,
+12,
+7,
+18
+],
+"seq_sat": [
+1,
+4
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2
+],
+"drops_kg": [
+14.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+3,
+12,
+14,
+11,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+4,
+15
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 2,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 1,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 25.939999999999998,
+"f2": 2.2165252230721757,
+"cons": [
+0.0,
+0.0,
+0.0,
+159.0225489190093,
+159.0225489190093
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+15,
+6,
+17,
+13,
+11,
+2,
+16,
+5,
+9,
+2,
+10,
+12,
+7,
+18,
+1,
+14
+],
+"seq_sat": [
+1,
+4,
+3
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2,
+1
+],
+"drops_kg": [
+13.0,
+1.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+12,
+3,
+14,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+4,
+15
+],
+"end_sat": 3
+},
+{
+"start_sat": 1,
+"customers": [
+11
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 3,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 2,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 22.58,
+"f2": 1.6437987528346163,
+"cons": [
+0.0,
+0.0,
+0.0,
+293.8035630058554,
+293.8035630058554
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+6,
+17,
+15,
+13,
+11,
+2,
+10,
+12,
+14,
+18,
+7,
+2,
+16,
+5,
+9
+],
+"seq_sat": [
+1,
+4
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2
+],
+"drops_kg": [
+14.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+3,
+14,
+12,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+11,
+15,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 4,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 2,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 25.939999999999998,
+"f2": 2.2238238733957476,
+"cons": [
+0.0,
+0.0,
+0.0,
+211.3763953105346,
+211.3763953105346
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+6,
+17,
+15,
+13,
+11,
+2,
+10,
+12,
+18,
+7,
+2,
+16,
+5,
+9,
+1,
+14
+],
+"seq_sat": [
+1,
+4,
+3
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2,
+1
+],
+"drops_kg": [
+13.0,
+1.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+3,
+14,
+12,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+15,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 1,
+"customers": [
+11
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 5,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 3,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 25.939999999999998,
+"f2": 1.6045563850108642,
+"cons": [
+0.0,
+0.0,
+0.0,
+2.4668304596193593,
+2.4668304596193593
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+15,
+17,
+13,
+11,
+2,
+6,
+5,
+2,
+16,
+18,
+14,
+9,
+2,
+10,
+12,
+7
+],
+"seq_sat": [
+1,
+4
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2
+],
+"drops_kg": [
+14.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+12,
+14,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+15,
+11,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+4
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 6,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 3,
+"role": "final_pareto",
+"origin": "local",
+"f1": 25.939999999999998,
+"f2": 1.6114829369191517,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+8,
+4,
+15,
+17,
+13,
+11,
+2,
+6,
+5,
+2,
+16,
+18,
+14,
+9,
+2,
+10,
+7,
+12
+],
+"seq_sat": [
+1,
+4
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2
+],
+"drops_kg": [
+14.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+12,
+14,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+15,
+11,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+4,
+9
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 7,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 4,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 22.58,
+"f2": 2.1123186470164295,
+"cons": [
+0.0,
+385.0317389632205,
+0.0,
+351.0939862529796,
+736.1257252162002
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+6,
+15,
+17,
+14,
+13,
+11,
+2,
+16,
+5,
+9,
+2,
+10,
+12,
+7,
+18
+],
+"seq_sat": [
+1,
+4
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2
+],
+"drops_kg": [
+14.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+3,
+12,
+14,
+11,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+4,
+15
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 8,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 4,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 25.939999999999998,
+"f2": 2.2165252230721757,
+"cons": [
+0.0,
+0.0,
+0.0,
+159.0225489190093,
+159.0225489190093
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+15,
+6,
+17,
+13,
+11,
+2,
+16,
+5,
+9,
+2,
+10,
+12,
+7,
+18,
+1,
+14
+],
+"seq_sat": [
+1,
+4,
+3
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2,
+1
+],
+"drops_kg": [
+13.0,
+1.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+12,
+3,
+14,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+4,
+15
+],
+"end_sat": 3
+},
+{
+"start_sat": 1,
+"customers": [
+11
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 9,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 5,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 22.58,
+"f2": 2.1123186470164295,
+"cons": [
+0.0,
+385.0317389632205,
+0.0,
+351.0939862529796,
+736.1257252162002
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+6,
+15,
+17,
+14,
+13,
+11,
+2,
+16,
+5,
+9,
+2,
+10,
+12,
+7,
+18
+],
+"seq_sat": [
+1,
+4
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2
+],
+"drops_kg": [
+14.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+3,
+12,
+14,
+11,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+4,
+15
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 10,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 5,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 25.939999999999998,
+"f2": 2.2179462954229594,
+"cons": [
+0.0,
+0.0,
+0.0,
+182.9454130431697,
+182.9454130431697
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+6,
+15,
+17,
+13,
+11,
+2,
+16,
+5,
+9,
+2,
+10,
+12,
+7,
+18,
+1,
+14
+],
+"seq_sat": [
+1,
+4,
+3
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2,
+1
+],
+"drops_kg": [
+13.0,
+1.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+3,
+12,
+14,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+4,
+15
+],
+"end_sat": 3
+},
+{
+"start_sat": 1,
+"customers": [
+11
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 11,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 6,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 22.58,
+"f2": 1.6437987528346163,
+"cons": [
+0.0,
+0.0,
+0.0,
+293.8035630058554,
+293.8035630058554
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+6,
+17,
+15,
+13,
+11,
+2,
+10,
+12,
+14,
+18,
+7,
+2,
+16,
+5,
+9
+],
+"seq_sat": [
+1,
+4
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2
+],
+"drops_kg": [
+14.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+3,
+14,
+12,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+11,
+15,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 12,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,15",
+"customers": 15,
+"seed": 6,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 25.939999999999998,
+"f2": 2.4450559577256232,
+"cons": [
+0.0,
+0.0,
+0.0,
+185.38916371552094,
+185.38916371552094
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+2,
+8,
+4,
+6,
+17,
+15,
+13,
+11,
+2,
+10,
+12,
+14,
+7,
+2,
+16,
+5,
+9,
+3,
+18
+],
+"seq_sat": [
+1,
+4,
+5
+],
+"trucks": [
+{
+"depot": 1,
+"satellites": [
+2,
+3
+],
+"drops_kg": [
+13.0,
+1.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+1,
+3,
+14,
+12,
+10,
+8
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+9,
+11,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+13,
+2,
+6
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+15
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 13,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 1,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 42.739999999999995,
+"f2": 2.5140023096539617,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+22,
+25,
+28,
+23,
+3,
+7,
+33,
+17,
+13,
+3,
+5,
+18,
+27,
+3,
+10,
+32,
+30,
+15,
+3,
+14,
+4,
+6,
+9,
+29,
+19,
+21,
+3,
+8,
+20,
+26,
+3,
+12,
+11,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3,
+6,
+26,
+16,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+17,
+23
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 14,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 1,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 42.739999999999995,
+"f2": 2.54991056956938,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+7,
+33,
+17,
+13,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+10,
+32,
+30,
+15,
+3,
+8,
+20,
+26,
+3,
+14,
+4,
+6,
+3,
+12,
+11,
+9,
+29,
+19,
+21,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+17,
+23
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+8,
+6,
+26,
+16,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 15,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 1,
+"role": "final_pareto",
+"origin": "local",
+"f1": 46.1,
+"f2": 2.49414600562505,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+7,
+33,
+17,
+13,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+10,
+32,
+30,
+15,
+3,
+8,
+20,
+26,
+3,
+14,
+4,
+6,
+3,
+11,
+9,
+29,
+19,
+21,
+3,
+16,
+3,
+12
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+17,
+23
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+6,
+26,
+16,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 16,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 2,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 39.379999999999995,
+"f2": 2.4942934199409414,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+14,
+33,
+17,
+13,
+3,
+12,
+4,
+6,
+9,
+29,
+19,
+3,
+20,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+7,
+3,
+11,
+8,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+6,
+26,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+5,
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 17,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 2,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 36.019999999999996,
+"f2": 2.7276016268388186,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+24,
+14,
+33,
+17,
+13,
+3,
+5,
+18,
+27,
+31,
+3,
+22,
+25,
+28,
+23,
+3,
+12,
+4,
+6,
+9,
+29,
+20,
+19,
+3,
+11,
+8,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+7,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+21,
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+6,
+26,
+17,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+5,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 18,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 2,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 42.739999999999995,
+"f2": 2.572741955535487,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+7,
+33,
+17,
+13,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+14,
+4,
+6,
+9,
+29,
+19,
+3,
+20,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+3,
+11,
+8,
+16,
+3,
+12
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3,
+6,
+26,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+5,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 19,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 2,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 36.019999999999996,
+"f2": 2.7276016268388186,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+24,
+14,
+33,
+17,
+13,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+31,
+3,
+12,
+4,
+6,
+9,
+29,
+20,
+19,
+3,
+11,
+8,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+7,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+21,
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+6,
+26,
+17,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+5,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 20,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 2,
+"role": "final_pareto",
+"origin": "local",
+"f1": 39.379999999999995,
+"f2": 2.5914092403273403,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+24,
+14,
+33,
+17,
+13,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+12,
+4,
+6,
+9,
+29,
+20,
+19,
+3,
+11,
+8,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+7,
+3,
+16,
+3,
+31
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+21,
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+6,
+26,
+17,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+5,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+28
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 21,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 2,
+"role": "final_pareto",
+"origin": "local",
+"f1": 46.1,
+"f2": 2.4640480347368663,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+7,
+33,
+17,
+13,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+14,
+4,
+6,
+9,
+29,
+19,
+3,
+20,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+3,
+8,
+16,
+3,
+12,
+3,
+11
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3,
+6,
+26,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+8
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 22,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 3,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 42.739999999999995,
+"f2": 2.5140023096539617,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+22,
+25,
+28,
+23,
+3,
+7,
+33,
+17,
+13,
+3,
+5,
+18,
+27,
+3,
+10,
+32,
+30,
+15,
+3,
+14,
+4,
+6,
+9,
+29,
+19,
+21,
+3,
+8,
+20,
+26,
+3,
+12,
+11,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3,
+6,
+26,
+16,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+17,
+23
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 23,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 3,
+"role": "final_pareto",
+"origin": "local",
+"f1": 42.739999999999995,
+"f2": 2.4487296040990754,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+5,
+18,
+22,
+25,
+23,
+3,
+32,
+30,
+28,
+15,
+7,
+3,
+31,
+24,
+3,
+4,
+6,
+9,
+29,
+19,
+21,
+3,
+10,
+27,
+3,
+8,
+20,
+26,
+3,
+14,
+33,
+11,
+3,
+12,
+17,
+13,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+19,
+22,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+29,
+27,
+25,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+1,
+3,
+6,
+26,
+16,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+17,
+23
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+30,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 24,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 3,
+"role": "final_pareto",
+"origin": "local",
+"f1": 46.1,
+"f2": 2.410771393093201,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+5,
+18,
+22,
+25,
+23,
+3,
+32,
+30,
+28,
+15,
+7,
+3,
+31,
+24,
+3,
+4,
+6,
+9,
+29,
+19,
+21,
+3,
+10,
+27,
+3,
+8,
+20,
+26,
+3,
+14,
+33,
+3,
+12,
+17,
+13,
+3,
+16,
+3,
+11
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+19,
+22,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+29,
+27,
+25,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+1,
+3,
+6,
+26,
+16,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+17,
+23
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+30
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+8
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 25,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 4,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 39.379999999999995,
+"f2": 2.4199144768277154,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+5,
+18,
+27,
+3,
+10,
+32,
+25,
+28,
+23,
+3,
+22,
+30,
+15,
+7,
+33,
+3,
+14,
+4,
+6,
+13,
+3,
+11,
+9,
+29,
+20,
+19,
+3,
+8,
+26,
+21,
+3,
+31,
+24,
+12,
+17,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+27,
+12,
+4,
+30
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+6,
+26,
+17,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+21,
+9,
+14
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 26,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 4,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 46.1,
+"f2": 2.4616028784496673,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+7,
+33,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+12,
+4,
+6,
+13,
+19,
+3,
+10,
+32,
+30,
+15,
+3,
+8,
+26,
+21,
+3,
+11,
+9,
+29,
+20,
+3,
+14,
+17,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+10,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+6,
+26,
+17
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+14
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 27,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 4,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 42.739999999999995,
+"f2": 2.5168051560803892,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+7,
+33,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+12,
+4,
+6,
+13,
+19,
+3,
+10,
+32,
+30,
+15,
+3,
+8,
+26,
+21,
+3,
+11,
+9,
+29,
+20,
+16,
+3,
+14,
+17
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+10,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+6,
+26,
+17,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+14
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 28,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 4,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 39.379999999999995,
+"f2": 2.6608247349266128,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+31,
+3,
+24,
+14,
+33,
+17,
+13,
+3,
+10,
+32,
+30,
+15,
+7,
+3,
+20,
+26,
+21,
+3,
+12,
+4,
+6,
+3,
+11,
+9,
+29,
+19,
+3,
+8,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+21,
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+6,
+26,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 29,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 4,
+"role": "final_pareto",
+"origin": "local",
+"f1": 36.019999999999996,
+"f2": 2.7777216081472513,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+31,
+3,
+24,
+14,
+33,
+17,
+13,
+3,
+10,
+32,
+30,
+15,
+7,
+3,
+9,
+29,
+20,
+26,
+21,
+3,
+12,
+4,
+6,
+19,
+3,
+11,
+8,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+21,
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+6,
+26,
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+5,
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 30,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 5,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 42.739999999999995,
+"f2": 2.519812598681196,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+22,
+25,
+28,
+23,
+3,
+7,
+33,
+17,
+13,
+3,
+5,
+18,
+27,
+3,
+14,
+4,
+6,
+9,
+29,
+19,
+3,
+20,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+3,
+12,
+11,
+3,
+8,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3,
+6,
+26,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 31,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 5,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 39.379999999999995,
+"f2": 2.6054801441919744,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+10,
+32,
+30,
+28,
+31,
+3,
+14,
+33,
+17,
+13,
+3,
+22,
+25,
+15,
+23,
+3,
+5,
+18,
+27,
+3,
+24,
+7,
+3,
+12,
+4,
+6,
+8,
+19,
+3,
+20,
+26,
+21,
+3,
+11,
+29,
+9,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+25,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+12,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+21,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+5,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+26,
+6,
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 32,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 5,
+"role": "final_pareto",
+"origin": "local",
+"f1": 39.379999999999995,
+"f2": 2.494293419940942,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+12,
+4,
+6,
+9,
+29,
+19,
+3,
+10,
+32,
+30,
+15,
+7,
+3,
+20,
+26,
+21,
+3,
+11,
+8,
+16,
+3,
+14,
+33,
+17,
+13
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+6,
+26,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+5,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 33,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 5,
+"role": "final_pareto",
+"origin": "local",
+"f1": 46.1,
+"f2": 2.465859443688227,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+22,
+25,
+28,
+23,
+3,
+7,
+33,
+3,
+5,
+18,
+27,
+3,
+12,
+4,
+6,
+9,
+29,
+19,
+3,
+10,
+32,
+30,
+15,
+3,
+20,
+26,
+21,
+3,
+8,
+16,
+3,
+14,
+17,
+13,
+3,
+11
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+6,
+26,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+8
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 34,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 6,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 39.379999999999995,
+"f2": 2.527999404553051,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+14,
+33,
+17,
+13,
+3,
+22,
+25,
+28,
+23,
+7,
+3,
+5,
+18,
+27,
+3,
+12,
+4,
+6,
+9,
+29,
+19,
+3,
+10,
+32,
+30,
+15,
+3,
+20,
+26,
+21,
+3,
+11,
+8,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20,
+4
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+1,
+3,
+6,
+26,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+5,
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 35,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 6,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 42.739999999999995,
+"f2": 2.515420416126521,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+12,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+7,
+33,
+17,
+13,
+3,
+14,
+4,
+6,
+3,
+11,
+9,
+29,
+20,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+3,
+8,
+19,
+3,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21,
+9
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+6,
+26,
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 36,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 6,
+"role": "final_pareto",
+"origin": "local",
+"f1": 39.379999999999995,
+"f2": 2.5884529074093843,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+12,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+7,
+33,
+17,
+13,
+3,
+14,
+4,
+6,
+19,
+3,
+11,
+9,
+29,
+20,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+3,
+8,
+16
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21,
+9
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+6,
+26,
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+13
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 37,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,30",
+"customers": 30,
+"seed": 6,
+"role": "final_pareto",
+"origin": "local",
+"f1": 46.1,
+"f2": 2.456123554077545,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+3,
+31,
+24,
+3,
+22,
+25,
+28,
+23,
+3,
+5,
+18,
+27,
+3,
+7,
+33,
+17,
+13,
+3,
+14,
+4,
+6,
+3,
+11,
+9,
+29,
+20,
+26,
+21,
+3,
+10,
+32,
+30,
+15,
+3,
+8,
+19,
+3,
+16,
+3,
+12
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+23.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+28,
+21
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+22,
+25,
+20
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+15,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+30,
+14,
+10
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+1,
+3
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+8,
+6,
+26,
+17,
+23,
+18
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+29,
+27,
+12
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 38,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 1,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.551258811603705,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+6,
+23,
+2,
+32,
+8,
+5,
+2,
+35,
+25,
+39,
+2,
+13,
+51,
+2,
+47,
+30,
+22,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+34,
+43,
+46,
+2,
+27,
+45,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+40,
+31,
+42,
+2,
+36,
+37,
+2,
+4,
+38,
+15,
+52
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+22,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 39,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 1,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 59.54,
+"f2": 4.936124158868389,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+43,
+2,
+32,
+8,
+5,
+2,
+21,
+34,
+6,
+11,
+2,
+50,
+47,
+35,
+25,
+23,
+2,
+13,
+51,
+2,
+30,
+22,
+39,
+46,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+31,
+42,
+2,
+36,
+37,
+2,
+40,
+4,
+38,
+15,
+52
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+31,
+3,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 40,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 1,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 62.9,
+"f2": 4.565818690152315,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+33,
+2,
+21,
+34,
+6,
+11,
+2,
+50,
+47,
+35,
+25,
+23,
+2,
+13,
+51,
+2,
+30,
+22,
+39,
+2,
+10,
+48,
+44,
+49,
+2,
+43,
+46,
+2,
+12,
+17,
+41,
+2,
+24,
+28,
+26,
+16,
+53,
+2,
+18,
+19,
+20,
+29,
+37,
+2,
+27,
+45,
+2,
+31,
+42,
+2,
+4,
+38,
+15,
+52,
+2,
+36,
+7,
+40
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+31,
+3,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+14,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+26,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+4,
+37
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 41,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 1,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.551258811603705,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+6,
+23,
+2,
+35,
+25,
+39,
+2,
+32,
+8,
+5,
+2,
+13,
+51,
+2,
+47,
+30,
+22,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+34,
+43,
+46,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+40,
+31,
+42,
+2,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+22,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 42,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 1,
+"role": "final_pareto",
+"origin": "local",
+"f1": 59.54,
+"f2": 5.062750155092347,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+21,
+6,
+23,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+13,
+51,
+2,
+30,
+22,
+39,
+29,
+2,
+10,
+48,
+44,
+49,
+2,
+34,
+43,
+46,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+27,
+45,
+2,
+18,
+19,
+20,
+12,
+7,
+33,
+2,
+24,
+31,
+42,
+2,
+36,
+37,
+2,
+40,
+4,
+38,
+15,
+52
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36,
+26
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+9,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 43,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 1,
+"role": "final_pareto",
+"origin": "local",
+"f1": 62.9,
+"f2": 4.761489857366902,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+21,
+30,
+6,
+23,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+13,
+51,
+2,
+22,
+39,
+2,
+10,
+48,
+44,
+49,
+2,
+34,
+43,
+46,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+31,
+42,
+2,
+36,
+37,
+2,
+40,
+4,
+38,
+15,
+52
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+27,
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+19,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 44,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 2,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.551491158504838,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+8,
+18,
+19,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+6,
+23,
+10,
+2,
+21,
+34,
+39,
+5,
+2,
+48,
+20,
+44,
+49,
+2,
+30,
+22,
+43,
+2,
+12,
+29,
+41,
+2,
+13,
+51,
+2,
+24,
+28,
+38,
+15,
+16,
+2,
+32,
+46,
+45,
+2,
+4,
+26,
+53,
+52,
+2,
+31,
+42,
+2,
+27,
+37,
+2,
+36,
+33,
+2,
+17,
+7,
+40
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+15,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20,
+7
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+31,
+36,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+45,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+43,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+4,
+37
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 45,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 2,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 56.18,
+"f2": 4.949026651634437,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+14,
+35,
+25,
+43,
+2,
+9,
+47,
+2,
+18,
+19,
+20,
+44,
+49,
+2,
+21,
+34,
+23,
+32,
+5,
+2,
+4,
+26,
+53,
+52,
+2,
+8,
+48,
+36,
+37,
+2,
+12,
+29,
+41,
+2,
+50,
+30,
+22,
+11,
+2,
+13,
+51,
+2,
+6,
+39,
+46,
+17,
+45,
+2,
+24,
+28,
+38,
+15,
+16,
+2,
+33,
+40,
+31,
+42,
+2,
+10,
+27,
+7
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+11,
+32,
+22,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+31,
+20,
+29,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+45,
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+36,
+43,
+14,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+30,
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+24,
+4
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 46,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 2,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 62.9,
+"f2": 4.869740801974206,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+8,
+18,
+19,
+2,
+6,
+23,
+10,
+7,
+33,
+2,
+47,
+35,
+25,
+11,
+2,
+30,
+22,
+43,
+2,
+34,
+39,
+48,
+27,
+2,
+13,
+51,
+2,
+5,
+20,
+44,
+49,
+2,
+12,
+29,
+24,
+2,
+17,
+41,
+28,
+38,
+15,
+16,
+2,
+32,
+46,
+45,
+2,
+40,
+31,
+42,
+2,
+4,
+26,
+53,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+15,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20,
+7,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+36,
+45,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+2,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+43,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 47,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 2,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.551258811603705,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+6,
+23,
+2,
+35,
+25,
+39,
+2,
+32,
+8,
+5,
+2,
+13,
+51,
+2,
+47,
+30,
+22,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+34,
+43,
+46,
+2,
+40,
+31,
+42,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+22,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 48,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 2,
+"role": "final_pareto",
+"origin": "local",
+"f1": 59.54,
+"f2": 5.062750155092347,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+21,
+6,
+23,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+13,
+51,
+2,
+30,
+22,
+39,
+29,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+27,
+45,
+2,
+24,
+31,
+42,
+2,
+34,
+43,
+46,
+2,
+18,
+19,
+20,
+12,
+7,
+33,
+2,
+40,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36,
+26
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+9,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 49,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 2,
+"role": "final_pareto",
+"origin": "local",
+"f1": 62.9,
+"f2": 4.761489857366902,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+21,
+30,
+6,
+23,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+13,
+51,
+2,
+22,
+39,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+31,
+42,
+2,
+34,
+43,
+46,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+40,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+27,
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+19,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 50,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 3,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.363096086978944,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+32,
+48,
+20,
+44,
+49,
+2,
+8,
+5,
+2,
+34,
+6,
+46,
+33,
+2,
+4,
+38,
+15,
+53,
+52,
+2,
+31,
+42,
+2,
+9,
+14,
+2,
+10,
+27,
+45,
+2,
+17,
+41,
+2,
+13,
+51,
+2,
+50,
+21,
+35,
+25,
+43,
+2,
+47,
+30,
+22,
+11,
+2,
+23,
+39,
+2,
+12,
+29,
+37,
+2,
+24,
+28,
+26,
+16,
+2,
+36,
+7,
+40,
+2,
+18,
+19
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+29,
+45,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+43,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+18,
+32,
+22,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+20,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+23,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+4,
+37
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 51,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 3,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 59.54,
+"f2": 4.50528982033091,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+10,
+20,
+44,
+49,
+2,
+8,
+48,
+17,
+37,
+33,
+2,
+4,
+26,
+53,
+52,
+2,
+34,
+6,
+46,
+2,
+29,
+41,
+28,
+31,
+42,
+2,
+27,
+45,
+2,
+9,
+14,
+2,
+50,
+21,
+35,
+25,
+43,
+2,
+13,
+51,
+2,
+47,
+30,
+22,
+11,
+2,
+23,
+32,
+5,
+2,
+39,
+19,
+18,
+2,
+24,
+40,
+38,
+15,
+16,
+2,
+12,
+7,
+36
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+7,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+45,
+14,
+34,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+26,
+38,
+25,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+18,
+32,
+22,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+20,
+29,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+36,
+16,
+15
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+37,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+4,
+33
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 52,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 3,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 62.9,
+"f2": 4.455712003751326,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+48,
+20,
+44,
+49,
+2,
+12,
+29,
+41,
+2,
+50,
+21,
+35,
+25,
+2,
+34,
+23,
+43,
+2,
+32,
+8,
+5,
+2,
+6,
+39,
+46,
+2,
+38,
+26,
+53,
+52,
+2,
+9,
+14,
+2,
+37,
+36,
+28,
+4,
+15,
+16,
+2,
+24,
+40,
+31,
+42,
+2,
+13,
+51,
+2,
+47,
+30,
+22,
+11,
+2,
+17,
+7,
+33,
+2,
+10,
+27,
+45,
+2,
+18,
+19
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+45,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+18,
+32,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+20,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+36,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+35,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+34,
+33,
+25,
+1,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 53,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 3,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 56.18,
+"f2": 4.5647848634127834,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+47,
+11,
+2,
+18,
+19,
+20,
+44,
+49,
+2,
+4,
+26,
+53,
+52,
+2,
+12,
+29,
+41,
+2,
+14,
+51,
+35,
+43,
+2,
+34,
+6,
+46,
+2,
+8,
+48,
+37,
+33,
+2,
+9,
+21,
+25,
+23,
+2,
+30,
+22,
+39,
+5,
+2,
+32,
+10,
+27,
+45,
+2,
+24,
+28,
+38,
+15,
+16,
+2,
+17,
+7,
+36,
+40,
+31,
+42,
+2,
+13
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+48,
+32,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+45,
+34,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+18,
+22,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+7,
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+4,
+33,
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 54,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 3,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 69.62,
+"f2": 4.407530646161248,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+8,
+5,
+2,
+4,
+38,
+15,
+53,
+52,
+2,
+32,
+48,
+20,
+44,
+49,
+2,
+6,
+23,
+10,
+27,
+45,
+2,
+9,
+14,
+2,
+31,
+42,
+2,
+17,
+41,
+28,
+26,
+16,
+2,
+35,
+25,
+11,
+2,
+34,
+43,
+46,
+2,
+13,
+51,
+2,
+12,
+29,
+24,
+2,
+47,
+30,
+22,
+2,
+39,
+19,
+18,
+2,
+7,
+37,
+2,
+36,
+40,
+2,
+33
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+45,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20,
+7,
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+36,
+16,
+15
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+37
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+30
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 55,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 3,
+"role": "final_pareto",
+"origin": "local",
+"f1": 59.54,
+"f2": 4.732415770365765,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+18,
+20,
+44,
+49,
+2,
+4,
+26,
+53,
+52,
+2,
+12,
+29,
+41,
+2,
+10,
+17,
+45,
+2,
+34,
+43,
+46,
+2,
+50,
+9,
+35,
+6,
+39,
+19,
+2,
+8,
+48,
+27,
+2,
+14,
+51,
+25,
+2,
+37,
+40,
+28,
+38,
+15,
+16,
+2,
+21,
+23,
+32,
+5,
+2,
+36,
+24,
+31,
+42,
+2,
+47,
+30,
+22,
+11,
+2,
+7,
+33,
+2,
+13
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+15,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+14,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+6,
+32,
+3,
+36,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+45,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+48,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+34,
+37,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+20,
+29,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+21,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 56,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 3,
+"role": "final_pareto",
+"origin": "local",
+"f1": 66.25999999999999,
+"f2": 4.501978978775334,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+18,
+20,
+44,
+49,
+2,
+4,
+26,
+53,
+52,
+2,
+12,
+29,
+41,
+2,
+10,
+17,
+45,
+2,
+34,
+43,
+46,
+2,
+35,
+6,
+39,
+19,
+2,
+8,
+48,
+27,
+2,
+14,
+51,
+25,
+2,
+37,
+40,
+28,
+38,
+15,
+16,
+2,
+9,
+21,
+2,
+23,
+32,
+5,
+2,
+36,
+24,
+31,
+42,
+2,
+47,
+30,
+22,
+11,
+2,
+7,
+33,
+2,
+13,
+2,
+50
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+15,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+14,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+3,
+36,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+45,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+48,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+34,
+37,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+20,
+29,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+21,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+47
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 57,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 3,
+"role": "final_pareto",
+"origin": "local",
+"f1": 62.9,
+"f2": 4.516832534261895,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+18,
+20,
+44,
+49,
+2,
+4,
+26,
+53,
+52,
+2,
+12,
+29,
+41,
+2,
+10,
+17,
+45,
+2,
+34,
+43,
+46,
+2,
+50,
+9,
+35,
+6,
+39,
+19,
+2,
+8,
+48,
+27,
+2,
+14,
+51,
+25,
+2,
+37,
+40,
+28,
+38,
+15,
+16,
+2,
+21,
+2,
+23,
+32,
+5,
+2,
+36,
+24,
+31,
+42,
+2,
+47,
+30,
+22,
+11,
+2,
+7,
+33,
+2,
+13
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+15,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+14,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+6,
+32,
+3,
+36,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+45,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+48,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+34,
+37,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+20,
+29,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+21,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 58,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 4,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 69.62,
+"f2": 4.696517351690898,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+8,
+5,
+2,
+35,
+22,
+43,
+2,
+18,
+19,
+20,
+44,
+49,
+2,
+34,
+6,
+11,
+2,
+47,
+30,
+25,
+23,
+2,
+4,
+26,
+53,
+52,
+2,
+13,
+51,
+2,
+40,
+31,
+42,
+2,
+12,
+29,
+24,
+2,
+32,
+46,
+45,
+2,
+17,
+41,
+28,
+38,
+15,
+16,
+2,
+36,
+37,
+2,
+39,
+48,
+27,
+2,
+7,
+33,
+2,
+10
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+19,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+22,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+43,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+36,
+45,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 59,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 4,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 62.9,
+"f2": 4.963635659810825,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+8,
+18,
+19,
+2,
+13,
+35,
+22,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+34,
+6,
+46,
+20,
+29,
+41,
+2,
+9,
+47,
+2,
+38,
+26,
+53,
+52,
+2,
+51,
+25,
+23,
+32,
+2,
+31,
+42,
+2,
+24,
+28,
+4,
+15,
+16,
+2,
+17,
+45,
+2,
+50,
+21,
+30,
+43,
+2,
+14,
+39,
+5,
+2,
+27,
+37,
+2,
+12,
+36,
+33,
+2,
+7,
+40
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+15,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+32,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+43,
+17,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+35,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+48,
+22,
+20,
+29
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+1,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+18,
+27,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+36,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+33,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+37
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 60,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 4,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 69.62,
+"f2": 4.696517351690898,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+8,
+5,
+2,
+35,
+22,
+43,
+2,
+34,
+6,
+11,
+2,
+18,
+19,
+20,
+44,
+49,
+2,
+47,
+30,
+25,
+23,
+2,
+13,
+51,
+2,
+4,
+26,
+53,
+52,
+2,
+40,
+31,
+42,
+2,
+32,
+46,
+45,
+2,
+12,
+29,
+24,
+2,
+17,
+41,
+28,
+38,
+15,
+16,
+2,
+36,
+37,
+2,
+39,
+48,
+27,
+2,
+7,
+33,
+2,
+10
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+19,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+22,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+43,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+36,
+45,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 61,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 4,
+"role": "final_pareto",
+"origin": "local",
+"f1": 62.9,
+"f2": 4.7921775309813235,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+8,
+18,
+19,
+27,
+45,
+2,
+35,
+22,
+11,
+2,
+34,
+6,
+46,
+20,
+17,
+41,
+2,
+10,
+48,
+44,
+49,
+2,
+9,
+47,
+2,
+51,
+25,
+23,
+32,
+2,
+38,
+26,
+53,
+52,
+2,
+31,
+42,
+2,
+24,
+28,
+4,
+15,
+16,
+2,
+50,
+21,
+30,
+43,
+2,
+14,
+39,
+5,
+2,
+12,
+29,
+37,
+2,
+36,
+33,
+2,
+7,
+40,
+3,
+13
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+15,
+16,
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+43,
+17,
+14,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+48,
+22,
+20,
+29
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+35,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+1,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+18,
+27,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+36,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+37
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+10
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 62,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 4,
+"role": "final_pareto",
+"origin": "local",
+"f1": 59.54,
+"f2": 4.989782243821331,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+8,
+18,
+19,
+27,
+45,
+2,
+13,
+35,
+22,
+11,
+2,
+34,
+6,
+46,
+20,
+41,
+2,
+10,
+48,
+44,
+49,
+2,
+9,
+47,
+2,
+51,
+25,
+23,
+32,
+2,
+38,
+26,
+53,
+52,
+2,
+31,
+42,
+2,
+24,
+28,
+4,
+15,
+16,
+2,
+50,
+21,
+30,
+43,
+2,
+14,
+39,
+5,
+2,
+12,
+29,
+37,
+2,
+36,
+33,
+2,
+17,
+7,
+40
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+5,
+15,
+16,
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+32,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+43,
+17,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+48,
+22,
+20,
+29
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+35,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+1,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+18,
+27,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+36,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+4,
+37
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 63,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 4,
+"role": "final_pareto",
+"origin": "local",
+"f1": 72.97999999999999,
+"f2": 4.625140780428942,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+8,
+5,
+2,
+35,
+22,
+43,
+2,
+34,
+6,
+11,
+2,
+18,
+19,
+20,
+44,
+49,
+2,
+47,
+30,
+25,
+23,
+2,
+13,
+51,
+2,
+4,
+26,
+53,
+52,
+2,
+31,
+42,
+2,
+32,
+46,
+45,
+2,
+12,
+29,
+24,
+2,
+17,
+41,
+28,
+38,
+15,
+16,
+2,
+36,
+37,
+2,
+39,
+48,
+27,
+2,
+7,
+33,
+2,
+10,
+2,
+40
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+19,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+3,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+22,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+43,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+36,
+45,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 64,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 5,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.627534641554405,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+6,
+23,
+2,
+47,
+35,
+25,
+11,
+2,
+13,
+51,
+2,
+30,
+22,
+39,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+34,
+43,
+46,
+2,
+40,
+31,
+42,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 65,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 5,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 62.9,
+"f2": 4.79188685767813,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+21,
+6,
+23,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+13,
+51,
+2,
+30,
+22,
+39,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+34,
+43,
+46,
+2,
+31,
+42,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+40,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 66,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 5,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.551258811603705,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+6,
+23,
+2,
+35,
+25,
+39,
+2,
+32,
+8,
+5,
+2,
+13,
+51,
+2,
+47,
+30,
+22,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+34,
+43,
+46,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+40,
+31,
+42,
+2,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+22,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 67,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 5,
+"role": "final_pareto",
+"origin": "local",
+"f1": 59.54,
+"f2": 5.062750155092348,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+21,
+6,
+23,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+30,
+22,
+39,
+29,
+2,
+13,
+51,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+27,
+45,
+2,
+24,
+31,
+42,
+2,
+34,
+43,
+46,
+2,
+18,
+19,
+20,
+12,
+7,
+33,
+2,
+40,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36,
+26
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+9,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 68,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 5,
+"role": "final_pareto",
+"origin": "local",
+"f1": 62.9,
+"f2": 4.761489857366902,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+21,
+30,
+6,
+23,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+22,
+39,
+2,
+13,
+51,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+31,
+42,
+2,
+34,
+43,
+46,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+40,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+27,
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+19,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 69,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 6,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 62.9,
+"f2": 4.79188685767813,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+9,
+14,
+2,
+32,
+8,
+5,
+2,
+21,
+6,
+23,
+2,
+50,
+47,
+35,
+25,
+11,
+2,
+30,
+22,
+39,
+2,
+13,
+51,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+27,
+45,
+2,
+34,
+43,
+46,
+2,
+31,
+42,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+40,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+44,
+32,
+22,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 70,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 6,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.551258811603705,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+50,
+21,
+2,
+9,
+14,
+2,
+6,
+23,
+2,
+32,
+8,
+5,
+2,
+35,
+25,
+39,
+2,
+13,
+51,
+2,
+47,
+30,
+22,
+11,
+2,
+10,
+48,
+44,
+49,
+2,
+17,
+41,
+28,
+26,
+16,
+53,
+2,
+12,
+29,
+24,
+2,
+34,
+43,
+46,
+2,
+27,
+45,
+2,
+18,
+19,
+20,
+7,
+33,
+2,
+40,
+31,
+42,
+2,
+4,
+38,
+15,
+52,
+2,
+36,
+37
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+47,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+29,
+5,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+32,
+22,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+45,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+38,
+25,
+23,
+13,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+24,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+35,
+12,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+34
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 71,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 6,
+"role": "final_pareto",
+"origin": "dsde_population",
+"f1": 66.25999999999999,
+"f2": 4.468847233578717,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+32,
+48,
+20,
+44,
+49,
+2,
+4,
+26,
+53,
+52,
+2,
+31,
+42,
+2,
+12,
+29,
+41,
+2,
+50,
+51,
+35,
+25,
+39,
+19,
+2,
+43,
+46,
+2,
+34,
+23,
+5,
+2,
+9,
+14,
+2,
+37,
+40,
+28,
+38,
+15,
+16,
+2,
+36,
+24,
+2,
+47,
+30,
+22,
+11,
+2,
+8,
+18,
+2,
+21,
+6,
+2,
+17,
+7,
+33,
+2,
+13,
+2,
+10,
+27,
+45
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+29,
+45,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+48,
+32,
+22,
+36,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+20,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+34,
+37,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+15
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+3
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+14,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+24,
+42
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 72,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 6,
+"role": "final_pareto",
+"origin": "local",
+"f1": 59.54,
+"f2": 4.748459417152927,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+18,
+19,
+20,
+44,
+49,
+2,
+14,
+35,
+25,
+43,
+2,
+4,
+26,
+53,
+52,
+2,
+9,
+47,
+2,
+8,
+48,
+36,
+37,
+2,
+12,
+29,
+41,
+2,
+34,
+23,
+32,
+5,
+2,
+6,
+39,
+46,
+17,
+45,
+2,
+50,
+30,
+22,
+11,
+2,
+24,
+28,
+38,
+15,
+16,
+2,
+13,
+51,
+2,
+33,
+40,
+31,
+42,
+2,
+10,
+27,
+7,
+2,
+21
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+32,
+22,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+45,
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+20,
+29,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+36,
+43,
+14,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+30,
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+24,
+4
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+18
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 73,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 6,
+"role": "final_pareto",
+"origin": "local",
+"f1": 56.18,
+"f2": 4.877072783916221,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+18,
+19,
+20,
+44,
+49,
+2,
+14,
+35,
+25,
+43,
+2,
+4,
+26,
+53,
+52,
+2,
+9,
+47,
+2,
+8,
+48,
+36,
+37,
+2,
+12,
+29,
+41,
+2,
+50,
+21,
+34,
+23,
+32,
+5,
+2,
+6,
+39,
+46,
+17,
+45,
+2,
+30,
+22,
+11,
+2,
+24,
+28,
+38,
+15,
+16,
+2,
+13,
+51,
+2,
+33,
+40,
+31,
+42,
+2,
+10,
+27,
+7
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+15,
+16,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+11,
+32,
+22,
+40
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+45,
+33,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+18,
+31,
+20,
+29,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+3,
+36,
+43,
+14,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+21,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+10,
+48
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+30,
+37,
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+24,
+4
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 74,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,50",
+"customers": 50,
+"seed": 6,
+"role": "final_pareto",
+"origin": "local",
+"f1": 62.9,
+"f2": 4.5069489905133375,
+"cons": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0
+],
+"evaluator_feasible": true,
+"model_feasible": true,
+"route2": [
+2,
+32,
+48,
+20,
+44,
+49,
+2,
+4,
+26,
+53,
+52,
+2,
+31,
+42,
+2,
+12,
+29,
+41,
+2,
+50,
+51,
+35,
+25,
+39,
+19,
+2,
+43,
+46,
+2,
+34,
+23,
+5,
+2,
+9,
+14,
+2,
+37,
+40,
+28,
+38,
+15,
+16,
+2,
+36,
+24,
+2,
+47,
+30,
+22,
+11,
+2,
+21,
+6,
+2,
+8,
+18,
+17,
+7,
+33,
+2,
+13,
+2,
+10,
+27,
+45
+],
+"seq_sat": [
+2,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+2
+],
+"drops_kg": [
+41.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 2,
+"customers": [
+29,
+45,
+17,
+41,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+1,
+23,
+50,
+49
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+28,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+9,
+26,
+38
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+47,
+48,
+32,
+22,
+36,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+40,
+43
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+31,
+20,
+2
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+6,
+11
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+34,
+37,
+25,
+35,
+12,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 2,
+"customers": [
+33,
+21
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+44,
+27,
+19,
+8
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+18,
+3
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+5,
+15,
+14,
+4,
+30
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+10
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+7,
+24,
+42
+],
+"end_sat": 1
+}
+]
+},
+{
+"solution_id": 75,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 1,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 89.78,
+"f2": 8.766502620224694,
+"cons": [
+0.0,
+0.0,
+0.0,
+1908.3406312258674,
+1908.3406312258674
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+29,
+8,
+7,
+9,
+83,
+16,
+3,
+12,
+59,
+91,
+25,
+3,
+52,
+4,
+22,
+11,
+13,
+97,
+3,
+45,
+90,
+94,
+101,
+3,
+30,
+32,
+6,
+18,
+50,
+3,
+26,
+35,
+77,
+27,
+28,
+3,
+70,
+33,
+51,
+85,
+31,
+3,
+46,
+74,
+43,
+38,
+58,
+3,
+81,
+72,
+53,
+40,
+37,
+47,
+3,
+69,
+89,
+3,
+103,
+14,
+17,
+3,
+95,
+66,
+5,
+86,
+3,
+76,
+88,
+79,
+73,
+3,
+84,
+34,
+24,
+57,
+61,
+65,
+3,
+96,
+36,
+20,
+100,
+55,
+15,
+3,
+60,
+10,
+21,
+41,
+67,
+3,
+98,
+63,
+64,
+39,
+71,
+3,
+80,
+92,
+56,
+93,
+3,
+87,
+102,
+44,
+68,
+3,
+62,
+78,
+54,
+23,
+3,
+42,
+99,
+3,
+48,
+19,
+75,
+49,
+3,
+82
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+79.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+26,
+5,
+4,
+6,
+80,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+56,
+88,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+49,
+1,
+19,
+8,
+10,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+42,
+87,
+91,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+27,
+29,
+3,
+15,
+47
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+32,
+74,
+24,
+25
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+67,
+30,
+48,
+82,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+43,
+71,
+40,
+35,
+55
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+78,
+69,
+50,
+37,
+34,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+86
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+100,
+11,
+14
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+92,
+63,
+2,
+83
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+85,
+76,
+70
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+81,
+31,
+21,
+54,
+58,
+62
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+33,
+17,
+97,
+52,
+12
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+57,
+7,
+18,
+38,
+64
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+95,
+60,
+61,
+36,
+68
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+89,
+53,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+84,
+99,
+41,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+51,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+39,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+45,
+16,
+72,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+79
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 76,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 1,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 89.78,
+"f2": 9.800230864570565,
+"cons": [
+0.0,
+0.0,
+0.0,
+1611.895894110329,
+1611.895894110329
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+29,
+8,
+91,
+12,
+9,
+57,
+3,
+7,
+14,
+83,
+3,
+52,
+22,
+11,
+13,
+65,
+3,
+26,
+17,
+27,
+25,
+3,
+103,
+59,
+79,
+3,
+70,
+33,
+84,
+31,
+3,
+76,
+28,
+5,
+39,
+43,
+61,
+3,
+69,
+89,
+35,
+85,
+3,
+24,
+45,
+16,
+19,
+37,
+3,
+81,
+46,
+53,
+100,
+47,
+3,
+77,
+51,
+88,
+3,
+34,
+72,
+90,
+73,
+71,
+3,
+60,
+15,
+10,
+6,
+41,
+99,
+3,
+96,
+66,
+20,
+48,
+40,
+38,
+58,
+21,
+3,
+95,
+98,
+63,
+74,
+94,
+97,
+3,
+36,
+86,
+55,
+93,
+75,
+3,
+18,
+102,
+23,
+32,
+30,
+3,
+80,
+92,
+101,
+3,
+64,
+56,
+3,
+62,
+87,
+54,
+68,
+3,
+78,
+42,
+67,
+50,
+3,
+82,
+49,
+44,
+2,
+4
+],
+"seq_sat": [
+2,
+5,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3,
+2
+],
+"drops_kg": [
+77.0,
+2.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+26,
+5,
+88,
+9,
+6,
+54
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+4,
+11,
+80
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+49,
+19,
+8,
+10,
+62
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+14,
+24,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+100,
+56,
+76
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+67,
+30,
+81,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+25,
+2,
+36,
+40,
+58
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+86,
+32,
+82
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+21,
+42,
+13,
+16,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+78,
+43,
+50,
+97,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+74,
+48,
+85
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+31,
+69,
+87,
+70,
+68
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+57,
+12,
+7,
+3,
+38,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+63,
+17,
+45,
+37,
+35,
+55,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+92,
+95,
+60,
+71,
+91,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+33,
+83,
+52,
+90,
+72
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+15,
+99,
+20,
+29,
+27
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+89,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+61,
+53
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+84,
+51,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+75,
+39,
+64,
+47
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+46,
+41
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 77,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 2,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 59.54,
+"f2": 7.120834744093786,
+"cons": [
+0.0,
+101.01961128991809,
+0.0,
+4579.152262718948,
+4680.171874008866
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+89,
+29,
+8,
+7,
+52,
+95,
+85,
+3,
+12,
+14,
+70,
+59,
+9,
+25,
+83,
+3,
+69,
+17,
+103,
+3,
+76,
+26,
+35,
+45,
+11,
+81,
+53,
+31,
+3,
+77,
+91,
+33,
+24,
+51,
+72,
+27,
+74,
+3,
+4,
+66,
+13,
+28,
+16,
+90,
+3,
+22,
+46,
+84,
+88,
+79,
+57,
+101,
+58,
+3,
+86,
+96,
+34,
+5,
+43,
+15,
+20,
+61,
+65,
+3,
+92,
+80,
+36,
+48,
+98,
+63,
+39,
+47,
+97,
+3,
+100,
+38,
+64,
+40,
+94,
+71,
+3,
+18,
+56,
+6,
+10,
+19,
+55,
+93,
+3,
+62,
+78,
+60,
+54,
+73,
+49,
+3,
+82,
+30,
+32,
+50,
+42,
+21,
+67,
+75,
+3,
+44,
+102,
+68,
+37,
+23,
+87,
+99,
+41
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+79.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+86,
+26,
+5,
+4,
+49,
+92,
+82
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+11,
+67,
+56,
+6,
+22,
+80
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+14,
+100
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+23,
+32,
+42,
+8,
+78,
+50,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+74,
+88,
+30,
+21,
+48,
+69,
+24,
+71
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+1,
+63,
+10,
+25,
+13,
+87
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+43,
+81,
+85,
+76,
+54,
+98,
+55
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+83,
+93,
+31,
+2,
+40,
+12,
+17,
+58,
+62
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+89,
+77,
+33,
+45,
+95,
+60,
+36,
+44,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+97,
+35,
+61,
+37,
+91,
+68
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+15,
+53,
+3,
+7,
+16,
+52,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+57,
+51,
+70,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+27,
+29,
+47,
+39,
+18,
+64,
+72
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+41,
+99,
+65,
+34,
+20,
+84,
+96,
+38
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 78,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 2,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 93.14,
+"f2": 10.476828236540491,
+"cons": [
+0.0,
+0.0,
+0.0,
+1616.5167233031902,
+1616.5167233031902
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+29,
+8,
+84,
+9,
+45,
+63,
+3,
+76,
+52,
+22,
+11,
+13,
+19,
+3,
+12,
+59,
+91,
+25,
+3,
+43,
+66,
+46,
+40,
+55,
+3,
+102,
+6,
+32,
+30,
+50,
+3,
+14,
+7,
+83,
+90,
+3,
+81,
+72,
+57,
+101,
+3,
+56,
+58,
+10,
+21,
+41,
+67,
+3,
+26,
+17,
+27,
+28,
+3,
+53,
+48,
+100,
+38,
+37,
+87,
+75,
+3,
+5,
+74,
+3,
+103,
+33,
+35,
+85,
+3,
+86,
+61,
+65,
+47,
+82,
+3,
+96,
+36,
+20,
+73,
+71,
+15,
+3,
+34,
+95,
+24,
+16,
+3,
+69,
+89,
+79,
+3,
+70,
+77,
+51,
+88,
+3,
+31,
+98,
+39,
+94,
+97,
+3,
+78,
+18,
+23,
+68,
+3,
+80,
+92,
+99,
+3,
+64,
+60,
+93,
+3,
+62,
+42,
+49,
+3,
+54,
+44,
+2,
+4
+],
+"seq_sat": [
+2,
+5,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3,
+2
+],
+"drops_kg": [
+77.0,
+2.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+26,
+5,
+81,
+6,
+42,
+60
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+49,
+19,
+8,
+10,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+56,
+88,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+40,
+63,
+43,
+37,
+52
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+99,
+3,
+29,
+27,
+47
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+4,
+80,
+87
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+78,
+69,
+54,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+53,
+55,
+7,
+18,
+38,
+64
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+14,
+24,
+25
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+50,
+45,
+97,
+35,
+34,
+84,
+72
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+2,
+71
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+100,
+30,
+32,
+82
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+83,
+58,
+62,
+44,
+79
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+33,
+17,
+70,
+68,
+12
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+31,
+92,
+21,
+13
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+86,
+76
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+67,
+74,
+48,
+85
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+95,
+36,
+91,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+75,
+15,
+20,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+89,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+61,
+57,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+39,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+51,
+41
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 79,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 3,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 59.54,
+"f2": 7.097367589216906,
+"cons": [
+0.0,
+26.048093860258405,
+0.0,
+4508.4127704296,
+4534.460864289858
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+89,
+29,
+7,
+8,
+85,
+31,
+3,
+12,
+103,
+70,
+59,
+79,
+25,
+3,
+76,
+52,
+14,
+9,
+28,
+90,
+83,
+3,
+26,
+35,
+91,
+33,
+17,
+27,
+74,
+13,
+3,
+69,
+84,
+77,
+51,
+11,
+81,
+3,
+4,
+22,
+88,
+72,
+45,
+65,
+16,
+97,
+3,
+86,
+46,
+96,
+95,
+20,
+15,
+43,
+53,
+75,
+3,
+24,
+98,
+66,
+5,
+34,
+57,
+101,
+58,
+3,
+92,
+80,
+36,
+48,
+100,
+63,
+37,
+47,
+94,
+3,
+38,
+64,
+40,
+39,
+6,
+61,
+71,
+3,
+18,
+56,
+102,
+60,
+10,
+19,
+55,
+93,
+67,
+87,
+3,
+78,
+62,
+54,
+73,
+49,
+41,
+3,
+82,
+30,
+32,
+50,
+68,
+21,
+23,
+3,
+44,
+42,
+99
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+79.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+86,
+26,
+4,
+5,
+82,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+100,
+67,
+56,
+76,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+49,
+11,
+6,
+25,
+87,
+80
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+32,
+88,
+30,
+14,
+24,
+71,
+10
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+81,
+74,
+48,
+8,
+78
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+1,
+19,
+85,
+69,
+42,
+62,
+13,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+83,
+43,
+93,
+92,
+17,
+12,
+40,
+50,
+72
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+21,
+95,
+63,
+2,
+31,
+54,
+98,
+55
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+89,
+77,
+33,
+45,
+97,
+60,
+34,
+44,
+91
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+35,
+61,
+37,
+36,
+3,
+58,
+68
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+15,
+53,
+99,
+57,
+7,
+16,
+52,
+90,
+64,
+84
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+75,
+59,
+51,
+70,
+46,
+38
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+27,
+29,
+47,
+65,
+18,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+41,
+39,
+96
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 80,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 3,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 86.42,
+"f2": 10.169509009333636,
+"cons": [
+0.0,
+0.0,
+0.0,
+1523.7630175490608,
+1523.7630175490608
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+29,
+8,
+7,
+9,
+83,
+13,
+3,
+12,
+14,
+17,
+27,
+25,
+3,
+30,
+32,
+50,
+6,
+18,
+3,
+16,
+90,
+38,
+19,
+21,
+3,
+103,
+59,
+3,
+31,
+45,
+74,
+101,
+40,
+3,
+91,
+28,
+5,
+53,
+61,
+65,
+3,
+22,
+46,
+86,
+43,
+55,
+93,
+3,
+26,
+35,
+79,
+3,
+20,
+48,
+100,
+58,
+15,
+49,
+3,
+34,
+81,
+72,
+36,
+39,
+97,
+3,
+70,
+33,
+84,
+85,
+3,
+60,
+37,
+10,
+102,
+41,
+23,
+3,
+52,
+24,
+66,
+57,
+71,
+47,
+3,
+69,
+89,
+51,
+77,
+3,
+76,
+88,
+95,
+11,
+63,
+73,
+3,
+62,
+78,
+87,
+54,
+68,
+3,
+80,
+92,
+56,
+3,
+96,
+98,
+64,
+94,
+3,
+42,
+44,
+67,
+3,
+82,
+75,
+99,
+2,
+4
+],
+"seq_sat": [
+2,
+5,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3,
+2
+],
+"drops_kg": [
+77.0,
+2.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+26,
+5,
+4,
+6,
+80,
+10
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+11,
+14,
+24,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+27,
+29,
+47,
+3,
+15
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+13,
+87,
+35,
+16,
+18
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+100,
+56
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+42,
+71,
+98,
+37
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+88,
+25,
+2,
+50,
+58,
+62
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+43,
+83,
+40,
+52,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+32,
+76
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+45,
+97,
+55,
+12,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+31,
+78,
+69,
+33,
+36,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+67,
+30,
+81,
+82
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+57,
+34,
+7,
+99,
+38,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+49,
+21,
+63,
+54,
+68,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+86,
+48,
+74
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+85,
+92,
+8,
+60,
+70
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+84,
+51,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+89,
+53
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+95,
+61,
+91
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+39,
+41,
+64
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+72,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+1
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 81,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 4,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 83.06,
+"f2": 8.935255667365794,
+"cons": [
+0.0,
+0.0,
+0.0,
+1689.6547688627732,
+1689.6547688627732
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+29,
+8,
+7,
+9,
+83,
+13,
+3,
+12,
+59,
+27,
+25,
+45,
+3,
+52,
+22,
+16,
+40,
+19,
+93,
+3,
+14,
+103,
+70,
+79,
+3,
+26,
+91,
+17,
+95,
+31,
+3,
+89,
+33,
+35,
+85,
+4,
+3,
+76,
+28,
+90,
+11,
+73,
+3,
+46,
+34,
+43,
+74,
+65,
+3,
+84,
+72,
+20,
+81,
+53,
+61,
+97,
+3,
+18,
+32,
+30,
+50,
+6,
+3,
+69,
+51,
+77,
+88,
+3,
+86,
+48,
+66,
+38,
+58,
+3,
+24,
+5,
+57,
+55,
+15,
+3,
+36,
+100,
+71,
+21,
+41,
+3,
+96,
+98,
+63,
+39,
+101,
+3,
+60,
+10,
+37,
+102,
+67,
+23,
+3,
+80,
+92,
+56,
+47,
+3,
+62,
+78,
+87,
+54,
+68,
+3,
+64,
+94,
+75,
+49,
+3,
+42,
+99,
+3,
+82,
+44
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+79.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+26,
+5,
+4,
+6,
+80,
+10
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+56,
+24,
+22,
+42
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+49,
+19,
+13,
+37,
+16,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+100,
+67,
+76
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+88,
+14,
+92,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+86,
+30,
+32,
+82,
+1
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+25,
+87,
+8,
+70
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+43,
+31,
+40,
+71,
+62
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+81,
+69,
+17,
+78,
+50,
+58,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+15,
+29,
+27,
+47,
+3
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+48,
+74,
+85
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+83,
+45,
+63,
+35,
+55
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+21,
+2,
+54,
+52,
+12
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+33,
+97,
+68,
+18,
+38
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+95,
+60,
+36,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+57,
+7,
+34,
+99,
+64,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+89,
+53,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+84,
+51,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+61,
+91,
+72,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+39,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+41
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 82,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 4,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 89.78,
+"f2": 10.284658390127273,
+"cons": [
+0.0,
+0.0,
+0.0,
+1447.5034890792454,
+1447.5034890792454
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+8,
+29,
+72,
+9,
+12,
+45,
+53,
+3,
+52,
+22,
+11,
+13,
+101,
+3,
+59,
+7,
+25,
+3,
+14,
+17,
+84,
+31,
+3,
+26,
+33,
+91,
+27,
+90,
+3,
+35,
+70,
+28,
+83,
+3,
+34,
+46,
+5,
+43,
+19,
+3,
+48,
+16,
+66,
+38,
+58,
+3,
+69,
+89,
+51,
+77,
+85,
+3,
+81,
+24,
+57,
+40,
+55,
+93,
+3,
+76,
+88,
+79,
+73,
+97,
+3,
+18,
+6,
+32,
+30,
+50,
+3,
+74,
+20,
+61,
+65,
+3,
+36,
+86,
+71,
+37,
+87,
+75,
+3,
+60,
+15,
+10,
+21,
+41,
+67,
+3,
+96,
+98,
+63,
+39,
+100,
+3,
+103,
+95,
+3,
+64,
+94,
+56,
+47,
+3,
+80,
+92,
+99,
+3,
+62,
+78,
+102,
+23,
+68,
+3,
+42,
+54,
+3,
+82,
+49,
+44,
+2,
+4
+],
+"seq_sat": [
+2,
+5,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3,
+2
+],
+"drops_kg": [
+77.0,
+2.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+5,
+26,
+69,
+6,
+9,
+42,
+50
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+49,
+19,
+8,
+10,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+56,
+4,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+14,
+81,
+28
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+30,
+88,
+24,
+87
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+32,
+67,
+25,
+80
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+31,
+43,
+2,
+40,
+16
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+45,
+13,
+63,
+35,
+55
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+86,
+48,
+74,
+82
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+78,
+21,
+54,
+37,
+52,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+85,
+76,
+70,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+15,
+3,
+29,
+27,
+47
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+71,
+17,
+58,
+62
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+33,
+83,
+68,
+34,
+84,
+72
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+57,
+12,
+7,
+18,
+38,
+64
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+95,
+60,
+36,
+97
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+100,
+92
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+61,
+91,
+53,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+89,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+99,
+20,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+39,
+51
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+46,
+41
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 83,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 5,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 89.78,
+"f2": 8.291502164342157,
+"cons": [
+0.0,
+0.0,
+0.0,
+1791.561945960443,
+1791.561945960443
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+29,
+8,
+7,
+25,
+3,
+52,
+76,
+9,
+16,
+90,
+73,
+3,
+12,
+59,
+79,
+95,
+3,
+4,
+22,
+34,
+11,
+13,
+97,
+3,
+70,
+14,
+91,
+45,
+83,
+3,
+31,
+72,
+74,
+94,
+3,
+26,
+35,
+28,
+3,
+53,
+46,
+66,
+43,
+38,
+58,
+3,
+18,
+6,
+32,
+30,
+50,
+3,
+103,
+33,
+17,
+27,
+3,
+84,
+88,
+81,
+57,
+19,
+55,
+3,
+98,
+86,
+61,
+65,
+93,
+3,
+20,
+48,
+40,
+10,
+15,
+3,
+69,
+89,
+51,
+77,
+3,
+85,
+24,
+5,
+39,
+3,
+36,
+100,
+71,
+21,
+41,
+3,
+80,
+92,
+56,
+60,
+37,
+47,
+3,
+96,
+63,
+64,
+101,
+3,
+87,
+54,
+68,
+3,
+62,
+78,
+102,
+67,
+23,
+3,
+75,
+49,
+3,
+42,
+99,
+3,
+82,
+44
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+79.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+26,
+5,
+4,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+49,
+73,
+6,
+13,
+87,
+70
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+56,
+76,
+92
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+1,
+19,
+31,
+8,
+10,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+67,
+11,
+88,
+42,
+80
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+69,
+71,
+91
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+32,
+25
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+50,
+43,
+63,
+40,
+35,
+55
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+15,
+3,
+29,
+27,
+47
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+100,
+30,
+14,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+81,
+85,
+78,
+54,
+16,
+52
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+95,
+83,
+58,
+62,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+17,
+45,
+37,
+7,
+12
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+86,
+48,
+74
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+82,
+21,
+2,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+33,
+97,
+68,
+18,
+38
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+89,
+53,
+57,
+34,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+60,
+61,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+84,
+51,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+99,
+64,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+72,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+39,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+41
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 84,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 5,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 86.42,
+"f2": 10.03472625961181,
+"cons": [
+0.0,
+0.0,
+0.0,
+1557.856633949898,
+1557.856633949898
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+103,
+59,
+17,
+27,
+3,
+70,
+84,
+11,
+83,
+13,
+3,
+86,
+100,
+38,
+58,
+21,
+99,
+41,
+3,
+89,
+33,
+14,
+28,
+3,
+76,
+52,
+22,
+81,
+53,
+43,
+55,
+3,
+12,
+7,
+88,
+25,
+3,
+72,
+74,
+40,
+19,
+93,
+3,
+62,
+78,
+102,
+6,
+32,
+68,
+3,
+96,
+98,
+20,
+94,
+101,
+3,
+95,
+66,
+46,
+92,
+71,
+3,
+85,
+45,
+16,
+39,
+3,
+69,
+29,
+51,
+91,
+9,
+90,
+3,
+26,
+35,
+77,
+79,
+3,
+8,
+34,
+5,
+57,
+65,
+97,
+3,
+60,
+15,
+10,
+87,
+54,
+3,
+80,
+48,
+56,
+61,
+47,
+37,
+3,
+31,
+24,
+63,
+73,
+3,
+36,
+64,
+49,
+3,
+67,
+30,
+50,
+3,
+18,
+82,
+75,
+23,
+3,
+42,
+44,
+2,
+4
+],
+"seq_sat": [
+2,
+5,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3,
+2
+],
+"drops_kg": [
+77.0,
+2.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+100,
+56,
+14,
+24
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+67,
+81,
+8,
+80,
+10
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+83,
+97,
+35,
+55,
+18,
+96,
+38
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+86,
+30,
+11,
+25
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+49,
+19,
+78,
+50,
+40,
+52
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+4,
+85,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+69,
+71,
+37,
+16,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+99,
+3,
+29,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+95,
+17,
+91,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+92,
+63,
+43,
+89,
+68
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+82,
+42,
+13,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+26,
+48,
+88,
+6,
+87
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+32,
+74,
+76
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+5,
+31,
+2,
+54,
+62,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+57,
+12,
+7,
+84,
+51
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+45,
+53,
+58,
+44,
+34
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+21,
+60,
+70
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+33,
+61,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+64,
+27,
+47
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+15,
+79,
+72,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+39,
+41
+],
+"end_sat": 2
+},
+{
+"start_sat": 2,
+"customers": [
+1
+],
+"end_sat": 3
+}
+]
+},
+{
+"solution_id": 85,
+"method": "Original DSDE",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 6,
+"role": "min_cv (no feasible solution)",
+"origin": "dsde_population",
+"f1": 89.78,
+"f2": 8.824955276733498,
+"cons": [
+0.0,
+0.0,
+0.0,
+1809.8961233556527,
+1809.8961233556527
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+29,
+8,
+25,
+83,
+3,
+4,
+22,
+11,
+61,
+13,
+47,
+15,
+3,
+52,
+7,
+9,
+16,
+90,
+73,
+3,
+70,
+59,
+77,
+85,
+3,
+14,
+12,
+27,
+17,
+79,
+3,
+31,
+45,
+74,
+94,
+97,
+3,
+32,
+6,
+68,
+18,
+3,
+34,
+46,
+86,
+53,
+65,
+3,
+76,
+91,
+28,
+63,
+39,
+3,
+69,
+89,
+35,
+3,
+43,
+48,
+58,
+38,
+37,
+42,
+3,
+81,
+72,
+20,
+36,
+101,
+3,
+103,
+51,
+88,
+3,
+26,
+33,
+84,
+95,
+5,
+3,
+24,
+66,
+57,
+40,
+19,
+55,
+3,
+98,
+64,
+100,
+71,
+3,
+93,
+10,
+21,
+41,
+30,
+3,
+96,
+80,
+92,
+3,
+87,
+54,
+50,
+3,
+62,
+78,
+102,
+75,
+67,
+3,
+56,
+60,
+99,
+3,
+82,
+49,
+23,
+3,
+44
+],
+"seq_sat": [
+2,
+5
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3
+],
+"drops_kg": [
+79.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+26,
+5,
+22,
+80
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+1,
+19,
+8,
+58,
+10,
+44,
+12
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+49,
+4,
+6,
+13,
+87,
+70
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+67,
+56,
+74,
+82
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+9,
+24,
+14,
+76
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+42,
+71,
+91,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+29,
+3,
+65,
+15
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+31,
+43,
+83,
+50,
+62
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+88,
+25,
+60,
+36
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+86,
+32
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+40,
+45,
+55,
+35,
+34,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+78,
+69,
+17,
+33,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+100,
+48,
+85
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+30,
+81,
+92,
+2
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+21,
+63,
+54,
+37,
+16,
+52
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+95,
+61,
+97,
+68
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+90,
+7,
+18,
+38,
+27
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+77,
+89
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+84,
+51,
+47
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+99,
+72,
+64
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+53,
+57,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+46,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+41
+],
+"end_sat": 2
+}
+]
+},
+{
+"solution_id": 86,
+"method": "Final Proposed Method",
+"instance": "Ca1-2,3,100",
+"customers": 100,
+"seed": 6,
+"role": "min_cv (no feasible solution)",
+"origin": "local",
+"f1": 93.14,
+"f2": 9.52168893517542,
+"cons": [
+0.0,
+0.0,
+0.0,
+1406.7555288968556,
+1406.7555288968556
+],
+"evaluator_feasible": false,
+"model_feasible": false,
+"route2": [
+3,
+29,
+8,
+7,
+25,
+3,
+76,
+52,
+9,
+45,
+16,
+73,
+3,
+22,
+34,
+11,
+13,
+3,
+12,
+59,
+88,
+79,
+3,
+14,
+17,
+91,
+90,
+83,
+3,
+50,
+30,
+32,
+6,
+18,
+3,
+31,
+72,
+74,
+43,
+61,
+93,
+3,
+46,
+86,
+53,
+65,
+3,
+84,
+27,
+28,
+63,
+3,
+48,
+40,
+58,
+38,
+21,
+41,
+67,
+3,
+26,
+33,
+77,
+85,
+3,
+81,
+66,
+57,
+101,
+3,
+69,
+89,
+35,
+3,
+96,
+98,
+20,
+19,
+55,
+15,
+3,
+70,
+103,
+51,
+95,
+3,
+24,
+5,
+36,
+39,
+97,
+3,
+64,
+100,
+71,
+3,
+87,
+102,
+44,
+68,
+3,
+10,
+37,
+42,
+3,
+62,
+78,
+54,
+23,
+3,
+94,
+56,
+60,
+47,
+3,
+80,
+92,
+75,
+49,
+3,
+82,
+99,
+2,
+4
+],
+"seq_sat": [
+2,
+5,
+4
+],
+"trucks": [
+{
+"depot": 2,
+"satellites": [
+3,
+2
+],
+"drops_kg": [
+77.0,
+2.0
+]
+}
+],
+"sorties": [
+{
+"start_sat": 3,
+"customers": [
+26,
+5,
+4,
+22
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+73,
+49,
+6,
+42,
+13,
+70
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+19,
+31,
+8,
+10
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+9,
+56,
+85,
+76
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+11,
+14,
+88,
+87,
+80
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+47,
+27,
+29,
+3,
+15
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+28,
+69,
+71,
+40,
+58,
+90
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+43,
+83,
+50,
+62
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+81,
+24,
+25,
+60
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+45,
+37,
+55,
+35,
+18,
+38,
+64
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+23,
+30,
+74,
+82
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+78,
+63,
+54,
+98
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+66,
+86,
+32
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+93,
+95,
+17,
+16,
+52,
+12
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+67,
+100,
+48,
+92
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+21,
+2,
+33,
+36,
+94
+],
+"end_sat": 1
+},
+{
+"start_sat": 3,
+"customers": [
+61,
+97,
+68
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+84,
+99,
+41,
+65
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+7,
+34,
+39
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+59,
+75,
+51,
+20
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+91,
+53,
+57,
+44
+],
+"end_sat": 2
+},
+{
+"start_sat": 3,
+"customers": [
+77,
+89,
+72,
+46
+],
+"end_sat": 3
+},
+{
+"start_sat": 3,
+"customers": [
+79,
+96
+],
+"end_sat": 3
+},
+{
+"start_sat": 2,
+"customers": [
+1
+],
+"end_sat": 3
+}
+]
+}
+]

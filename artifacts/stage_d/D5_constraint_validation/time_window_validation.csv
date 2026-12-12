@@ -1,0 +1,87 @@
+solution_id,method,instance,customers,seed,role,origin,time_window_model,time_window_strict25,late_customers_model,lateness_model_min,evaluator_c4_source_min,theta
+1,Original DSDE,"Ca1-2,3,15",15,1,min_cv (no feasible solution),dsde_population,FAIL,FAIL,7,351.093986253,351.093986253,5
+2,Final Proposed Method,"Ca1-2,3,15",15,1,min_cv (no feasible solution),local,FAIL,FAIL,5,159.022548919,159.022548919,5
+3,Original DSDE,"Ca1-2,3,15",15,2,min_cv (no feasible solution),dsde_population,FAIL,FAIL,6,293.803563006,293.803563006,5
+4,Final Proposed Method,"Ca1-2,3,15",15,2,min_cv (no feasible solution),local,FAIL,FAIL,5,211.376395311,211.376395311,5
+5,Original DSDE,"Ca1-2,3,15",15,3,min_cv (no feasible solution),dsde_population,FAIL,FAIL,1,2.46683045962,2.46683045962,5
+6,Final Proposed Method,"Ca1-2,3,15",15,3,final_pareto,local,PASS,PASS,0,0,0,5
+7,Original DSDE,"Ca1-2,3,15",15,4,min_cv (no feasible solution),dsde_population,FAIL,FAIL,7,351.093986253,351.093986253,5
+8,Final Proposed Method,"Ca1-2,3,15",15,4,min_cv (no feasible solution),local,FAIL,FAIL,5,159.022548919,159.022548919,5
+9,Original DSDE,"Ca1-2,3,15",15,5,min_cv (no feasible solution),dsde_population,FAIL,FAIL,7,351.093986253,351.093986253,5
+10,Final Proposed Method,"Ca1-2,3,15",15,5,min_cv (no feasible solution),local,FAIL,FAIL,6,182.945413043,182.945413043,5
+11,Original DSDE,"Ca1-2,3,15",15,6,min_cv (no feasible solution),dsde_population,FAIL,FAIL,6,293.803563006,293.803563006,5
+12,Final Proposed Method,"Ca1-2,3,15",15,6,min_cv (no feasible solution),local,FAIL,FAIL,5,185.389163716,185.389163716,5
+13,Original DSDE,"Ca1-2,3,30",30,1,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+14,Final Proposed Method,"Ca1-2,3,30",30,1,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+15,Final Proposed Method,"Ca1-2,3,30",30,1,final_pareto,local,PASS,PASS,0,0,0,5
+16,Original DSDE,"Ca1-2,3,30",30,2,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+17,Original DSDE,"Ca1-2,3,30",30,2,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+18,Final Proposed Method,"Ca1-2,3,30",30,2,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+19,Final Proposed Method,"Ca1-2,3,30",30,2,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+20,Final Proposed Method,"Ca1-2,3,30",30,2,final_pareto,local,PASS,PASS,0,0,0,5
+21,Final Proposed Method,"Ca1-2,3,30",30,2,final_pareto,local,PASS,PASS,0,0,0,5
+22,Original DSDE,"Ca1-2,3,30",30,3,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+23,Final Proposed Method,"Ca1-2,3,30",30,3,final_pareto,local,PASS,PASS,0,0,0,5
+24,Final Proposed Method,"Ca1-2,3,30",30,3,final_pareto,local,PASS,PASS,0,0,0,5
+25,Original DSDE,"Ca1-2,3,30",30,4,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+26,Final Proposed Method,"Ca1-2,3,30",30,4,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+27,Final Proposed Method,"Ca1-2,3,30",30,4,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+28,Final Proposed Method,"Ca1-2,3,30",30,4,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+29,Final Proposed Method,"Ca1-2,3,30",30,4,final_pareto,local,PASS,PASS,0,0,0,5
+30,Original DSDE,"Ca1-2,3,30",30,5,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+31,Original DSDE,"Ca1-2,3,30",30,5,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+32,Final Proposed Method,"Ca1-2,3,30",30,5,final_pareto,local,PASS,PASS,0,0,0,5
+33,Final Proposed Method,"Ca1-2,3,30",30,5,final_pareto,local,PASS,PASS,0,0,0,5
+34,Original DSDE,"Ca1-2,3,30",30,6,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+35,Final Proposed Method,"Ca1-2,3,30",30,6,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+36,Final Proposed Method,"Ca1-2,3,30",30,6,final_pareto,local,PASS,PASS,0,0,0,5
+37,Final Proposed Method,"Ca1-2,3,30",30,6,final_pareto,local,PASS,PASS,0,0,0,5
+38,Original DSDE,"Ca1-2,3,50",50,1,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+39,Original DSDE,"Ca1-2,3,50",50,1,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+40,Original DSDE,"Ca1-2,3,50",50,1,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+41,Final Proposed Method,"Ca1-2,3,50",50,1,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+42,Final Proposed Method,"Ca1-2,3,50",50,1,final_pareto,local,PASS,PASS,0,0,0,5
+43,Final Proposed Method,"Ca1-2,3,50",50,1,final_pareto,local,PASS,PASS,0,0,0,5
+44,Original DSDE,"Ca1-2,3,50",50,2,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+45,Original DSDE,"Ca1-2,3,50",50,2,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+46,Original DSDE,"Ca1-2,3,50",50,2,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+47,Final Proposed Method,"Ca1-2,3,50",50,2,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+48,Final Proposed Method,"Ca1-2,3,50",50,2,final_pareto,local,PASS,PASS,0,0,0,5
+49,Final Proposed Method,"Ca1-2,3,50",50,2,final_pareto,local,PASS,PASS,0,0,0,5
+50,Original DSDE,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+51,Original DSDE,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+52,Original DSDE,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+53,Original DSDE,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+54,Final Proposed Method,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+55,Final Proposed Method,"Ca1-2,3,50",50,3,final_pareto,local,PASS,PASS,0,0,0,5
+56,Final Proposed Method,"Ca1-2,3,50",50,3,final_pareto,local,PASS,PASS,0,0,0,5
+57,Final Proposed Method,"Ca1-2,3,50",50,3,final_pareto,local,PASS,PASS,0,0,0,5
+58,Original DSDE,"Ca1-2,3,50",50,4,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+59,Original DSDE,"Ca1-2,3,50",50,4,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+60,Final Proposed Method,"Ca1-2,3,50",50,4,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+61,Final Proposed Method,"Ca1-2,3,50",50,4,final_pareto,local,PASS,PASS,0,0,0,5
+62,Final Proposed Method,"Ca1-2,3,50",50,4,final_pareto,local,PASS,PASS,0,0,0,5
+63,Final Proposed Method,"Ca1-2,3,50",50,4,final_pareto,local,PASS,PASS,0,0,0,5
+64,Original DSDE,"Ca1-2,3,50",50,5,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+65,Original DSDE,"Ca1-2,3,50",50,5,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+66,Final Proposed Method,"Ca1-2,3,50",50,5,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+67,Final Proposed Method,"Ca1-2,3,50",50,5,final_pareto,local,PASS,PASS,0,0,0,5
+68,Final Proposed Method,"Ca1-2,3,50",50,5,final_pareto,local,PASS,PASS,0,0,0,5
+69,Original DSDE,"Ca1-2,3,50",50,6,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+70,Original DSDE,"Ca1-2,3,50",50,6,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+71,Final Proposed Method,"Ca1-2,3,50",50,6,final_pareto,dsde_population,PASS,PASS,0,0,0,5
+72,Final Proposed Method,"Ca1-2,3,50",50,6,final_pareto,local,PASS,PASS,0,0,0,5
+73,Final Proposed Method,"Ca1-2,3,50",50,6,final_pareto,local,PASS,PASS,0,0,0,5
+74,Final Proposed Method,"Ca1-2,3,50",50,6,final_pareto,local,PASS,PASS,0,0,0,5
+75,Original DSDE,"Ca1-2,3,100",100,1,min_cv (no feasible solution),dsde_population,FAIL,FAIL,11,233.940540861,1908.34063123,5
+76,Final Proposed Method,"Ca1-2,3,100",100,1,min_cv (no feasible solution),local,FAIL,FAIL,6,109.775831484,1611.89589411,5
+77,Original DSDE,"Ca1-2,3,100",100,2,min_cv (no feasible solution),dsde_population,FAIL,FAIL,67,3315.38926404,4579.15226272,5
+78,Final Proposed Method,"Ca1-2,3,100",100,2,min_cv (no feasible solution),local,FAIL,FAIL,12,205.41227196,1616.5167233,5
+79,Original DSDE,"Ca1-2,3,100",100,3,min_cv (no feasible solution),dsde_population,FAIL,FAIL,69,3031.54577889,4508.41277043,5
+80,Final Proposed Method,"Ca1-2,3,100",100,3,min_cv (no feasible solution),local,FAIL,FAIL,11,236.543316899,1523.76301755,5
+81,Original DSDE,"Ca1-2,3,100",100,4,min_cv (no feasible solution),dsde_population,FAIL,FAIL,15,254.246175241,1689.65476886,5
+82,Final Proposed Method,"Ca1-2,3,100",100,4,min_cv (no feasible solution),local,FAIL,FAIL,13,327.404685501,1447.50348908,5
+83,Original DSDE,"Ca1-2,3,100",100,5,min_cv (no feasible solution),dsde_population,FAIL,FAIL,21,333.457362725,1791.56194596,5
+84,Final Proposed Method,"Ca1-2,3,100",100,5,min_cv (no feasible solution),local,FAIL,FAIL,8,82.7739885133,1557.85663395,5
+85,Original DSDE,"Ca1-2,3,100",100,6,min_cv (no feasible solution),dsde_population,FAIL,FAIL,15,226.458608052,1809.89612336,5
+86,Final Proposed Method,"Ca1-2,3,100",100,6,min_cv (no feasible solution),local,FAIL,FAIL,7,218.807105718,1406.7555289,5

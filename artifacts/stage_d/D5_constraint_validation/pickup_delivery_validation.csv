@@ -1,0 +1,87 @@
+solution_id,method,instance,customers,seed,role,origin,load_balance,load_boundary,satellite_supply,supply_equals_demand,delivery_total_kg,delivered_by_trucks_kg,pickup_recovered_kg,pickup_demand_kg
+1,Original DSDE,"Ca1-2,3,15",15,1,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,14,14,10,10
+2,Final Proposed Method,"Ca1-2,3,15",15,1,min_cv (no feasible solution),local,PASS,PASS,PASS,True,14,14,10,10
+3,Original DSDE,"Ca1-2,3,15",15,2,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,14,14,10,10
+4,Final Proposed Method,"Ca1-2,3,15",15,2,min_cv (no feasible solution),local,PASS,PASS,PASS,True,14,14,10,10
+5,Original DSDE,"Ca1-2,3,15",15,3,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,14,14,10,10
+6,Final Proposed Method,"Ca1-2,3,15",15,3,final_pareto,local,PASS,PASS,PASS,True,14,14,10,10
+7,Original DSDE,"Ca1-2,3,15",15,4,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,14,14,10,10
+8,Final Proposed Method,"Ca1-2,3,15",15,4,min_cv (no feasible solution),local,PASS,PASS,PASS,True,14,14,10,10
+9,Original DSDE,"Ca1-2,3,15",15,5,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,14,14,10,10
+10,Final Proposed Method,"Ca1-2,3,15",15,5,min_cv (no feasible solution),local,PASS,PASS,PASS,True,14,14,10,10
+11,Original DSDE,"Ca1-2,3,15",15,6,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,14,14,10,10
+12,Final Proposed Method,"Ca1-2,3,15",15,6,min_cv (no feasible solution),local,PASS,PASS,PASS,True,14,14,10,10
+13,Original DSDE,"Ca1-2,3,30",30,1,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+14,Final Proposed Method,"Ca1-2,3,30",30,1,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+15,Final Proposed Method,"Ca1-2,3,30",30,1,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+16,Original DSDE,"Ca1-2,3,30",30,2,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+17,Original DSDE,"Ca1-2,3,30",30,2,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+18,Final Proposed Method,"Ca1-2,3,30",30,2,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+19,Final Proposed Method,"Ca1-2,3,30",30,2,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+20,Final Proposed Method,"Ca1-2,3,30",30,2,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+21,Final Proposed Method,"Ca1-2,3,30",30,2,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+22,Original DSDE,"Ca1-2,3,30",30,3,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+23,Final Proposed Method,"Ca1-2,3,30",30,3,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+24,Final Proposed Method,"Ca1-2,3,30",30,3,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+25,Original DSDE,"Ca1-2,3,30",30,4,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+26,Final Proposed Method,"Ca1-2,3,30",30,4,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+27,Final Proposed Method,"Ca1-2,3,30",30,4,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+28,Final Proposed Method,"Ca1-2,3,30",30,4,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+29,Final Proposed Method,"Ca1-2,3,30",30,4,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+30,Original DSDE,"Ca1-2,3,30",30,5,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+31,Original DSDE,"Ca1-2,3,30",30,5,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+32,Final Proposed Method,"Ca1-2,3,30",30,5,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+33,Final Proposed Method,"Ca1-2,3,30",30,5,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+34,Original DSDE,"Ca1-2,3,30",30,6,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+35,Final Proposed Method,"Ca1-2,3,30",30,6,final_pareto,dsde_population,PASS,PASS,PASS,True,23,23,23,23
+36,Final Proposed Method,"Ca1-2,3,30",30,6,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+37,Final Proposed Method,"Ca1-2,3,30",30,6,final_pareto,local,PASS,PASS,PASS,True,23,23,23,23
+38,Original DSDE,"Ca1-2,3,50",50,1,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+39,Original DSDE,"Ca1-2,3,50",50,1,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+40,Original DSDE,"Ca1-2,3,50",50,1,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+41,Final Proposed Method,"Ca1-2,3,50",50,1,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+42,Final Proposed Method,"Ca1-2,3,50",50,1,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+43,Final Proposed Method,"Ca1-2,3,50",50,1,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+44,Original DSDE,"Ca1-2,3,50",50,2,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+45,Original DSDE,"Ca1-2,3,50",50,2,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+46,Original DSDE,"Ca1-2,3,50",50,2,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+47,Final Proposed Method,"Ca1-2,3,50",50,2,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+48,Final Proposed Method,"Ca1-2,3,50",50,2,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+49,Final Proposed Method,"Ca1-2,3,50",50,2,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+50,Original DSDE,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+51,Original DSDE,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+52,Original DSDE,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+53,Original DSDE,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+54,Final Proposed Method,"Ca1-2,3,50",50,3,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+55,Final Proposed Method,"Ca1-2,3,50",50,3,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+56,Final Proposed Method,"Ca1-2,3,50",50,3,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+57,Final Proposed Method,"Ca1-2,3,50",50,3,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+58,Original DSDE,"Ca1-2,3,50",50,4,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+59,Original DSDE,"Ca1-2,3,50",50,4,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+60,Final Proposed Method,"Ca1-2,3,50",50,4,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+61,Final Proposed Method,"Ca1-2,3,50",50,4,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+62,Final Proposed Method,"Ca1-2,3,50",50,4,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+63,Final Proposed Method,"Ca1-2,3,50",50,4,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+64,Original DSDE,"Ca1-2,3,50",50,5,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+65,Original DSDE,"Ca1-2,3,50",50,5,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+66,Final Proposed Method,"Ca1-2,3,50",50,5,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+67,Final Proposed Method,"Ca1-2,3,50",50,5,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+68,Final Proposed Method,"Ca1-2,3,50",50,5,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+69,Original DSDE,"Ca1-2,3,50",50,6,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+70,Original DSDE,"Ca1-2,3,50",50,6,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+71,Final Proposed Method,"Ca1-2,3,50",50,6,final_pareto,dsde_population,PASS,PASS,PASS,True,41,41,38,38
+72,Final Proposed Method,"Ca1-2,3,50",50,6,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+73,Final Proposed Method,"Ca1-2,3,50",50,6,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+74,Final Proposed Method,"Ca1-2,3,50",50,6,final_pareto,local,PASS,PASS,PASS,True,41,41,38,38
+75,Original DSDE,"Ca1-2,3,100",100,1,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,79,79,78,78
+76,Final Proposed Method,"Ca1-2,3,100",100,1,min_cv (no feasible solution),local,PASS,PASS,PASS,True,79,79,78,78
+77,Original DSDE,"Ca1-2,3,100",100,2,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,79,79,78,78
+78,Final Proposed Method,"Ca1-2,3,100",100,2,min_cv (no feasible solution),local,PASS,PASS,PASS,True,79,79,78,78
+79,Original DSDE,"Ca1-2,3,100",100,3,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,79,79,78,78
+80,Final Proposed Method,"Ca1-2,3,100",100,3,min_cv (no feasible solution),local,PASS,PASS,PASS,True,79,79,78,78
+81,Original DSDE,"Ca1-2,3,100",100,4,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,79,79,78,78
+82,Final Proposed Method,"Ca1-2,3,100",100,4,min_cv (no feasible solution),local,PASS,PASS,PASS,True,79,79,78,78
+83,Original DSDE,"Ca1-2,3,100",100,5,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,79,79,78,78
+84,Final Proposed Method,"Ca1-2,3,100",100,5,min_cv (no feasible solution),local,PASS,PASS,PASS,True,79,79,78,78
+85,Original DSDE,"Ca1-2,3,100",100,6,min_cv (no feasible solution),dsde_population,PASS,PASS,PASS,True,79,79,78,78
+86,Final Proposed Method,"Ca1-2,3,100",100,6,min_cv (no feasible solution),local,PASS,PASS,PASS,True,79,79,78,78

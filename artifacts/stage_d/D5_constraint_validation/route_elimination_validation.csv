@@ -1,0 +1,13 @@
+instance,seed,level,target_sat,target_customers,category,drones_before,drones_after,trucks_before,trucks_after,customers_same_set,no_loss_no_duplicate,target_customers_reinserted,f1_before,f1_after,f1_drop_expected,f1_recorded_after,f2_after_independent,f2_recorded_after,after_evaluator_feasible,after_model_feasible,after_strict_feasible,in_final_pareto,status
+"Ca1-2,3,30",4,0,3,8 6 26 16,f1_down_f2_up,8,7,1,1,True,True,True,39.38,36.02,3.36,36.02,2.77772160815,2.77772160815,True,True,True,True,PASS
+"Ca1-2,3,30",5,0,3,4 30,f1_down_f2_down,9,8,1,1,True,True,True,42.74,39.38,3.36,39.38,2.49429341994,2.49429341994,True,True,True,True,PASS
+"Ca1-2,3,30",5,0,3,4 30,f1_down_f2_down,9,8,1,1,True,True,True,42.74,39.38,3.36,39.38,2.49429341994,2.49429341994,True,True,True,False,PASS
+"Ca1-2,3,30",6,0,3,5 16,f1_down_f2_up,9,8,1,1,True,True,True,42.74,39.38,3.36,39.38,2.58845290741,2.58845290741,True,True,True,True,PASS
+"Ca1-2,3,50",1,0,2,9 26 21,f1_down_f2_up,15,14,1,1,True,True,True,62.9,59.54,3.36,59.54,5.06275015509,5.06275015509,True,True,True,True,PASS
+"Ca1-2,3,50",2,0,2,9 26 21,f1_down_f2_up,15,14,1,1,True,True,True,62.9,59.54,3.36,59.54,5.06275015509,5.06275015509,True,True,True,True,PASS
+"Ca1-2,3,50",3,0,2,6 18,f1_down_f2_up,15,14,1,1,True,True,True,62.9,59.54,3.36,59.54,4.73241577037,4.73241577037,True,True,True,True,PASS
+"Ca1-2,3,50",4,0,2,7,f1_down_f2_up,17,16,1,1,True,True,True,69.62,66.26,3.36,66.26,4.89097644133,4.89097644133,True,True,True,False,PASS
+"Ca1-2,3,50",4,1,2,4 30,f1_down_f2_down,16,15,1,1,True,True,True,66.26,62.9,3.36,62.9,4.80024201636,4.80024201636,True,True,True,False,PASS
+"Ca1-2,3,50",4,2,2,44 31 3 8,f1_down_f2_up,15,14,1,1,True,True,True,62.9,59.54,3.36,59.54,5.1277964724,5.1277964724,True,True,True,False,PASS
+"Ca1-2,3,50",5,0,2,9 26 21,f1_down_f2_up,15,14,1,1,True,True,True,62.9,59.54,3.36,59.54,5.06275015509,5.06275015509,True,True,True,True,PASS
+"Ca1-2,3,50",6,0,2,5 15,f1_down_f2_up,16,15,1,1,True,True,True,66.26,62.9,3.36,62.9,4.50694899051,4.50694899051,True,True,True,True,PASS

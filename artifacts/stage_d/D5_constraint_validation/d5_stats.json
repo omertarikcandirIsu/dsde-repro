@@ -1,0 +1,87 @@
+{
+ "solutions": 86,
+ "replay_ok": 48,
+ "replay": 48,
+ "check_status": {
+  "truck_depot": {
+   "PASS": 63
+  },
+  "truck_degree": {
+   "PASS": 63
+  },
+  "truck_activation": {
+   "PASS": 63
+  },
+  "truck_capacity": {
+   "PASS": 63
+  },
+  "truck_arc_unique": {
+   "PASS": 63
+  },
+  "truck_timing": {
+   "PASS": 63
+  },
+  "coverage": {
+   "PASS": 63
+  },
+  "sortie_structure": {
+   "PASS": 63
+  },
+  "nearest_return": {
+   "PASS": 63
+  },
+  "sync_supply": {
+   "PASS": 63
+  },
+  "drone_capacity": {
+   "PASS": 63
+  },
+  "load_balance": {
+   "PASS": 63
+  },
+  "load_boundary": {
+   "PASS": 63
+  },
+  "battery_model": {
+   "PASS": 63
+  },
+  "battery_source_timing": {
+   "PASS": 63
+  },
+  "time_window_model": {
+   "PASS": 63
+  },
+  "time_window_strict25": {
+   "PASS": 63
+  },
+  "sync_eq25": {
+   "PASS": 63
+  },
+  "sync_eq25_strict": {
+   "PASS": 63
+  },
+  "satellite_supply": {
+   "PASS": 63
+  },
+  "f1": {
+   "PASS": 63
+  },
+  "f2": {
+   "PASS": 63
+  },
+  "evaluator": {
+   "PASS": 63
+  }
+ },
+ "prior_91": {
+  "total": 91,
+  "scope": {
+   "A1+A2 (6ebc25c) / pareto": 31,
+   "V1 F2-ordered EGECS / pareto": 39,
+   "V2 intra-route F2 / pareto": 15,
+   "A1+A2 (6ebc25c) / elimination": 2,
+   "V1 F2-ordered EGECS / elimination": 4
+  },
+  "min_cv_rows_excluded": 27
+ }
+}
