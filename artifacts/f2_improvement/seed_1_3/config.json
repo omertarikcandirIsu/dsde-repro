@@ -1,0 +1,102 @@
+{
+ "branch": "experiment/f2-improvement",
+ "base_commit": "6ebc25c",
+ "instances": [
+  "Ca1-2,3,15",
+  "Ca1-2,3,30",
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "theta": 5,
+ "N": 20,
+ "methods": {
+  "Original DSDE": "reused: artifacts/route_elimination_A1_A2 runs.csv (stored 2000-FE runs)",
+  "A1+A2 (6ebc25c)": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "local",
+   "route_elimination": true,
+   "load_aware": true,
+   "f2_order": false,
+   "intra_route": false,
+   "note": "rerun, equal to the 6ebc25c records"
+  },
+  "V1 F2-ordered EGECS": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "local",
+   "route_elimination": true,
+   "load_aware": true,
+   "f2_order": true
+  },
+  "V2 intra-route F2": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "k": 5,
+   "max_depth": 2,
+   "es_mode": "local",
+   "route_elimination": true,
+   "load_aware": true,
+   "intra_route": true
+  }
+ },
+ "common": {
+  "total_fe": 2000,
+  "dsde_fe": 1000,
+  "k": 5,
+  "max_depth": 2,
+  "max_ejections_per_step": 1,
+  "max_evals_per_seed": 500,
+  "es_target": 3,
+  "es_mode": "local",
+  "include_seed_in_pareto": false,
+  "constraint_guided": false,
+  "shared_cache": false
+ },
+ "same_start_pool": {
+  "Ca1-2,3,15 s1": true,
+  "Ca1-2,3,15 s2": true,
+  "Ca1-2,3,15 s3": true,
+  "Ca1-2,3,30 s1": true,
+  "Ca1-2,3,30 s2": true,
+  "Ca1-2,3,30 s3": true,
+  "Ca1-2,3,50 s1": true,
+  "Ca1-2,3,50 s2": true,
+  "Ca1-2,3,50 s3": true,
+  "Ca1-2,3,100 s1": true,
+  "Ca1-2,3,100 s2": true,
+  "Ca1-2,3,100 s3": true
+ },
+ "a1a2_matches_6ebc25c": {
+  "Ca1-2,3,15 s1": true,
+  "Ca1-2,3,15 s2": true,
+  "Ca1-2,3,15 s3": true,
+  "Ca1-2,3,30 s1": true,
+  "Ca1-2,3,30 s2": true,
+  "Ca1-2,3,30 s3": true,
+  "Ca1-2,3,50 s1": true,
+  "Ca1-2,3,50 s2": true,
+  "Ca1-2,3,50 s3": true,
+  "Ca1-2,3,100 s1": true,
+  "Ca1-2,3,100 s2": true,
+  "Ca1-2,3,100 s3": true
+ },
+ "igd_plus_reference": "per instance: non-dominated feasible points of all methods and seeds in this folder",
+ "percent": {
+  "per_seed_mean": "mean over seeds of (base - new)/|base| (higher-better: (new - base)/|base|), pairs where both values are defined (same method as the 6ebc25c report)",
+  "raw_mean": "(mean_base - mean_new)/|mean_base| over the same defined pairs",
+  "overall": "per_seed_mean over all defined pairs of all scales; raw_mean_scale_avg: average of the scales' raw-mean percentages"
+ }
+}

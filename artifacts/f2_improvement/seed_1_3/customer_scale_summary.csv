@@ -1,0 +1,225 @@
+instance,scale,method,metric,n,mean,std
+"Ca1-2,3,15",15,Original DSDE,feasible,3,0.0,0.0
+"Ca1-2,3,15",15,Original DSDE,f1,0,nan,nan
+"Ca1-2,3,15",15,Original DSDE,f2,0,nan,nan
+"Ca1-2,3,15",15,Original DSDE,hv,0,nan,nan
+"Ca1-2,3,15",15,Original DSDE,igd_plus,0,nan,nan
+"Ca1-2,3,15",15,Original DSDE,cv,3,344.1320395605583,369.40974557813155
+"Ca1-2,3,15",15,Original DSDE,unique_pareto,3,0.0,0.0
+"Ca1-2,3,15",15,Original DSDE,local_fe,3,0.0,0.0
+"Ca1-2,3,15",15,Original DSDE,total_fe,3,2000.0,0.0
+"Ca1-2,3,15",15,Original DSDE,runtime_s,3,4.223605666658841,0.19533676154097906
+"Ca1-2,3,15",15,Original DSDE,intra_evaluated,0,nan,nan
+"Ca1-2,3,15",15,Original DSDE,intra_accepted,0,nan,nan
+"Ca1-2,3,15",15,Original DSDE,intra_fe,0,nan,nan
+"Ca1-2,3,15",15,Original DSDE,elim_successes,3,0.0,0.0
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),feasible,3,0.3333333333333333,0.5773502691896257
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),f1,1,25.939999999999998,nan
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),f2,1,1.6114829369191517,nan
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),hv,1,0.1355849205602672,nan
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),igd_plus,1,0.0,nan
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),cv,3,123.4663147431813,110.08260291796151
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),unique_pareto,3,0.3333333333333333,0.5773502691896257
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),local_fe,3,1000.0,0.0
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),total_fe,3,2000.0,0.0
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),runtime_s,3,2.5580499443574807,0.13857830882090663
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),intra_evaluated,3,0.0,0.0
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),intra_accepted,3,0.0,0.0
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),intra_fe,3,0.0,0.0
+"Ca1-2,3,15",15,A1+A2 (6ebc25c),elim_successes,3,0.0,0.0
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,feasible,3,0.3333333333333333,0.5773502691896257
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,f1,1,25.939999999999998,nan
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,f2,1,1.6114829369191517,nan
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,hv,1,0.1355849205602672,nan
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,igd_plus,1,0.0,nan
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,cv,3,123.4663147431813,110.08260291796151
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,unique_pareto,3,0.3333333333333333,0.5773502691896257
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,local_fe,3,1000.0,0.0
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,total_fe,3,2000.0,0.0
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,runtime_s,3,2.6028409023536367,0.03295049703306329
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,intra_evaluated,3,0.0,0.0
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,intra_accepted,3,0.0,0.0
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,intra_fe,3,0.0,0.0
+"Ca1-2,3,15",15,V1 F2-ordered EGECS,elim_successes,3,0.0,0.0
+"Ca1-2,3,15",15,V2 intra-route F2,feasible,3,0.3333333333333333,0.5773502691896257
+"Ca1-2,3,15",15,V2 intra-route F2,f1,1,25.939999999999998,nan
+"Ca1-2,3,15",15,V2 intra-route F2,f2,1,1.6114829369191517,nan
+"Ca1-2,3,15",15,V2 intra-route F2,hv,1,0.1355849205602672,nan
+"Ca1-2,3,15",15,V2 intra-route F2,igd_plus,1,0.0,nan
+"Ca1-2,3,15",15,V2 intra-route F2,cv,3,123.4663147431813,110.08260291796151
+"Ca1-2,3,15",15,V2 intra-route F2,unique_pareto,3,0.3333333333333333,0.5773502691896257
+"Ca1-2,3,15",15,V2 intra-route F2,local_fe,3,1000.0,0.0
+"Ca1-2,3,15",15,V2 intra-route F2,total_fe,3,2000.0,0.0
+"Ca1-2,3,15",15,V2 intra-route F2,runtime_s,3,2.6423228476700995,0.24103697967902307
+"Ca1-2,3,15",15,V2 intra-route F2,intra_evaluated,3,0.0,0.0
+"Ca1-2,3,15",15,V2 intra-route F2,intra_accepted,3,0.0,0.0
+"Ca1-2,3,15",15,V2 intra-route F2,intra_fe,3,0.0,0.0
+"Ca1-2,3,15",15,V2 intra-route F2,elim_successes,3,0.0,0.0
+"Ca1-2,3,30",30,Original DSDE,feasible,3,1.0,0.0
+"Ca1-2,3,30",30,Original DSDE,f1,3,40.49999999999999,3.8797938089542843
+"Ca1-2,3,30",30,Original DSDE,f2,3,2.5074326797496216,0.011378932781240862
+"Ca1-2,3,30",30,Original DSDE,hv,3,0.16283843772417725,0.04301985349378436
+"Ca1-2,3,30",30,Original DSDE,igd_plus,3,0.03644262507343932,0.027325708070018967
+"Ca1-2,3,30",30,Original DSDE,cv,3,0.0,0.0
+"Ca1-2,3,30",30,Original DSDE,unique_pareto,3,1.3333333333333333,0.5773502691896257
+"Ca1-2,3,30",30,Original DSDE,local_fe,3,0.0,0.0
+"Ca1-2,3,30",30,Original DSDE,total_fe,3,2000.0,0.0
+"Ca1-2,3,30",30,Original DSDE,runtime_s,3,28.99776449931475,0.6509725304527594
+"Ca1-2,3,30",30,Original DSDE,intra_evaluated,0,nan,nan
+"Ca1-2,3,30",30,Original DSDE,intra_accepted,0,nan,nan
+"Ca1-2,3,30",30,Original DSDE,intra_fe,0,nan,nan
+"Ca1-2,3,30",30,Original DSDE,elim_successes,3,0.0,0.0
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),feasible,3,1.0,0.0
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),f1,3,40.49999999999999,3.8797938089542843
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),f2,3,2.544782133777142,0.030845463800753616
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),hv,3,0.16123393789624735,0.04122859881507924
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),igd_plus,3,0.04071678849350253,0.022284431674013467
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),cv,3,0.0,0.0
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),unique_pareto,3,1.6666666666666667,1.1547005383792515
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),local_fe,3,734.3333333333334,460.14816454413176
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),total_fe,3,1734.3333333333333,460.14816454413176
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),runtime_s,3,15.47117377835093,2.1078937302028216
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),intra_evaluated,3,0.0,0.0
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),intra_accepted,3,0.0,0.0
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),intra_fe,3,0.0,0.0
+"Ca1-2,3,30",30,A1+A2 (6ebc25c),elim_successes,3,0.0,0.0
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,feasible,3,1.0,0.0
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,f1,3,40.49999999999999,3.8797938089542843
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,f2,3,2.456321811151706,0.04222087637502211
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,hv,3,0.16364048409040038,0.04158683706478764
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,igd_plus,3,0.0363886138049822,0.022792839675950246
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,cv,3,0.0,0.0
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,unique_pareto,3,2.6666666666666665,1.1547005383792515
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,local_fe,3,698.0,523.079343885801
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,total_fe,3,1698.0,523.079343885801
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,runtime_s,3,15.586192417016719,2.188197393225084
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,intra_evaluated,3,0.0,0.0
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,intra_accepted,3,0.0,0.0
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,intra_fe,3,0.0,0.0
+"Ca1-2,3,30",30,V1 F2-ordered EGECS,elim_successes,3,0.0,0.0
+"Ca1-2,3,30",30,V2 intra-route F2,feasible,3,1.0,0.0
+"Ca1-2,3,30",30,V2 intra-route F2,f1,3,40.49999999999999,3.8797938089542843
+"Ca1-2,3,30",30,V2 intra-route F2,f2,3,2.544782133777142,0.030845463800753616
+"Ca1-2,3,30",30,V2 intra-route F2,hv,3,0.16123393789624735,0.04122859881507924
+"Ca1-2,3,30",30,V2 intra-route F2,igd_plus,3,0.04071678849350253,0.022284431674013467
+"Ca1-2,3,30",30,V2 intra-route F2,cv,3,0.0,0.0
+"Ca1-2,3,30",30,V2 intra-route F2,unique_pareto,3,1.6666666666666667,1.1547005383792515
+"Ca1-2,3,30",30,V2 intra-route F2,local_fe,3,704.6666666666666,511.53233850200843
+"Ca1-2,3,30",30,V2 intra-route F2,total_fe,3,1704.6666666666667,511.53233850200843
+"Ca1-2,3,30",30,V2 intra-route F2,runtime_s,3,15.443352903006598,2.131790768586067
+"Ca1-2,3,30",30,V2 intra-route F2,intra_evaluated,3,1.6666666666666667,2.0816659994661326
+"Ca1-2,3,30",30,V2 intra-route F2,intra_accepted,3,0.0,0.0
+"Ca1-2,3,30",30,V2 intra-route F2,intra_fe,3,1.6666666666666667,2.0816659994661326
+"Ca1-2,3,30",30,V2 intra-route F2,elim_successes,3,0.0,0.0
+"Ca1-2,3,50",50,Original DSDE,feasible,3,1.0,0.0
+"Ca1-2,3,50",50,Original DSDE,f1,3,57.3,1.9398969044771421
+"Ca1-2,3,50",50,Original DSDE,f2,3,4.488615352362496,0.10870293456522005
+"Ca1-2,3,50",50,Original DSDE,hv,3,0.12222739763408641,0.013550391920898996
+"Ca1-2,3,50",50,Original DSDE,igd_plus,3,0.024936832661762717,0.02176558938832495
+"Ca1-2,3,50",50,Original DSDE,cv,3,0.0,0.0
+"Ca1-2,3,50",50,Original DSDE,unique_pareto,3,3.3333333333333335,0.5773502691896257
+"Ca1-2,3,50",50,Original DSDE,local_fe,3,0.0,0.0
+"Ca1-2,3,50",50,Original DSDE,total_fe,3,2000.0,0.0
+"Ca1-2,3,50",50,Original DSDE,runtime_s,3,104.4665332636602,7.004463560416688
+"Ca1-2,3,50",50,Original DSDE,intra_evaluated,0,nan,nan
+"Ca1-2,3,50",50,Original DSDE,intra_accepted,0,nan,nan
+"Ca1-2,3,50",50,Original DSDE,intra_fe,0,nan,nan
+"Ca1-2,3,50",50,Original DSDE,elim_successes,3,0.0,0.0
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),feasible,3,1.0,0.0
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),f1,3,59.54,0.0
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),f2,3,4.503349423122886,0.08298149500833382
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),hv,3,0.10707304427300458,0.002292346746891657
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),igd_plus,3,0.04053430460801094,0.010112726847502107
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),cv,3,0.0,0.0
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),unique_pareto,3,3.0,0.0
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),local_fe,3,39.666666666666664,4.041451884327381
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),total_fe,3,1039.6666666666667,4.041451884327381
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),runtime_s,3,57.48350754101606,10.030831375829614
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),intra_evaluated,3,0.0,0.0
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),intra_accepted,3,0.0,0.0
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),intra_fe,3,0.0,0.0
+"Ca1-2,3,50",50,A1+A2 (6ebc25c),elim_successes,3,1.0,0.0
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,feasible,3,1.0,0.0
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,f1,3,59.54,0.0
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,f2,3,4.503349423122886,0.08298149500833382
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,hv,3,0.10745393939498342,0.0026910062904972453
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,igd_plus,3,0.03801993420147754,0.012109055882995946
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,cv,3,0.0,0.0
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,unique_pareto,3,3.3333333333333335,0.5773502691896257
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,local_fe,3,27.666666666666668,7.505553499465135
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,total_fe,3,1027.6666666666667,7.505553499465135
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,runtime_s,3,57.56021269432968,10.026986217010878
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,intra_evaluated,3,0.0,0.0
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,intra_accepted,3,0.0,0.0
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,intra_fe,3,0.0,0.0
+"Ca1-2,3,50",50,V1 F2-ordered EGECS,elim_successes,3,1.0,0.0
+"Ca1-2,3,50",50,V2 intra-route F2,feasible,3,1.0,0.0
+"Ca1-2,3,50",50,V2 intra-route F2,f1,3,59.54,0.0
+"Ca1-2,3,50",50,V2 intra-route F2,f2,3,4.503349423122886,0.08298149500833382
+"Ca1-2,3,50",50,V2 intra-route F2,hv,3,0.10707304427300458,0.002292346746891657
+"Ca1-2,3,50",50,V2 intra-route F2,igd_plus,3,0.04053430460801094,0.010112726847502107
+"Ca1-2,3,50",50,V2 intra-route F2,cv,3,0.0,0.0
+"Ca1-2,3,50",50,V2 intra-route F2,unique_pareto,3,3.0,0.0
+"Ca1-2,3,50",50,V2 intra-route F2,local_fe,3,39.666666666666664,4.041451884327381
+"Ca1-2,3,50",50,V2 intra-route F2,total_fe,3,1039.6666666666667,4.041451884327381
+"Ca1-2,3,50",50,V2 intra-route F2,runtime_s,3,57.49333649998686,10.030236444867013
+"Ca1-2,3,50",50,V2 intra-route F2,intra_evaluated,3,0.0,0.0
+"Ca1-2,3,50",50,V2 intra-route F2,intra_accepted,3,0.0,0.0
+"Ca1-2,3,50",50,V2 intra-route F2,intra_fe,3,0.0,0.0
+"Ca1-2,3,50",50,V2 intra-route F2,elim_successes,3,1.0,0.0
+"Ca1-2,3,100",100,Original DSDE,feasible,3,0.0,0.0
+"Ca1-2,3,100",100,Original DSDE,f1,0,nan,nan
+"Ca1-2,3,100",100,Original DSDE,f2,0,nan,nan
+"Ca1-2,3,100",100,Original DSDE,hv,0,nan,nan
+"Ca1-2,3,100",100,Original DSDE,igd_plus,0,nan,nan
+"Ca1-2,3,100",100,Original DSDE,cv,3,3707.6577898415308,1559.95660277935
+"Ca1-2,3,100",100,Original DSDE,unique_pareto,3,0.0,0.0
+"Ca1-2,3,100",100,Original DSDE,local_fe,3,0.0,0.0
+"Ca1-2,3,100",100,Original DSDE,total_fe,3,2000.0,0.0
+"Ca1-2,3,100",100,Original DSDE,runtime_s,3,196.59925587498583,31.401662780890533
+"Ca1-2,3,100",100,Original DSDE,intra_evaluated,0,nan,nan
+"Ca1-2,3,100",100,Original DSDE,intra_accepted,0,nan,nan
+"Ca1-2,3,100",100,Original DSDE,intra_fe,0,nan,nan
+"Ca1-2,3,100",100,Original DSDE,elim_successes,3,0.0,0.0
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),feasible,3,0.0,0.0
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),f1,0,nan,nan
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),f2,0,nan,nan
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),hv,0,nan,nan
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),igd_plus,0,nan,nan
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),cv,3,1584.0585449875266,52.26854682712628
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),unique_pareto,3,0.0,0.0
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),local_fe,3,1000.0,0.0
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),total_fe,3,2000.0,0.0
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),runtime_s,3,129.17086651433493,22.1807790337977
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),intra_evaluated,3,0.0,0.0
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),intra_accepted,3,0.0,0.0
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),intra_fe,3,0.0,0.0
+"Ca1-2,3,100",100,A1+A2 (6ebc25c),elim_successes,3,0.0,0.0
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,feasible,3,0.0,0.0
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,f1,0,nan,nan
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,f2,0,nan,nan
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,hv,0,nan,nan
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,igd_plus,0,nan,nan
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,cv,3,1584.0585449875266,52.26854682712628
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,unique_pareto,3,0.0,0.0
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,local_fe,3,1000.0,0.0
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,total_fe,3,2000.0,0.0
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,runtime_s,3,129.16685597231069,22.061958253311744
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,intra_evaluated,3,0.0,0.0
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,intra_accepted,3,0.0,0.0
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,intra_fe,3,0.0,0.0
+"Ca1-2,3,100",100,V1 F2-ordered EGECS,elim_successes,3,0.0,0.0
+"Ca1-2,3,100",100,V2 intra-route F2,feasible,3,0.0,0.0
+"Ca1-2,3,100",100,V2 intra-route F2,f1,0,nan,nan
+"Ca1-2,3,100",100,V2 intra-route F2,f2,0,nan,nan
+"Ca1-2,3,100",100,V2 intra-route F2,hv,0,nan,nan
+"Ca1-2,3,100",100,V2 intra-route F2,igd_plus,0,nan,nan
+"Ca1-2,3,100",100,V2 intra-route F2,cv,3,1584.0585449875266,52.26854682712628
+"Ca1-2,3,100",100,V2 intra-route F2,unique_pareto,3,0.0,0.0
+"Ca1-2,3,100",100,V2 intra-route F2,local_fe,3,1000.0,0.0
+"Ca1-2,3,100",100,V2 intra-route F2,total_fe,3,2000.0,0.0
+"Ca1-2,3,100",100,V2 intra-route F2,runtime_s,3,129.20252640261316,22.13681672408307
+"Ca1-2,3,100",100,V2 intra-route F2,intra_evaluated,3,0.0,0.0
+"Ca1-2,3,100",100,V2 intra-route F2,intra_accepted,3,0.0,0.0
+"Ca1-2,3,100",100,V2 intra-route F2,intra_fe,3,0.0,0.0
+"Ca1-2,3,100",100,V2 intra-route F2,elim_successes,3,0.0,0.0
