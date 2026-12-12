@@ -1,0 +1,109 @@
+metric,scale,method,seed,value
+runtime_s,15,Original DSDE,1,4.420820125
+runtime_s,15,Original DSDE,2,4.030202375
+runtime_s,15,Original DSDE,3,4.2197945
+runtime_s,15,Original DSDE,4,4.01912075
+runtime_s,15,Original DSDE,5,4.885104083
+runtime_s,15,Original DSDE,6,4.558907001
+runtime_s,15,DSDE + EGECS + Pareto-ES,1,2.614856916
+runtime_s,15,DSDE + EGECS + Pareto-ES,2,2.408805792
+runtime_s,15,DSDE + EGECS + Pareto-ES,3,2.629197167
+runtime_s,15,DSDE + EGECS + Pareto-ES,4,2.475222166
+runtime_s,15,DSDE + EGECS + Pareto-ES,5,2.480431751
+runtime_s,15,DSDE + EGECS + Pareto-ES,6,2.390985208
+runtime_s,15,DSDE + EGECS + Pareto-ES + A1 + A2,1,2.634503792
+runtime_s,15,DSDE + EGECS + Pareto-ES + A1 + A2,2,2.398085374
+runtime_s,15,DSDE + EGECS + Pareto-ES + A1 + A2,3,2.641560667
+runtime_s,15,DSDE + EGECS + Pareto-ES + A1 + A2,4,2.459849167
+runtime_s,15,DSDE + EGECS + Pareto-ES + A1 + A2,5,2.463167542
+runtime_s,15,DSDE + EGECS + Pareto-ES + A1 + A2,6,2.373153042
+runtime_s,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,2.61220025
+runtime_s,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,2.566223207
+runtime_s,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,2.63009925
+runtime_s,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,2.435208791
+runtime_s,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,2.620791251
+runtime_s,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,2.352261502
+runtime_s,30,Original DSDE,1,28.83026937
+runtime_s,30,Original DSDE,2,28.44690646
+runtime_s,30,Original DSDE,3,29.71611767
+runtime_s,30,Original DSDE,4,35.11035571
+runtime_s,30,Original DSDE,5,37.08449221
+runtime_s,30,Original DSDE,6,30.57266867
+runtime_s,30,DSDE + EGECS + Pareto-ES,1,16.88239792
+runtime_s,30,DSDE + EGECS + Pareto-ES,2,12.96715342
+runtime_s,30,DSDE + EGECS + Pareto-ES,3,16.31714804
+runtime_s,30,DSDE + EGECS + Pareto-ES,4,17.16690683
+runtime_s,30,DSDE + EGECS + Pareto-ES,5,20.17382925
+runtime_s,30,DSDE + EGECS + Pareto-ES,6,18.11163554
+runtime_s,30,DSDE + EGECS + Pareto-ES + A1 + A2,1,16.91611933
+runtime_s,30,DSDE + EGECS + Pareto-ES + A1 + A2,2,13.05243592
+runtime_s,30,DSDE + EGECS + Pareto-ES + A1 + A2,3,16.44496608
+runtime_s,30,DSDE + EGECS + Pareto-ES + A1 + A2,4,17.22608358
+runtime_s,30,DSDE + EGECS + Pareto-ES + A1 + A2,5,20.30640867
+runtime_s,30,DSDE + EGECS + Pareto-ES + A1 + A2,6,18.15585096
+runtime_s,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,16.97307542
+runtime_s,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,13.06364608
+runtime_s,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,16.72185575
+runtime_s,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,17.19834463
+runtime_s,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,20.46853283
+runtime_s,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,17.78101829
+runtime_s,50,Original DSDE,1,96.83458775
+runtime_s,50,Original DSDE,2,110.6014639
+runtime_s,50,Original DSDE,3,105.9635482
+runtime_s,50,Original DSDE,4,90.50622204
+runtime_s,50,Original DSDE,5,98.80485196
+runtime_s,50,Original DSDE,6,104.1060133
+runtime_s,50,DSDE + EGECS,1,51.10184479
+runtime_s,50,DSDE + EGECS,2,53.1884395
+runtime_s,50,DSDE + EGECS,3,69.51306262
+runtime_s,50,DSDE + EGECS,4,42.11077771
+runtime_s,50,DSDE + EGECS,5,52.73134437
+runtime_s,50,DSDE + EGECS,6,58.16010071
+runtime_s,50,DSDE + EGECS + Pareto-ES,1,50.66026571
+runtime_s,50,DSDE + EGECS + Pareto-ES,2,52.65862292
+runtime_s,50,DSDE + EGECS + Pareto-ES,3,68.94358708
+runtime_s,50,DSDE + EGECS + Pareto-ES,4,41.56658521
+runtime_s,50,DSDE + EGECS + Pareto-ES,5,52.16132142
+runtime_s,50,DSDE + EGECS + Pareto-ES,6,57.54614758
+runtime_s,50,DSDE + EGECS + Pareto-ES + A1 + A2,1,50.72130637
+runtime_s,50,DSDE + EGECS + Pareto-ES + A1 + A2,2,52.72077275
+runtime_s,50,DSDE + EGECS + Pareto-ES + A1 + A2,3,69.0084435
+runtime_s,50,DSDE + EGECS + Pareto-ES + A1 + A2,4,41.68452108
+runtime_s,50,DSDE + EGECS + Pareto-ES + A1 + A2,5,52.23666696
+runtime_s,50,DSDE + EGECS + Pareto-ES + A1 + A2,6,57.687306
+runtime_s,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,50.80281063
+runtime_s,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,52.79682612
+runtime_s,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,69.08100133
+runtime_s,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,41.90523329
+runtime_s,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,52.293198
+runtime_s,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,57.8253225
+runtime_s,100,Original DSDE,1,178.4902012
+runtime_s,100,Original DSDE,2,178.4488015
+runtime_s,100,Original DSDE,3,232.8587649
+runtime_s,100,Original DSDE,4,309.9117457
+runtime_s,100,Original DSDE,5,218.11272
+runtime_s,100,Original DSDE,6,378.5123272
+runtime_s,100,DSDE + EGECS,1,125.7825341
+runtime_s,100,DSDE + EGECS,2,108.872824
+runtime_s,100,DSDE + EGECS,3,152.7727519
+runtime_s,100,DSDE + EGECS,4,218.5729015
+runtime_s,100,DSDE + EGECS,5,119.9718935
+runtime_s,100,DSDE + EGECS,6,246.2401052
+runtime_s,100,DSDE + EGECS + Pareto-ES,1,125.6512248
+runtime_s,100,DSDE + EGECS + Pareto-ES,2,108.9898789
+runtime_s,100,DSDE + EGECS + Pareto-ES,3,152.9136895
+runtime_s,100,DSDE + EGECS + Pareto-ES,4,218.7648034
+runtime_s,100,DSDE + EGECS + Pareto-ES,5,120.1758334
+runtime_s,100,DSDE + EGECS + Pareto-ES,6,245.9348226
+runtime_s,100,DSDE + EGECS + Pareto-ES + A1 + A2,1,125.6347474
+runtime_s,100,DSDE + EGECS + Pareto-ES + A1 + A2,2,108.9705657
+runtime_s,100,DSDE + EGECS + Pareto-ES + A1 + A2,3,152.9072864
+runtime_s,100,DSDE + EGECS + Pareto-ES + A1 + A2,4,218.673615
+runtime_s,100,DSDE + EGECS + Pareto-ES + A1 + A2,5,120.0943205
+runtime_s,100,DSDE + EGECS + Pareto-ES + A1 + A2,6,245.8049589
+runtime_s,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,125.5879946
+runtime_s,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,109.1131226
+runtime_s,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,152.7994507
+runtime_s,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,218.7601438
+runtime_s,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,120.201397
+runtime_s,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,245.6897612

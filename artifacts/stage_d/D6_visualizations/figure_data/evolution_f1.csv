@@ -1,0 +1,58 @@
+metric,scale,method,seed,value
+f1,15,DSDE + EGECS + Pareto-ES,3,25.94
+f1,15,DSDE + EGECS + Pareto-ES + A1 + A2,3,25.94
+f1,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,25.94
+f1,30,Original DSDE,1,42.74
+f1,30,Original DSDE,2,36.02
+f1,30,Original DSDE,3,42.74
+f1,30,Original DSDE,4,39.38
+f1,30,Original DSDE,5,39.38
+f1,30,Original DSDE,6,39.38
+f1,30,DSDE + EGECS + Pareto-ES,1,42.74
+f1,30,DSDE + EGECS + Pareto-ES,2,36.02
+f1,30,DSDE + EGECS + Pareto-ES,3,42.74
+f1,30,DSDE + EGECS + Pareto-ES,4,39.38
+f1,30,DSDE + EGECS + Pareto-ES,5,39.38
+f1,30,DSDE + EGECS + Pareto-ES,6,42.74
+f1,30,DSDE + EGECS + Pareto-ES + A1 + A2,1,42.74
+f1,30,DSDE + EGECS + Pareto-ES + A1 + A2,2,36.02
+f1,30,DSDE + EGECS + Pareto-ES + A1 + A2,3,42.74
+f1,30,DSDE + EGECS + Pareto-ES + A1 + A2,4,36.02
+f1,30,DSDE + EGECS + Pareto-ES + A1 + A2,5,39.38
+f1,30,DSDE + EGECS + Pareto-ES + A1 + A2,6,39.38
+f1,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,42.74
+f1,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,36.02
+f1,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,42.74
+f1,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,36.02
+f1,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,39.38
+f1,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,39.38
+f1,50,Original DSDE,1,59.54
+f1,50,Original DSDE,2,56.18
+f1,50,Original DSDE,3,56.18
+f1,50,Original DSDE,4,62.9
+f1,50,Original DSDE,5,62.9
+f1,50,Original DSDE,6,62.9
+f1,50,DSDE + EGECS,1,62.9
+f1,50,DSDE + EGECS,2,62.9
+f1,50,DSDE + EGECS,3,62.9
+f1,50,DSDE + EGECS,4,59.54
+f1,50,DSDE + EGECS,5,62.9
+f1,50,DSDE + EGECS,6,56.18
+f1,50,DSDE + EGECS + Pareto-ES,1,62.9
+f1,50,DSDE + EGECS + Pareto-ES,2,62.9
+f1,50,DSDE + EGECS + Pareto-ES,3,62.9
+f1,50,DSDE + EGECS + Pareto-ES,4,59.54
+f1,50,DSDE + EGECS + Pareto-ES,5,62.9
+f1,50,DSDE + EGECS + Pareto-ES,6,56.18
+f1,50,DSDE + EGECS + Pareto-ES + A1 + A2,1,59.54
+f1,50,DSDE + EGECS + Pareto-ES + A1 + A2,2,59.54
+f1,50,DSDE + EGECS + Pareto-ES + A1 + A2,3,59.54
+f1,50,DSDE + EGECS + Pareto-ES + A1 + A2,4,59.54
+f1,50,DSDE + EGECS + Pareto-ES + A1 + A2,5,59.54
+f1,50,DSDE + EGECS + Pareto-ES + A1 + A2,6,56.18
+f1,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,59.54
+f1,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,59.54
+f1,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,59.54
+f1,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,59.54
+f1,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,59.54
+f1,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,56.18

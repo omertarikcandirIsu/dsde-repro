@@ -1,0 +1,37 @@
+metric,scale,seed,baseline_value,challenger_value,improvement_pct,verdict,invalid_reason
+total_fe,50,1,2000,1092,45.4,win,
+total_fe,50,2,2000,1087,45.65,win,
+total_fe,50,3,2000,1062,46.9,win,
+total_fe,50,4,2000,1103,44.85,win,
+total_fe,50,5,2000,1087,45.65,win,
+total_fe,50,6,2000,1062,46.9,win,
+total_fe,100,1,2000,2000,0,tie,
+total_fe,100,2,2000,2000,0,tie,
+total_fe,100,3,2000,2000,0,tie,
+total_fe,100,4,2000,2000,0,tie,
+total_fe,100,5,2000,2000,0,tie,
+total_fe,100,6,2000,2000,0,tie,
+runtime_s,50,1,51.10184479,50.66026571,0.8641157393,tie,
+runtime_s,50,2,53.1884395,52.65862292,0.9961122906,tie,
+runtime_s,50,3,69.51306262,68.94358708,0.8192352912,tie,
+runtime_s,50,4,42.11077771,41.56658521,1.292287933,win,
+runtime_s,50,5,52.73134437,52.16132142,1.08099455,win,
+runtime_s,50,6,58.16010071,57.54614758,1.055625964,win,
+runtime_s,100,1,125.7825341,125.6512248,0.1043938659,tie,
+runtime_s,100,2,108.872824,108.9898789,-0.1075153135,tie,
+runtime_s,100,3,152.7727519,152.9136895,-0.09225308913,tie,
+runtime_s,100,4,218.5729015,218.7648034,-0.08779765222,tie,
+runtime_s,100,5,119.9718935,120.1758334,-0.169989711,tie,
+runtime_s,100,6,246.2401052,245.9348226,0.1239776208,tie,
+f1,50,1,62.9,62.9,0,tie,
+f1,50,2,62.9,62.9,0,tie,
+f1,50,3,62.9,62.9,0,tie,
+f1,50,4,59.54,59.54,0,tie,
+f1,50,5,62.9,62.9,0,tie,
+f1,50,6,56.18,56.18,0,tie,
+f1,100,1,,,,undefined,not both feasible
+f1,100,2,,,,undefined,not both feasible
+f1,100,3,,,,undefined,not both feasible
+f1,100,4,,,,undefined,not both feasible
+f1,100,5,,,,undefined,not both feasible
+f1,100,6,,,,undefined,not both feasible

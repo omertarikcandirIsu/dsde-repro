@@ -1,0 +1,109 @@
+metric,scale,method,seed,value
+total_fe,15,Original DSDE,1,2000
+total_fe,15,Original DSDE,2,2000
+total_fe,15,Original DSDE,3,2000
+total_fe,15,Original DSDE,4,2000
+total_fe,15,Original DSDE,5,2000
+total_fe,15,Original DSDE,6,2000
+total_fe,15,DSDE + EGECS + Pareto-ES,1,2000
+total_fe,15,DSDE + EGECS + Pareto-ES,2,2000
+total_fe,15,DSDE + EGECS + Pareto-ES,3,2000
+total_fe,15,DSDE + EGECS + Pareto-ES,4,2000
+total_fe,15,DSDE + EGECS + Pareto-ES,5,2000
+total_fe,15,DSDE + EGECS + Pareto-ES,6,2000
+total_fe,15,DSDE + EGECS + Pareto-ES + A1 + A2,1,2000
+total_fe,15,DSDE + EGECS + Pareto-ES + A1 + A2,2,2000
+total_fe,15,DSDE + EGECS + Pareto-ES + A1 + A2,3,2000
+total_fe,15,DSDE + EGECS + Pareto-ES + A1 + A2,4,2000
+total_fe,15,DSDE + EGECS + Pareto-ES + A1 + A2,5,2000
+total_fe,15,DSDE + EGECS + Pareto-ES + A1 + A2,6,2000
+total_fe,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,2000
+total_fe,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,2000
+total_fe,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,2000
+total_fe,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,2000
+total_fe,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,2000
+total_fe,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,2000
+total_fe,30,Original DSDE,1,2000
+total_fe,30,Original DSDE,2,2000
+total_fe,30,Original DSDE,3,2000
+total_fe,30,Original DSDE,4,2000
+total_fe,30,Original DSDE,5,2000
+total_fe,30,Original DSDE,6,2000
+total_fe,30,DSDE + EGECS + Pareto-ES,1,2000
+total_fe,30,DSDE + EGECS + Pareto-ES,2,1206
+total_fe,30,DSDE + EGECS + Pareto-ES,3,2000
+total_fe,30,DSDE + EGECS + Pareto-ES,4,1151
+total_fe,30,DSDE + EGECS + Pareto-ES,5,2000
+total_fe,30,DSDE + EGECS + Pareto-ES,6,2000
+total_fe,30,DSDE + EGECS + Pareto-ES + A1 + A2,1,2000
+total_fe,30,DSDE + EGECS + Pareto-ES + A1 + A2,2,1203
+total_fe,30,DSDE + EGECS + Pareto-ES + A1 + A2,3,2000
+total_fe,30,DSDE + EGECS + Pareto-ES + A1 + A2,4,1061
+total_fe,30,DSDE + EGECS + Pareto-ES + A1 + A2,5,2000
+total_fe,30,DSDE + EGECS + Pareto-ES + A1 + A2,6,2000
+total_fe,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,2000
+total_fe,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,1094
+total_fe,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,2000
+total_fe,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,1021
+total_fe,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,2000
+total_fe,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,1014
+total_fe,50,Original DSDE,1,2000
+total_fe,50,Original DSDE,2,2000
+total_fe,50,Original DSDE,3,2000
+total_fe,50,Original DSDE,4,2000
+total_fe,50,Original DSDE,5,2000
+total_fe,50,Original DSDE,6,2000
+total_fe,50,DSDE + EGECS,1,2000
+total_fe,50,DSDE + EGECS,2,2000
+total_fe,50,DSDE + EGECS,3,2000
+total_fe,50,DSDE + EGECS,4,2000
+total_fe,50,DSDE + EGECS,5,2000
+total_fe,50,DSDE + EGECS,6,2000
+total_fe,50,DSDE + EGECS + Pareto-ES,1,1092
+total_fe,50,DSDE + EGECS + Pareto-ES,2,1087
+total_fe,50,DSDE + EGECS + Pareto-ES,3,1062
+total_fe,50,DSDE + EGECS + Pareto-ES,4,1103
+total_fe,50,DSDE + EGECS + Pareto-ES,5,1087
+total_fe,50,DSDE + EGECS + Pareto-ES,6,1062
+total_fe,50,DSDE + EGECS + Pareto-ES + A1 + A2,1,1042
+total_fe,50,DSDE + EGECS + Pareto-ES + A1 + A2,2,1042
+total_fe,50,DSDE + EGECS + Pareto-ES + A1 + A2,3,1035
+total_fe,50,DSDE + EGECS + Pareto-ES + A1 + A2,4,1101
+total_fe,50,DSDE + EGECS + Pareto-ES + A1 + A2,5,1042
+total_fe,50,DSDE + EGECS + Pareto-ES + A1 + A2,6,1065
+total_fe,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,1032
+total_fe,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,1032
+total_fe,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,1019
+total_fe,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,1130
+total_fe,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,1032
+total_fe,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,1065
+total_fe,100,Original DSDE,1,2000
+total_fe,100,Original DSDE,2,2000
+total_fe,100,Original DSDE,3,2000
+total_fe,100,Original DSDE,4,2000
+total_fe,100,Original DSDE,5,2000
+total_fe,100,Original DSDE,6,2000
+total_fe,100,DSDE + EGECS,1,2000
+total_fe,100,DSDE + EGECS,2,2000
+total_fe,100,DSDE + EGECS,3,2000
+total_fe,100,DSDE + EGECS,4,2000
+total_fe,100,DSDE + EGECS,5,2000
+total_fe,100,DSDE + EGECS,6,2000
+total_fe,100,DSDE + EGECS + Pareto-ES,1,2000
+total_fe,100,DSDE + EGECS + Pareto-ES,2,2000
+total_fe,100,DSDE + EGECS + Pareto-ES,3,2000
+total_fe,100,DSDE + EGECS + Pareto-ES,4,2000
+total_fe,100,DSDE + EGECS + Pareto-ES,5,2000
+total_fe,100,DSDE + EGECS + Pareto-ES,6,2000
+total_fe,100,DSDE + EGECS + Pareto-ES + A1 + A2,1,2000
+total_fe,100,DSDE + EGECS + Pareto-ES + A1 + A2,2,2000
+total_fe,100,DSDE + EGECS + Pareto-ES + A1 + A2,3,2000
+total_fe,100,DSDE + EGECS + Pareto-ES + A1 + A2,4,2000
+total_fe,100,DSDE + EGECS + Pareto-ES + A1 + A2,5,2000
+total_fe,100,DSDE + EGECS + Pareto-ES + A1 + A2,6,2000
+total_fe,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,2000
+total_fe,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,2000
+total_fe,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,2000
+total_fe,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,2000
+total_fe,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,2000
+total_fe,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,2000

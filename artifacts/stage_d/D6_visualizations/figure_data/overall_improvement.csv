@@ -1,0 +1,9 @@
+metric,paired_mean_pct,scope,wins_ties_losses
+f1,1.494828943,"30, 50 cust.; 12 pairs",4/6/2
+f2,1.111315467,"30, 50 cust.; 12 pairs",8/2/2
+hv,7.014798032,"30, 50 cust.; 12 pairs",8/0/4
+igd_plus,6.415535957,"30, 50 cust.; 12 pairs",8/0/4
+cv,49.4948833,"% over 12 pairs (15: +66.15, 100: +32.84);
+W/T/L over 24 pairs",12/12/0
+total_fe,17.83541667,all 4 scales; 24 pairs,9/15/0
+runtime_s,42.40712039,all 4 scales; 24 pairs,24/0/0

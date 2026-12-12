@@ -1,0 +1,109 @@
+metric,scale,method,seed,value
+unique_pareto,15,Original DSDE,1,0
+unique_pareto,15,Original DSDE,2,0
+unique_pareto,15,Original DSDE,3,0
+unique_pareto,15,Original DSDE,4,0
+unique_pareto,15,Original DSDE,5,0
+unique_pareto,15,Original DSDE,6,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES,1,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES,2,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES,3,1
+unique_pareto,15,DSDE + EGECS + Pareto-ES,4,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES,5,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES,6,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES + A1 + A2,1,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES + A1 + A2,2,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES + A1 + A2,3,1
+unique_pareto,15,DSDE + EGECS + Pareto-ES + A1 + A2,4,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES + A1 + A2,5,0
+unique_pareto,15,DSDE + EGECS + Pareto-ES + A1 + A2,6,0
+unique_pareto,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,0
+unique_pareto,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,0
+unique_pareto,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,1
+unique_pareto,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,0
+unique_pareto,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,0
+unique_pareto,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,0
+unique_pareto,30,Original DSDE,1,1
+unique_pareto,30,Original DSDE,2,2
+unique_pareto,30,Original DSDE,3,1
+unique_pareto,30,Original DSDE,4,1
+unique_pareto,30,Original DSDE,5,2
+unique_pareto,30,Original DSDE,6,1
+unique_pareto,30,DSDE + EGECS + Pareto-ES,1,1
+unique_pareto,30,DSDE + EGECS + Pareto-ES,2,3
+unique_pareto,30,DSDE + EGECS + Pareto-ES,3,1
+unique_pareto,30,DSDE + EGECS + Pareto-ES,4,3
+unique_pareto,30,DSDE + EGECS + Pareto-ES,5,2
+unique_pareto,30,DSDE + EGECS + Pareto-ES,6,1
+unique_pareto,30,DSDE + EGECS + Pareto-ES + A1 + A2,1,1
+unique_pareto,30,DSDE + EGECS + Pareto-ES + A1 + A2,2,3
+unique_pareto,30,DSDE + EGECS + Pareto-ES + A1 + A2,3,1
+unique_pareto,30,DSDE + EGECS + Pareto-ES + A1 + A2,4,3
+unique_pareto,30,DSDE + EGECS + Pareto-ES + A1 + A2,5,1
+unique_pareto,30,DSDE + EGECS + Pareto-ES + A1 + A2,6,2
+unique_pareto,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,2
+unique_pareto,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,4
+unique_pareto,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,2
+unique_pareto,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,4
+unique_pareto,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,2
+unique_pareto,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,3
+unique_pareto,50,Original DSDE,1,3
+unique_pareto,50,Original DSDE,2,3
+unique_pareto,50,Original DSDE,3,4
+unique_pareto,50,Original DSDE,4,2
+unique_pareto,50,Original DSDE,5,2
+unique_pareto,50,Original DSDE,6,2
+unique_pareto,50,DSDE + EGECS,1,2
+unique_pareto,50,DSDE + EGECS,2,2
+unique_pareto,50,DSDE + EGECS,3,3
+unique_pareto,50,DSDE + EGECS,4,4
+unique_pareto,50,DSDE + EGECS,5,2
+unique_pareto,50,DSDE + EGECS,6,5
+unique_pareto,50,DSDE + EGECS + Pareto-ES,1,2
+unique_pareto,50,DSDE + EGECS + Pareto-ES,2,2
+unique_pareto,50,DSDE + EGECS + Pareto-ES,3,3
+unique_pareto,50,DSDE + EGECS + Pareto-ES,4,3
+unique_pareto,50,DSDE + EGECS + Pareto-ES,5,2
+unique_pareto,50,DSDE + EGECS + Pareto-ES,6,4
+unique_pareto,50,DSDE + EGECS + Pareto-ES + A1 + A2,1,3
+unique_pareto,50,DSDE + EGECS + Pareto-ES + A1 + A2,2,3
+unique_pareto,50,DSDE + EGECS + Pareto-ES + A1 + A2,3,3
+unique_pareto,50,DSDE + EGECS + Pareto-ES + A1 + A2,4,4
+unique_pareto,50,DSDE + EGECS + Pareto-ES + A1 + A2,5,3
+unique_pareto,50,DSDE + EGECS + Pareto-ES + A1 + A2,6,3
+unique_pareto,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,3
+unique_pareto,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,3
+unique_pareto,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,4
+unique_pareto,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,4
+unique_pareto,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,3
+unique_pareto,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,4
+unique_pareto,100,Original DSDE,1,0
+unique_pareto,100,Original DSDE,2,0
+unique_pareto,100,Original DSDE,3,0
+unique_pareto,100,Original DSDE,4,0
+unique_pareto,100,Original DSDE,5,0
+unique_pareto,100,Original DSDE,6,0
+unique_pareto,100,DSDE + EGECS,1,0
+unique_pareto,100,DSDE + EGECS,2,0
+unique_pareto,100,DSDE + EGECS,3,0
+unique_pareto,100,DSDE + EGECS,4,0
+unique_pareto,100,DSDE + EGECS,5,0
+unique_pareto,100,DSDE + EGECS,6,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES,1,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES,2,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES,3,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES,4,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES,5,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES,6,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES + A1 + A2,1,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES + A1 + A2,2,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES + A1 + A2,3,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES + A1 + A2,4,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES + A1 + A2,5,0
+unique_pareto,100,DSDE + EGECS + Pareto-ES + A1 + A2,6,0
+unique_pareto,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,0
+unique_pareto,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,0
+unique_pareto,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,0
+unique_pareto,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,0
+unique_pareto,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,0
+unique_pareto,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,0

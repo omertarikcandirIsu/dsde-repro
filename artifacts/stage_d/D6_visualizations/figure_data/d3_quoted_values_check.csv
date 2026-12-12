@@ -1,0 +1,7 @@
+metric,quoted_in_brief,d3_overall_paired,d3_100_customers_paired,matches_overall,note
+f1,1.49,1.494828943,nan,True,
+f2,1.11,1.111315467,nan,True,
+hv,7.01,7.014798032,nan,True,
+igd_plus,6.42,6.415535957,nan,True,
+cv,32.8,49.4948833,32.84013981,False,the brief's +32.8 % is the 100-customer value; the D3 overall (15 and 100 customers) is +49.49 %
+runtime_s,42.4,42.40712039,nan,True,

@@ -1,0 +1,28 @@
+comparison,metric,rank_biserial,valid_pairs,p_holm,significant_holm
+Final vs Original DSDE,f1,0.375,12,1,False
+Final vs Original DSDE,f2,0.7222222222,12,0.41015625,False
+Final vs Original DSDE,hv,0.5238095238,12,1,False
+Final vs Original DSDE,igd_plus,0.4285714286,12,1,False
+Final vs Original DSDE,cv,1,24,0.0068359375,True
+Final vs Original DSDE,unique_pareto,1,24,0.05078125,False
+Final vs Original DSDE,total_fe,1,24,0.05078125,False
+Final vs Original DSDE,runtime_s,1,24,1.788139343e-06,True
+after A1+A2 vs before A1+A2,f1,1,13,0.65625,False
+after A1+A2 vs before A1+A2,f2,0.5,13,1,False
+after A1+A2 vs before A1+A2,hv,1,13,0.08984375,False
+after A1+A2 vs before A1+A2,igd_plus,1,13,0.171875,False
+after A1+A2 vs before A1+A2,unique_pareto,0.5,24,1,False
+after A1+A2 vs before A1+A2,total_fe,0.8333333333,24,0.75,False
+after A1+A2 vs before A1+A2,runtime_s,-0.1904761905,24,1,False
+V1 (final) vs A1+A2,f2,0.9090909091,13,0.609375,False
+V1 (final) vs A1+A2,hv,0.8571428571,13,0.1020507812,False
+V1 (final) vs A1+A2,igd_plus,0.9523809524,13,0.01953125,True
+V1 (final) vs A1+A2,unique_pareto,1,24,0.140625,False
+V1 (final) vs A1+A2,total_fe,0.5238095238,24,1,False
+V1 (final) vs A1+A2,runtime_s,-0.3333333333,24,1,False
+ES on vs ES off (DSDE + EGECS),f2,-1,6,1,False
+ES on vs ES off (DSDE + EGECS),hv,-1,6,1,False
+ES on vs ES off (DSDE + EGECS),igd_plus,-1,6,1,False
+ES on vs ES off (DSDE + EGECS),unique_pareto,-1,12,1,False
+ES on vs ES off (DSDE + EGECS),total_fe,1,12,0.40625,False
+ES on vs ES off (DSDE + EGECS),runtime_s,0.380952381,12,1,False

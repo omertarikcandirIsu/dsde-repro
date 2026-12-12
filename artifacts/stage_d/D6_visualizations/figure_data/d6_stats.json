@@ -1,0 +1,13 @@
+{
+ "group": "development (seeds 1-6)",
+ "figures": 37,
+ "trajectory_checks": {
+  "end_hv_eq_record": "48/48",
+  "end_min_f1_eq_record": "48/48",
+  "end_min_f2_eq_record": "48/48",
+  "end_min_cv_eq_record": "48/48",
+  "end_front_eq_final_front": "48/48"
+ },
+ "a1_successes_located": 12,
+ "a1_successes_d3": 12
+}

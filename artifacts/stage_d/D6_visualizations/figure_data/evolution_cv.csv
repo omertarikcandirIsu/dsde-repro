@@ -1,0 +1,109 @@
+metric,scale,method,seed,value
+cv,15,Original DSDE,1,736.1257252
+cv,15,Original DSDE,2,293.803563
+cv,15,Original DSDE,3,2.46683046
+cv,15,Original DSDE,4,736.1257252
+cv,15,Original DSDE,5,736.1257252
+cv,15,Original DSDE,6,293.803563
+cv,15,DSDE + EGECS + Pareto-ES,1,159.0225489
+cv,15,DSDE + EGECS + Pareto-ES,2,211.3763953
+cv,15,DSDE + EGECS + Pareto-ES,3,0
+cv,15,DSDE + EGECS + Pareto-ES,4,159.0225489
+cv,15,DSDE + EGECS + Pareto-ES,5,182.945413
+cv,15,DSDE + EGECS + Pareto-ES,6,185.3891637
+cv,15,DSDE + EGECS + Pareto-ES + A1 + A2,1,159.0225489
+cv,15,DSDE + EGECS + Pareto-ES + A1 + A2,2,211.3763953
+cv,15,DSDE + EGECS + Pareto-ES + A1 + A2,3,0
+cv,15,DSDE + EGECS + Pareto-ES + A1 + A2,4,159.0225489
+cv,15,DSDE + EGECS + Pareto-ES + A1 + A2,5,182.945413
+cv,15,DSDE + EGECS + Pareto-ES + A1 + A2,6,185.3891637
+cv,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,159.0225489
+cv,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,211.3763953
+cv,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,0
+cv,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,159.0225489
+cv,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,182.945413
+cv,15,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,185.3891637
+cv,30,Original DSDE,1,0
+cv,30,Original DSDE,2,0
+cv,30,Original DSDE,3,0
+cv,30,Original DSDE,4,0
+cv,30,Original DSDE,5,0
+cv,30,Original DSDE,6,0
+cv,30,DSDE + EGECS + Pareto-ES,1,0
+cv,30,DSDE + EGECS + Pareto-ES,2,0
+cv,30,DSDE + EGECS + Pareto-ES,3,0
+cv,30,DSDE + EGECS + Pareto-ES,4,0
+cv,30,DSDE + EGECS + Pareto-ES,5,0
+cv,30,DSDE + EGECS + Pareto-ES,6,0
+cv,30,DSDE + EGECS + Pareto-ES + A1 + A2,1,0
+cv,30,DSDE + EGECS + Pareto-ES + A1 + A2,2,0
+cv,30,DSDE + EGECS + Pareto-ES + A1 + A2,3,0
+cv,30,DSDE + EGECS + Pareto-ES + A1 + A2,4,0
+cv,30,DSDE + EGECS + Pareto-ES + A1 + A2,5,0
+cv,30,DSDE + EGECS + Pareto-ES + A1 + A2,6,0
+cv,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,0
+cv,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,0
+cv,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,0
+cv,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,0
+cv,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,0
+cv,30,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,0
+cv,50,Original DSDE,1,0
+cv,50,Original DSDE,2,0
+cv,50,Original DSDE,3,0
+cv,50,Original DSDE,4,0
+cv,50,Original DSDE,5,0
+cv,50,Original DSDE,6,0
+cv,50,DSDE + EGECS,1,0
+cv,50,DSDE + EGECS,2,0
+cv,50,DSDE + EGECS,3,0
+cv,50,DSDE + EGECS,4,0
+cv,50,DSDE + EGECS,5,0
+cv,50,DSDE + EGECS,6,0
+cv,50,DSDE + EGECS + Pareto-ES,1,0
+cv,50,DSDE + EGECS + Pareto-ES,2,0
+cv,50,DSDE + EGECS + Pareto-ES,3,0
+cv,50,DSDE + EGECS + Pareto-ES,4,0
+cv,50,DSDE + EGECS + Pareto-ES,5,0
+cv,50,DSDE + EGECS + Pareto-ES,6,0
+cv,50,DSDE + EGECS + Pareto-ES + A1 + A2,1,0
+cv,50,DSDE + EGECS + Pareto-ES + A1 + A2,2,0
+cv,50,DSDE + EGECS + Pareto-ES + A1 + A2,3,0
+cv,50,DSDE + EGECS + Pareto-ES + A1 + A2,4,0
+cv,50,DSDE + EGECS + Pareto-ES + A1 + A2,5,0
+cv,50,DSDE + EGECS + Pareto-ES + A1 + A2,6,0
+cv,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,0
+cv,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,0
+cv,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,0
+cv,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,0
+cv,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,0
+cv,50,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,0
+cv,100,Original DSDE,1,1908.340631
+cv,100,Original DSDE,2,4680.171874
+cv,100,Original DSDE,3,4534.460864
+cv,100,Original DSDE,4,1689.654769
+cv,100,Original DSDE,5,1791.561946
+cv,100,Original DSDE,6,1809.896123
+cv,100,DSDE + EGECS,1,1611.895894
+cv,100,DSDE + EGECS,2,1616.516723
+cv,100,DSDE + EGECS,3,1523.763018
+cv,100,DSDE + EGECS,4,1447.503489
+cv,100,DSDE + EGECS,5,1557.856634
+cv,100,DSDE + EGECS,6,1406.755529
+cv,100,DSDE + EGECS + Pareto-ES,1,1611.895894
+cv,100,DSDE + EGECS + Pareto-ES,2,1616.516723
+cv,100,DSDE + EGECS + Pareto-ES,3,1523.763018
+cv,100,DSDE + EGECS + Pareto-ES,4,1447.503489
+cv,100,DSDE + EGECS + Pareto-ES,5,1557.856634
+cv,100,DSDE + EGECS + Pareto-ES,6,1406.755529
+cv,100,DSDE + EGECS + Pareto-ES + A1 + A2,1,1611.895894
+cv,100,DSDE + EGECS + Pareto-ES + A1 + A2,2,1616.516723
+cv,100,DSDE + EGECS + Pareto-ES + A1 + A2,3,1523.763018
+cv,100,DSDE + EGECS + Pareto-ES + A1 + A2,4,1447.503489
+cv,100,DSDE + EGECS + Pareto-ES + A1 + A2,5,1557.856634
+cv,100,DSDE + EGECS + Pareto-ES + A1 + A2,6,1406.755529
+cv,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,1,1611.895894
+cv,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,2,1616.516723
+cv,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,3,1523.763018
+cv,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,4,1447.503489
+cv,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,5,1557.856634
+cv,100,Final: DSDE + EGECS + Pareto-ES + A1 + A2/V1,6,1406.755529
