@@ -75,6 +75,7 @@ from .route_interface import (
 )
 from .route_validation import ValidationReport, decoder_capacity_ok, validate_solution
 from .route_elimination import RouteEliminator, elimination_summary
+from .intra_route import IntraRouteImprover, intra_summary
 
 SEED_SOURCES = ("population", "archive", "both")
 SEED_ORDERS = ("cv", "as_is", "pareto_balanced")
@@ -205,6 +206,7 @@ class HybridResult:
     local_budget: int | None = None  # shared FE budget for the local search (None: none)
     first_feasible_eval: int | None = None  # B6: local index of the first evaluator-feasible candidate
     eliminations: tuple = ()  # route_elimination.EliminationAttempt, A1 phase, run order
+    intra_attempts: tuple = ()  # intra_route.IntraAttempt, F2 experiment Variant 2, run order
 
     @property
     def local_budget_unused(self) -> int | None:
@@ -509,6 +511,9 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
 
     eliminations, elim_tried, elim_overhead = [], set(), [0.0]
     elim_on = hybrid_cfg.egecs.route_elimination  # ENS001 A1 (route_elimination module docstring)
+    intra_on = hybrid_cfg.egecs.intra_route  # ENS001 F2 experiment Variant 2 (intra_route module)
+    intra_attempts, intra_fe, intra_time = [], [0], [0.0]
+    elim_done = {}  # seed key -> successful elimination moves of that seed
 
     def eliminate(seed, st, cap):
         """A1 phase on an evaluator-feasible seed, inside the seed's FE share cap (None: no cap);
@@ -524,9 +529,26 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             eliminations.append(att)
             if move is not None:
                 offer(seed, move, st)
+                elim_done.setdefault(seed.key, []).append(move)
         chains.extend(elim.results)
         elim_overhead[0] += elim.unattempted_build_s
         return seed_stop
+
+    def improve_intra(seed, st, seed_stop):
+        """Variant 2 on the seed's successful eliminations, then on the seed (feasible seeds only)."""
+        if not (intra_on and seed.evaluator_feasible):
+            return
+        c0, t = evaluator.calls, time.perf_counter()
+        imp = IntraRouteImprover(inst, cfg, hybrid_cfg.egecs.ejection(), nbh, evaluator, seen)
+        bases = [(m.snapshot, m.validation, "elimination") for m in elim_done.get(seed.key, ())]
+        for snap, rep_, kind in bases + [(seed.snapshot, seed.validation, "seed")]:
+            for att, move in imp.run(seed.key, snap, rep_, kind, lambda: not seed_stop()):
+                intra_attempts.append(att)
+                if move is not None:
+                    offer(seed, move, st)
+        chains.extend(imp.results)
+        intra_fe[0] += evaluator.calls - c0
+        intra_time[0] += time.perf_counter() - t
 
     def offer_seed(seed, st) -> bool:
         """include_seed_in_pareto: offer the seed itself; False when that stops the search."""
@@ -551,6 +573,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             if not offer_seed(seed, st):
                 break
             seed_stop = eliminate(seed, st, egecs_cfg.max_evals)
+            improve_intra(seed, st, seed_stop)
             search = start_egecs(inst, seed.snapshot, cfg, _egecs_for_seed(egecs_cfg, seed), nbh=nbh,
                                  evaluator=evaluator, seen=seen, should_stop=seed_stop)
             moves = search.iter_moves()
@@ -572,7 +595,7 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             st = new_state()
             if not offer_seed(seed, st):
                 break
-            eliminate(seed, st, egecs_cfg.max_evals)  # A1 phase first; the seed's turns follow
+            improve_intra(seed, st, eliminate(seed, st, egecs_cfg.max_evals))  # A1 (+ V2) first; turns follow
             search = start_egecs(inst, seed.snapshot, cfg, _egecs_for_seed(egecs_cfg, seed), nbh=nbh,
                                  evaluator=evaluator, seen=seen, should_stop=stop)
             active.append([seed, search, search.iter_moves(), st, True])
@@ -621,10 +644,13 @@ def run_hybrid(inst: Instance, cfg: BaselineConfig = DEFAULT_CONFIG,
             "by_depth": _merge_depth_stats(chains, hybrid_cfg.egecs.max_depth, es_by_depth),
             "rules": _merge_rule_stats(chains),
             "route_elimination": MappingProxyType(elimination_summary(eliminations, elim_overhead[0])),
+            "intra_route": MappingProxyType(intra_summary(intra_attempts, (("fe", intra_fe[0]),
+                                                                           ("time_s", intra_time[0])))),
             "cache": _cache_metrics(evaluator, cache0)}),
         new_points=new_points,
         final_constrained_front_both=constrained_front_both(list(pool), ViolationScales.of(inst)),
-        local_budget=budget, first_feasible_eval=first_feasible[0], eliminations=tuple(eliminations))
+        local_budget=budget, first_feasible_eval=first_feasible[0], eliminations=tuple(eliminations),
+        intra_attempts=tuple(intra_attempts))
 
 
 def _egecs_for_seed(egecs_cfg: EGECSConfig, seed) -> EGECSConfig:
@@ -632,9 +658,11 @@ def _egecs_for_seed(egecs_cfg: EGECSConfig, seed) -> EGECSConfig:
     (route_elimination module); the earlier A1 start-order rule of the chain search is not used.
     A2 orders the search of an evaluator-feasible seed (F2 is compared among feasible solutions);
     an infeasible seed keeps the current CV-reducing search unchanged. Both off: unchanged."""
-    if not (egecs_cfg.route_elimination or egecs_cfg.load_aware):
+    if not (egecs_cfg.route_elimination or egecs_cfg.load_aware or egecs_cfg.f2_order):
         return egecs_cfg
-    return replace(egecs_cfg, route_elimination=False, load_aware=egecs_cfg.load_aware and seed.evaluator_feasible)
+    ok = seed.evaluator_feasible  # F2 experiment Variant 1 (f2_order): like A2, feasible seeds only
+    return replace(egecs_cfg, route_elimination=False, load_aware=egecs_cfg.load_aware and ok,
+                   f2_order=egecs_cfg.f2_order and ok)
 
 
 def _a2_hooks(hybrid_cfg) -> dict:

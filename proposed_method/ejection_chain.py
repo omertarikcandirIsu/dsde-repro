@@ -98,6 +98,17 @@ C ``constraint_guided`` (ENS001 Final Correction A3): guidance by
   values and feasibility stays evaluate_route2 + validate_solution. The
   scales are a guidance choice, not part of the model (DÖNÜLECEK!!: theta
   and the exact energy / synchronisation rules are not fixed yet).
+D ``f2_order`` (ENS001 F2 experiment, Variant 1): every depth-1 candidate of the
+  search (all start customers x all their insertions, the same set the plain
+  search builds) is ordered once, globally, by (within K2, no estimated timing
+  / battery violation of the changed sorties, estimated F2 change of the whole
+  move, plain order), with the A2 estimate (oc_estimate.OperationalEstimate:
+  removal from the origin sortie and insertion into the receiving one, truck
+  km change of the satellites). The plain search orders by start customer id
+  and B only reorders the ~2K insertions of one customer, so B could not move
+  a low-F2 candidate ahead of other customers' candidates. Depth-2
+  continuations follow their parents in that order; nothing is added, pruned
+  or evaluated differently. Off by default.
 Counters per rule are in ``ChainSearch.rule_counts`` / ``EjectionResult.rule_counts``.
 C counters (a candidate whose route was already met counts nothing):
 guided_violating_starts (start customers with a normalised violation > 0,
@@ -193,11 +204,12 @@ class EjectionConfig:
     route_elimination: bool = False
     load_aware: bool = False
     constraint_guided: bool = False
+    f2_order: bool = False  # rule D (ENS001 F2 experiment, Variant 1)
 
     @property
     def rules(self) -> str:
         on = [n for n, f in (("A", self.route_elimination), ("B", self.load_aware),
-                             ("C", self.constraint_guided)) if f]
+                             ("C", self.constraint_guided), ("D", self.f2_order)) if f]
         return "+".join(on) or "off"
 
     def __post_init__(self):
@@ -924,6 +936,19 @@ class ChainSearch:
         order = sorted(range(len(specs)), key=lambda i: keyed[i])
         return [specs[i] for i in order], order != list(range(len(specs)))
 
+    def _f2_key(self, new, chain, over, n) -> tuple:
+        """Rule D key of a depth-1 candidate: (over K2, estimated violation, estimated dF2, n)."""
+        from .oc_estimate import satellite_demand
+        step, base, est = chain[-1], self.base_state, self.oc_est
+        fr, rj = step.from_sortie, step.to_sortie
+        if rj == fr:
+            changes = ((base[fr][0], base[fr][1], new[fr][1]),)
+        else:
+            changes = ((base[fr][0], base[fr][1], new[fr][1]),
+                       (new[rj][0], base[rj][1] if rj < len(base) else (), new[rj][1]))
+        d = est.delta_oc(changes, satellite_demand(self.inst, base), satellite_demand(self.inst, new))
+        return (bool(over), any(est.flagged(s, c) for s, _, c in changes if c), d, n)
+
     def start_items(self) -> list:
         customers = sorted(c for _, cs in self.base_state for c in cs)
         if self.ecfg.route_elimination:
@@ -976,6 +1001,11 @@ class ChainSearch:
         queues = {d: deque() for d in range(1, max_depth + 1)}
         queues[1].extend(self.start_items())
         current = {d: None for d in queues}
+        if self.ecfg.f2_order:  # rule D: the whole depth-1 level in estimated-F2 order
+            level1 = [cand for item in queues[1] for cand in self.insertions(item)]
+            keys = [self._f2_key(c[0], c[1], c[3], n) for n, c in enumerate(level1)]
+            queues[1].clear()
+            current[1] = iter([level1[i] for i in sorted(range(len(level1)), key=keys.__getitem__)])
 
         def pull(d):
             while True:

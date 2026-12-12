@@ -164,6 +164,8 @@ class BenchmarkConfig:
     route_elimination: bool = False  # rules A / B / C = Final Correction A1 / A2 / A3 (RULE_LETTERS)
     load_aware: bool = False
     constraint_guided: bool = False
+    f2_order: bool = False  # ENS001 F2 experiment, Variant 1 (ejection_chain rule D)
+    intra_route: bool = False  # ENS001 F2 experiment, Variant 2 (intra_route module)
     dsde: BaselineConfig = DEFAULT_CONFIG
     shared_cache: bool = True  # A6: one evaluation / validation cache for all runs (same results)
     # Shared FE budget of the hybrid variants (both None: off, DSDE uses dsde.max_fe and each
@@ -214,7 +216,8 @@ class BenchmarkConfig:
     def egecs_config(self, k: int) -> EGECSConfig:
         return EGECSConfig(k=k, max_depth=self.max_depth, max_evals=self.max_evals,
                            route_elimination=self.route_elimination, load_aware=self.load_aware,
-                           constraint_guided=self.constraint_guided)
+                           constraint_guided=self.constraint_guided, f2_order=self.f2_order,
+                           intra_route=self.intra_route)
 
     def hybrid_config(self, variant: str, inst: Instance, seed, local_budget: int | None = None) -> HybridConfig | None:
         if variant == "Original DSDE":
