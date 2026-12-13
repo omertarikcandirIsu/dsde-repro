@@ -1,0 +1,37 @@
+{
+ "key": {
+  "store_version": 1,
+  "instance": "Ca1-2,3,30",
+  "seed": 6,
+  "theta": 0.0,
+  "max_fe": 1000,
+  "N": 20,
+  "config": {
+   "N": 20,
+   "max_fe": 1000,
+   "D": 10,
+   "M": 2,
+   "de_params": "random",
+   "CR": 1.0,
+   "F": 0.5,
+   "proM": 1.0,
+   "disM": 20.0,
+   "theta": 0.0,
+   "neighbor_size": 10,
+   "cp": 2.0,
+   "tc_ratio": 0.8,
+   "epsilon_condition": "source",
+   "t1_row_fix": false,
+   "algorithm_name": "DSDE"
+  },
+  "config_sha256": "b75d24e444953c3760665fc8281209e3e95f63d033f3b04f2f66ddc0e85f2ad9",
+  "source_sha256": "a9b5925d3ff25cf495a59f24da6aef29feb15ead6180fa515a5a64c166431a1e",
+  "data_sha256": "ef2fb769c876895e8a748af854118266ae900264270b3e97f4aceb2871997522"
+ },
+ "pickle": "Ca1-2_3_30__theta0__s6__fe1000__b75d24e44495.pkl",
+ "pickle_sha256": "4f23c578462187e3770a88c1cbecf78378959e80905cf04ee6ad2f7b0819c4f7",
+ "dsde_wall_time_s": 20.54173150000861,
+ "fe": 1000,
+ "created": "2026-12-14T01:36:05",
+ "rng": "numpy default_rng(seed=6) inside baseline_py.run_dsde"
+}

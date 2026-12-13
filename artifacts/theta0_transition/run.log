@@ -50,3 +50,55 @@
 [2026-12-13 22:25:45]   original Ca1-2,3,15 s3: done 0.0s feasible=True cv=0
 [2026-12-13 22:25:45]   original Ca1-2,3,15 s5: done 0.0s feasible=False cv=736
 [2026-12-13 22:25:45]   original Ca1-2,3,15 s6: done 0.0s feasible=False cv=293.8
+[2026-12-14 01:29:18] commit 8481591882bacf9e67ba96dfd7b83111cad768bb step dsde
+[2026-12-14 01:29:18] DSDE pools fe=1000: 24 runs, 6 workers, theta 0
+[2026-12-14 01:33:56]   Ca1-2,3,100 s3 fe1000: fe=1000 wall 277.4s run bc7faf046ee3
+[2026-12-14 01:34:28]   Ca1-2,3,100 s4 fe1000: fe=1000 wall 309.9s run d7bdcb5a4b3d
+[2026-12-14 01:34:29]   Ca1-2,3,100 s1 fe1000: fe=1000 wall 311.3s run 1af9ec757a97
+[2026-12-14 01:34:43]   Ca1-2,3,100 s2 fe1000: fe=1000 wall 325.1s run 7545b50ff77a
+[2026-12-14 01:35:01]   Ca1-2,3,50 s1 fe1000: fe=1000 wall 65.3s run 056458eede80
+[2026-12-14 01:35:07]   Ca1-2,3,100 s5 fe1000: fe=1000 wall 348.5s run ec4b1ba7e9fd
+[2026-12-14 01:35:21]   Ca1-2,3,50 s2 fe1000: fe=1000 wall 52.5s run fdf99700b2ae
+[2026-12-14 01:35:25]   Ca1-2,3,100 s6 fe1000: fe=1000 wall 366.7s run 851243257538
+[2026-12-14 01:35:41]   Ca1-2,3,50 s4 fe1000: fe=1000 wall 57.9s run f574ca204037
+[2026-12-14 01:35:42]   Ca1-2,3,30 s1 fe1000: fe=1000 wall 21.7s run 53b97fe6f78d
+[2026-12-14 01:35:43]   Ca1-2,3,50 s3 fe1000: fe=1000 wall 73.1s run f0eff0adbe11
+[2026-12-14 01:35:45]   Ca1-2,3,30 s2 fe1000: fe=1000 wall 20.1s run 5ff47be5be89
+[2026-12-14 01:36:00]   Ca1-2,3,30 s3 fe1000: fe=1000 wall 18.4s run 59406eb2bcde
+[2026-12-14 01:36:02]   Ca1-2,3,30 s4 fe1000: fe=1000 wall 19.6s run 923ef7e35578
+[2026-12-14 01:36:02]   Ca1-2,3,15 s1 fe1000: fe=1000 wall 2.8s run d7907c8d993d
+[2026-12-14 01:36:03]   Ca1-2,3,50 s5 fe1000: fe=1000 wall 62.4s run 45e1f8f90e1b
+[2026-12-14 01:36:04]   Ca1-2,3,15 s2 fe1000: fe=1000 wall 2.3s run 7c0fb8a98363
+[2026-12-14 01:36:05]   Ca1-2,3,15 s3 fe1000: fe=1000 wall 2.7s run efce65cfd2e9
+[2026-12-14 01:36:05]   Ca1-2,3,30 s6 fe1000: fe=1000 wall 20.5s run 4f23c5784621
+[2026-12-14 01:36:06]   Ca1-2,3,15 s4 fe1000: fe=1000 wall 2.4s run 60bfeb42d222
+[2026-12-14 01:36:06]   Ca1-2,3,30 s5 fe1000: fe=1000 wall 23.1s run c467467294ff
+[2026-12-14 01:36:07]   Ca1-2,3,15 s5 fe1000: fe=1000 wall 2.5s run 4a2c085b07ae
+[2026-12-14 01:36:07]   Ca1-2,3,15 s6 fe1000: fe=1000 wall 2.2s run 64a4d66161c3
+[2026-12-14 01:36:21]   Ca1-2,3,50 s6 fe1000: fe=1000 wall 73.9s run 0b52000ca70f
+[2026-12-14 01:36:28] commit 8481591882bacf9e67ba96dfd7b83111cad768bb step egecs
+[2026-12-14 01:36:28] egecs: 24 runs, 6 workers
+[2026-12-14 01:36:30]   egecs Ca1-2,3,100 s5: done 1.3s feasible=True cv=0
+[2026-12-14 01:36:30]   egecs Ca1-2,3,100 s1: done 1.3s feasible=True cv=0
+[2026-12-14 01:36:30]   egecs Ca1-2,3,100 s6: done 1.3s feasible=True cv=0
+[2026-12-14 01:36:30]   egecs Ca1-2,3,100 s3: done 1.4s feasible=False cv=0.5542
+[2026-12-14 01:36:30]   egecs Ca1-2,3,100 s4: done 1.4s feasible=False cv=1.593
+[2026-12-14 01:36:30]   egecs Ca1-2,3,100 s2: done 1.6s feasible=False cv=0.7393
+[2026-12-14 01:36:31]   egecs Ca1-2,3,50 s3: done 0.7s feasible=True cv=0
+[2026-12-14 01:36:31]   egecs Ca1-2,3,50 s1: done 0.7s feasible=True cv=0
+[2026-12-14 01:36:31]   egecs Ca1-2,3,50 s2: done 0.7s feasible=True cv=0
+[2026-12-14 01:36:31]   egecs Ca1-2,3,50 s5: done 0.7s feasible=True cv=0
+[2026-12-14 01:36:31]   egecs Ca1-2,3,50 s4: done 0.7s feasible=True cv=0
+[2026-12-14 01:36:31]   egecs Ca1-2,3,50 s6: done 0.7s feasible=False cv=14.72
+[2026-12-14 01:36:31]   egecs Ca1-2,3,30 s1: done 0.5s feasible=False cv=601.6
+[2026-12-14 01:36:31]   egecs Ca1-2,3,30 s3: done 0.5s feasible=False cv=781.4
+[2026-12-14 01:36:31]   egecs Ca1-2,3,30 s2: done 0.5s feasible=False cv=86.22
+[2026-12-14 01:36:32]   egecs Ca1-2,3,30 s5: done 0.5s feasible=False cv=185.8
+[2026-12-14 01:36:32]   egecs Ca1-2,3,30 s4: done 0.5s feasible=False cv=202.7
+[2026-12-14 01:36:32]   egecs Ca1-2,3,30 s6: done 0.5s feasible=False cv=87.43
+[2026-12-14 01:36:32]   egecs Ca1-2,3,15 s2: done 0.3s feasible=True cv=0
+[2026-12-14 01:36:32]   egecs Ca1-2,3,15 s1: done 0.3s feasible=False cv=182.9
+[2026-12-14 01:36:32]   egecs Ca1-2,3,15 s3: done 0.3s feasible=True cv=0
+[2026-12-14 01:36:32]   egecs Ca1-2,3,15 s5: done 0.3s feasible=False cv=293.8
+[2026-12-14 01:36:32]   egecs Ca1-2,3,15 s4: done 0.4s feasible=False cv=159
+[2026-12-14 01:36:32]   egecs Ca1-2,3,15 s6: done 0.3s feasible=False cv=185.4
