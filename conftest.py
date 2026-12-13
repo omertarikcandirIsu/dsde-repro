@@ -18,7 +18,7 @@ def pytest_collection_modifyitems(config, items):
     s5 = pytest.mark.skip(reason=f"theta=5 expectation; DEFAULT_CONFIG.theta is {th:g} (run with ENS001_THETA=5)")
     s0 = pytest.mark.skip(reason=f"theta=0 test; DEFAULT_CONFIG.theta is {th:g}")
     for it in items:
-        if "theta5" in it.keywords and th != 5.0:
+        if it.get_closest_marker("theta5") and th != 5.0:  # marker only (not a parametrize id)
             it.add_marker(s5)
-        if "theta0" in it.keywords and th != 0.0:
+        if it.get_closest_marker("theta0") and th != 0.0:
             it.add_marker(s0)

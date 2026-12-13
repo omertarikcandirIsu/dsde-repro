@@ -1,0 +1,22 @@
+{
+ "fixed_DE (Stage 4 theta0) | Ca1-2,3,15": {
+  "runs": 8,
+  "feasible_recorded": 8,
+  "feasible_recomputed": 0
+ },
+ "fixed_DE (Stage 4 theta0) | Ca1-2,3,30": {
+  "runs": 8,
+  "feasible_recorded": 8,
+  "feasible_recomputed": 1
+ },
+ "random_DE (source / protocol) | Ca1-2,3,15": {
+  "runs": 8,
+  "feasible_recorded": 8,
+  "feasible_recomputed": 1
+ },
+ "random_DE (source / protocol) | Ca1-2,3,30": {
+  "runs": 8,
+  "feasible_recorded": 8,
+  "feasible_recomputed": 0
+ }
+}
