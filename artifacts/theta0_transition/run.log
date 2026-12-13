@@ -102,3 +102,29 @@
 [2026-12-14 01:36:32]   egecs Ca1-2,3,15 s5: done 0.3s feasible=False cv=293.8
 [2026-12-14 01:36:32]   egecs Ca1-2,3,15 s4: done 0.4s feasible=False cv=159
 [2026-12-14 01:36:32]   egecs Ca1-2,3,15 s6: done 0.3s feasible=False cv=185.4
+[2026-12-14 01:37:32] commit 4c43984ca215dbaed296d4af7214a0b41ffc73df step proposed
+[2026-12-14 01:37:32] proposed: 24 runs, 6 workers
+[2026-12-14 01:37:32]   proposed Ca1-2,3,100 s6: done 0.2s feasible=True cv=0
+[2026-12-14 01:37:32]   proposed Ca1-2,3,50 s1: done 0.1s feasible=True cv=0
+[2026-12-14 01:37:33]   proposed Ca1-2,3,50 s2: done 0.7s feasible=True cv=0
+[2026-12-14 01:37:33]   proposed Ca1-2,3,100 s1: done 1.2s feasible=True cv=0
+[2026-12-14 01:37:33]   proposed Ca1-2,3,100 s5: done 1.2s feasible=True cv=0
+[2026-12-14 01:37:33]   proposed Ca1-2,3,100 s4: done 1.2s feasible=False cv=1.593
+[2026-12-14 01:37:33]   proposed Ca1-2,3,100 s3: done 1.3s feasible=False cv=0.5542
+[2026-12-14 01:37:34]   proposed Ca1-2,3,100 s2: done 1.4s feasible=False cv=0.7393
+[2026-12-14 01:37:34]   proposed Ca1-2,3,50 s3: done 0.7s feasible=True cv=0
+[2026-12-14 01:37:34]   proposed Ca1-2,3,30 s1: done 0.5s feasible=False cv=601.6
+[2026-12-14 01:37:34]   proposed Ca1-2,3,50 s5: done 0.7s feasible=True cv=0
+[2026-12-14 01:37:34]   proposed Ca1-2,3,50 s4: done 0.7s feasible=True cv=0
+[2026-12-14 01:37:34]   proposed Ca1-2,3,30 s2: done 0.5s feasible=False cv=86.22
+[2026-12-14 01:37:34]   proposed Ca1-2,3,50 s6: done 0.7s feasible=False cv=14.72
+[2026-12-14 01:37:35]   proposed Ca1-2,3,30 s3: done 0.5s feasible=False cv=781.4
+[2026-12-14 01:37:35]   proposed Ca1-2,3,30 s4: done 0.5s feasible=False cv=202.7
+[2026-12-14 01:37:35]   proposed Ca1-2,3,15 s1: done 0.4s feasible=False cv=182.9
+[2026-12-14 01:37:35]   proposed Ca1-2,3,15 s2: done 0.4s feasible=True cv=0
+[2026-12-14 01:37:35]   proposed Ca1-2,3,30 s5: done 0.5s feasible=False cv=185.8
+[2026-12-14 01:37:35]   proposed Ca1-2,3,30 s6: done 0.5s feasible=False cv=87.43
+[2026-12-14 01:37:35]   proposed Ca1-2,3,15 s3: done 0.3s feasible=True cv=0
+[2026-12-14 01:37:35]   proposed Ca1-2,3,15 s5: done 0.3s feasible=False cv=293.8
+[2026-12-14 01:37:35]   proposed Ca1-2,3,15 s4: done 0.4s feasible=False cv=159
+[2026-12-14 01:37:35]   proposed Ca1-2,3,15 s6: done 0.3s feasible=False cv=185.4
