@@ -27,6 +27,10 @@ Usage (from dsde-repro):
     python3 -m baseline_py.tests.gen_rng_parity --instance Ca1-2,3,15 --maxfe 200 --streams 1,2,3
     python3 -m baseline_py.tests.gen_rng_parity --check-intrusion --maxfe 200
 Writes artifacts/gen_rng_parity/<instance>__fe<maxFE>__s<stream>/ and summary.{md,json}.
+
+theta: 5 (default) = the upstream time_violate.m (tau_load = 5) on both sides. --theta 0 puts a
+copy of time_violate.m with tau_load = 0 in the temporary patch folder (matlab_parity.
+patched_time_violate) and runs Python with BaselineConfig(theta=0); case folders get __theta0.
 """
 from __future__ import annotations
 
@@ -46,7 +50,7 @@ from unittest import mock
 import numpy as np
 import scipy.io as sio
 
-from baseline_py import DEFAULT_CONFIG, load_instance
+from baseline_py import SOURCE_THETA5_CONFIG, load_instance
 from baseline_py import dsde as dsde_mod
 from baseline_py.metrics import problem_class_name
 from baseline_py.problem import TwoEVRPLDTWProblem, cons, decs, objs
@@ -110,9 +114,9 @@ def make_stream(stream_seed: int, max_fe: int, N: int = 20) -> np.ndarray:
 
 
 def run_matlab_side(cls: str, max_fe: int, mode: str, seed_or_stream, workdir: Path,
-                    instrument: bool = True) -> dict:
+                    instrument: bool = True, theta: float = 5.0) -> dict:
     workdir.mkdir(parents=True, exist_ok=True)
-    patch = mp.write_patch_dir(workdir / "patch")
+    patch = mp.write_patch_dir(workdir / "patch", tau_load=None if theta == 5.0 else theta)
     if instrument:
         (patch / "DSDE.m").write_text(instrumented_dsde_m(), encoding="utf-8")
     if mode == "replay":
@@ -139,6 +143,10 @@ def run_matlab_side(cls: str, max_fe: int, mode: str, seed_or_stream, workdir: P
         raise RuntimeError(f"upstream DSDE.m not used: {which['which_dsde']}")
     if Path(which["which_aim"]).resolve() != (patch / "aimFcn6.m").resolve():
         raise RuntimeError("patched aimFcn6 not used")
+    which["time_violate"] = str(m["which_tv"])
+    exp_tv = (mp.UPSTREAM / "Algorithms" / "2E-VRPLDTW" / "time_violate.m") if theta == 5.0 else (patch / "time_violate.m")
+    if Path(which["time_violate"]).resolve() != exp_tv.resolve():
+        raise RuntimeError(f"expected {exp_tv}, MATLAB used {which['time_violate']}")
     if mode == "replay" and Path(which["which_rand"]).resolve() != (mp.REPLAY_DIR / "rand.m").resolve():
         raise RuntimeError("replay rand.m not first on the path")
     recs = [_mstruct(r) for r in np.atleast_1d(m["genlog"])] if np.size(m["genlog"]) else []
@@ -256,8 +264,8 @@ class _Recorder:
         return stack
 
 
-def run_python_side(name: str, max_fe: int, stream=None, seed=None, record=True) -> dict:
-    cfg = dataclasses.replace(DEFAULT_CONFIG, max_fe=max_fe)
+def run_python_side(name: str, max_fe: int, stream=None, seed=None, record=True, theta: float = 5.0) -> dict:
+    cfg = dataclasses.replace(SOURCE_THETA5_CONFIG, max_fe=max_fe, theta=theta)
     inst = load_instance(name)
     rng = ReplayRNG(stream) if stream is not None else np.random.default_rng(seed)
     with contextlib.ExitStack() as st:
@@ -411,17 +419,18 @@ def _dump_gz(path: Path, obj):
         json.dump(_jsonable(obj), fh)
 
 
-def run_case(name: str, max_fe: int, stream_seed: int, out_root: Path = OUT) -> dict:
+def run_case(name: str, max_fe: int, stream_seed: int, out_root: Path = OUT, theta: float = 5.0) -> dict:
     cls = problem_class_name(name)
     u = make_stream(stream_seed, max_fe)
-    case = out_root / f"{name.replace(',', '_')}__fe{max_fe}__s{stream_seed}"
+    suffix = "" if theta == 5.0 else f"__theta{theta:g}"
+    case = out_root / f"{name.replace(',', '_')}__fe{max_fe}__s{stream_seed}{suffix}"
     case.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        M = run_matlab_side(cls, max_fe, "replay", u, Path(tmp))
+        M = run_matlab_side(cls, max_fe, "replay", u, Path(tmp), theta=theta)
         (case / "matlab_batch.log").write_text((Path(tmp) / "matlab_batch.log").read_text())
-    P = run_python_side(name, max_fe, stream=u)
+    P = run_python_side(name, max_fe, stream=u, theta=theta)
     C = compare_runs(M, P, u)
-    meta = {"instance": name, "class": cls, "max_fe": max_fe, "N": 20, "stream_seed": stream_seed,
+    meta = {"instance": name, "class": cls, "max_fe": max_fe, "N": 20, "stream_seed": stream_seed, "theta": theta,
             "stream_generator": "numpy default_rng(stream_seed).random(n)", "stream_length": len(u),
             "stream_sha256": hashlib.sha256(u.tobytes()).hexdigest(),
             "used_matlab": M["final"]["used"], "used_python": P["final"]["used"],
@@ -516,14 +525,16 @@ def main(argv=None):
     ap.add_argument("--streams", default="1,2,3")
     ap.add_argument("--check-intrusion", action="store_true")
     ap.add_argument("--seed", type=int, default=1, help="built-in RNG seed for --check-intrusion")
+    ap.add_argument("--theta", type=float, default=5.0, help="5 = upstream time_violate.m; other = tau_load copy")
+    ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)
     if a.check_intrusion:
         r = check_intrusion(a.instance, a.maxfe, a.seed)
         print(json.dumps(r))
         write_summary([], r)
         return r
-    res = [run_case(a.instance, a.maxfe, int(s)) for s in a.streams.split(",")]
-    write_summary(res)
+    res = [run_case(a.instance, a.maxfe, int(s), out_root=a.out, theta=a.theta) for s in a.streams.split(",")]
+    write_summary(res, out_root=a.out)
     return res
 
 

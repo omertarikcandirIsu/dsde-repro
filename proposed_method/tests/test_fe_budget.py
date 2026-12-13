@@ -139,6 +139,7 @@ def test_cache_gives_no_extra_budget(inst, dsde600):
     assert [r.budget for r in again.seeds] == [r.budget for r in cold.seeds]
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_es_stops_only_the_local_search():
     inst30 = load_instance("Ca1-2,3,30")  # DSDE seed 2 with 1000 FE has feasible routes
     d = run_dsde(inst30, replace(DEFAULT_CONFIG, max_fe=1000), seed=2)

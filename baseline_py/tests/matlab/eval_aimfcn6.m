@@ -16,5 +16,6 @@ for i = 1:n
     [O(i,1), O(i,2), C(i,1), C(i,2), C(i,3), C(i,4), C(i,5), ~] = aimFcn6(S.X(i,:), data);
 end
 which_aim = which('aimFcn6');
-save(out_file, 'O', 'C', 'which_aim');
+which_tv = which('time_violate');
+save(out_file, 'O', 'C', 'which_aim', 'which_tv');
 end

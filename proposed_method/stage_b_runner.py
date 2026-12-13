@@ -81,11 +81,23 @@ def _logged_wall_times(store: Path) -> dict:
     return out
 
 
-def dsde_runs(instances, seeds, max_fe: int, store: Path, logpath=None) -> dict:
-    """{(instance, seed, max_fe): DSDEResult}, each run once and kept in store (pickle)."""
+def dsde_runs(instances, seeds, max_fe: int, store: Path, logpath=None, dsde=None) -> dict:
+    """{(instance, seed, max_fe): DSDEResult}, each run once and kept in store (pickle).
+
+    The file names of this store carry no theta: it holds the theta = 5 runs of Stage B and
+    ENS001 v1 only (``dsde`` must have theta 5; default DEFAULT_CONFIG, so on the theta = 0
+    branch a call without ``dsde`` is refused). Runs with any other theta use the theta-keyed
+    store proposed_method.dsde_store, so a theta = 5 pool can never be reused for theta = 0.
+    """
+    from baseline_py.config import SOURCE_THETA5_CONFIG
+    base = DEFAULT_CONFIG if dsde is None else dsde
+    if base.theta != SOURCE_THETA5_CONFIG.theta:
+        raise ValueError(f"stage_b_runner.dsde_runs: store {store} is not theta-keyed and holds theta = "
+                         f"{SOURCE_THETA5_CONFIG.theta:g} runs only (got theta {base.theta:g}); "
+                         "use proposed_method.dsde_store")
     store.mkdir(parents=True, exist_ok=True)
     times = _logged_wall_times(store)
-    cfg = DEFAULT_CONFIG if max_fe == DEFAULT_CONFIG.max_fe else bm.replace(DEFAULT_CONFIG, max_fe=max_fe)
+    cfg = base if max_fe == base.max_fe else bm.replace(base, max_fe=max_fe)
     out = {}
     for name in instances:
         inst = None

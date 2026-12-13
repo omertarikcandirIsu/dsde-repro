@@ -56,6 +56,8 @@ INSTANCES = ("Ca1-2,3,15", "Ca1-2,3,30", "Ca1-2,3,50", "Ca1-2,3,100")
 SEEDS = (1, 2, 3, 4, 5, 6)
 ORIG, FINAL = "Original DSDE", "Final Proposed Method"
 RECORD_NAME = {ORIG: "Original DSDE", FINAL: "V1 F2-ordered EGECS"}
+# theta of the validated ENS001 v1 records (final_config.yaml fixed.theta = 5), not the active default:
+# on branch experiment/theta0-transition DEFAULT_CONFIG.theta is 0 and replay() refuses a mismatch.
 THETA = 5.0
 TOTAL_FE = 2000
 
@@ -331,19 +333,22 @@ def rel_close(a, b, tol=REL_TOL) -> bool:
 # --------------------------------------------------------------------------- replay of stored runs
 def replay(store: Path):
     from proposed_method import benchmark as bm
-    from proposed_method.final_config import final_benchmark_config
+    from proposed_method.final_config import ENS001_DSDE_CONFIG, final_benchmark_config, load_final_config, require_theta
     from proposed_method.stage_b_runner import dsde_runs
+    require_theta(load_final_config()["fixed"]["theta"], THETA, "D5: final_config.yaml")
+    require_theta(ENS001_DSDE_CONFIG.theta, THETA, "D5: ENS001_DSDE_CONFIG")
     missing = [f"{n}__s{s}__fe{fe}" for n in INSTANCES for s in SEEDS for fe in (1000, 2000)
                if not (store / f"{n.replace(',', '_')}__s{s}__fe{fe}.pkl").exists()]
     if missing:  # dsde_runs would run DSDE for a missing pickle: D5 never starts a new run
         raise FileNotFoundError(f"stored DSDE runs missing: {missing}")
     cache = {}
     for fe in (1000, 2000):
-        for (n, s, f), r in dsde_runs(INSTANCES, SEEDS, fe, store).items():
+        for (n, s, f), r in dsde_runs(INSTANCES, SEEDS, fe, store, dsde=ENS001_DSDE_CONFIG).items():
             cache[(n, s, f)] = r
             if f == 2000:
                 cache[(n, s)] = r
     cfg = final_benchmark_config(INSTANCES, SEEDS, variants=("Original DSDE", "Proposed Method"))
+    require_theta(cfg.dsde.theta, THETA, "D5 replay config")
     res = bm.run_benchmark(cfg, dsde_cache=cache)
     return cfg, res
 

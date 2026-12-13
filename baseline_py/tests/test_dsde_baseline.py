@@ -77,6 +77,7 @@ def ctx(inst):
 
 
 # ------------------------------------------------------------------ config
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_default_config_matches_matlab_source():
     c = DEFAULT_CONFIG
     assert c.theta == 5.0  # time_violate.m:25
@@ -224,6 +225,7 @@ def test_early_arrival_waits_without_violation(inst):
     assert time_violate(ctx, [1, 2], [1, 2, 3]) == pytest.approx(6.0)
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_theta_five_is_default_and_adds_loading_queue(inst):
     w = np.array([[0, 100], [0, 42]])
     queued = EvalContext(inst, w, theta=DEFAULT_CONFIG.theta)

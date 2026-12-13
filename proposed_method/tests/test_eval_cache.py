@@ -82,6 +82,7 @@ def test_hits_and_repeats(inst15, out15):
     assert b.validations == b.validation_hits == 4 and b.validations_computed == 0
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_contexts_never_mix(inst15, inst30, out15):
     cache = SharedEvaluationCache()
     routes = _routes(out15, 6)

@@ -35,6 +35,7 @@ def _depths(rec):
     return {int(d): v for d, v in json.loads(rec.by_depth).items()}
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_depth_totals_match_run_totals(bench):
     for run in bench.runs:
         rec = run.record

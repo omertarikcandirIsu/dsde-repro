@@ -34,6 +34,7 @@ def _m(feasible, hv, cv):
 
 
 # ------------------------------------------------------------------ fixed settings
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_fixed_settings_and_baseline():
     assert FIXED["route_elimination"] is FIXED["load_aware"] is FIXED["constraint_guided"] is False
     assert FIXED["target_count"] == 3 and FIXED["include_seed_in_pareto"] is False
@@ -72,6 +73,7 @@ def test_choose_winner_keeps_incumbent_on_ties():
 
 
 # ------------------------------------------------------------------ runner / outputs
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_dsde_store_runs_each_dsde_once(dsde_store, monkeypatch):
     calls = []
     real = sbr.run_dsde
@@ -96,6 +98,7 @@ def smoke_task(dsde_store, tmp_path_factory):
     return out, runs, winner
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_task_outputs_exist_and_are_consistent(smoke_task):
     out, runs, winner = smoke_task
     for name in ("config.json", "runs.csv", "paired_comparison.csv", "pareto_points.csv",
@@ -126,6 +129,7 @@ def test_b1_b4_record():
 
 
 # ------------------------------------------------------------------ B5: seed order
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b5_arms_differ_only_in_seed_order(dsde_store):
     arms = {"cv": BASELINE.with_(seed_order="cv"), "pareto_balanced": BASELINE.with_(seed_order="pareto_balanced")}
     assert {k: v for k, v in arms["cv"].as_dict().items() if k != "seed_order"} == \
@@ -140,6 +144,7 @@ def test_b5_arms_differ_only_in_seed_order(dsde_store):
     assert b.record.seed_order == "pareto_balanced" and a.record.seed_order == "cv"
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b5_pareto_balanced_is_a_permutation_of_the_seeds(dsde_store):
     from proposed_method.hybrid import HybridConfig, _seed_order
     run = run_smoke({"cv": BASELINE}, dsde_store)["cv"][0]
@@ -157,6 +162,7 @@ def b6_runs(dsde_store):
     return run_smoke(arms, dsde_store)
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b6_round_robin_interleaves_and_respects_the_budget(b6_runs):
     seq, rr = b6_runs["sequential"][0], b6_runs["round_robin"][0]
     for run in (seq, rr):
@@ -172,6 +178,7 @@ def test_b6_round_robin_interleaves_and_respects_the_budget(b6_runs):
     assert {e.key for e in seq.pool if e.origin != "local"} == {e.key for e in rr.pool if e.origin != "local"}
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b6_round_robin_turn_order(dsde_store):
     """The first local candidates come from seed 0, 1, 2, ... in turn (one each)."""
     run = run_smoke({"rr": BASELINE.with_(seed_schedule="round_robin")}, dsde_store)["rr"][0]
@@ -180,6 +187,7 @@ def test_b6_round_robin_turn_order(dsde_store):
     assert order == [s.key for s in h.seeds][:len(order)]
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b6_first_feasible_and_es_metrics(b6_runs):
     for runs in b6_runs.values():
         h = runs[0].hybrid
@@ -191,6 +199,7 @@ def test_b6_first_feasible_and_es_metrics(b6_runs):
         assert h.es_stop_reason in ("pareto_target", "fe_budget", "exhausted")
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_b6_round_robin_es_stop_on_feasible_instance():
     from dataclasses import replace
     from baseline_py.dsde import run_dsde
@@ -216,6 +225,7 @@ def b7_runs(dsde_store):
     return {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b7_seed_sets_follow_the_source(b7_runs):
     from proposed_method.route_interface import capture_dsde_output
     run = b7_runs["population"]
@@ -231,6 +241,7 @@ def test_b7_seed_sets_follow_the_source(b7_runs):
     assert b7_runs["archive"].hybrid.seeds_available == len(arc)
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b7_dsde_pool_is_the_same_and_never_counts_for_es(b7_runs):
     from proposed_method.stage_b_analysis import run_row
     pools = [{e.key for e in r.pool if e.origin != "local"} for r in b7_runs.values()]
@@ -259,6 +270,7 @@ def test_b8_k_effective_is_capped_at_n_minus_1():
     assert build_granular_neighborhood(inst, EGECSConfig(k=15).granular()).k_effective == n - 1 == 14
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b8_arms_share_dsde_and_budget(dsde_store):
     arms = {f"K{k}": BASELINE.with_(k=k) for k in (5, 10, 15)}
     runs = {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
@@ -271,6 +283,7 @@ def test_b8_arms_share_dsde_and_budget(dsde_store):
 
 
 # ------------------------------------------------------------------ B9: chain depth
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b9_depth_arms(dsde_store):
     arms = {f"depth{d}": BASELINE.with_(max_depth=d) for d in (1, 2, 3)}
     runs = {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
@@ -295,6 +308,7 @@ def _final():
     return yaml.safe_load(FINAL_YAML.read_text())
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b10_final_config_matches_winners_and_fixed_rules():
     doc = _final()
     winners = json.loads(Path("artifacts/stage_B/winners.json").read_text())
@@ -312,6 +326,7 @@ def test_b10_final_config_matches_winners_and_fixed_rules():
     assert sbr.final_arm().as_dict() == {k: pm[k] for k in StageBArm().as_dict()}
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_b10_final_config_runs_within_the_rules(dsde_store):
     arm = StageBArm(**{k: v for k, v in _final()["proposed_method"].items() if k in StageBArm().as_dict()})
     cfg = bm.BenchmarkConfig(instances=(SMOKE,), seeds=(1,), **arm.benchmark_kwargs())

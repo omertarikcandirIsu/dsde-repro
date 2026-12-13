@@ -22,6 +22,7 @@ PKG = Path(__file__).resolve().parents[1]
 
 
 # ------------------------------------------------------------- 1. theta
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_from_config_uses_config_theta_and_windows():
     inst = types.SimpleNamespace(windows=np.array([[0.0, 10.0], [5.0, 20.0]]))
     ctx = EvalContext.from_config(inst, DEFAULT_CONFIG)

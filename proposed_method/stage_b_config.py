@@ -10,7 +10,10 @@ seed). What stays fixed in every task (``FIXED``):
 * A1 / A2 / A3 off (route_elimination / load_aware / constraint_guided False;
   B1-B4, artifacts/stage_B/B1_B4_previous_results);
 * Pareto-ES target 3, include_seed_in_pareto False (DSDE routes never count);
-* theta = 5, N = 20, delivery / pickup 5:5 (instance files), baseline_py untouched.
+* theta = 5 (Stage B was run with it: STAGE_B_THETA), N = 20, delivery / pickup 5:5
+  (instance files), baseline_py untouched. On branch experiment/theta0-transition
+  FIXED["theta"] is the active DEFAULT_CONFIG.theta (0), i.e. what a Stage B run
+  would use now; the Stage B records keep theta 5.
 
 Winner rule (``choose_winner``), the same for every task: an arm replaces the
 incumbent (the current default) only when it is strictly better, in this order
@@ -26,6 +29,8 @@ from __future__ import annotations
 import math
 from dataclasses import asdict, dataclass, field, replace
 
+from baseline_py.config import DEFAULT_CONFIG
+
 SELECTION_INSTANCES = ("Ca1-2,3,50", "Ca1-2,3,100")
 SELECTION_SEEDS = (1, 2, 3)
 VALIDATION_SEEDS = (4, 5, 6)  # B10 only: never used to choose a setting
@@ -33,6 +38,7 @@ SMOKE_INSTANCE = "Ca1-2,3,15"
 TOTAL_FE = 2000
 DSDE_FRACTION = 0.5
 HV_TOL = 1e-4
+STAGE_B_THETA = 5.0  # theta of every Stage B run and record (artifacts/stage_B, tag ens001-final-v1)
 CV_REL_TOL = 0.01
 
 FIXED = {
@@ -45,7 +51,7 @@ FIXED = {
     "constraint_guided": False,
     "target_count": 3,
     "include_seed_in_pareto": False,
-    "theta": 5.0,
+    "theta": DEFAULT_CONFIG.theta,  # active run setting (BenchmarkConfig.dsde default); records: STAGE_B_THETA
     "N": 20,
     "shared_cache": True,
     "variant": "Proposed Method",

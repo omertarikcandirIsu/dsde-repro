@@ -18,7 +18,10 @@ same replayed U(0,1) stream on both sides (replay_rng.py, matlab/replay/):
 * aimFcn6.m incl. the three local-search levels (x(9)), routes compared
 
 Every replayed case also checks that both sides consumed the same number of
-random values. Upstream files are read only: aimFcn6.m/extractdata.m are run
+random values. The whole module runs twice: theta5 = the upstream time_violate.m
+(tau_load = 5, SOURCE_THETA5_CONFIG) and theta0 = a copy with tau_load = 0
+(matlab_parity.patched_time_violate, BaselineConfig(theta=0) = DEFAULT_CONFIG on
+branch experiment/theta0-transition). Upstream files are read only: aimFcn6.m/extractdata.m are run
 from patched copies (one-line All_routes2 patch, CSV path) and DSDE.m local
 functions from verbatim copies, all in a temporary folder.
 """
@@ -33,7 +36,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from baseline_py import DEFAULT_CONFIG, load_instance  # noqa: E402
+from baseline_py import DEFAULT_CONFIG, BaselineConfig, load_instance  # noqa: E402
 from baseline_py.decoder import aim_fcn6  # noqa: E402
 from baseline_py.dsde import cal_pnd, de_parameters, overall_cv  # noqa: E402
 from baseline_py.operators import (  # noqa: E402
@@ -168,16 +171,17 @@ def _to_mat(cases):
     return out
 
 
-@pytest.fixture(scope="module")
-def parity(tmp_path_factory):
+@pytest.fixture(scope="module", params=[5.0, 0.0], ids=["theta5", "theta0"])
+def parity(tmp_path_factory, request):
     import scipy.io as sio
 
     if mp.find_matlab() is None:
         pytest.skip("MATLAB not found")
+    theta = request.param
     tmp = tmp_path_factory.mktemp("ops")
     cases = build_cases()
     sio.savemat(tmp / "in.mat", _to_mat(cases))
-    patch = mp.write_patch_dir(tmp / "patch")
+    patch = mp.write_patch_dir(tmp / "patch", tau_load=None if theta == 5.0 else theta)
     mp.extract_local_functions(mp.DSDE_M, ["Neighbor_Sort", "overall_cv", "Cal_PND"], patch)
     alg = mp.UPSTREAM / "Algorithms"
     dirs = [alg / "Utility functions", alg / "Multi-objective optimization" / "DSDE",
@@ -192,7 +196,13 @@ def parity(tmp_path_factory):
     out = sio.loadmat(tmp / "out.mat", squeeze_me=True, struct_as_record=False)
     assert Path(str(out["which_rand"])).resolve() == (mp.REPLAY_DIR / "rand.m").resolve()
     assert Path(str(out["which_aimfcn6"])).resolve() == (patch / "aimFcn6.m").resolve()
-    return cases, out
+    tv = (mp.UPSTREAM / "Algorithms" / "2E-VRPLDTW" / "time_violate.m") if theta == 5.0 else (patch / "time_violate.m")
+    assert Path(str(out["which_tv"])).resolve() == tv.resolve()
+    return cases, out, theta
+
+
+def _cfg(parity) -> BaselineConfig:
+    return BaselineConfig(theta=parity[2])  # every other field = DEFAULT_CONFIG
 
 
 def _ml(out, key):
@@ -201,7 +211,7 @@ def _ml(out, key):
 
 def _pairs(parity, key):
     """(python case, MATLAB result) pairs; fails if MATLAB returned a different count."""
-    cases, out = parity
+    cases, out, _ = parity
     ml = _ml(out, key)
     assert len(ml) == len(cases[key]) > 0, key
     return list(zip(cases[key], ml))
@@ -301,7 +311,7 @@ def test_dsde_m_local_functions(parity):
 def test_problem_evaluation_relaxation_and_elite_guidance(parity):
     for k, m in _pairs(parity, "evaluation"):
         R = ReplayRNG(k["u"])
-        prob = TwoEVRPLDTWProblem(load_instance(PROBLEMS[k["cls"]]), DEFAULT_CONFIG, R)
+        prob = TwoEVRPLDTWProblem(load_instance(PROBLEMS[k["cls"]]), _cfg(parity), R)
         prob.fe = int(k["fe"])
         prob.elite = k["elite"].copy()
         pop = prob.evaluation(k["dec"])
@@ -317,7 +327,7 @@ def test_problem_evaluation_relaxation_and_elite_guidance(parity):
 def test_aimfcn6_routes_and_local_search_levels(parity):
     for k, m in _pairs(parity, "decode"):
         inst = load_instance(PROBLEMS[k["cls"]])
-        ctx = EvalContext(inst, inst.windows, DEFAULT_CONFIG.theta, DEFAULT_CONFIG.t1_row_fix)
+        ctx = EvalContext(inst, inst.windows, _cfg(parity).theta, _cfg(parity).t1_row_fix)
         seqs, routes = list(np.atleast_1d(m.seq_sat)), list(np.atleast_1d(m.route2))
         for j, x in enumerate(k["X"]):
             r = aim_fcn6(x, ctx)

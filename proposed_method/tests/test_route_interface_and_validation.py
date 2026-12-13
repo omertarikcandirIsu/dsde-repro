@@ -107,6 +107,7 @@ def test_unchanged_route_can_be_reevaluated(run15):
         assert ev.cons == tuple(ref[k] for k in ("c1", "c2", "c3", "c4", "c5"))
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_bridge_keeps_source_theta(run15):
     """EvalContext(...) alone defaults to theta 0; the bridge must use cfg.theta = 5."""
     inst, _, out = run15
@@ -195,6 +196,7 @@ def test_validator_matches_source_evaluator_at_theta0(run15):
     assert checked > 0
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_validator_reports_theta_difference_separately(run15):
     inst, _, out = run15
     snap = out.population[0]

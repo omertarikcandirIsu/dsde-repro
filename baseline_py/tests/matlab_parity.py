@@ -137,11 +137,19 @@ def patched_aimfcn6() -> str:
                        + anchor)
 
 
-def write_patch_dir(folder: Path) -> Path:
+def write_patch_dir(folder: Path, tau_load: float | None = None) -> Path:
+    """Patched copies in a temporary folder (upstream stays read only).
+
+    tau_load None: time_violate.m is the upstream file (tau_load = 5). A number: a copy of
+    time_violate.m with that hard-coded value (patched_time_violate) shadows the upstream one;
+    theta = 0 parity (branch experiment/theta0-transition) uses tau_load = 0.
+    """
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "extractdata.m").write_text(patched_extractdata(), encoding="utf-8")
     (folder / "aimFcn6.m").write_text(patched_aimfcn6(), encoding="utf-8")
+    if tau_load is not None:
+        (folder / "time_violate.m").write_text(patched_time_violate(tau_load), encoding="utf-8")
     return folder
 
 
@@ -174,12 +182,15 @@ def patched_problem_no_relax(cls: str) -> str:
 
 
 def patched_time_violate(tau_load: float) -> str:
-    """time_violate.m with another hard-coded tau_load (hypothesis test only)."""
+    """time_violate.m with another hard-coded tau_load (one line changed; upstream file untouched).
+
+    Used by the saved-runs hypothesis test and, with tau_load = 0, by the theta = 0 parity tests.
+    """
     src = (UPSTREAM / "Algorithms" / "2E-VRPLDTW" / "time_violate.m").read_bytes().decode("utf-8")
     line = "    tau_load = 5;\n"
     if src.count(line) != 1:
         raise RuntimeError("time_violate.m: tau_load line not found")
-    return src.replace(line, f"    tau_load = {tau_load:g};  % HYPOTHESIS: tau_load changed\n")
+    return src.replace(line, f"    tau_load = {tau_load:g};  % COPY: tau_load changed (upstream time_violate.m:25 = 5)\n")
 
 
 DSDE_M = UPSTREAM / "Algorithms" / "Multi-objective optimization" / "DSDE" / "DSDE.m"

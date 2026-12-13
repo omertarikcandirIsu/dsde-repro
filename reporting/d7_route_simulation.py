@@ -57,6 +57,15 @@ def instance(name):
     return load_instance(name)
 
 
+def record_context(inst):
+    """Evaluation context of the ENS001 v1 records drawn here (theta 5 = D5 THETA), never DEFAULT_CONFIG."""
+    from proposed_method.final_config import ENS001_DSDE_CONFIG, require_theta
+    from proposed_method.route_interface import evaluation_context
+    from reporting import d5_constraint_validation as d5
+    require_theta(ENS001_DSDE_CONFIG.theta, d5.THETA, "D7/D8 records")
+    return evaluation_context(inst, ENS001_DSDE_CONFIG)
+
+
 @lru_cache(maxsize=None)
 def raw(name):
     from reporting import d5_constraint_validation as d5
@@ -66,10 +75,10 @@ def raw(name):
 def solution(name: str, route2, end_sat, **meta) -> dict:
     """Decode and re-evaluate one stored route (source evaluator, original windows, theta = 5)."""
     from baseline_py.routing import evaluate_route2
-    from proposed_method.route_interface import drone_routes_from, evaluation_context, truck_routes_from
+    from proposed_method.route_interface import drone_routes_from, truck_routes_from
     inst = instance(name)
     route2 = [int(n) for n in route2]
-    ev = evaluate_route2(evaluation_context(inst), route2)
+    ev = evaluate_route2(record_context(inst), route2)
     trucks = truck_routes_from(inst, ev["seq_sat"], ev["cap_sat"])
     sorties = drone_routes_from(inst, route2, list(end_sat))
     cons = [float(ev[k]) for k in ("c1", "c2", "c3", "c4", "c5")]
@@ -116,9 +125,8 @@ def timeline(sol) -> list:
     The source does not time the truck's return to the depot or the drone's return flight; those two
     are derived at the source speeds and marked derived."""
     from baseline_py.routing import fly_back, fly_time, satellite_ready, split_subroutes, truck_time_first
-    from proposed_method.route_interface import evaluation_context
     inst = instance(sol["instance"])
-    ctx = evaluation_context(inst)
+    ctx = record_context(inst)
     ns, nd = inst.num_sat, inst.num_dep
     seq = sol["seq_sat"]
     tf = truck_time_first(inst, seq, ctx.t1_row_fix)

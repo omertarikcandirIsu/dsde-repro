@@ -28,9 +28,9 @@ P = Alg.result{end, 2};
 objs = P.objs; cons = P.cons; decs = P.decs; fe = Alg.result{end, 1};
 if strcmp(mode, 'replay'), used = replay_used(); else, used = -1; end
 which_dsde = which('DSDE'); which_rand = which('rand'); which_aim = which('aimFcn6');
-which_unifrnd = which('unifrnd');
+which_unifrnd = which('unifrnd'); which_tv = which('time_violate');
 genlog = GENLOG;
 save(out_file, 'objs', 'cons', 'decs', 'fe', 'used', 'which_dsde', 'which_rand', 'which_aim', ...
-     'which_unifrnd', 'genlog', '-v7');
+     'which_unifrnd', 'which_tv', 'genlog', '-v7');
 fprintf('%s maxFE %d (%s): FE %d, replay used %d, %d log records\n', prob_name, maxFE, mode, fe, used, numel(genlog));
 end

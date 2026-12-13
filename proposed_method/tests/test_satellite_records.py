@@ -88,6 +88,7 @@ def test_two_trucks_at_different_times_are_both_recorded(run30, snap):
     assert "deliveries: truck 1" in describe_report(rep)
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_shortfall_count_is_information_only(run30, snap):
     """Most of a satellite's load arriving late leaves early drone draws uncovered: counted,
     but the verdict is decided exactly as before (DÖNÜLECEK!! synchronisation rule)."""

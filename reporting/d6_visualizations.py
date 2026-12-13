@@ -94,7 +94,7 @@ def nondominated(points) -> list:
 def replay_store(store: Path, instances, seeds):
     """Replay stored DSDE runs through the frozen final benchmark (as D5); never starts a DSDE run."""
     from proposed_method import benchmark as bm
-    from proposed_method.final_config import final_benchmark_config
+    from proposed_method.final_config import ENS001_DSDE_CONFIG, final_benchmark_config
     from proposed_method.stage_b_runner import dsde_runs
     missing = [f"{n}__s{s}__fe{fe}" for n in instances for s in seeds for fe in (1000, 2000)
                if not (store / f"{n.replace(',', '_')}__s{s}__fe{fe}.pkl").exists()]
@@ -102,7 +102,7 @@ def replay_store(store: Path, instances, seeds):
         raise FileNotFoundError(f"stored DSDE runs missing: {missing}")
     cache = {}
     for fe in (1000, 2000):
-        for (n, s, f), r in dsde_runs(list(instances), list(seeds), fe, store).items():
+        for (n, s, f), r in dsde_runs(list(instances), list(seeds), fe, store, dsde=ENS001_DSDE_CONFIG).items():
             cache[(n, s, f)] = r
             if f == 2000:
                 cache[(n, s)] = r

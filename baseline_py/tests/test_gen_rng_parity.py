@@ -59,11 +59,13 @@ def test_python_replay_records_follow_the_dsde_m_stages():
 
 @live
 @needs_instance
+@pytest.mark.parametrize("theta", [5.0, 0.0], ids=["theta5", "theta0"])
 @pytest.mark.parametrize("stream_seed", [1, 2, 3])
-def test_generation_parity_ca1_23_15_fe200(stream_seed, tmp_path):
+def test_generation_parity_ca1_23_15_fe200(stream_seed, theta, tmp_path):
     if mp.find_matlab() is None:
         pytest.skip("MATLAB not found")
-    r = g.run_case("Ca1-2,3,15", 200, stream_seed, out_root=tmp_path)
+    r = g.run_case("Ca1-2,3,15", 200, stream_seed, out_root=tmp_path, theta=theta)
+    assert r["meta"]["which"]["time_violate"].endswith("time_violate.m")
     C = r["compare"]
     assert C["generations_matlab"] == C["generations_python"] == 9
     assert C["first_mismatch"] is None, C["first_mismatch"]

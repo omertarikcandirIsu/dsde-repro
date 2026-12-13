@@ -160,6 +160,7 @@ def test_feasibility_defaults_are_the_source_evaluator(monkeypatch):
     assert seen["cfg"].feasibility == "evaluator"
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_seed_outcomes(bench):
     assert not any(r.has_feasible_evaluator or r.has_feasible_both for r in bench.records if r.seed == 1)
     s3 = {r.variant: r for r in bench.records if r.seed == 3}
@@ -219,6 +220,7 @@ def test_original_data_not_modified(cache):
 
 
 # ============================================================ visualization
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_pareto_and_convergence_data(bench, tmp_path):
     data = vz.pareto_front_data(bench.runs, NAME, 3)
     assert set(data) == set(bm.VARIANTS) and data["Original DSDE"] == []

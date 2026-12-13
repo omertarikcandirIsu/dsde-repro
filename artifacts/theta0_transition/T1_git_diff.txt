@@ -1,0 +1,2641 @@
+# T1 diff against T0 commit 135789e
+ .../theta0_transition/T1_theta_parameter_audit.csv |  36 ++
+ .../T1_theta_transition_report.md                  | 110 ++++
+ .../theta0_transition/matlab_theta0/sha256.txt     |   2 +
+ .../matlab_theta0/time_violate.diff                |   4 +
+ .../theta0_transition/matlab_theta0/time_violate.m | 568 +++++++++++++++++++++
+ .../theta0_transition/theta0_basic_config.yaml     | 148 ++++++
+ baseline_py/__init__.py                            |   4 +-
+ baseline_py/config.py                              |  30 +-
+ baseline_py/tests/gen_rng_parity.py                |  35 +-
+ baseline_py/tests/matlab/eval_aimfcn6.m            |   3 +-
+ .../tests/matlab/gen_rng/run_dsde_gen_parity.m     |   4 +-
+ baseline_py/tests/matlab/operators_parity.m        |   1 +
+ baseline_py/tests/matlab_parity.py                 |  17 +-
+ baseline_py/tests/test_decoder_matlab.py           |  15 +-
+ baseline_py/tests/test_dsde_baseline.py            |   2 +
+ baseline_py/tests/test_gen_rng_parity.py           |   6 +-
+ baseline_py/tests/test_operators_matlab.py         |  28 +-
+ baseline_py/tests/test_safety_guards.py            |   1 +
+ conftest.py                                        |  24 +
+ proposed_method/dsde_store.py                      | 117 +++++
+ proposed_method/final_config.py                    |  30 +-
+ proposed_method/route_interface.py                 |   3 +-
+ proposed_method/route_validation.py                |   8 +-
+ proposed_method/stage_b_config.py                  |  10 +-
+ proposed_method/stage_b_runner.py                  |  18 +-
+ .../tests/test_benchmark_and_visualization.py      |   2 +
+ proposed_method/tests/test_both_feasibility.py     |   7 +
+ proposed_method/tests/test_cli_report.py           |   1 +
+ proposed_method/tests/test_depth_stats.py          |   1 +
+ proposed_method/tests/test_ejection_chain.py       |   4 +
+ proposed_method/tests/test_eval_cache.py           |   1 +
+ proposed_method/tests/test_fe_budget.py            |   1 +
+ proposed_method/tests/test_final_config.py         |   5 +-
+ proposed_method/tests/test_new_points.py           |   1 +
+ .../tests/test_route_interface_and_validation.py   |   2 +
+ proposed_method/tests/test_runtime_accounting.py   |   1 +
+ proposed_method/tests/test_satellite_records.py    |   1 +
+ proposed_method/tests/test_stage_b.py              |  15 +
+ proposed_method/tests/test_stage_b_review.py       |   2 +
+ proposed_method/tests/test_theta0_transition.py    | 183 +++++++
+ proposed_method/theta0_config.py                   | 141 +++++
+ reporting/d5_closure.py                            |   9 +-
+ reporting/d5_constraint_validation.py              |   9 +-
+ reporting/d6_visualizations.py                     |   4 +-
+ reporting/d7_route_simulation.py                   |  16 +-
+ reporting/d8_technical_visualizations.py           |   3 +-
+ 46 files changed, 1564 insertions(+), 69 deletions(-)
+
+diff --git a/artifacts/theta0_transition/T1_theta_parameter_audit.csv b/artifacts/theta0_transition/T1_theta_parameter_audit.csv
+new file mode 100644
+index 0000000..1dd542a
+--- /dev/null
++++ b/artifacts/theta0_transition/T1_theta_parameter_audit.csv
+@@ -0,0 +1,36 @@
++File,Line,Parameter,Old,New,Purpose,Runtime effect,Verification
++baseline_py/config.py,65,BaselineConfig.theta,5.0,0.0 (ENS001_THETA=5 only for the explicit theta=5 regression run; any other value raises),Paper standard benchmark theta=0 (Article_2 §5.2.2 p.17),Every DSDE / evaluator / validator using DEFAULT_CONFIG now takes time_violate's no-queue path,test_theta0_transition::test_default_is_theta0_and_only_theta_differs_from_the_source_value
++baseline_py/config.py,87,SOURCE_THETA5_CONFIG,(none),BaselineConfig(theta=5.0),Named source value (time_violate.m:25) for ENS001 v1 records and unmodified-MATLAB parity,"None for theta=0 runs; used by final_config, D5-D8, parity tests",test_ens001_final_record_stays_theta5
++baseline_py/config.py,1-14,module docstring,theta = 5 described as default,"theta = 0 default, 5 = source value / SOURCE_THETA5_CONFIG",Documentation,None,review
++baseline_py/__init__.py,"6,10",exports,-,+SOURCE_THETA5_CONFIG,Import convenience,None,import in tests
++proposed_method/route_validation.py,"286,299",validate_solution(theta=...) default,5.0,None -> DEFAULT_CONFIG.theta (active config),Validator default follows the active config,Calls without theta (none in production) use theta 0,test_validator_default_theta_follows_the_active_config
++proposed_method/route_interface.py,17-18,docstring,source default 5,DEFAULT_CONFIG 0; source 5 = SOURCE_THETA5_CONFIG,Documentation,None,review
++proposed_method/stage_b_config.py,54,FIXED['theta'],5.0,DEFAULT_CONFIG.theta,FIXED states the setting a Stage B run would actually use,Records written now say theta 0; old Stage B records unchanged,test_stage_b (theta5 run)
++proposed_method/stage_b_config.py,41,STAGE_B_THETA,(none),5.0,Theta of the Stage B records,None,review
++proposed_method/stage_b_runner.py,84-101,dsde_runs(dsde=...),"DEFAULT_CONFIG, theta-less pickle names",refuses theta != 5 (theta-less legacy store holds theta 5 only); optional dsde arg,T1.5: a theta=5 pool can never be reused at theta 0,Stage B runners cannot run on this branch without explicit theta 5,test_legacy_theta_less_store_refuses_theta0
++proposed_method/final_config.py,"43,61,143",ENS001 final DSDE config,"DEFAULT_CONFIG (implicit, theta 5)",ENS001_DSDE_CONFIG = SOURCE_THETA5_CONFIG (explicit); YAML theta must equal the dsde passed,"Keep final_config.yaml (A1+A2+V1, theta 5) a historical record; never reuse it at theta 0",Rebuilding the ENS001 v1 config still gives theta 5; YAML unchanged,"test_ens001_final_record_stays_theta5, test_final_config (theta5 run)"
++proposed_method/final_config.py,46,require_theta(),(none),raises on theta mismatch,Guard used by D5/D5-closure/D7/D8,Wrong theta -> ValueError,test_ens001_final_record_stays_theta5
++proposed_method/dsde_store.py,new,theta-keyed DSDE store,(none),"key = theta, instance, seed, max_fe, N, full config sha256, baseline_py source sha256, instance CSV sha256; sidecar + pickle sha256; mismatch raises",T1.5 cache isolation,All T2-T4 DSDE runs,test_store_is_keyed_by_theta_and_rejects_mismatches
++proposed_method/theta0_config.py,new,theta=0 basic configuration,(none),"Stage B arm, A1/A2/A3/V1 off, shared_cache False, dsde=DEFAULT_CONFIG; check() reads the runtime objects",T3/T4 configuration; writes theta0_basic_config.yaml,Used by run_theta0.py,test_theta0_basic_config_effective_objects_and_yaml
++reporting/d5_constraint_validation.py,"61,338-351",THETA,5.0 (constant),"5.0 + guards: YAML theta, ENS001_DSDE_CONFIG and replay config must equal it",D5 validates theta=5 records; refuses another theta,D5 replay passes dsde=ENS001_DSDE_CONFIG,reporting tests (both runs)
++reporting/d5_closure.py,"128-134,174,254",EvalContext theta,DEFAULT_CONFIG.theta,ENS001_DSDE_CONFIG.theta (5) + guard,Python side compared with unmodified MATLAB (tau_load=5),None at theta 5; would have been wrong at 0,reporting tests
++reporting/d6_visualizations.py,105,dsde_runs,no dsde,dsde=ENS001_DSDE_CONFIG,Replays theta=5 records,None,reporting tests
++reporting/d7_route_simulation.py,"60,81,129",evaluation_context,DEFAULT_CONFIG,record_context(): ENS001_DSDE_CONFIG + guard,Re-evaluates theta=5 records,None,test_reporting_stages_evaluate_theta5_records_only
++reporting/d8_technical_visualizations.py,47,ctx_of,evaluation_context(DEFAULT_CONFIG),"d7.record_context (theta 5, checked)",Same,None,reporting tests
++baseline_py/tests/matlab_parity.py,"140,193",write_patch_dir(tau_load),upstream time_violate only,tau_load=0 writes a one-line-changed copy that shadows upstream,T1.2 / T2.1 MATLAB theta=0 copy; upstream archive untouched,Test-only,"test_decoder_matlab, test_operators_matlab, test_gen_rng_parity (theta0 ids)"
++baseline_py/tests/gen_rng_parity.py,"117,267,422",theta argument,python DEFAULT_CONFIG / MATLAB upstream,theta param (default 5 = unmodified source),Generation-level parity at theta 0,Test-only,test_gen_rng_parity[theta0]
++baseline_py/tests/matlab/*.m,"eval_aimfcn6:19, operators_parity:137, run_dsde_gen_parity:31",which('time_violate'),-,saved,Prove which time_violate MATLAB ran,Test-only,asserted in parity tests
++conftest.py,new,markers theta5 / theta0,-,theta5 tests skip at theta 0 and run with ENS001_THETA=5; theta0 the reverse,Keep every theta=5 expectation unchanged and run explicitly,Test-only,T2_regression_report
++44 tests in 16 test modules,@pytest.mark.theta5,test expectations,implicit theta 5 via DEFAULT_CONFIG,"marked theta5, unchanged",No theta=5 expectation silently replaced,Test-only,ENS001_THETA=5 run
++proposed_method/tests/test_final_config.py,103,dsde_runs call,implicit DEFAULT_CONFIG,dsde=fc.ENS001_DSDE_CONFIG,Replay of theta=5 V1 records,Test-only,theta0 and theta5 runs
++artifacts/theta0_transition/matlab_theta0/time_violate.m,25,tau_load,5,0,Separate MATLAB working copy (DSDE-2EVRPLDTW-main unmodified),MATLAB theta=0 runs,"time_violate.diff, sha256.txt"
++baseline_py/routing.py,566,theta <= 1e-12 dispatch,unchanged,unchanged,theta=0 -> _eval_without_loading_queue (= MATLAB time_violate.m:90-91),theta 0 path,"test_theta0_uses_the_no_queue_path_everywhere, test_no_queue_path_is_matlab_eval_without_loading_queue"
++baseline_py/routing.py,47,EvalContext theta default,0.0,unchanged,Bare default already 0; production passes cfg.theta,None,test_safety_guards::test_no_production_evalcontext_without_theta
++baseline_py/decoder.py,-,theta (aimFcn6 weight vector),unchanged,unchanged,Unrelated to tau_load (aimFcn6.m:58-64 feature weights),None,n/a
++proposed_method/eval_cache.py,73,context_key(theta),unchanged,unchanged,Already keyed by theta,None,test_evaluation_cache_keys_include_theta
++"proposed_method/{ejection_chain,hybrid,pareto_es,route_elimination,egecs,oc_estimate,visualization,benchmark}.py",-,cfg.theta,unchanged,unchanged,Read theta from the run config,Follow the active config,full test suite
++artifacts/stage_B/final_config.yaml,-,fixed.theta / effective.dsde.theta,5.0,unchanged (historical),ENS001 v1 record,None,test_final_config (theta5)
++"artifacts/* historical drivers (run_f2.py, run_experiment.py, run_comparison.py, run_benchmark_50_100.py, run_ablation_50.py, run_sweep.py, ...)",-,implicit DEFAULT_CONFIG,unchanged,unchanged (records),Old experiment records,A rerun on this branch would be theta 0 (legacy store refuses it),not run
++"baseline_py/run_stage4.py, compare_matlab_100.py, compare_hv_matlab.py, check_saved_runs_hypothesis.py",-,DEFAULT_CONFIG / text 'theta=5',unchanged,unchanged (historical scripts),Records of earlier stages,Not run in T2-T5,not run
++dsde_clean_bench/*,"config.py:52, verify.py",theta 5.0,unchanged,unchanged,"Separate legacy copy, not used by T2-T5",None,not run
++discrepancy_log.md,row 3,decision text,unchanged,unchanged,User decision record (not edited per brief),None,n/a
+diff --git a/artifacts/theta0_transition/T1_theta_transition_report.md b/artifacts/theta0_transition/T1_theta_transition_report.md
+new file mode 100644
+index 0000000..8033997
+--- /dev/null
++++ b/artifacts/theta0_transition/T1_theta_transition_report.md
+@@ -0,0 +1,110 @@
++# T1 — theta = 0 as the standard default
++
++Branch `experiment/theta0-transition` (worktree `dsde-repro-theta0`). Parent commit: T0 `135789e`.
++
++## T1.1 Source check
++
++| Source | What it says |
++|---|---|
++| Article_2 §5.2.2 p.17 | "In the standard benchmark experiments and algorithm comparisons, the parcel dispatch preparation time θ was set to 0 ... The nonzero cases, θ = 1, 2, 3, 4, 5 min, were examined only in the sensitivity analysis." |
++| Article_2 §3 (p.7, symbol list and text) | θ is the per-parcel preparation time; θ = 0 in the standard comparisons, nonzero values only in the sensitivity analysis. |
++| Article_2 §5.7 p.28 | The sensitivity subsection varies θ; the baseline is θ = 0 for comparability. |
++| MATLAB `time_violate.m:23-25` | `% tau_load = get_theta_value(data, vrp2e);` is commented out (that function defaults to 0, lines 217-238); `tau_load = 5;` is hard-coded. |
++| MATLAB `time_violate.m:90-91` | `if tau_load <= 1e-12` → `eval_without_loading_queue` (lines 243-315). |
++
++Conclusion: θ = 0 is the paper's benchmark parameter. θ = 5 is the hard-coded source value and becomes the θ = 5 sensitivity case and the ENS001 v1 record.
++
++## T1.2 Changes
++
++The full list is in `T1_theta_parameter_audit.csv` (35 rows: the changed lines and the active theta sites that were scanned but left unchanged). The diff is in `T1_git_diff.txt`.
++
++### Active defaults
++
++* `baseline_py/config.py`: `BaselineConfig.theta` changed from 5.0 to 0.0.
++  * `SOURCE_THETA5_CONFIG = BaselineConfig(theta=5.0)` names the source value.
++  * `ENS001_THETA=5` is accepted only for the explicit θ = 5 regression test run. Any value other than 0 or 5 raises an error.
++  * Only theta differs between the two configs (tested).
++* `proposed_method/route_validation.validate_solution`: the default theta changed from 5.0 to "the active `DEFAULT_CONFIG.theta`". No production caller relies on the default.
++* `proposed_method/stage_b_config.FIXED["theta"]` is now `DEFAULT_CONFIG.theta`, the value a run would actually use. `STAGE_B_THETA = 5.0` records the value the Stage B runs used.
++
++### MATLAB
++
++* A separate working copy is in `matlab_theta0/time_violate.m`.
++  * It differs from the upstream file in one line only (`tau_load = 0;`), as shown by `time_violate.diff` and `sha256.txt`.
++  * `DSDE-2EVRPLDTW-main/` is unmodified (`git status` is clean).
++* The parity tests write the same copy into their temporary patch folder (`matlab_parity.write_patch_dir(tau_load=0)`). They also assert through `which('time_violate')` that MATLAB used that copy.
++
++### ENS001 v1 record (θ = 5) kept apart
++
++* `final_config.py` rebuilds the A1+A2+V1 configuration with the explicit `ENS001_DSDE_CONFIG` (θ = 5) and no longer uses DEFAULT_CONFIG.
++* `benchmark_config_from_yaml` requires the YAML's N and theta to equal the DSDE config it is given. A θ = 0 config is refused for the θ = 5 YAML.
++* `artifacts/stage_B/final_config.yaml` is unchanged (historical).
++* The θ = 5 selection of A1+A2+V1 is **not** carried over to θ = 0.
++
++### New θ = 0 basic configuration
++
++* `proposed_method/theta0_config.py` writes `theta0_basic_config.yaml`.
++* It uses the Stage B arm (pareto_balanced / sequential / population, k 5, depth 2, ES local).
++* A1, A2, A3 and V1 are off; `shared_cache` is False; the shared budget is 2000 / 1000 / ≤ 1000, with at most 500 per seed.
++* `check()` reads the runtime HybridConfig, EGECSConfig and ParetoESConfig objects and asserts these values. It also asserts that the ES target is the only difference between "DSDE + EGECS" and "DSDE + EGECS + Pareto-ES".
++
++### Reporting stages D5, D5-closure, D6, D7, D8
++
++These stages validate or redraw θ = 5 records. They now:
++* evaluate with `ENS001_DSDE_CONFIG`;
++* refuse a theta mismatch through `final_config.require_theta`. D5 checks the YAML theta, the config theta and the replay config theta.
++
++No D stage was run; only their tests were run.
++
++### `route_interface`
++
++`evaluation_context` and `reevaluate_routes` already take `cfg.theta` through `EvalContext.from_config`. Only the docstring changed.
++
++### Unchanged on purpose
++
++* `baseline_py/routing.py`, the decoder (its "theta" is the aimFcn6 weight vector, not unrelated code touched), and every DSDE, DE, TWR, epsilon, CV, EGECS, ES and A1/A2/A3/V1 mechanism.
++* The `discrepancy_log.md` decisions.
++* `dsde_clean_bench/`.
++* The historical experiment drivers and records.
++
++## T1.3 θ = 0 path
++
++* `routing.time_violate` uses `ctx.theta <= 1e-12`, which leads to `_eval_without_loading_queue`. This is the same threshold and the same branch as MATLAB.
++* `test_theta0_uses_the_no_queue_path_everywhere` runs a whole DSDE run, decoder included, with the queue function replaced by a failing stub. The queue function is never called.
++* `test_no_queue_path_is_matlab_eval_without_loading_queue` checks c4 on 30 random route2 vectors against an independent implementation of `eval_without_loading_queue`'s rules:
++  * `t_arr = max(ready + fly1, e1)`;
++  * late if `t_arr > l`;
++  * `t_prev = t_arr + s`;
++  * later customers start at `max(t_arr, e)`.
++* `test_theta_only_removes_loading_delay`: for the same routes, θ = 0 and θ = 5 give identical F1, F2, c1, c2 and c3. c4 at θ = 0 is never larger, and is smaller for some routes.
++* MATLAB-level parity at θ = 0 is in T2.
++
++## T1.4 Algorithm untouched
++
++`git diff ens001-final-v1 -- baseline_py` shows only these changes:
++* `config.py` (theta default, `SOURCE_THETA5_CONFIG`, regression switch) and `__init__.py` (export);
++* the test harness files under `baseline_py/tests/` (θ parameter, `which` checks, θ = 5 markers).
++
++No file of the DSDE port's algorithm (`dsde.py`, `problem.py`, `operators.py`, `selection.py`, `sorting.py`, `routing.py`, `decoder.py`, `metrics.py`) changed. In `proposed_method/` only config, store and validator-default files changed.
++
++Other port issues noticed: none new. Earlier ones remain recorded in `discrepancy_log.md`.
++
++## T1.5 Cache isolation
++
++* `proposed_method/dsde_store.py` is a new store. Its key is:
++  * theta, instance, seed, max_fe, N;
++  * the sha256 of the whole effective BaselineConfig;
++  * the sha256 of `baseline_py/*.py`;
++  * the sha256 of the instance CSV.
++* Theta is part of the file name.
++* Each pickle has a sidecar with its sha256 and the measured DSDE wall time.
++* A key or hash mismatch raises `StoreMismatch`. Nothing is silently reused or overwritten.
++* The legacy store (`stage_b_runner.dsde_runs`, file names without theta) now refuses any config whose theta is not 5. A θ = 5 pool therefore cannot reach a θ = 0 run.
++* The shared evaluator cache stays off (`shared_cache: false`). `eval_cache.context_key` already includes theta.
++
++## Tests after T1
++
++* θ = 0, the default: 0 failures except `test_capacity_guard::test_baseline_py_has_no_capacity_change`. That test compares the working tree with HEAD, so it fails only while T1 is uncommitted; it is re-run after the commit (see T2_regression_report.md).
++* θ = 5 (`ENS001_THETA=5`): the same single, commit-dependent failure.
++
++Full counts are in T2_regression_report.md.
+diff --git a/artifacts/theta0_transition/matlab_theta0/sha256.txt b/artifacts/theta0_transition/matlab_theta0/sha256.txt
+new file mode 100644
+index 0000000..c3dcb18
+--- /dev/null
++++ b/artifacts/theta0_transition/matlab_theta0/sha256.txt
+@@ -0,0 +1,2 @@
++130114c9fcba077800ae50ec312234f86b26ee81556bfa5b8f951bc67d59a522  DSDE-2EVRPLDTW-main/PlatEMO-2EVRPLDTW/Algorithms/2E-VRPLDTW/time_violate.m
++3fce2e6c74d87873ae313ff20fcc7212ff438a696dc57f56e3f6c4b565aa61f9  artifacts/theta0_transition/matlab_theta0/time_violate.m
+diff --git a/artifacts/theta0_transition/matlab_theta0/time_violate.diff b/artifacts/theta0_transition/matlab_theta0/time_violate.diff
+new file mode 100644
+index 0000000..d784ca5
+--- /dev/null
++++ b/artifacts/theta0_transition/matlab_theta0/time_violate.diff
+@@ -0,0 +1,4 @@
++25c25
++<     tau_load = 5;
++---
++>     tau_load = 0;  % COPY: tau_load changed (upstream time_violate.m:25 = 5)
+diff --git a/artifacts/theta0_transition/matlab_theta0/time_violate.m b/artifacts/theta0_transition/matlab_theta0/time_violate.m
+new file mode 100644
+index 0000000..0c90592
+--- /dev/null
++++ b/artifacts/theta0_transition/matlab_theta0/time_violate.m
+@@ -0,0 +1,568 @@
++function fvlt2 = time_violate(seq_sat, seq_cus, data, vrp2e)
++    num_dep = size(vrp2e.rad_ds,1);
++    num_sat = vrp2e.num_sat;
++    num_cus = vrp2e.num_cus;
++
++    %% -------- services / windows --------
++    if isfield(data,'Services') && ~isempty(data.Services)
++        service = data.Services(:)';
++    elseif isfield(vrp2e,'service') && ~isempty(vrp2e.service)
++        service = vrp2e.service(:)';
++    else
++        service = zeros(1, num_sat + num_cus);
++    end
++
++    if isfield(data,'Windows') && ~isempty(data.Windows)
++        windows = data.Windows;
++    elseif isfield(vrp2e,'Windows') && ~isempty(vrp2e.Windows)
++        windows = vrp2e.Windows;
++    else
++        windows = [zeros(num_cus,1), inf(num_cus,1)];
++    end
++
++    %% -------- theta / loading parameter --------
++    % tau_load = get_theta_value(data, vrp2e);
++    tau_load = 0;  % COPY: tau_load changed (upstream time_violate.m:25 = 5)
++
++    %% -------- T1 / T2 --------
++    T1 = [];
++    if isfield(data,'T1') && ~isempty(data.T1)
++        T1 = data.T1;
++    end
++    hasT2 = isfield(data,'T2') && ~isempty(data.T2);
++
++    %% -------- compute truck arrival times along seq_sat --------
++    time_first = zeros(1, numel(seq_sat));  % arrival before service
++
++    if isfield(data,'time_first') && ~isempty(data.time_first) && numel(data.time_first) == numel(seq_sat)
++        time_first = data.time_first(:)';
++    elseif ~isempty(T1) && numel(seq_sat) >= 2
++        try
++            for i = 2:numel(seq_sat)
++                prev = seq_sat(i-1);
++                cur  = seq_sat(i);
++
++                if prev <= num_dep
++                    % depot -> satellite
++                    time_first(i) = time_first(i-1) + T1(prev, cur - num_dep);
++                else
++                    % satellite -> satellite
++                    sat_prev = prev - num_dep;
++                    time_first(i) = time_first(i-1) + service(sat_prev) + T1(sat_prev, cur - num_dep);
++                end
++            end
++        catch
++            time_first(:) = 0;
++        end
++    end
++
++    %% -------- satellite ready time --------
++    % sat_ready(s) = truck arrival at satellite s + satellite handling time
++    sat_ready = zeros(1, num_sat);
++    for s = 1:num_sat
++        node_id = num_dep + s;
++        pos = find(seq_sat == node_id, 1, 'first');
++
++        if ~isempty(pos)
++            sat_ready(s) = time_first(pos) + service(s);
++        else
++            sat_ready(s) = 0;
++        end
++    end
++
++    %% -------- empty second-echelon sequence --------
++    fvlt2 = 0;
++    if isempty(seq_cus)
++        return;
++    end
++
++    sat_pos = find(seq_cus <= num_sat);
++    if isempty(sat_pos)
++        return;
++    end
++
++    %% ================================================================
++    %  Critical equivalence:
++    %  If theta = 0, use the original time-window evaluation logic.
++    %  This ensures that the new function is exactly consistent with the
++    %  previous evaluator under the standard benchmark setting.
++    %% ================================================================
++    if tau_load <= 1e-12
++        fvlt2 = eval_without_loading_queue(seq_cus, sat_ready, service, windows, ...
++                                           num_sat, vrp2e, data, hasT2);
++        return;
++    end
++
++    %% -------- build subroute list --------
++    nR = numel(sat_pos);
++    sat_of_r = zeros(1, nR);
++    cus_cell = cell(1, nR);
++    firstE   = inf(1, nR);
++
++    for r = 1:nR
++        sidx = sat_pos(r);
++        eidx = numel(seq_cus);
++
++        if r < nR
++            eidx = sat_pos(r+1) - 1;
++        end
++
++        nodes = seq_cus(sidx:eidx);  % [sat, c1, c2, ...]
++        sat = nodes(1);
++        cus = nodes(nodes > num_sat);
++
++        sat_of_r(r) = sat;
++        cus_cell{r} = cus;
++
++        if ~isempty(cus)
++            idx = cus(1) - num_sat;
++            if idx >= 1 && idx <= size(windows,1)
++                firstE(r) = windows(idx,1);
++            end
++        end
++    end
++
++    %% -------- queue simulation per satellite --------
++    % q_end(s): time when the loading/preparation server at satellite s
++    % becomes available again.
++    q_end = sat_ready;
++
++    for s = 1:num_sat
++
++        ridx = find(sat_of_r == s);
++        if isempty(ridx)
++            continue;
++        end
++
++        % If the chromosome does not explicitly encode dispatch order among
++        % routes from the same satellite, an earliest-first loading sequence
++        % is used as a reasonable operational dispatch rule.
++        [~, ord] = sortrows([firstE(ridx).', ridx(:)], [1 2]);
++        ridx = ridx(ord);
++
++        for ii = 1:numel(ridx)
++            r = ridx(ii);
++            cus = cus_cell{r};
++
++            if isempty(cus)
++                continue;
++            end
++
++            % Only outbound delivery parcels require loading/preparation.
++            units = loading_units(vrp2e, data, cus, num_sat);
++
++            if units > 0
++                load_start = max(sat_ready(s), q_end(s));
++                load_end   = load_start + tau_load * units;
++
++                % Loading server is released after loading ends.
++                % Ground waiting before takeoff does not block the next loading task.
++                q_end(s) = load_end;
++            else
++                % Pure pickup route or no outbound delivery parcel:
++                % no delivery-parcel loading queue is imposed.
++                load_end = sat_ready(s);
++            end
++
++            % ------- first customer -------
++            c1 = cus(1);
++            fly1 = fly_time_min(s, c1, num_sat, vrp2e, data, hasT2);
++
++            e1 = windows(c1 - num_sat, 1);
++            l1 = windows(c1 - num_sat, 2);
++
++            % Delayed takeoff is still allowed after loading is completed.
++            depart = max(load_end, e1 - fly1);
++            t_arr  = depart + fly1;
++
++            if t_arr > l1
++                fvlt2 = fvlt2 + (t_arr - l1);
++            end
++
++            if numel(service) >= c1
++                t_prev = t_arr + service(c1);
++            else
++                t_prev = t_arr;
++            end
++
++            % ------- subsequent customers -------
++            for k = 2:numel(cus)
++                cur = cus(k);
++                fly = fly_time_min(cus(k-1), cur, num_sat, vrp2e, data, hasT2);
++
++                t_arr = t_prev + fly;
++
++                e = windows(cur - num_sat, 1);
++                l = windows(cur - num_sat, 2);
++
++                if t_arr > l
++                    fvlt2 = fvlt2 + (t_arr - l);
++                end
++
++                t_start = max(t_arr, e);
++
++                if numel(service) >= cur
++                    t_prev = t_start + service(cur);
++                else
++                    t_prev = t_start;
++                end
++            end
++        end
++    end
++end
++
++%% ========================================================================
++%  Helper 1: theta value
++%% ========================================================================
++function tau_load = get_theta_value(data, vrp2e)
++    % Default must be 0, otherwise theta=0 benchmark setting may be broken.
++    tau_load = 0;
++
++    if isfield(data,'theta') && ~isempty(data.theta)
++        tau_load = data.theta;
++    elseif isfield(data,'tau_load') && ~isempty(data.tau_load)
++        tau_load = data.tau_load;
++    elseif isfield(data,'LOAD_TIME_PER_UNIT') && ~isempty(data.LOAD_TIME_PER_UNIT)
++        tau_load = data.LOAD_TIME_PER_UNIT;
++    elseif isfield(data,'load_time_per_unit') && ~isempty(data.load_time_per_unit)
++        tau_load = data.load_time_per_unit;
++    elseif isfield(vrp2e,'theta') && ~isempty(vrp2e.theta)
++        tau_load = vrp2e.theta;
++    elseif isfield(vrp2e,'tau_load') && ~isempty(vrp2e.tau_load)
++        tau_load = vrp2e.tau_load;
++    end
++
++    if ~isfinite(tau_load) || tau_load < 0
++        tau_load = 0;
++    end
++end
++
++%% ========================================================================
++%  Helper 2: original evaluator logic when theta = 0
++%% ========================================================================
++function fvlt2 = eval_without_loading_queue(seq_cus, sat_ready, service, windows, ...
++                                            num_sat, vrp2e, data, hasT2)
++    fvlt2 = 0;
++
++    sat_pos = find(seq_cus <= num_sat);
++    if isempty(sat_pos)
++        return;
++    end
++
++    for r = 1:numel(sat_pos)
++
++        sidx = sat_pos(r);
++        eidx = numel(seq_cus);
++
++        if r < numel(sat_pos)
++            eidx = sat_pos(r+1) - 1;
++        end
++
++        nodes = seq_cus(sidx:eidx);  % [sat, c1, c2, ...]
++        sat = nodes(1);
++        cus = nodes(nodes > num_sat);
++
++        if isempty(cus)
++            continue;
++        end
++
++        t_prev = sat_ready(sat);
++
++        % First customer: delayed takeoff is allowed.
++        c1 = cus(1);
++        fly1 = fly_time_min(sat, c1, num_sat, vrp2e, data, hasT2);
++
++        e1 = windows(c1 - num_sat, 1);
++        l1 = windows(c1 - num_sat, 2);
++
++        t_arr = max(t_prev + fly1, e1);
++
++        if t_arr > l1
++            fvlt2 = fvlt2 + (t_arr - l1);
++        end
++
++        if numel(service) >= c1
++            t_prev = t_arr + service(c1);
++        else
++            t_prev = t_arr;
++        end
++
++        for k = 2:numel(cus)
++            cur = cus(k);
++            fly = fly_time_min(cus(k-1), cur, num_sat, vrp2e, data, hasT2);
++
++            t_arr = t_prev + fly;
++
++            e = windows(cur - num_sat, 1);
++            l = windows(cur - num_sat, 2);
++
++            if t_arr > l
++                fvlt2 = fvlt2 + (t_arr - l);
++            end
++
++            t_start = max(t_arr, e);
++
++            if numel(service) >= cur
++                t_prev = t_start + service(cur);
++            else
++                t_prev = t_start;
++            end
++        end
++    end
++end
++
++%% ========================================================================
++%  Helper 3: flight time
++%% ========================================================================
++function fly = fly_time_min(from_node, to_node, num_sat, vrp2e, data, hasT2)
++    % Return flight time in minutes from from_node to customer to_node.
++    % Prefer data.T2 if available.
++    if hasT2
++        try
++            fly = data.T2(from_node, to_node - num_sat);
++            if isfinite(fly)
++                return;
++            end
++        catch
++        end
++    end
++
++    fly = vrp2e.dis_sc(from_node, to_node) / max(1e-9, vrp2e.V) * 60;
++end
++
++%% ========================================================================
++%  Helper 4: loading units for outbound delivery parcels
++%% ========================================================================
++function units = loading_units(vrp2e, data, cus, num_sat)
++    % Count the number of outbound delivery parcels that need loading.
++    % By default, one delivery customer corresponds to one outbound delivery
++    % parcel. If LOAD_UNIT_MODE = 'demand', demand quantity is used instead.
++
++    units = 0;
++
++    if isempty(cus)
++        return;
++    end
++
++    unitMode = 'count';
++    if isfield(data,'LOAD_UNIT_MODE') && ~isempty(data.LOAD_UNIT_MODE)
++        try
++            unitMode = lower(char(data.LOAD_UNIT_MODE));
++        catch
++            unitMode = 'count';
++        end
++    elseif isfield(vrp2e,'LOAD_UNIT_MODE') && ~isempty(vrp2e.LOAD_UNIT_MODE)
++        try
++            unitMode = lower(char(vrp2e.LOAD_UNIT_MODE));
++        catch
++            unitMode = 'count';
++        end
++    end
++
++    for i = 1:numel(cus)
++        node = cus(i);
++        idx  = node - num_sat;
++
++        isDel = is_delivery_customer(vrp2e, data, idx, node);
++
++        if isDel
++            if strcmp(unitMode, 'demand')
++                dem = get_delivery_demand(vrp2e, data, idx, node);
++                units = units + max(0, dem);
++            else
++                units = units + 1;
++            end
++        end
++    end
++
++    if ~isfinite(units) || units < 0
++        units = 0;
++    end
++end
++
++%% ========================================================================
++%  Helper 5: identify delivery customers
++%% ========================================================================
++function isDel = is_delivery_customer(vrp2e, data, idx, node)
++    % Try to identify whether a customer is a delivery customer.
++    % Priority:
++    %   1) type fields
++    %   2) delivery demand fields
++    %   3) pickup demand fields
++    %   4) fallback: delivery
++
++    isDel = true;
++
++    % ----- type fields -----
++    type_fields = {'type','cus_type','customer_type','Type','CustomerType'};
++
++    for f = 1:numel(type_fields)
++        fname = type_fields{f};
++
++        if isfield(vrp2e, fname) && ~isempty(vrp2e.(fname))
++            val = read_indexed_value(vrp2e.(fname), idx, node);
++            if ~isempty(val)
++                isDel = parse_delivery_type(val);
++                return;
++            end
++        end
++
++        if isfield(data, fname) && ~isempty(data.(fname))
++            val = read_indexed_value(data.(fname), idx, node);
++            if ~isempty(val)
++                isDel = parse_delivery_type(val);
++                return;
++            end
++        end
++    end
++
++    % ----- delivery demand fields -----
++    del_fields = {'D_d','Dd','demand_d','delivery_demand','deliveryDemand','D_z_d'};
++
++    for f = 1:numel(del_fields)
++        fname = del_fields{f};
++
++        if isfield(vrp2e, fname) && ~isempty(vrp2e.(fname))
++            val = read_indexed_value(vrp2e.(fname), idx, node);
++            if ~isempty(val)
++                isDel = val > 0;
++                return;
++            end
++        end
++
++        if isfield(data, fname) && ~isempty(data.(fname))
++            val = read_indexed_value(data.(fname), idx, node);
++            if ~isempty(val)
++                isDel = val > 0;
++                return;
++            end
++        end
++    end
++
++    % ----- pickup demand fields -----
++    pick_fields = {'D_p','Dp','demand_p','pickup_demand','pickupDemand','D_z_p'};
++
++    for f = 1:numel(pick_fields)
++        fname = pick_fields{f};
++
++        if isfield(vrp2e, fname) && ~isempty(vrp2e.(fname))
++            val = read_indexed_value(vrp2e.(fname), idx, node);
++            if ~isempty(val)
++                isDel = ~(val > 0);
++                return;
++            end
++        end
++
++        if isfield(data, fname) && ~isempty(data.(fname))
++            val = read_indexed_value(data.(fname), idx, node);
++            if ~isempty(val)
++                isDel = ~(val > 0);
++                return;
++            end
++        end
++    end
++
++    % If no type or demand information is available, fallback to delivery.
++    % This keeps compatibility with old all-delivery benchmark instances.
++    isDel = true;
++end
++
++%% ========================================================================
++%  Helper 6: delivery demand value
++%% ========================================================================
++function dem = get_delivery_demand(vrp2e, data, idx, node)
++    dem = 1;
++
++    fields = {'D_d','Dd','demand_d','delivery_demand','deliveryDemand','D_z_d','demand'};
++
++    for f = 1:numel(fields)
++        fname = fields{f};
++
++        if isfield(vrp2e, fname) && ~isempty(vrp2e.(fname))
++            val = read_indexed_value(vrp2e.(fname), idx, node);
++            if ~isempty(val)
++                dem = val;
++                return;
++            end
++        end
++
++        if isfield(data, fname) && ~isempty(data.(fname))
++            val = read_indexed_value(data.(fname), idx, node);
++            if ~isempty(val)
++                dem = val;
++                return;
++            end
++        end
++    end
++end
++
++%% ========================================================================
++%  Helper 7: read indexed value
++%% ========================================================================
++function val = read_indexed_value(arr, idx, node)
++    val = [];
++
++    try
++        if iscell(arr)
++            if idx >= 1 && idx <= numel(arr)
++                val = arr{idx};
++                return;
++            elseif node >= 1 && node <= numel(arr)
++                val = arr{node};
++                return;
++            end
++        elseif isstring(arr)
++            if idx >= 1 && idx <= numel(arr)
++                val = arr(idx);
++                return;
++            elseif node >= 1 && node <= numel(arr)
++                val = arr(node);
++                return;
++            end
++        elseif ischar(arr)
++            val = arr;
++            return;
++        else
++            vec = arr(:);
++            if idx >= 1 && idx <= numel(vec)
++                val = vec(idx);
++                return;
++            elseif node >= 1 && node <= numel(vec)
++                val = vec(node);
++                return;
++            end
++        end
++    catch
++        val = [];
++    end
++end
++
++%% ========================================================================
++%  Helper 8: parse type value
++%% ========================================================================
++function isDel = parse_delivery_type(val)
++    isDel = true;
++
++    try
++        if ischar(val) || isstring(val)
++            s = lower(strtrim(char(val)));
++
++            if any(strcmp(s, {'delivery','deliver','d','del','send','dropoff'}))
++                isDel = true;
++            elseif any(strcmp(s, {'pickup','pick','p','collect','collection'}))
++                isDel = false;
++            else
++                isDel = true;
++            end
++
++        elseif isnumeric(val) || islogical(val)
++            % Default convention:
++            % positive / 1 = delivery, non-positive / 0 = pickup
++            isDel = double(val) > 0;
++        else
++            isDel = true;
++        end
++    catch
++        isDel = true;
++    end
++end
+\ No newline at end of file
+diff --git a/artifacts/theta0_transition/theta0_basic_config.yaml b/artifacts/theta0_transition/theta0_basic_config.yaml
+new file mode 100644
+index 0000000..0e32c0a
+--- /dev/null
++++ b/artifacts/theta0_transition/theta0_basic_config.yaml
+@@ -0,0 +1,148 @@
++# ENS001 theta = 0 basic configuration (written by proposed_method.theta0_config; do not edit)
++stage: ENS001 theta = 0 transition, basic configuration (T1)
++theta: 0.0
++theta_source: Article_2 §5.2.2 p.17 (standard benchmark theta = 0; 1..5 only sensitivity);
++  MATLAB time_violate.m:23-25 hard-codes tau_load = 5 (get_theta_value, default 0,
++  commented out)
++methods:
++  Original DSDE: Original DSDE
++  DSDE + EGECS: DSDE + EGECS
++  DSDE + EGECS + Pareto-ES: Proposed Method
++proposed_method:
++  seed_order: pareto_balanced
++  seed_schedule: sequential
++  seed_source: population
++  k: 5
++  max_depth: 2
++  es_mode: local
++fixed:
++  headline_feasibility: evaluator
++  total_fe: 2000
++  dsde_fraction: 0.5
++  max_evals_per_seed: 500
++  target_count: 3
++  route_elimination: false
++  load_aware: false
++  constraint_guided: false
++  f2_order: false
++  shared_cache: false
++  N: 20
++  theta: 0.0
++not_carried_over: 'ENS001 v1 final (A1 + A2 + V1, theta 5): artifacts/stage_B/final_config.yaml,
++  historical'
++effective:
++  original_dsde:
++    N: 20
++    max_fe: 2000
++    D: 10
++    M: 2
++    de_params: random
++    CR: 1.0
++    F: 0.5
++    proM: 1.0
++    disM: 20.0
++    theta: 0.0
++    neighbor_size: 10
++    cp: 2.0
++    tc_ratio: 0.8
++    epsilon_condition: source
++    t1_row_fix: false
++    algorithm_name: DSDE
++  hybrid_dsde:
++    N: 20
++    max_fe: 1000
++    D: 10
++    M: 2
++    de_params: random
++    CR: 1.0
++    F: 0.5
++    proM: 1.0
++    disM: 20.0
++    theta: 0.0
++    neighbor_size: 10
++    cp: 2.0
++    tc_ratio: 0.8
++    epsilon_condition: source
++    t1_row_fix: false
++    algorithm_name: DSDE
++  budget:
++    total_fe: 2000
++    dsde_fraction: 0.5
++    dsde_fe: 1000
++    local_fe_budget: 1000
++    max_evals_per_seed: 500
++  shared_cache: false
++  variants:
++    Original DSDE:
++      benchmark_variant: Original DSDE
++      local_search: null
++    DSDE + EGECS:
++      benchmark_variant: DSDE + EGECS
++      hybrid:
++        seed_order: pareto_balanced
++        seed_schedule: sequential
++        seed_source: population
++        include_seed_in_pareto: false
++        seed_cv_band: 0.0
++        max_seeds: null
++        feasible_seeds_only: false
++        local_budget: 1000
++      egecs:
++        k: 5
++        max_depth: 2
++        max_evals: 500
++        sat_k: null
++        max_starts: null
++        max_neighbors: null
++        positions:
++        - before
++        - after
++        max_ejections_per_step: 1
++        allow_new_sortie: true
++        new_sortie_sat_k: null
++        route_elimination: false
++        load_aware: false
++        constraint_guided: false
++        f2_order: false
++      pareto_es:
++        target_count: 1000000000
++        max_evals: null
++        feasibility: evaluator
++        obj_tol: 1.0e-09
++        mode: local
++      es_never_stops: true
++    DSDE + EGECS + Pareto-ES:
++      benchmark_variant: Proposed Method
++      hybrid:
++        seed_order: pareto_balanced
++        seed_schedule: sequential
++        seed_source: population
++        include_seed_in_pareto: false
++        seed_cv_band: 0.0
++        max_seeds: null
++        feasible_seeds_only: false
++        local_budget: 1000
++      egecs:
++        k: 5
++        max_depth: 2
++        max_evals: 500
++        sat_k: null
++        max_starts: null
++        max_neighbors: null
++        positions:
++        - before
++        - after
++        max_ejections_per_step: 1
++        allow_new_sortie: true
++        new_sortie_sat_k: null
++        route_elimination: false
++        load_aware: false
++        constraint_guided: false
++        f2_order: false
++      pareto_es:
++        target_count: 3
++        max_evals: null
++        feasibility: evaluator
++        obj_tol: 1.0e-09
++        mode: local
++      es_never_stops: false
+diff --git a/baseline_py/__init__.py b/baseline_py/__init__.py
+index 4e2a8a8..0db7d0a 100644
+--- a/baseline_py/__init__.py
++++ b/baseline_py/__init__.py
+@@ -3,9 +3,9 @@
+ Upstream files under DSDE-2EVRPLDTW-main/ are read-only references; see
+ ../discrepancy_log.md for every point where this port has to choose.
+ """
+-from .config import BaselineConfig, DEFAULT_CONFIG
++from .config import BaselineConfig, DEFAULT_CONFIG, SOURCE_THETA5_CONFIG
+ from .dsde import DSDEResult, run_dsde
+ from .instance import Instance, build_instance, load_instance
+ 
+-__all__ = ["BaselineConfig", "DEFAULT_CONFIG", "DSDEResult", "run_dsde",
++__all__ = ["BaselineConfig", "DEFAULT_CONFIG", "SOURCE_THETA5_CONFIG", "DSDEResult", "run_dsde",
+            "Instance", "build_instance", "load_instance"]
+diff --git a/baseline_py/config.py b/baseline_py/config.py
+index f832809..b49634f 100644
+--- a/baseline_py/config.py
++++ b/baseline_py/config.py
+@@ -3,8 +3,14 @@
+ Defaults reproduce the upstream MATLAB code (DSDE-2EVRPLDTW-main), which is
+ the single reference:
+ 
+-* theta (tau_load) = 5: time_violate.m:25 hard-codes ``tau_load = 5``
+-  (get_theta_value, default 0, is commented out) -> loading queue active.
++* theta (tau_load) = 0 (branch experiment/theta0-transition): the paper's
++  standard benchmark and algorithm-comparison setting (Article_2 §5.2.2 p.17,
++  §3.1, §5.7: theta = 0; theta = 1..5 min only in the sensitivity analysis).
++  The source's get_theta_value (default 0) is commented out and
++  time_violate.m:25 hard-codes ``tau_load = 5``; with theta = 0 the port
++  takes time_violate's no-queue path (eval_without_loading_queue).
++  ``SOURCE_THETA5_CONFIG`` keeps the hard-coded source value 5, the setting of
++  ENS001 v1 (tag ens001-final-v1) and of the unmodified-MATLAB parity tests.
+ * DE parameters: DSDE.m:63 passes ``{rand(),rand(),rand(),rand()}``, i.e.
+   CR, F, proM, disM are each drawn from U(0,1) once per generation, in that
+   order, after Neighbor_Sort and before OperatorDE (de_params="random").
+@@ -18,8 +24,22 @@ by default.
+ """
+ from __future__ import annotations
+ 
++import os
+ from dataclasses import dataclass
+ 
++# Explicit theta = 5 regression runs only (``ENS001_THETA=5 python -m pytest ...``): the default
++# theta is 0; experiments assert DEFAULT_CONFIG.theta and key every stored run by theta.
++THETA_ENV = "ENS001_THETA"
++
++
++def _default_theta() -> float:
++    v = os.environ.get(THETA_ENV)
++    if v is None:
++        return 0.0
++    if float(v) not in (0.0, 5.0):
++        raise ValueError(f"{THETA_ENV}={v}: only 0 (default) or 5 (theta = 5 regression)")
++    return float(v)
++
+ # Variable names follow the upstream MATLAB code (N, D, M, CR, F, proM, ...)
+ # so the port can be compared line by line.
+ 
+@@ -42,7 +62,7 @@ class BaselineConfig:
+     disM: float = 20.0
+ 
+     # Problem
+-    theta: float = 5.0  # tau_load, time_violate.m:25
++    theta: float = _default_theta()  # tau_load: 0 = paper benchmark (source hard-codes 5, time_violate.m:25)
+ 
+     # DSDE internals (DSDE.m)
+     neighbor_size: int = 10
+@@ -61,3 +81,7 @@ class BaselineConfig:
+ 
+ 
+ DEFAULT_CONFIG = BaselineConfig()
++
++# time_violate.m:25 hard-codes tau_load = 5: the unmodified MATLAB source, the ENS001 v1 runs
++# (tag ens001-final-v1, artifacts/stage_B/final_config.yaml) and the theta = 5 sensitivity case.
++SOURCE_THETA5_CONFIG = BaselineConfig(theta=5.0)
+diff --git a/baseline_py/tests/gen_rng_parity.py b/baseline_py/tests/gen_rng_parity.py
+index 71ed6ff..44b4759 100644
+--- a/baseline_py/tests/gen_rng_parity.py
++++ b/baseline_py/tests/gen_rng_parity.py
+@@ -27,6 +27,10 @@ Usage (from dsde-repro):
+     python3 -m baseline_py.tests.gen_rng_parity --instance Ca1-2,3,15 --maxfe 200 --streams 1,2,3
+     python3 -m baseline_py.tests.gen_rng_parity --check-intrusion --maxfe 200
+ Writes artifacts/gen_rng_parity/<instance>__fe<maxFE>__s<stream>/ and summary.{md,json}.
++
++theta: 5 (default) = the upstream time_violate.m (tau_load = 5) on both sides. --theta 0 puts a
++copy of time_violate.m with tau_load = 0 in the temporary patch folder (matlab_parity.
++patched_time_violate) and runs Python with BaselineConfig(theta=0); case folders get __theta0.
+ """
+ from __future__ import annotations
+ 
+@@ -46,7 +50,7 @@ from unittest import mock
+ import numpy as np
+ import scipy.io as sio
+ 
+-from baseline_py import DEFAULT_CONFIG, load_instance
++from baseline_py import SOURCE_THETA5_CONFIG, load_instance
+ from baseline_py import dsde as dsde_mod
+ from baseline_py.metrics import problem_class_name
+ from baseline_py.problem import TwoEVRPLDTWProblem, cons, decs, objs
+@@ -110,9 +114,9 @@ def make_stream(stream_seed: int, max_fe: int, N: int = 20) -> np.ndarray:
+ 
+ 
+ def run_matlab_side(cls: str, max_fe: int, mode: str, seed_or_stream, workdir: Path,
+-                    instrument: bool = True) -> dict:
++                    instrument: bool = True, theta: float = 5.0) -> dict:
+     workdir.mkdir(parents=True, exist_ok=True)
+-    patch = mp.write_patch_dir(workdir / "patch")
++    patch = mp.write_patch_dir(workdir / "patch", tau_load=None if theta == 5.0 else theta)
+     if instrument:
+         (patch / "DSDE.m").write_text(instrumented_dsde_m(), encoding="utf-8")
+     if mode == "replay":
+@@ -139,6 +143,10 @@ def run_matlab_side(cls: str, max_fe: int, mode: str, seed_or_stream, workdir: P
+         raise RuntimeError(f"upstream DSDE.m not used: {which['which_dsde']}")
+     if Path(which["which_aim"]).resolve() != (patch / "aimFcn6.m").resolve():
+         raise RuntimeError("patched aimFcn6 not used")
++    which["time_violate"] = str(m["which_tv"])
++    exp_tv = (mp.UPSTREAM / "Algorithms" / "2E-VRPLDTW" / "time_violate.m") if theta == 5.0 else (patch / "time_violate.m")
++    if Path(which["time_violate"]).resolve() != exp_tv.resolve():
++        raise RuntimeError(f"expected {exp_tv}, MATLAB used {which['time_violate']}")
+     if mode == "replay" and Path(which["which_rand"]).resolve() != (mp.REPLAY_DIR / "rand.m").resolve():
+         raise RuntimeError("replay rand.m not first on the path")
+     recs = [_mstruct(r) for r in np.atleast_1d(m["genlog"])] if np.size(m["genlog"]) else []
+@@ -256,8 +264,8 @@ class _Recorder:
+         return stack
+ 
+ 
+-def run_python_side(name: str, max_fe: int, stream=None, seed=None, record=True) -> dict:
+-    cfg = dataclasses.replace(DEFAULT_CONFIG, max_fe=max_fe)
++def run_python_side(name: str, max_fe: int, stream=None, seed=None, record=True, theta: float = 5.0) -> dict:
++    cfg = dataclasses.replace(SOURCE_THETA5_CONFIG, max_fe=max_fe, theta=theta)
+     inst = load_instance(name)
+     rng = ReplayRNG(stream) if stream is not None else np.random.default_rng(seed)
+     with contextlib.ExitStack() as st:
+@@ -411,17 +419,18 @@ def _dump_gz(path: Path, obj):
+         json.dump(_jsonable(obj), fh)
+ 
+ 
+-def run_case(name: str, max_fe: int, stream_seed: int, out_root: Path = OUT) -> dict:
++def run_case(name: str, max_fe: int, stream_seed: int, out_root: Path = OUT, theta: float = 5.0) -> dict:
+     cls = problem_class_name(name)
+     u = make_stream(stream_seed, max_fe)
+-    case = out_root / f"{name.replace(',', '_')}__fe{max_fe}__s{stream_seed}"
++    suffix = "" if theta == 5.0 else f"__theta{theta:g}"
++    case = out_root / f"{name.replace(',', '_')}__fe{max_fe}__s{stream_seed}{suffix}"
+     case.mkdir(parents=True, exist_ok=True)
+     with tempfile.TemporaryDirectory() as tmp:
+-        M = run_matlab_side(cls, max_fe, "replay", u, Path(tmp))
++        M = run_matlab_side(cls, max_fe, "replay", u, Path(tmp), theta=theta)
+         (case / "matlab_batch.log").write_text((Path(tmp) / "matlab_batch.log").read_text())
+-    P = run_python_side(name, max_fe, stream=u)
++    P = run_python_side(name, max_fe, stream=u, theta=theta)
+     C = compare_runs(M, P, u)
+-    meta = {"instance": name, "class": cls, "max_fe": max_fe, "N": 20, "stream_seed": stream_seed,
++    meta = {"instance": name, "class": cls, "max_fe": max_fe, "N": 20, "stream_seed": stream_seed, "theta": theta,
+             "stream_generator": "numpy default_rng(stream_seed).random(n)", "stream_length": len(u),
+             "stream_sha256": hashlib.sha256(u.tobytes()).hexdigest(),
+             "used_matlab": M["final"]["used"], "used_python": P["final"]["used"],
+@@ -516,14 +525,16 @@ def main(argv=None):
+     ap.add_argument("--streams", default="1,2,3")
+     ap.add_argument("--check-intrusion", action="store_true")
+     ap.add_argument("--seed", type=int, default=1, help="built-in RNG seed for --check-intrusion")
++    ap.add_argument("--theta", type=float, default=5.0, help="5 = upstream time_violate.m; other = tau_load copy")
++    ap.add_argument("--out", type=Path, default=OUT)
+     a = ap.parse_args(argv)
+     if a.check_intrusion:
+         r = check_intrusion(a.instance, a.maxfe, a.seed)
+         print(json.dumps(r))
+         write_summary([], r)
+         return r
+-    res = [run_case(a.instance, a.maxfe, int(s)) for s in a.streams.split(",")]
+-    write_summary(res)
++    res = [run_case(a.instance, a.maxfe, int(s), out_root=a.out, theta=a.theta) for s in a.streams.split(",")]
++    write_summary(res, out_root=a.out)
+     return res
+ 
+ 
+diff --git a/baseline_py/tests/matlab/eval_aimfcn6.m b/baseline_py/tests/matlab/eval_aimfcn6.m
+index 0746d5c..9a5116e 100644
+--- a/baseline_py/tests/matlab/eval_aimfcn6.m
++++ b/baseline_py/tests/matlab/eval_aimfcn6.m
+@@ -16,5 +16,6 @@ function eval_aimfcn6(in_file, out_file, prob_name)
+     [O(i,1), O(i,2), C(i,1), C(i,2), C(i,3), C(i,4), C(i,5), ~] = aimFcn6(S.X(i,:), data);
+ end
+ which_aim = which('aimFcn6');
+-save(out_file, 'O', 'C', 'which_aim');
++which_tv = which('time_violate');
++save(out_file, 'O', 'C', 'which_aim', 'which_tv');
+ end
+diff --git a/baseline_py/tests/matlab/gen_rng/run_dsde_gen_parity.m b/baseline_py/tests/matlab/gen_rng/run_dsde_gen_parity.m
+index 122b67c..5e0856c 100644
+--- a/baseline_py/tests/matlab/gen_rng/run_dsde_gen_parity.m
++++ b/baseline_py/tests/matlab/gen_rng/run_dsde_gen_parity.m
+@@ -28,9 +28,9 @@ function run_dsde_gen_parity(prob_name, maxFE, mode, seed_or_file, replay_dir, o
+ objs = P.objs; cons = P.cons; decs = P.decs; fe = Alg.result{end, 1};
+ if strcmp(mode, 'replay'), used = replay_used(); else, used = -1; end
+ which_dsde = which('DSDE'); which_rand = which('rand'); which_aim = which('aimFcn6');
+-which_unifrnd = which('unifrnd');
++which_unifrnd = which('unifrnd'); which_tv = which('time_violate');
+ genlog = GENLOG;
+ save(out_file, 'objs', 'cons', 'decs', 'fe', 'used', 'which_dsde', 'which_rand', 'which_aim', ...
+-     'which_unifrnd', 'genlog', '-v7');
++     'which_unifrnd', 'which_tv', 'genlog', '-v7');
+ fprintf('%s maxFE %d (%s): FE %d, replay used %d, %d log records\n', prob_name, maxFE, mode, fe, used, numel(genlog));
+ end
+diff --git a/baseline_py/tests/matlab/operators_parity.m b/baseline_py/tests/matlab/operators_parity.m
+index 0b779d3..1a79f86 100644
+--- a/baseline_py/tests/matlab/operators_parity.m
++++ b/baseline_py/tests/matlab/operators_parity.m
+@@ -134,5 +134,6 @@ function operators_parity(in_file, out_file)
+ 
+ out.which_rand = which('rand');
+ out.which_aimfcn6 = which('aimFcn6');
++out.which_tv = which('time_violate');
+ save(out_file, '-struct', 'out');
+ end
+diff --git a/baseline_py/tests/matlab_parity.py b/baseline_py/tests/matlab_parity.py
+index 5ab08c2..ae23442 100644
+--- a/baseline_py/tests/matlab_parity.py
++++ b/baseline_py/tests/matlab_parity.py
+@@ -137,11 +137,19 @@ def patched_aimfcn6() -> str:
+                        + anchor)
+ 
+ 
+-def write_patch_dir(folder: Path) -> Path:
++def write_patch_dir(folder: Path, tau_load: float | None = None) -> Path:
++    """Patched copies in a temporary folder (upstream stays read only).
++
++    tau_load None: time_violate.m is the upstream file (tau_load = 5). A number: a copy of
++    time_violate.m with that hard-coded value (patched_time_violate) shadows the upstream one;
++    theta = 0 parity (branch experiment/theta0-transition) uses tau_load = 0.
++    """
+     folder = Path(folder)
+     folder.mkdir(parents=True, exist_ok=True)
+     (folder / "extractdata.m").write_text(patched_extractdata(), encoding="utf-8")
+     (folder / "aimFcn6.m").write_text(patched_aimfcn6(), encoding="utf-8")
++    if tau_load is not None:
++        (folder / "time_violate.m").write_text(patched_time_violate(tau_load), encoding="utf-8")
+     return folder
+ 
+ 
+@@ -174,12 +182,15 @@ def patched_problem_no_relax(cls: str) -> str:
+ 
+ 
+ def patched_time_violate(tau_load: float) -> str:
+-    """time_violate.m with another hard-coded tau_load (hypothesis test only)."""
++    """time_violate.m with another hard-coded tau_load (one line changed; upstream file untouched).
++
++    Used by the saved-runs hypothesis test and, with tau_load = 0, by the theta = 0 parity tests.
++    """
+     src = (UPSTREAM / "Algorithms" / "2E-VRPLDTW" / "time_violate.m").read_bytes().decode("utf-8")
+     line = "    tau_load = 5;\n"
+     if src.count(line) != 1:
+         raise RuntimeError("time_violate.m: tau_load line not found")
+-    return src.replace(line, f"    tau_load = {tau_load:g};  % HYPOTHESIS: tau_load changed\n")
++    return src.replace(line, f"    tau_load = {tau_load:g};  % COPY: tau_load changed (upstream time_violate.m:25 = 5)\n")
+ 
+ 
+ DSDE_M = UPSTREAM / "Algorithms" / "Multi-objective optimization" / "DSDE" / "DSDE.m"
+diff --git a/baseline_py/tests/test_decoder_matlab.py b/baseline_py/tests/test_decoder_matlab.py
+index cc2b32e..3e0b44d 100644
+--- a/baseline_py/tests/test_decoder_matlab.py
++++ b/baseline_py/tests/test_decoder_matlab.py
+@@ -2,7 +2,8 @@
+ 
+ The upstream file is run unchanged except for the one-line All_routes2 patch
+ (discrepancy row 1), with the problem file's data (original windows,
+-tau_load = 5). Needs MATLAB:
++tau_load = 5). theta0 cases: the same with a time_violate.m copy that sets
++tau_load = 0 (matlab_parity.patched_time_violate). Needs MATLAB:
+     DSDE_MATLAB_PARITY=1 python3 -m pytest baseline_py/tests/test_decoder_matlab.py -q
+ """
+ from __future__ import annotations
+@@ -16,7 +17,7 @@ import pytest
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+ 
+-from baseline_py import DEFAULT_CONFIG, load_instance  # noqa: E402
++from baseline_py import SOURCE_THETA5_CONFIG, BaselineConfig, load_instance  # noqa: E402
+ from baseline_py.decoder import aim_fcn6  # noqa: E402
+ from baseline_py.routing import EvalContext  # noqa: E402
+ from baseline_py.tests import matlab_parity as mp  # noqa: E402
+@@ -32,9 +33,10 @@ def test_patched_aimfcn6_differs_from_upstream_by_one_line():
+     assert [ln for ln in new if ln not in src] == ["    All_routes2 = [routes2_cell{:}];  % PATCH (discrepancy row 1)"]
+ 
+ 
++@pytest.mark.parametrize("theta", [5.0, 0.0], ids=["theta5", "theta0"])
+ @pytest.mark.parametrize("name,cls", [("Ca1-2,3,15", "Ca1_23_15_TW"), ("Ca1-2,3,30", "Ca1_23_30_TW"),
+                                       ("Ca3-3,5,100", "Ca3_35_100_TW")])
+-def test_decoder_matches_matlab(tmp_path, name, cls):
++def test_decoder_matches_matlab(tmp_path, name, cls, theta):
+     import scipy.io as sio
+ 
+     if mp.find_matlab() is None:
+@@ -44,13 +46,16 @@ def test_decoder_matches_matlab(tmp_path, name, cls):
+     X[0] = 0.0
+     X[1] = 1.0
+     X[2, :6] = 0.5  # equal feature weights
+-    ctx = EvalContext(inst, inst.windows, DEFAULT_CONFIG.theta, DEFAULT_CONFIG.t1_row_fix)
++    cfg = SOURCE_THETA5_CONFIG if theta == 5.0 else BaselineConfig(theta=theta)
++    ctx = EvalContext(inst, inst.windows, cfg.theta, cfg.t1_row_fix)
+     res = [aim_fcn6(x, ctx) for x in X]
+     sio.savemat(tmp_path / "in.mat", {"X": X})
+-    patch = mp.write_patch_dir(tmp_path / "patch")
++    patch = mp.write_patch_dir(tmp_path / "patch", tau_load=None if theta == 5.0 else theta)
+     mp.run_matlab(f"eval_aimfcn6('{(tmp_path / 'in.mat').as_posix()}', "
+                   f"'{(tmp_path / 'out.mat').as_posix()}', '{cls}')", tmp_path, patch)
+     out = sio.loadmat(tmp_path / "out.mat")
+     assert Path(str(out["which_aim"][0])).resolve() == (patch / "aimFcn6.m").resolve()
++    tv = (mp.UPSTREAM / "Algorithms" / "2E-VRPLDTW" / "time_violate.m") if theta == 5.0 else (patch / "time_violate.m")
++    assert Path(str(out["which_tv"][0])).resolve() == tv.resolve()
+     np.testing.assert_allclose(np.array([r.objs for r in res]), out["O"], rtol=1e-12, atol=1e-12)
+     np.testing.assert_allclose(np.array([r.cons for r in res]), out["C"], rtol=1e-12, atol=1e-12)
+diff --git a/baseline_py/tests/test_dsde_baseline.py b/baseline_py/tests/test_dsde_baseline.py
+index 87ee576..d751dd5 100644
+--- a/baseline_py/tests/test_dsde_baseline.py
++++ b/baseline_py/tests/test_dsde_baseline.py
+@@ -77,6 +77,7 @@ def ctx(inst):
+ 
+ 
+ # ------------------------------------------------------------------ config
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_default_config_matches_matlab_source():
+     c = DEFAULT_CONFIG
+     assert c.theta == 5.0  # time_violate.m:25
+@@ -224,6 +225,7 @@ def test_early_arrival_waits_without_violation(inst):
+     assert time_violate(ctx, [1, 2], [1, 2, 3]) == pytest.approx(6.0)
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_theta_five_is_default_and_adds_loading_queue(inst):
+     w = np.array([[0, 100], [0, 42]])
+     queued = EvalContext(inst, w, theta=DEFAULT_CONFIG.theta)
+diff --git a/baseline_py/tests/test_gen_rng_parity.py b/baseline_py/tests/test_gen_rng_parity.py
+index f7fd954..591787a 100644
+--- a/baseline_py/tests/test_gen_rng_parity.py
++++ b/baseline_py/tests/test_gen_rng_parity.py
+@@ -59,11 +59,13 @@ def test_python_replay_records_follow_the_dsde_m_stages():
+ 
+ @live
+ @needs_instance
++@pytest.mark.parametrize("theta", [5.0, 0.0], ids=["theta5", "theta0"])
+ @pytest.mark.parametrize("stream_seed", [1, 2, 3])
+-def test_generation_parity_ca1_23_15_fe200(stream_seed, tmp_path):
++def test_generation_parity_ca1_23_15_fe200(stream_seed, theta, tmp_path):
+     if mp.find_matlab() is None:
+         pytest.skip("MATLAB not found")
+-    r = g.run_case("Ca1-2,3,15", 200, stream_seed, out_root=tmp_path)
++    r = g.run_case("Ca1-2,3,15", 200, stream_seed, out_root=tmp_path, theta=theta)
++    assert r["meta"]["which"]["time_violate"].endswith("time_violate.m")
+     C = r["compare"]
+     assert C["generations_matlab"] == C["generations_python"] == 9
+     assert C["first_mismatch"] is None, C["first_mismatch"]
+diff --git a/baseline_py/tests/test_operators_matlab.py b/baseline_py/tests/test_operators_matlab.py
+index c4d6df3..1d4b9a5 100644
+--- a/baseline_py/tests/test_operators_matlab.py
++++ b/baseline_py/tests/test_operators_matlab.py
+@@ -18,7 +18,10 @@ same replayed U(0,1) stream on both sides (replay_rng.py, matlab/replay/):
+ * aimFcn6.m incl. the three local-search levels (x(9)), routes compared
+ 
+ Every replayed case also checks that both sides consumed the same number of
+-random values. Upstream files are read only: aimFcn6.m/extractdata.m are run
++random values. The whole module runs twice: theta5 = the upstream time_violate.m
++(tau_load = 5, SOURCE_THETA5_CONFIG) and theta0 = a copy with tau_load = 0
++(matlab_parity.patched_time_violate, BaselineConfig(theta=0) = DEFAULT_CONFIG on
++branch experiment/theta0-transition). Upstream files are read only: aimFcn6.m/extractdata.m are run
+ from patched copies (one-line All_routes2 patch, CSV path) and DSDE.m local
+ functions from verbatim copies, all in a temporary folder.
+ """
+@@ -33,7 +36,7 @@ import pytest
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+ 
+-from baseline_py import DEFAULT_CONFIG, load_instance  # noqa: E402
++from baseline_py import DEFAULT_CONFIG, BaselineConfig, load_instance  # noqa: E402
+ from baseline_py.decoder import aim_fcn6  # noqa: E402
+ from baseline_py.dsde import cal_pnd, de_parameters, overall_cv  # noqa: E402
+ from baseline_py.operators import (  # noqa: E402
+@@ -168,16 +171,17 @@ def _to_mat(cases):
+     return out
+ 
+ 
+-@pytest.fixture(scope="module")
+-def parity(tmp_path_factory):
++@pytest.fixture(scope="module", params=[5.0, 0.0], ids=["theta5", "theta0"])
++def parity(tmp_path_factory, request):
+     import scipy.io as sio
+ 
+     if mp.find_matlab() is None:
+         pytest.skip("MATLAB not found")
++    theta = request.param
+     tmp = tmp_path_factory.mktemp("ops")
+     cases = build_cases()
+     sio.savemat(tmp / "in.mat", _to_mat(cases))
+-    patch = mp.write_patch_dir(tmp / "patch")
++    patch = mp.write_patch_dir(tmp / "patch", tau_load=None if theta == 5.0 else theta)
+     mp.extract_local_functions(mp.DSDE_M, ["Neighbor_Sort", "overall_cv", "Cal_PND"], patch)
+     alg = mp.UPSTREAM / "Algorithms"
+     dirs = [alg / "Utility functions", alg / "Multi-objective optimization" / "DSDE",
+@@ -192,7 +196,13 @@ def parity(tmp_path_factory):
+     out = sio.loadmat(tmp / "out.mat", squeeze_me=True, struct_as_record=False)
+     assert Path(str(out["which_rand"])).resolve() == (mp.REPLAY_DIR / "rand.m").resolve()
+     assert Path(str(out["which_aimfcn6"])).resolve() == (patch / "aimFcn6.m").resolve()
+-    return cases, out
++    tv = (mp.UPSTREAM / "Algorithms" / "2E-VRPLDTW" / "time_violate.m") if theta == 5.0 else (patch / "time_violate.m")
++    assert Path(str(out["which_tv"])).resolve() == tv.resolve()
++    return cases, out, theta
++
++
++def _cfg(parity) -> BaselineConfig:
++    return BaselineConfig(theta=parity[2])  # every other field = DEFAULT_CONFIG
+ 
+ 
+ def _ml(out, key):
+@@ -201,7 +211,7 @@ def _ml(out, key):
+ 
+ def _pairs(parity, key):
+     """(python case, MATLAB result) pairs; fails if MATLAB returned a different count."""
+-    cases, out = parity
++    cases, out, _ = parity
+     ml = _ml(out, key)
+     assert len(ml) == len(cases[key]) > 0, key
+     return list(zip(cases[key], ml))
+@@ -301,7 +311,7 @@ def test_dsde_m_local_functions(parity):
+ def test_problem_evaluation_relaxation_and_elite_guidance(parity):
+     for k, m in _pairs(parity, "evaluation"):
+         R = ReplayRNG(k["u"])
+-        prob = TwoEVRPLDTWProblem(load_instance(PROBLEMS[k["cls"]]), DEFAULT_CONFIG, R)
++        prob = TwoEVRPLDTWProblem(load_instance(PROBLEMS[k["cls"]]), _cfg(parity), R)
+         prob.fe = int(k["fe"])
+         prob.elite = k["elite"].copy()
+         pop = prob.evaluation(k["dec"])
+@@ -317,7 +327,7 @@ def test_problem_evaluation_relaxation_and_elite_guidance(parity):
+ def test_aimfcn6_routes_and_local_search_levels(parity):
+     for k, m in _pairs(parity, "decode"):
+         inst = load_instance(PROBLEMS[k["cls"]])
+-        ctx = EvalContext(inst, inst.windows, DEFAULT_CONFIG.theta, DEFAULT_CONFIG.t1_row_fix)
++        ctx = EvalContext(inst, inst.windows, _cfg(parity).theta, _cfg(parity).t1_row_fix)
+         seqs, routes = list(np.atleast_1d(m.seq_sat)), list(np.atleast_1d(m.route2))
+         for j, x in enumerate(k["X"]):
+             r = aim_fcn6(x, ctx)
+diff --git a/baseline_py/tests/test_safety_guards.py b/baseline_py/tests/test_safety_guards.py
+index b115612..5d98dfe 100644
+--- a/baseline_py/tests/test_safety_guards.py
++++ b/baseline_py/tests/test_safety_guards.py
+@@ -22,6 +22,7 @@ PKG = Path(__file__).resolve().parents[1]
+ 
+ 
+ # ------------------------------------------------------------- 1. theta
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_from_config_uses_config_theta_and_windows():
+     inst = types.SimpleNamespace(windows=np.array([[0.0, 10.0], [5.0, 20.0]]))
+     ctx = EvalContext.from_config(inst, DEFAULT_CONFIG)
+diff --git a/conftest.py b/conftest.py
+new file mode 100644
+index 0000000..dc990dc
+--- /dev/null
++++ b/conftest.py
+@@ -0,0 +1,24 @@
++"""Theta markers (branch experiment/theta0-transition).
++
++theta5: the test's expectations were recorded with theta = 5 (the source value, ENS001 v1). It runs
++        only when DEFAULT_CONFIG.theta is 5, i.e. ``ENS001_THETA=5 python -m pytest ...``.
++theta0: the test needs DEFAULT_CONFIG.theta = 0 (the default).
++"""
++import pytest
++
++
++def pytest_configure(config):
++    config.addinivalue_line("markers", "theta5: expectations recorded at theta = 5 (run with ENS001_THETA=5)")
++    config.addinivalue_line("markers", "theta0: needs the default theta = 0")
++
++
++def pytest_collection_modifyitems(config, items):
++    from baseline_py.config import DEFAULT_CONFIG
++    th = DEFAULT_CONFIG.theta
++    s5 = pytest.mark.skip(reason=f"theta=5 expectation; DEFAULT_CONFIG.theta is {th:g} (run with ENS001_THETA=5)")
++    s0 = pytest.mark.skip(reason=f"theta=0 test; DEFAULT_CONFIG.theta is {th:g}")
++    for it in items:
++        if "theta5" in it.keywords and th != 5.0:
++            it.add_marker(s5)
++        if "theta0" in it.keywords and th != 0.0:
++            it.add_marker(s0)
+diff --git a/proposed_method/dsde_store.py b/proposed_method/dsde_store.py
+new file mode 100644
+index 0000000..3ece104
+--- /dev/null
++++ b/proposed_method/dsde_store.py
+@@ -0,0 +1,117 @@
++"""Theta-keyed store of independent DSDE runs (branch experiment/theta0-transition, T1.5).
++
++The legacy store of stage_b_runner.dsde_runs names a run ``<instance>__s<seed>__fe<max_fe>.pkl``
++and carries no theta, so a theta = 5 pool could be picked up by a theta = 0 experiment. This
++store keys every run by everything that determines it:
++
++* theta, instance, seed, max_fe;
++* the full effective BaselineConfig (sha256 of its fields);
++* a source fingerprint (sha256 of baseline_py/*.py, the DSDE port that produced the run);
++* a data fingerprint (sha256 of the instance CSV).
++
++Each run is a pickle plus a JSON sidecar holding that key, the pickle's sha256 and the measured
++DSDE wall time. ``load_or_run`` returns a stored run only when the whole key and the pickle hash
++match; any difference raises ``StoreMismatch`` (never silently re-used, never overwritten). The
++file name carries theta, so stores of different theta cannot collide.
++
++It changes nothing in DSDE: a missing run is produced by baseline_py.run_dsde(inst, cfg, seed).
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++import pickle
++import time
++from dataclasses import asdict
++from pathlib import Path
++
++from baseline_py.config import BaselineConfig
++from baseline_py.dsde import run_dsde
++from baseline_py.instance import INSTANCE_DIR, load_instance
++
++from .benchmark import DSDE_WALL_TIME_ATTR
++
++BASELINE_DIR = Path(__file__).resolve().parents[1] / "baseline_py"
++STORE_VERSION = 1
++
++
++class StoreMismatch(RuntimeError):
++    """A stored run exists under this name but its key or content differs."""
++
++
++def _sha(data: bytes) -> str:
++    return hashlib.sha256(data).hexdigest()
++
++
++def config_hash(cfg: BaselineConfig) -> str:
++    return _sha(json.dumps(asdict(cfg), sort_keys=True).encode())
++
++
++def source_fingerprint() -> str:
++    """sha256 over the DSDE port's own modules (baseline_py/*.py, tests excluded), path-ordered."""
++    h = hashlib.sha256()
++    for p in sorted(BASELINE_DIR.glob("*.py")):
++        h.update(p.name.encode() + b"\0" + p.read_bytes() + b"\0")
++    return h.hexdigest()
++
++
++def data_fingerprint(instance: str) -> str:
++    return _sha((INSTANCE_DIR / f"{instance}.csv").read_bytes())
++
++
++def run_key(instance: str, seed: int, cfg: BaselineConfig) -> dict:
++    return {"store_version": STORE_VERSION, "instance": instance, "seed": int(seed),
++            "theta": float(cfg.theta), "max_fe": int(cfg.max_fe), "N": int(cfg.N),
++            "config": asdict(cfg), "config_sha256": config_hash(cfg),
++            "source_sha256": source_fingerprint(), "data_sha256": data_fingerprint(instance)}
++
++
++def run_path(store: Path, instance: str, seed: int, cfg: BaselineConfig) -> Path:
++    return Path(store) / (f"{instance.replace(',', '_')}__theta{cfg.theta:g}__s{int(seed)}__fe{cfg.max_fe}"
++                          f"__{config_hash(cfg)[:12]}.pkl")
++
++
++def _check(meta: dict, key: dict, pkl: Path) -> None:
++    diff = sorted(k for k in key if meta.get("key", {}).get(k) != key[k])
++    if diff:
++        raise StoreMismatch(f"{pkl.name}: stored key differs in {diff}")
++    if _sha(pkl.read_bytes()) != meta.get("pickle_sha256"):
++        raise StoreMismatch(f"{pkl.name}: pickle sha256 differs from its sidecar")
++
++
++def load_or_run(instance: str, seed: int, cfg: BaselineConfig, store: Path, log=None):
++    """(DSDEResult, meta). Runs DSDE only when no file exists for this key; a mismatch raises."""
++    store = Path(store)
++    store.mkdir(parents=True, exist_ok=True)
++    pkl = run_path(store, instance, seed, cfg)
++    side = pkl.with_suffix(".json")
++    key = run_key(instance, seed, cfg)
++    if pkl.exists() or side.exists():
++        if not (pkl.exists() and side.exists()):
++            raise StoreMismatch(f"{pkl.name}: pickle or sidecar missing")
++        meta = json.loads(side.read_text())
++        _check(meta, key, pkl)
++        res = pickle.loads(pkl.read_bytes())
++        setattr(res, DSDE_WALL_TIME_ATTR, meta["dsde_wall_time_s"])
++        return res, {**meta, "reused": True}
++    inst = load_instance(instance)
++    t0 = time.perf_counter()
++    res = run_dsde(inst, cfg, seed=int(seed))
++    wall = time.perf_counter() - t0
++    setattr(res, DSDE_WALL_TIME_ATTR, wall)
++    data = pickle.dumps(res)
++    tmp = pkl.with_suffix(".pkl.tmp")
++    tmp.write_bytes(data)
++    meta = {"key": key, "pickle": pkl.name, "pickle_sha256": _sha(data), "dsde_wall_time_s": wall,
++            "fe": int(res.fe), "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
++            "rng": f"numpy default_rng(seed={int(seed)}) inside baseline_py.run_dsde"}
++    tmp.replace(pkl)
++    side.write_text(json.dumps(meta, indent=1))
++    if log:
++        log(f"DSDE {instance} seed {seed} theta {cfg.theta:g} max_fe {cfg.max_fe}: fe={res.fe} {wall:.1f}s")
++    return res, {**meta, "reused": False}
++
++
++def stored_runs(store: Path) -> list:
++    """Sidecars of every run in the store (for the cache manifest)."""
++    return [json.loads(p.read_text()) for p in sorted(Path(store).glob("*.json"))]
+diff --git a/proposed_method/final_config.py b/proposed_method/final_config.py
+index fe49e60..8d0a4d6 100644
+--- a/proposed_method/final_config.py
++++ b/proposed_method/final_config.py
+@@ -11,6 +11,13 @@ This module only records and rebuilds that configuration; it changes no algorith
+ (``BenchmarkConfig`` keeps every flag False). The Stage B record is kept unchanged in
+ artifacts/stage_B/final_config_stage_b.yaml (written by stage_b_runner / stage_b_review).
+ 
++theta: ENS001 v1 was selected and run with theta = 5 (the value time_violate.m:25 hard-codes).
++On branch experiment/theta0-transition DEFAULT_CONFIG.theta is 0 (the paper's benchmark value), so
++this record is rebuilt with the explicit ``ENS001_DSDE_CONFIG`` (theta 5) and never with
++DEFAULT_CONFIG; final_config.yaml stays a historical record. The theta = 0 basic configuration is
++proposed_method.theta0_config (artifacts/theta0_transition/theta0_basic_config.yaml); the
++A1+A2+V1 selection made at theta = 5 is not carried over to it.
++
+   PYTHONPATH=. python -m proposed_method.final_config     # rewrite final_config.yaml from the code
+ """
+ from __future__ import annotations
+@@ -19,7 +26,7 @@ import hashlib
+ from dataclasses import asdict
+ from pathlib import Path
+ 
+-from baseline_py.config import DEFAULT_CONFIG
++from baseline_py.config import SOURCE_THETA5_CONFIG, BaselineConfig
+ 
+ from . import benchmark as bm
+ 
+@@ -33,6 +40,13 @@ FINAL_FLAGS = {"route_elimination": True, "load_aware": True, "f2_order": True}
+ FINAL_SHARED_CACHE = False  # the evaluated A1+A2 and V1 runs (same results; runtime not cache-assisted)
+ FINAL_VARIANT = "Proposed Method"
+ PROBE_INSTANCE = "Ca1-2,3,15"  # only to read the effective per-run objects (k does not depend on it)
++ENS001_DSDE_CONFIG = SOURCE_THETA5_CONFIG  # DSDE settings of every ENS001 v1 run (theta 5)
++
++
++def require_theta(theta: float, expected: float, what: str) -> None:
++    """Refuse to mix records of different theta (no tolerance: theta is a set value)."""
++    if float(theta) != float(expected):
++        raise ValueError(f"{what}: theta {theta:g} != expected {expected:g}")
+ 
+ 
+ def final_benchmark_kwargs() -> dict:
+@@ -44,7 +58,7 @@ def final_benchmark_kwargs() -> dict:
+ 
+ def final_benchmark_config(instances, seeds, variants=(FINAL_VARIANT,)) -> bm.BenchmarkConfig:
+     return bm.BenchmarkConfig(instances=tuple(instances), seeds=tuple(seeds), variants=tuple(variants),
+-                              **final_benchmark_kwargs())
++                              dsde=ENS001_DSDE_CONFIG, **final_benchmark_kwargs())
+ 
+ 
+ def _sha256(path: Path) -> str:
+@@ -125,14 +139,16 @@ def load_final_config(path: Path = FINAL_YAML) -> dict:
+ 
+ 
+ def benchmark_config_from_yaml(instances, seeds, path: Path = FINAL_YAML,
+-                               variants=(FINAL_VARIANT,)) -> bm.BenchmarkConfig:
+-    """BenchmarkConfig built only from the YAML (DSDE settings must equal DEFAULT_CONFIG)."""
++                               variants=(FINAL_VARIANT,),
++                               dsde: BaselineConfig = ENS001_DSDE_CONFIG) -> bm.BenchmarkConfig:
++    """BenchmarkConfig built only from the YAML (YAML N / theta must equal ``dsde``)."""
+     doc = load_final_config(path)
+     pm, f = doc["proposed_method"], doc["fixed"]
+-    if (f["N"], f["theta"]) != (DEFAULT_CONFIG.N, DEFAULT_CONFIG.theta):
+-        raise ValueError("final_config.yaml N / theta differ from baseline_py DEFAULT_CONFIG")
++    if (f["N"], f["theta"]) != (dsde.N, dsde.theta):
++        raise ValueError(f"{path}: N / theta ({f['N']}, {f['theta']:g}) differ from the DSDE config "
++                         f"({dsde.N}, {dsde.theta:g})")
+     return bm.BenchmarkConfig(
+-        instances=tuple(instances), seeds=tuple(seeds), variants=tuple(variants),
++        instances=tuple(instances), seeds=tuple(seeds), variants=tuple(variants), dsde=dsde,
+         k=pm["k"], max_depth=pm["max_depth"], max_evals=f["max_evals_per_seed"], target_count=f["target_count"],
+         feasibility=f["headline_feasibility"], seed_order=pm["seed_order"], seed_schedule=pm["seed_schedule"],
+         seed_source=pm["seed_source"], es_mode=pm["es_mode"], route_elimination=f["route_elimination"],
+diff --git a/proposed_method/route_interface.py b/proposed_method/route_interface.py
+index 500a395..9c1db29 100644
+--- a/proposed_method/route_interface.py
++++ b/proposed_method/route_interface.py
+@@ -14,7 +14,8 @@ What this module does
+   ``baseline_py.routing.evaluate_route2`` (which calls ``insert_sat``,
+   ``msecond``, ``mfirst`` and ``time_violate``) with
+   ``EvalContext.from_config(inst, cfg)``. That uses the original, unrelaxed
+-  time windows and ``cfg.theta`` (source default 5, not EvalContext's bare 0).
++  time windows and ``cfg.theta`` (DEFAULT_CONFIG: 0, the paper's benchmark value; the source
++  hard-codes 5 = SOURCE_THETA5_CONFIG). Callers always pass a config, never EvalContext's bare default.
+ * ``compare_stored_vs_reevaluated`` compares the values DSDE stored with this
+   re-evaluation and explains every difference. DSDE evaluates each solution
+   once, with the windows relaxed by the FE schedule of the problem file
+diff --git a/proposed_method/route_validation.py b/proposed_method/route_validation.py
+index b2b116d..f67c857 100644
+--- a/proposed_method/route_validation.py
++++ b/proposed_method/route_validation.py
+@@ -283,16 +283,20 @@ def _check_sortie(inst, windows, k, d, ready, theta, violations):
+                        tuple(waits), tuple(late), depart, energy)
+ 
+ 
+-def validate_solution(inst: Instance, snap, theta: float = 5.0, evaluator=None,
++def validate_solution(inst: Instance, snap, theta: float | None = None, evaluator=None,
+                       t1_row_fix: bool = False, windows: np.ndarray | None = None) -> ValidationReport:
+     """Independent model check of one SolutionSnapshot (read only).
+ 
+     theta: loading time per delivery customer (cfg.theta; the paper's
+-    benchmark uses 0, the source hard-codes 5). evaluator: the source
++    benchmark uses 0, the source hard-codes 5); None = DEFAULT_CONFIG.theta,
++    the active configuration. evaluator: the source
+     evaluation with original windows (route_interface.Evaluation), used only
+     for the separate evaluator verdict and the source/model comparison.
+     windows: defaults to the instance's original windows.
+     """
++    if theta is None:
++        from baseline_py.config import DEFAULT_CONFIG
++        theta = DEFAULT_CONFIG.theta
+     windows = inst.windows if windows is None else np.asarray(windows, dtype=float)
+     violations: list = []
+     # coverage
+diff --git a/proposed_method/stage_b_config.py b/proposed_method/stage_b_config.py
+index eb85b72..9f8fa2e 100644
+--- a/proposed_method/stage_b_config.py
++++ b/proposed_method/stage_b_config.py
+@@ -10,7 +10,10 @@ seed). What stays fixed in every task (``FIXED``):
+ * A1 / A2 / A3 off (route_elimination / load_aware / constraint_guided False;
+   B1-B4, artifacts/stage_B/B1_B4_previous_results);
+ * Pareto-ES target 3, include_seed_in_pareto False (DSDE routes never count);
+-* theta = 5, N = 20, delivery / pickup 5:5 (instance files), baseline_py untouched.
++* theta = 5 (Stage B was run with it: STAGE_B_THETA), N = 20, delivery / pickup 5:5
++  (instance files), baseline_py untouched. On branch experiment/theta0-transition
++  FIXED["theta"] is the active DEFAULT_CONFIG.theta (0), i.e. what a Stage B run
++  would use now; the Stage B records keep theta 5.
+ 
+ Winner rule (``choose_winner``), the same for every task: an arm replaces the
+ incumbent (the current default) only when it is strictly better, in this order
+@@ -26,6 +29,8 @@ from __future__ import annotations
+ import math
+ from dataclasses import asdict, dataclass, field, replace
+ 
++from baseline_py.config import DEFAULT_CONFIG
++
+ SELECTION_INSTANCES = ("Ca1-2,3,50", "Ca1-2,3,100")
+ SELECTION_SEEDS = (1, 2, 3)
+ VALIDATION_SEEDS = (4, 5, 6)  # B10 only: never used to choose a setting
+@@ -33,6 +38,7 @@ SMOKE_INSTANCE = "Ca1-2,3,15"
+ TOTAL_FE = 2000
+ DSDE_FRACTION = 0.5
+ HV_TOL = 1e-4
++STAGE_B_THETA = 5.0  # theta of every Stage B run and record (artifacts/stage_B, tag ens001-final-v1)
+ CV_REL_TOL = 0.01
+ 
+ FIXED = {
+@@ -45,7 +51,7 @@ FIXED = {
+     "constraint_guided": False,
+     "target_count": 3,
+     "include_seed_in_pareto": False,
+-    "theta": 5.0,
++    "theta": DEFAULT_CONFIG.theta,  # active run setting (BenchmarkConfig.dsde default); records: STAGE_B_THETA
+     "N": 20,
+     "shared_cache": True,
+     "variant": "Proposed Method",
+diff --git a/proposed_method/stage_b_runner.py b/proposed_method/stage_b_runner.py
+index a4d99ca..2da7b0d 100644
+--- a/proposed_method/stage_b_runner.py
++++ b/proposed_method/stage_b_runner.py
+@@ -81,11 +81,23 @@ def _logged_wall_times(store: Path) -> dict:
+     return out
+ 
+ 
+-def dsde_runs(instances, seeds, max_fe: int, store: Path, logpath=None) -> dict:
+-    """{(instance, seed, max_fe): DSDEResult}, each run once and kept in store (pickle)."""
++def dsde_runs(instances, seeds, max_fe: int, store: Path, logpath=None, dsde=None) -> dict:
++    """{(instance, seed, max_fe): DSDEResult}, each run once and kept in store (pickle).
++
++    The file names of this store carry no theta: it holds the theta = 5 runs of Stage B and
++    ENS001 v1 only (``dsde`` must have theta 5; default DEFAULT_CONFIG, so on the theta = 0
++    branch a call without ``dsde`` is refused). Runs with any other theta use the theta-keyed
++    store proposed_method.dsde_store, so a theta = 5 pool can never be reused for theta = 0.
++    """
++    from baseline_py.config import SOURCE_THETA5_CONFIG
++    base = DEFAULT_CONFIG if dsde is None else dsde
++    if base.theta != SOURCE_THETA5_CONFIG.theta:
++        raise ValueError(f"stage_b_runner.dsde_runs: store {store} is not theta-keyed and holds theta = "
++                         f"{SOURCE_THETA5_CONFIG.theta:g} runs only (got theta {base.theta:g}); "
++                         "use proposed_method.dsde_store")
+     store.mkdir(parents=True, exist_ok=True)
+     times = _logged_wall_times(store)
+-    cfg = DEFAULT_CONFIG if max_fe == DEFAULT_CONFIG.max_fe else bm.replace(DEFAULT_CONFIG, max_fe=max_fe)
++    cfg = base if max_fe == base.max_fe else bm.replace(base, max_fe=max_fe)
+     out = {}
+     for name in instances:
+         inst = None
+diff --git a/proposed_method/tests/test_benchmark_and_visualization.py b/proposed_method/tests/test_benchmark_and_visualization.py
+index f1b8a9c..21b4cfb 100644
+--- a/proposed_method/tests/test_benchmark_and_visualization.py
++++ b/proposed_method/tests/test_benchmark_and_visualization.py
+@@ -160,6 +160,7 @@ def test_feasibility_defaults_are_the_source_evaluator(monkeypatch):
+     assert seen["cfg"].feasibility == "evaluator"
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_seed_outcomes(bench):
+     assert not any(r.has_feasible_evaluator or r.has_feasible_both for r in bench.records if r.seed == 1)
+     s3 = {r.variant: r for r in bench.records if r.seed == 3}
+@@ -219,6 +220,7 @@ def test_original_data_not_modified(cache):
+ 
+ 
+ # ============================================================ visualization
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_pareto_and_convergence_data(bench, tmp_path):
+     data = vz.pareto_front_data(bench.runs, NAME, 3)
+     assert set(data) == set(bm.VARIANTS) and data["Original DSDE"] == []
+diff --git a/proposed_method/tests/test_both_feasibility.py b/proposed_method/tests/test_both_feasibility.py
+index 5c3f9cc..e0af746 100644
+--- a/proposed_method/tests/test_both_feasibility.py
++++ b/proposed_method/tests/test_both_feasibility.py
+@@ -57,6 +57,7 @@ def _entry(m, origin="local"):
+     return PoolEntry(origin, m.route2, m.snapshot, m.evaluation, m.validation)
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_real_cv0_model_violating_candidate_is_not_feasible(chain):
+     eo = [m for m in chain.moves if m.evaluator_only_feasible]
+     assert eo, "Ca1-2,3,30 seed 2 population[4] has a CV-0 candidate with a model violation"
+@@ -71,6 +72,7 @@ def test_real_cv0_model_violating_candidate_is_not_feasible(chain):
+         sum(s.both_feasible + s.evaluator_only_feasible for s in chain.stats)
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_evaluator_only_split_on_a_synthetic_violation(chain):
+     good = next(m for m in chain.moves if m.both_feasible)
+     bad = _broken(good)
+@@ -89,6 +91,7 @@ def _inst_of(chain):
+     return load_instance("Ca1-2,3,30")
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_no_feasible_left_front_uses_both_violation_axes(chain):
+     """Nothing both-feasible: the front is non-dominated in (CV, normalised model violation)."""
+     sc = ViolationScales.of(_inst_of(chain))
+@@ -118,6 +121,7 @@ def test_improves_base_is_the_source_view_and_both_is_a_check(chain):
+     assert EjectionMove.improves_base_both.fget(fake2) is True
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_egecs_feasible_sets_are_evaluator_and_both_is_reported(run30):
+     inst, b = run30[0], run30[2].population[4]
+     res = egecs_result(start_egecs(inst, b, DEFAULT_CONFIG, EGECSConfig(k=5, max_depth=2, max_evals=800)).run())
+@@ -137,6 +141,7 @@ def test_egecs_feasible_sets_are_evaluator_and_both_is_reported(run30):
+     assert s["best_both_feasible"] == best.both_feasible
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_best_by_cv_uses_the_source_evaluator_only(chain):
+     from proposed_method.egecs import EGECSResult
+     good = next(m for m in chain.moves if m.both_feasible)
+@@ -145,6 +150,7 @@ def test_best_by_cv_uses_the_source_evaluator_only(chain):
+     assert EGECSResult.best_by_cv.fget(fake) is bad  # the model verdict plays no part (index breaks the tie)
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_seed_order_and_representative_never_pick_cv0_violators(chain, run30):
+     good = next(m for m in chain.moves if m.both_feasible)
+     bad = _broken(good)
+@@ -160,6 +166,7 @@ def test_seed_order_and_representative_never_pick_cv0_violators(chain, run30):
+     assert [e.key for e in pareto_set([e_bad, e_good], "both")] == [good.route2]  # the check rejects the violator
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_feasibility_counters_once_per_route(run30):
+     inst, b = run30[0], run30[2].population[4]
+     ev, seen = RouteEvaluator(inst, DEFAULT_CONFIG), set()
+diff --git a/proposed_method/tests/test_cli_report.py b/proposed_method/tests/test_cli_report.py
+index 2b85764..d214f44 100644
+--- a/proposed_method/tests/test_cli_report.py
++++ b/proposed_method/tests/test_cli_report.py
+@@ -113,6 +113,7 @@ def test_docstring_names_existing_fields():
+         assert n in names and n in bm.__doc__
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_summary_states_settings_rules_and_open_decisions(cli_run):
+     _, _, out = cli_run
+     text = (out / "summary.md").read_text()
+diff --git a/proposed_method/tests/test_depth_stats.py b/proposed_method/tests/test_depth_stats.py
+index 667edac..89ba7ea 100644
+--- a/proposed_method/tests/test_depth_stats.py
++++ b/proposed_method/tests/test_depth_stats.py
+@@ -35,6 +35,7 @@ def _depths(rec):
+     return {int(d): v for d, v in json.loads(rec.by_depth).items()}
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_depth_totals_match_run_totals(bench):
+     for run in bench.runs:
+         rec = run.record
+diff --git a/proposed_method/tests/test_ejection_chain.py b/proposed_method/tests/test_ejection_chain.py
+index 2728134..fd67afc 100644
+--- a/proposed_method/tests/test_ejection_chain.py
++++ b/proposed_method/tests/test_ejection_chain.py
+@@ -435,6 +435,7 @@ def a1_feasible(run30):
+     return run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(A_ON, max_evaluations=800))
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_a1_infeasible_never_in_final_front(a1_feasible):
+     """8. A candidate that is not evaluator- and model-feasible never enters the final ("both") set."""
+     ms = a1_feasible.moves
+@@ -447,6 +448,7 @@ def test_a1_infeasible_never_in_final_front(a1_feasible):
+     assert not one_sided & {e.key for e in front}
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_a1_fc_down_oc_up_kept(a1_feasible):
+     """9. A feasible candidate with lower FC but higher OC than the base is kept (no weighted score)."""
+     from proposed_method.route_interface import Evaluation
+@@ -715,6 +717,7 @@ def test_a2_seen_candidates_count_nothing_twice(run30):
+     assert s.rule_counts["load_skipped"] == len(skipped)
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_a2_final_front_is_both_feasible(b30):
+     """With B the final set still takes only evaluator- and model-feasible candidates."""
+     pool = [_entry(m) for m in b30["B"].moves]
+@@ -902,6 +905,7 @@ def test_a3_seen_candidates_count_nothing_twice(run30):
+         assert again.rule_counts[k] == 0
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_a3_final_front_is_both_feasible_and_budget(c30, run30):
+     pool = [_entry(m) for m in c30["C"].moves]
+     front = pareto_set(pool, "both")
+diff --git a/proposed_method/tests/test_eval_cache.py b/proposed_method/tests/test_eval_cache.py
+index 37a43e9..0acec9c 100644
+--- a/proposed_method/tests/test_eval_cache.py
++++ b/proposed_method/tests/test_eval_cache.py
+@@ -82,6 +82,7 @@ def test_hits_and_repeats(inst15, out15):
+     assert b.validations == b.validation_hits == 4 and b.validations_computed == 0
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_contexts_never_mix(inst15, inst30, out15):
+     cache = SharedEvaluationCache()
+     routes = _routes(out15, 6)
+diff --git a/proposed_method/tests/test_fe_budget.py b/proposed_method/tests/test_fe_budget.py
+index 8442b58..6ff7b3f 100644
+--- a/proposed_method/tests/test_fe_budget.py
++++ b/proposed_method/tests/test_fe_budget.py
+@@ -139,6 +139,7 @@ def test_cache_gives_no_extra_budget(inst, dsde600):
+     assert [r.budget for r in again.seeds] == [r.budget for r in cold.seeds]
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_es_stops_only_the_local_search():
+     inst30 = load_instance("Ca1-2,3,30")  # DSDE seed 2 with 1000 FE has feasible routes
+     d = run_dsde(inst30, replace(DEFAULT_CONFIG, max_fe=1000), seed=2)
+diff --git a/proposed_method/tests/test_final_config.py b/proposed_method/tests/test_final_config.py
+index 2713132..5b468c6 100644
+--- a/proposed_method/tests/test_final_config.py
++++ b/proposed_method/tests/test_final_config.py
+@@ -70,6 +70,7 @@ def test_final_yaml_matches_the_v1_experiment_configs():
+         assert (c["theta"], c["N"]) == (f["theta"], f["N"])
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ @pytest.mark.parametrize("seeds", [(1, 2, 3), (4, 5, 6)])
+ def test_final_config_is_the_v1_run_configuration(run_f2, seeds):
+     used = run_f2.config(seeds, {"f2_order": True})  # exactly what the V1 runs ran
+@@ -79,6 +80,7 @@ def test_final_config_is_the_v1_run_configuration(run_f2, seeds):
+     assert fc.effective(fc.benchmark_config_from_yaml(run_f2.INSTANCES, seeds)) == fc.load_final_config()["effective"]
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_defaults_and_v2_unchanged():
+     assert DEFAULT_CONFIG.max_fe == 2000 and DEFAULT_CONFIG.N == 20 and DEFAULT_CONFIG.theta == 5.0
+     d = bm.BenchmarkConfig()
+@@ -99,7 +101,8 @@ def test_final_yaml_reproduces_stored_v1_runs(run_f2, tmp_path):
+     stored V1 records (artifacts/f2_improvement/seed_1_3/runs.csv) on the CHECK columns."""
+     inst, seeds = "Ca1-2,3,15", (1, 3)
+     cfg = fc.benchmark_config_from_yaml((inst,), seeds)
+-    res = bm.run_benchmark(cfg, dsde_cache=dict(dsde_runs((inst,), seeds, cfg.dsde_fe_budget, tmp_path)))
++    res = bm.run_benchmark(cfg, dsde_cache=dict(dsde_runs((inst,), seeds, cfg.dsde_fe_budget, tmp_path,
++                                                          dsde=fc.ENS001_DSDE_CONFIG)))
+     stored = {(r["instance"], r["seed"]): r for r in csv.DictReader(
+         Path("artifacts/f2_improvement/seed_1_3/runs.csv").open()) if r["method"] == fc.V1_METHOD}
+     assert len(res.runs) == 2
+diff --git a/proposed_method/tests/test_new_points.py b/proposed_method/tests/test_new_points.py
+index dd4476d..33123df 100644
+--- a/proposed_method/tests/test_new_points.py
++++ b/proposed_method/tests/test_new_points.py
+@@ -66,6 +66,7 @@ def bench30():
+     return bm.run_benchmark(cfg)
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_real_run_es_points_dominated_by_dsde(bench30):
+     """Ca1-2,3,30 seed 2: the Proposed Method stops on 3 ES new points, all dominated by
+     DSDE pool points, so no new point is left in the final f_both."""
+diff --git a/proposed_method/tests/test_route_interface_and_validation.py b/proposed_method/tests/test_route_interface_and_validation.py
+index 154f638..d86bfdf 100644
+--- a/proposed_method/tests/test_route_interface_and_validation.py
++++ b/proposed_method/tests/test_route_interface_and_validation.py
+@@ -107,6 +107,7 @@ def test_unchanged_route_can_be_reevaluated(run15):
+         assert ev.cons == tuple(ref[k] for k in ("c1", "c2", "c3", "c4", "c5"))
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_bridge_keeps_source_theta(run15):
+     """EvalContext(...) alone defaults to theta 0; the bridge must use cfg.theta = 5."""
+     inst, _, out = run15
+@@ -195,6 +196,7 @@ def test_validator_matches_source_evaluator_at_theta0(run15):
+     assert checked > 0
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_validator_reports_theta_difference_separately(run15):
+     inst, _, out = run15
+     snap = out.population[0]
+diff --git a/proposed_method/tests/test_runtime_accounting.py b/proposed_method/tests/test_runtime_accounting.py
+index 966f538..4d19db2 100644
+--- a/proposed_method/tests/test_runtime_accounting.py
++++ b/proposed_method/tests/test_runtime_accounting.py
+@@ -57,6 +57,7 @@ def test_fresh_run_is_measured_and_travels_with_the_result():
+     assert rec.dsde_time_source == "measured" and rec.dsde_time_s > 0 and rec.dsde_access_s == 0.0
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_store_keeps_the_real_time(tmp_path):
+     out = sbr.dsde_runs((NAME,), (1,), 200, tmp_path)
+     t = getattr(out[(NAME, 1, 200)], bm.DSDE_WALL_TIME_ATTR)
+diff --git a/proposed_method/tests/test_satellite_records.py b/proposed_method/tests/test_satellite_records.py
+index 5efb134..744394c 100644
+--- a/proposed_method/tests/test_satellite_records.py
++++ b/proposed_method/tests/test_satellite_records.py
+@@ -88,6 +88,7 @@ def test_two_trucks_at_different_times_are_both_recorded(run30, snap):
+     assert "deliveries: truck 1" in describe_report(rep)
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_shortfall_count_is_information_only(run30, snap):
+     """Most of a satellite's load arriving late leaves early drone draws uncovered: counted,
+     but the verdict is decided exactly as before (DÖNÜLECEK!! synchronisation rule)."""
+diff --git a/proposed_method/tests/test_stage_b.py b/proposed_method/tests/test_stage_b.py
+index c041e54..f3cbccd 100644
+--- a/proposed_method/tests/test_stage_b.py
++++ b/proposed_method/tests/test_stage_b.py
+@@ -34,6 +34,7 @@ def _m(feasible, hv, cv):
+ 
+ 
+ # ------------------------------------------------------------------ fixed settings
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_fixed_settings_and_baseline():
+     assert FIXED["route_elimination"] is FIXED["load_aware"] is FIXED["constraint_guided"] is False
+     assert FIXED["target_count"] == 3 and FIXED["include_seed_in_pareto"] is False
+@@ -72,6 +73,7 @@ def test_choose_winner_keeps_incumbent_on_ties():
+ 
+ 
+ # ------------------------------------------------------------------ runner / outputs
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_dsde_store_runs_each_dsde_once(dsde_store, monkeypatch):
+     calls = []
+     real = sbr.run_dsde
+@@ -96,6 +98,7 @@ def smoke_task(dsde_store, tmp_path_factory):
+     return out, runs, winner
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_task_outputs_exist_and_are_consistent(smoke_task):
+     out, runs, winner = smoke_task
+     for name in ("config.json", "runs.csv", "paired_comparison.csv", "pareto_points.csv",
+@@ -126,6 +129,7 @@ def test_b1_b4_record():
+ 
+ 
+ # ------------------------------------------------------------------ B5: seed order
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b5_arms_differ_only_in_seed_order(dsde_store):
+     arms = {"cv": BASELINE.with_(seed_order="cv"), "pareto_balanced": BASELINE.with_(seed_order="pareto_balanced")}
+     assert {k: v for k, v in arms["cv"].as_dict().items() if k != "seed_order"} == \
+@@ -140,6 +144,7 @@ def test_b5_arms_differ_only_in_seed_order(dsde_store):
+     assert b.record.seed_order == "pareto_balanced" and a.record.seed_order == "cv"
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b5_pareto_balanced_is_a_permutation_of_the_seeds(dsde_store):
+     from proposed_method.hybrid import HybridConfig, _seed_order
+     run = run_smoke({"cv": BASELINE}, dsde_store)["cv"][0]
+@@ -157,6 +162,7 @@ def b6_runs(dsde_store):
+     return run_smoke(arms, dsde_store)
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b6_round_robin_interleaves_and_respects_the_budget(b6_runs):
+     seq, rr = b6_runs["sequential"][0], b6_runs["round_robin"][0]
+     for run in (seq, rr):
+@@ -172,6 +178,7 @@ def test_b6_round_robin_interleaves_and_respects_the_budget(b6_runs):
+     assert {e.key for e in seq.pool if e.origin != "local"} == {e.key for e in rr.pool if e.origin != "local"}
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b6_round_robin_turn_order(dsde_store):
+     """The first local candidates come from seed 0, 1, 2, ... in turn (one each)."""
+     run = run_smoke({"rr": BASELINE.with_(seed_schedule="round_robin")}, dsde_store)["rr"][0]
+@@ -180,6 +187,7 @@ def test_b6_round_robin_turn_order(dsde_store):
+     assert order == [s.key for s in h.seeds][:len(order)]
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b6_first_feasible_and_es_metrics(b6_runs):
+     for runs in b6_runs.values():
+         h = runs[0].hybrid
+@@ -191,6 +199,7 @@ def test_b6_first_feasible_and_es_metrics(b6_runs):
+         assert h.es_stop_reason in ("pareto_target", "fe_budget", "exhausted")
+ 
+ 
++@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
+ def test_b6_round_robin_es_stop_on_feasible_instance():
+     from dataclasses import replace
+     from baseline_py.dsde import run_dsde
+@@ -216,6 +225,7 @@ def b7_runs(dsde_store):
+     return {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b7_seed_sets_follow_the_source(b7_runs):
+     from proposed_method.route_interface import capture_dsde_output
+     run = b7_runs["population"]
+@@ -231,6 +241,7 @@ def test_b7_seed_sets_follow_the_source(b7_runs):
+     assert b7_runs["archive"].hybrid.seeds_available == len(arc)
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b7_dsde_pool_is_the_same_and_never_counts_for_es(b7_runs):
+     from proposed_method.stage_b_analysis import run_row
+     pools = [{e.key for e in r.pool if e.origin != "local"} for r in b7_runs.values()]
+@@ -259,6 +270,7 @@ def test_b8_k_effective_is_capped_at_n_minus_1():
+     assert build_granular_neighborhood(inst, EGECSConfig(k=15).granular()).k_effective == n - 1 == 14
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b8_arms_share_dsde_and_budget(dsde_store):
+     arms = {f"K{k}": BASELINE.with_(k=k) for k in (5, 10, 15)}
+     runs = {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
+@@ -271,6 +283,7 @@ def test_b8_arms_share_dsde_and_budget(dsde_store):
+ 
+ 
+ # ------------------------------------------------------------------ B9: chain depth
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b9_depth_arms(dsde_store):
+     arms = {f"depth{d}": BASELINE.with_(max_depth=d) for d in (1, 2, 3)}
+     runs = {a: r[0] for a, r in run_smoke(arms, dsde_store).items()}
+@@ -295,6 +308,7 @@ def _final():
+     return yaml.safe_load(FINAL_YAML.read_text())
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b10_final_config_matches_winners_and_fixed_rules():
+     doc = _final()
+     winners = json.loads(Path("artifacts/stage_B/winners.json").read_text())
+@@ -312,6 +326,7 @@ def test_b10_final_config_matches_winners_and_fixed_rules():
+     assert sbr.final_arm().as_dict() == {k: pm[k] for k in StageBArm().as_dict()}
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_b10_final_config_runs_within_the_rules(dsde_store):
+     arm = StageBArm(**{k: v for k, v in _final()["proposed_method"].items() if k in StageBArm().as_dict()})
+     cfg = bm.BenchmarkConfig(instances=(SMOKE,), seeds=(1,), **arm.benchmark_kwargs())
+diff --git a/proposed_method/tests/test_stage_b_review.py b/proposed_method/tests/test_stage_b_review.py
+index 5f42826..190a675 100644
+--- a/proposed_method/tests/test_stage_b_review.py
++++ b/proposed_method/tests/test_stage_b_review.py
+@@ -118,6 +118,7 @@ def test_es_dsde_reference_counts_only_points_that_enter_the_merged_front():
+         ParetoESConfig(mode="other")
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_es_dsde_reference_in_the_hybrid(tmp_path):
+     from proposed_method import stage_b_runner as sbr
+     from proposed_method.stage_b_config import BASELINE
+@@ -163,6 +164,7 @@ def test_r2_seed1_sweep_matches_stage_b_records():
+     assert sweep["pareto_points"] == b5["pareto_points"]
+ 
+ 
++@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
+ def test_method_rows_depth_contribution(tmp_path):
+     from proposed_method import stage_b_runner as sbr
+     from proposed_method.stage_b_config import BASELINE
+diff --git a/proposed_method/tests/test_theta0_transition.py b/proposed_method/tests/test_theta0_transition.py
+new file mode 100644
+index 0000000..e1b6896
+--- /dev/null
++++ b/proposed_method/tests/test_theta0_transition.py
+@@ -0,0 +1,183 @@
++"""Branch experiment/theta0-transition (T1/T2.2): theta = 0 as the default.
++
++theta0 tests need the default (ENS001_THETA unset); the theta = 5 records keep their own tests
++(marked theta5, run with ENS001_THETA=5).
++"""
++from __future__ import annotations
++
++import json
++import pickle
++from dataclasses import asdict, replace
++from pathlib import Path
++from unittest import mock
++
++import numpy as np
++import pytest
++
++from baseline_py import routing
++from baseline_py.config import DEFAULT_CONFIG, SOURCE_THETA5_CONFIG, BaselineConfig
++from baseline_py.dsde import run_dsde
++from baseline_py.instance import load_instance
++from proposed_method import benchmark as bm
++from proposed_method import dsde_store
++from proposed_method import final_config as fc
++from proposed_method import theta0_config as t0
++from proposed_method.route_interface import capture_dsde_output, evaluation_context, reevaluate_routes
++from proposed_method.route_validation import validate_solution
++
++pytestmark = pytest.mark.theta0
++NAME = "Ca1-2,3,15"
++
++
++@pytest.fixture(scope="module")
++def inst():
++    return load_instance(NAME)
++
++
++@pytest.fixture(scope="module")
++def short_run(inst):
++    return run_dsde(inst, replace(DEFAULT_CONFIG, max_fe=200), seed=2)
++
++
++# ---------------------------------------------------------------- configuration
++def test_default_is_theta0_and_only_theta_differs_from_the_source_value():
++    assert DEFAULT_CONFIG.theta == 0.0 and SOURCE_THETA5_CONFIG.theta == 5.0
++    a, b = asdict(DEFAULT_CONFIG), asdict(SOURCE_THETA5_CONFIG)
++    assert {k for k in a if a[k] != b[k]} == {"theta"}
++    assert (DEFAULT_CONFIG.N, DEFAULT_CONFIG.max_fe, DEFAULT_CONFIG.de_params) == (20, 2000, "random")
++    assert DEFAULT_CONFIG.epsilon_condition == "source" and DEFAULT_CONFIG.t1_row_fix is False
++    assert bm.BenchmarkConfig().dsde == DEFAULT_CONFIG
++
++
++def test_validator_default_theta_follows_the_active_config(inst, short_run):
++    out = capture_dsde_output(short_run, inst, DEFAULT_CONFIG, 2)
++    for snap in out.population[:5]:
++        assert validate_solution(inst, snap).violations == validate_solution(inst, snap, 0.0).violations
++
++
++def test_ens001_final_record_stays_theta5():
++    cfg = fc.final_benchmark_config((NAME,), (1,))
++    assert cfg.dsde == SOURCE_THETA5_CONFIG and cfg.hybrid_dsde_config().theta == 5.0
++    assert fc.load_final_config()["fixed"]["theta"] == 5.0
++    assert fc.benchmark_config_from_yaml((NAME,), (1,)) == cfg
++    with pytest.raises(ValueError):
++        fc.benchmark_config_from_yaml((NAME,), (1,), dsde=DEFAULT_CONFIG)  # theta 0 vs YAML 5
++    with pytest.raises(ValueError):
++        fc.require_theta(0.0, 5.0, "x")
++
++
++def test_reporting_stages_evaluate_theta5_records_only():
++    from reporting import d5_constraint_validation as d5
++    from reporting import d7_route_simulation as d7
++    assert d5.THETA == 5.0
++    assert d7.record_context(load_instance(NAME)).theta == 5.0
++
++
++def test_theta0_basic_config_effective_objects_and_yaml():
++    cfg = t0.basic_benchmark_config(("Ca1-2,3,30",), (1, 2))
++    eff = t0.check(cfg)
++    assert eff["original_dsde"]["theta"] == eff["hybrid_dsde"]["theta"] == 0.0
++    doc = t0.load_basic_config()
++    assert doc == json.loads(json.dumps(t0.basic_config_doc()))  # the YAML on disk is the code's
++    assert doc["fixed"]["route_elimination"] is doc["fixed"]["load_aware"] is False
++    assert doc["fixed"]["constraint_guided"] is doc["fixed"]["f2_order"] is False
++
++
++# ---------------------------------------------------------------- theta = 0 evaluation path
++def test_theta0_uses_the_no_queue_path_everywhere(inst):
++    """Every time_violate call of a whole DSDE run (incl. decoding) at theta 0 takes the no-queue path."""
++    with mock.patch.object(routing, "_eval_with_loading_queue",
++                           side_effect=AssertionError("loading queue at theta 0")) as q, \
++            mock.patch.object(routing, "_eval_without_loading_queue",
++                              wraps=routing._eval_without_loading_queue) as nq:
++        run_dsde(inst, replace(DEFAULT_CONFIG, max_fe=100), seed=1)
++    assert q.call_count == 0 and nq.call_count > 0
++
++
++def test_no_queue_path_is_matlab_eval_without_loading_queue(inst):
++    """t_arr = max(sat_ready + fly1, e1); late if t_arr > l; t_prev = t_arr + s; then t_start = max(t_arr, e)."""
++    rng = np.random.default_rng(0)
++    ctx = evaluation_context(inst, DEFAULT_CONFIG)
++    for _ in range(30):
++        route2 = []
++        cus = list(rng.permutation(np.arange(inst.num_sat + 1, inst.num_sat + inst.num_cus + 1)))
++        while cus:
++            route2 += [int(rng.integers(1, inst.num_sat + 1))] + [int(c) for c in cus[:3]]
++            cus = cus[3:]
++        ev = routing.evaluate_route2(ctx, route2)
++        ready = routing.satellite_ready(inst, ev["seq_sat"])
++        late = 0.0
++        for sat, sub in routing.split_subroutes(route2, inst.num_sat):
++            t_prev, prev = ready[sat - 1], sat
++            for k, c in enumerate(sub):
++                e, l = inst.windows[c - inst.num_sat - 1]
++                t_arr = (max(t_prev + routing.fly_time(inst, prev, c), e) if k == 0
++                         else t_prev + routing.fly_time(inst, prev, c))
++                late += max(0.0, t_arr - l)
++                t_prev = (t_arr if k == 0 else max(t_arr, e)) + inst.service[c - 1]
++                prev = c
++        assert ev["c4"] == pytest.approx(late, rel=1e-12, abs=1e-12)
++
++
++def test_theta_only_removes_loading_delay(inst, short_run):
++    """Same routes: objectives and c1..c3 equal at theta 0 and 5; c4 at theta 0 <= theta 5."""
++    out = capture_dsde_output(short_run, inst, DEFAULT_CONFIG, 2)
++    lower = 0
++    for snap in out.population:
++        a, b = reevaluate_routes(inst, snap.route2, DEFAULT_CONFIG), reevaluate_routes(inst, snap.route2, SOURCE_THETA5_CONFIG)
++        assert a.objs == b.objs and a.cons[:3] == b.cons[:3]
++        assert a.cons[3] <= b.cons[3] + 1e-12
++        lower += a.cons[3] < b.cons[3]
++    assert lower > 0
++
++
++# ---------------------------------------------------------------- cache isolation (T1.5)
++def test_store_is_keyed_by_theta_and_rejects_mismatches(tmp_path):
++    c0 = replace(DEFAULT_CONFIG, max_fe=40)
++    c5 = replace(SOURCE_THETA5_CONFIG, max_fe=40)
++    p0, p5 = dsde_store.run_path(tmp_path, NAME, 1, c0), dsde_store.run_path(tmp_path, NAME, 1, c5)
++    assert p0 != p5 and "theta0" in p0.name and "theta5" in p5.name
++    r0, m0 = dsde_store.load_or_run(NAME, 1, c0, tmp_path)
++    again, m1 = dsde_store.load_or_run(NAME, 1, c0, tmp_path)
++    assert not m0["reused"] and m1["reused"] and pickle.dumps(again.population) == pickle.dumps(r0.population)
++    assert m1["key"]["theta"] == 0.0 and m1["key"]["source_sha256"] == dsde_store.source_fingerprint()
++    assert getattr(again, bm.DSDE_WALL_TIME_ATTR) == m0["dsde_wall_time_s"]  # real run time, not load time
++    side = p0.with_suffix(".json")
++    meta = json.loads(side.read_text())
++    meta["key"]["theta"] = 5.0
++    side.write_text(json.dumps(meta))
++    with pytest.raises(dsde_store.StoreMismatch):
++        dsde_store.load_or_run(NAME, 1, c0, tmp_path)
++    meta["key"]["theta"] = 0.0
++    side.write_text(json.dumps(meta))
++    p0.write_bytes(p0.read_bytes() + b"x")
++    with pytest.raises(dsde_store.StoreMismatch):
++        dsde_store.load_or_run(NAME, 1, c0, tmp_path)
++
++
++def test_legacy_theta_less_store_refuses_theta0(tmp_path):
++    from proposed_method.stage_b_runner import dsde_runs
++    with pytest.raises(ValueError, match="theta"):
++        dsde_runs((NAME,), (1,), 40, tmp_path)
++    assert not list(tmp_path.glob("*.pkl"))
++
++
++def test_evaluation_cache_keys_include_theta(inst):
++    from proposed_method.eval_cache import context_key
++    assert context_key(inst, 0.0, False) != context_key(inst, 5.0, False)
++
++
++# ---------------------------------------------------------------- FE budget, basic methods
++def test_basic_methods_share_one_pool_and_keep_the_budget(inst):
++    cfg = t0.basic_benchmark_config((NAME,), (2,), variants=("DSDE + EGECS", "Proposed Method"))
++    pool = run_dsde(inst, cfg.hybrid_dsde_config(), seed=2)
++    before = pickle.dumps(pool)
++    runs = bm.run_seed(inst, 2, cfg, cache=None, hybrid_dsde_result=pool)
++    assert pickle.dumps(pool) == before  # the shared pool is not changed by the local search
++    assert [r.record.variant for r in runs] == ["DSDE + EGECS", "Proposed Method"]
++    for r in runs:
++        R = r.record
++        assert R.dsde_fe == 1000 and R.dsde_fe + R.local_evaluations <= 2000
++        assert R.total_evaluations == R.dsde_fe + R.local_evaluations
++        assert R.rules == "off" and R.shared_cache is False
++    assert runs[0].record.es_target is None and runs[1].record.es_target == 3
+diff --git a/proposed_method/theta0_config.py b/proposed_method/theta0_config.py
+new file mode 100644
+index 0000000..bb00185
+--- /dev/null
++++ b/proposed_method/theta0_config.py
+@@ -0,0 +1,141 @@
++"""Theta = 0 basic configuration (branch experiment/theta0-transition, T1).
++
++The paper's standard benchmark uses theta = 0 (Article_2 §5.2.2 p.17); DEFAULT_CONFIG.theta is 0
++on this branch. The basic configuration of the local-search methods is the Stage B selection
++(``stage_b_review.selected_arm``: pareto_balanced / sequential / population, k 5, depth 2,
++ES local mode) with every later addition off:
++
++* A1 route_elimination, A2 load_aware, A3 constraint_guided, V1 f2_order: all False;
++* no shared evaluator cache (shared_cache False);
++* shared FE budget 2000, DSDE 50 % (1000), per-seed cap 500, ES target 3, evaluator feasibility.
++
++Methods (benchmark.VARIANTS): "Original DSDE" (independent 2000-FE run), "DSDE + EGECS" (ES never
++stops: NO_STOP) and "Proposed Method", which with all flags off is DSDE + EGECS + Pareto-ES.
++The A1+A2+V1 final selection of ENS001 v1 was made at theta = 5 and is not carried over
++(final_config.py / artifacts/stage_B/final_config.yaml stay the theta = 5 record).
++
++  PYTHONPATH=. python -m proposed_method.theta0_config   # write theta0_basic_config.yaml
++"""
++from __future__ import annotations
++
++from dataclasses import asdict
++from pathlib import Path
++
++from baseline_py.config import DEFAULT_CONFIG, BaselineConfig
++
++from . import benchmark as bm
++
++THETA0_YAML = Path("artifacts/theta0_transition/theta0_basic_config.yaml")
++THETA = 0.0
++FLAGS_OFF = {"route_elimination": False, "load_aware": False, "constraint_guided": False, "f2_order": False}
++METHODS = {"Original DSDE": "Original DSDE", "DSDE + EGECS": "DSDE + EGECS",
++           "DSDE + EGECS + Pareto-ES": "Proposed Method"}  # report name -> benchmark variant
++PROBE_INSTANCE = "Ca1-2,3,15"
++
++
++def basic_dsde_config() -> BaselineConfig:
++    if DEFAULT_CONFIG.theta != THETA:
++        raise ValueError(f"DEFAULT_CONFIG.theta is {DEFAULT_CONFIG.theta:g}, expected {THETA:g}")
++    return DEFAULT_CONFIG
++
++
++def basic_benchmark_kwargs() -> dict:
++    from .stage_b_review import selected_arm
++    kw = {k: v for k, v in selected_arm().benchmark_kwargs().items() if k not in ("variants", "shared_cache")}
++    return {**kw, **FLAGS_OFF, "shared_cache": False}
++
++
++def basic_benchmark_config(instances, seeds, variants=tuple(METHODS.values())) -> bm.BenchmarkConfig:
++    return bm.BenchmarkConfig(instances=tuple(instances), seeds=tuple(seeds), variants=tuple(variants),
++                              dsde=basic_dsde_config(), **basic_benchmark_kwargs())
++
++
++def effective(cfg: bm.BenchmarkConfig) -> dict:
++    """Values read back from the objects the runs use (per variant), not typed in."""
++    from baseline_py.instance import load_instance
++    inst = load_instance(PROBE_INSTANCE)
++    hyb = cfg.hybrid_dsde_config()
++    out = {"original_dsde": asdict(cfg.dsde), "hybrid_dsde": asdict(hyb),
++           "budget": {"total_fe": cfg.total_fe, "dsde_fraction": cfg.dsde_fraction, "dsde_fe": cfg.dsde_fe_budget,
++                      "local_fe_budget": cfg.local_fe_budget(cfg.dsde_fe_budget), "max_evals_per_seed": cfg.max_evals},
++           "shared_cache": cfg.shared_cache, "variants": {}}
++    for name, variant in METHODS.items():
++        h = cfg.hybrid_config(variant, inst, 1, cfg.local_fe_budget(cfg.dsde_fe_budget))
++        if h is None:
++            out["variants"][name] = {"benchmark_variant": variant, "local_search": None}
++            continue
++        eg = asdict(h.egecs)
++        eg["positions"] = list(eg["positions"])
++        out["variants"][name] = {
++            "benchmark_variant": variant,
++            "hybrid": {k: getattr(h, k) for k in ("seed_order", "seed_schedule", "seed_source", "include_seed_in_pareto",
++                                                  "seed_cv_band", "max_seeds", "feasible_seeds_only", "local_budget")},
++            "egecs": eg, "pareto_es": asdict(h.es), "es_never_stops": h.es.target_count == bm.NO_STOP}
++    return out
++
++
++def check(cfg: bm.BenchmarkConfig) -> dict:
++    """Assert the effective objects are the basic configuration; returns effective(cfg)."""
++    eff = effective(cfg)
++    assert eff["original_dsde"]["theta"] == eff["hybrid_dsde"]["theta"] == THETA
++    assert eff["original_dsde"]["max_fe"] == 2000 and eff["hybrid_dsde"]["max_fe"] == 1000
++    assert eff["original_dsde"]["N"] == eff["hybrid_dsde"]["N"] == 20
++    assert {k: v for k, v in eff["hybrid_dsde"].items() if k != "max_fe"} == \
++        {k: v for k, v in asdict(DEFAULT_CONFIG).items() if k != "max_fe"}
++    assert eff["budget"] == {"total_fe": 2000, "dsde_fraction": 0.5, "dsde_fe": 1000, "local_fe_budget": 1000,
++                             "max_evals_per_seed": 500}
++    assert eff["shared_cache"] is False
++    for name in ("DSDE + EGECS", "DSDE + EGECS + Pareto-ES"):
++        v = eff["variants"][name]
++        eg, es, hy = v["egecs"], v["pareto_es"], v["hybrid"]
++        assert (eg["k"], eg["max_depth"], eg["max_ejections_per_step"], eg["max_evals"]) == (5, 2, 1, 500)
++        assert not any(eg[f] for f in FLAGS_OFF), eg
++        assert (hy["seed_order"], hy["seed_schedule"], hy["seed_source"], hy["include_seed_in_pareto"]) == \
++            ("pareto_balanced", "sequential", "population", False)
++        assert (es["mode"], es["feasibility"]) == ("local", "evaluator")
++    assert eff["variants"]["DSDE + EGECS"]["es_never_stops"] is True
++    assert eff["variants"]["DSDE + EGECS + Pareto-ES"]["pareto_es"]["target_count"] == 3
++    a, b = eff["variants"]["DSDE + EGECS"], eff["variants"]["DSDE + EGECS + Pareto-ES"]
++    assert a["egecs"] == b["egecs"] and a["hybrid"] == b["hybrid"]
++    assert {k: v for k, v in a["pareto_es"].items() if k != "target_count"} == \
++        {k: v for k, v in b["pareto_es"].items() if k != "target_count"}  # ES target is the only difference
++    return eff
++
++
++def basic_config_doc() -> dict:
++    cfg = basic_benchmark_config((PROBE_INSTANCE,), (1,))
++    eff = check(cfg)
++    return {
++        "stage": "ENS001 theta = 0 transition, basic configuration (T1)",
++        "theta": THETA,
++        "theta_source": "Article_2 §5.2.2 p.17 (standard benchmark theta = 0; 1..5 only sensitivity); "
++                        "MATLAB time_violate.m:23-25 hard-codes tau_load = 5 (get_theta_value, default 0, commented out)",
++        "methods": METHODS,
++        "proposed_method": {k: getattr(cfg, k) for k in ("seed_order", "seed_schedule", "seed_source", "k",
++                                                         "max_depth", "es_mode")},
++        "fixed": {"headline_feasibility": cfg.feasibility, "total_fe": cfg.total_fe, "dsde_fraction": cfg.dsde_fraction,
++                  "max_evals_per_seed": cfg.max_evals, "target_count": cfg.target_count, **FLAGS_OFF,
++                  "shared_cache": cfg.shared_cache, "N": cfg.dsde.N, "theta": cfg.dsde.theta},
++        "not_carried_over": "ENS001 v1 final (A1 + A2 + V1, theta 5): artifacts/stage_B/final_config.yaml, historical",
++        "effective": eff,
++    }
++
++
++def write_basic_config(path: Path = THETA0_YAML) -> Path:
++    import yaml
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text("# ENS001 theta = 0 basic configuration (written by proposed_method.theta0_config; do not edit)\n"
++                    + yaml.safe_dump(basic_config_doc(), sort_keys=False, allow_unicode=True))
++    return path
++
++
++def load_basic_config(path: Path = THETA0_YAML) -> dict:
++    import yaml
++    doc = yaml.safe_load(path.read_text())
++    if doc["fixed"]["theta"] != DEFAULT_CONFIG.theta or doc["theta"] != THETA:
++        raise ValueError(f"{path}: theta {doc['fixed']['theta']} != active DEFAULT_CONFIG.theta {DEFAULT_CONFIG.theta}")
++    return doc
++
++
++if __name__ == "__main__":
++    print(write_basic_config().read_text())
+diff --git a/reporting/d5_closure.py b/reporting/d5_closure.py
+index abe2ed4..3695b3e 100644
+--- a/reporting/d5_closure.py
++++ b/reporting/d5_closure.py
+@@ -125,12 +125,13 @@ def record_fields(res) -> list:
+ 
+ 
+ def build():
+-    from baseline_py.config import DEFAULT_CONFIG
++    from proposed_method.final_config import ENS001_DSDE_CONFIG as DSDE_CFG, require_theta
+     from baseline_py.instance import load_instance
+     from baseline_py.routing import EvalContext, evaluate_route2
+     from proposed_method.ejection_chain import sortie_flight_energy
+     CLOSURE.mkdir(parents=True, exist_ok=True)
+     cfg, res = d5.replay(d5.OUT / "raw_dsde_runs")
++    require_theta(DSDE_CFG.theta, d5.THETA, "D5 closure (unmodified MATLAB: tau_load = 5)")
+     replay_ok = [d5.replay_matches(r, next(o for o in csv.DictReader(d5.RECORDS.open())
+                                            if o["method"] == d5.RECORD_NAME[{"Original DSDE": d5.ORIG,
+                                                                               "Proposed Method": d5.FINAL}[r.record.variant]]
+@@ -170,7 +171,7 @@ def build():
+     for name, routes in items.items():
+         inst = load_instance(name)
+         raw = d5.read_raw(name)
+-        ctx = EvalContext(inst, inst.windows, DEFAULT_CONFIG.theta, DEFAULT_CONFIG.t1_row_fix)
++        ctx = EvalContext(inst, inst.windows, DSDE_CFG.theta, DSDE_CFG.t1_row_fix)
+         for route, d in routes.items():
+             py = evaluate_route2(ctx, list(route))
+             po = (py["obj1"], py["obj2"])
+@@ -238,7 +239,7 @@ def multitrip_parity():
+     (data.vrp2e.fleet(1,1)) and Python (a copy of the instance) for the same synthetic route2
+     vectors. A test of the port only; no model, algorithm or result uses this K1."""
+     import dataclasses
+-    from baseline_py.config import DEFAULT_CONFIG
++    from proposed_method.final_config import ENS001_DSDE_CONFIG as DSDE_CFG
+     from baseline_py.instance import load_instance
+     from baseline_py.routing import EvalContext, evaluate_route2
+     rng = np.random.default_rng(SYNTH_SEED)
+@@ -250,7 +251,7 @@ def multitrip_parity():
+         fl = inst.fleet.copy()
+         fl[0, 0] = MULTITRIP_K1
+         inst = dataclasses.replace(inst, fleet=fl, cache={})
+-        ctx = EvalContext(inst, inst.windows, DEFAULT_CONFIG.theta, DEFAULT_CONFIG.t1_row_fix)
++        ctx = EvalContext(inst, inst.windows, DSDE_CFG.theta, DSDE_CFG.t1_row_fix)  # MATLAB side: tau_load = 5
+         for r in rs:
+             py = evaluate_route2(ctx, list(r))
+             mo, mc, ms, mcap = mat[name][r]
+diff --git a/reporting/d5_constraint_validation.py b/reporting/d5_constraint_validation.py
+index f682d64..dadf7bd 100644
+--- a/reporting/d5_constraint_validation.py
++++ b/reporting/d5_constraint_validation.py
+@@ -56,6 +56,8 @@ INSTANCES = ("Ca1-2,3,15", "Ca1-2,3,30", "Ca1-2,3,50", "Ca1-2,3,100")
+ SEEDS = (1, 2, 3, 4, 5, 6)
+ ORIG, FINAL = "Original DSDE", "Final Proposed Method"
+ RECORD_NAME = {ORIG: "Original DSDE", FINAL: "V1 F2-ordered EGECS"}
++# theta of the validated ENS001 v1 records (final_config.yaml fixed.theta = 5), not the active default:
++# on branch experiment/theta0-transition DEFAULT_CONFIG.theta is 0 and replay() refuses a mismatch.
+ THETA = 5.0
+ TOTAL_FE = 2000
+ 
+@@ -331,19 +333,22 @@ def rel_close(a, b, tol=REL_TOL) -> bool:
+ # --------------------------------------------------------------------------- replay of stored runs
+ def replay(store: Path):
+     from proposed_method import benchmark as bm
+-    from proposed_method.final_config import final_benchmark_config
++    from proposed_method.final_config import ENS001_DSDE_CONFIG, final_benchmark_config, load_final_config, require_theta
+     from proposed_method.stage_b_runner import dsde_runs
++    require_theta(load_final_config()["fixed"]["theta"], THETA, "D5: final_config.yaml")
++    require_theta(ENS001_DSDE_CONFIG.theta, THETA, "D5: ENS001_DSDE_CONFIG")
+     missing = [f"{n}__s{s}__fe{fe}" for n in INSTANCES for s in SEEDS for fe in (1000, 2000)
+                if not (store / f"{n.replace(',', '_')}__s{s}__fe{fe}.pkl").exists()]
+     if missing:  # dsde_runs would run DSDE for a missing pickle: D5 never starts a new run
+         raise FileNotFoundError(f"stored DSDE runs missing: {missing}")
+     cache = {}
+     for fe in (1000, 2000):
+-        for (n, s, f), r in dsde_runs(INSTANCES, SEEDS, fe, store).items():
++        for (n, s, f), r in dsde_runs(INSTANCES, SEEDS, fe, store, dsde=ENS001_DSDE_CONFIG).items():
+             cache[(n, s, f)] = r
+             if f == 2000:
+                 cache[(n, s)] = r
+     cfg = final_benchmark_config(INSTANCES, SEEDS, variants=("Original DSDE", "Proposed Method"))
++    require_theta(cfg.dsde.theta, THETA, "D5 replay config")
+     res = bm.run_benchmark(cfg, dsde_cache=cache)
+     return cfg, res
+ 
+diff --git a/reporting/d6_visualizations.py b/reporting/d6_visualizations.py
+index 9febc7c..f919541 100644
+--- a/reporting/d6_visualizations.py
++++ b/reporting/d6_visualizations.py
+@@ -94,7 +94,7 @@ def nondominated(points) -> list:
+ def replay_store(store: Path, instances, seeds):
+     """Replay stored DSDE runs through the frozen final benchmark (as D5); never starts a DSDE run."""
+     from proposed_method import benchmark as bm
+-    from proposed_method.final_config import final_benchmark_config
++    from proposed_method.final_config import ENS001_DSDE_CONFIG, final_benchmark_config
+     from proposed_method.stage_b_runner import dsde_runs
+     missing = [f"{n}__s{s}__fe{fe}" for n in instances for s in seeds for fe in (1000, 2000)
+                if not (store / f"{n.replace(',', '_')}__s{s}__fe{fe}.pkl").exists()]
+@@ -102,7 +102,7 @@ def replay_store(store: Path, instances, seeds):
+         raise FileNotFoundError(f"stored DSDE runs missing: {missing}")
+     cache = {}
+     for fe in (1000, 2000):
+-        for (n, s, f), r in dsde_runs(list(instances), list(seeds), fe, store).items():
++        for (n, s, f), r in dsde_runs(list(instances), list(seeds), fe, store, dsde=ENS001_DSDE_CONFIG).items():
+             cache[(n, s, f)] = r
+             if f == 2000:
+                 cache[(n, s)] = r
+diff --git a/reporting/d7_route_simulation.py b/reporting/d7_route_simulation.py
+index 9d40330..9767b34 100644
+--- a/reporting/d7_route_simulation.py
++++ b/reporting/d7_route_simulation.py
+@@ -57,6 +57,15 @@ def instance(name):
+     return load_instance(name)
+ 
+ 
++def record_context(inst):
++    """Evaluation context of the ENS001 v1 records drawn here (theta 5 = D5 THETA), never DEFAULT_CONFIG."""
++    from proposed_method.final_config import ENS001_DSDE_CONFIG, require_theta
++    from proposed_method.route_interface import evaluation_context
++    from reporting import d5_constraint_validation as d5
++    require_theta(ENS001_DSDE_CONFIG.theta, d5.THETA, "D7/D8 records")
++    return evaluation_context(inst, ENS001_DSDE_CONFIG)
++
++
+ @lru_cache(maxsize=None)
+ def raw(name):
+     from reporting import d5_constraint_validation as d5
+@@ -66,10 +75,10 @@ def raw(name):
+ def solution(name: str, route2, end_sat, **meta) -> dict:
+     """Decode and re-evaluate one stored route (source evaluator, original windows, theta = 5)."""
+     from baseline_py.routing import evaluate_route2
+-    from proposed_method.route_interface import drone_routes_from, evaluation_context, truck_routes_from
++    from proposed_method.route_interface import drone_routes_from, truck_routes_from
+     inst = instance(name)
+     route2 = [int(n) for n in route2]
+-    ev = evaluate_route2(evaluation_context(inst), route2)
++    ev = evaluate_route2(record_context(inst), route2)
+     trucks = truck_routes_from(inst, ev["seq_sat"], ev["cap_sat"])
+     sorties = drone_routes_from(inst, route2, list(end_sat))
+     cons = [float(ev[k]) for k in ("c1", "c2", "c3", "c4", "c5")]
+@@ -116,9 +125,8 @@ def timeline(sol) -> list:
+     The source does not time the truck's return to the depot or the drone's return flight; those two
+     are derived at the source speeds and marked derived."""
+     from baseline_py.routing import fly_back, fly_time, satellite_ready, split_subroutes, truck_time_first
+-    from proposed_method.route_interface import evaluation_context
+     inst = instance(sol["instance"])
+-    ctx = evaluation_context(inst)
++    ctx = record_context(inst)
+     ns, nd = inst.num_sat, inst.num_dep
+     seq = sol["seq_sat"]
+     tf = truck_time_first(inst, seq, ctx.t1_row_fix)
+diff --git a/reporting/d8_technical_visualizations.py b/reporting/d8_technical_visualizations.py
+index 57b3a93..bf8ef2f 100644
+--- a/reporting/d8_technical_visualizations.py
++++ b/reporting/d8_technical_visualizations.py
+@@ -44,8 +44,7 @@ SOURCES = ["artifacts/stage_d/D5_constraint_validation/data/solutions.json"]
+ # --------------------------------------------------------------------------- source quantities
+ @lru_cache(maxsize=None)
+ def ctx_of(name):
+-    from proposed_method.route_interface import evaluation_context
+-    return evaluation_context(d7.instance(name))
++    return d7.record_context(d7.instance(name))  # theta of the ENS001 v1 records (5), checked
+ 
+ 
+ def drone_energy(sol) -> list:

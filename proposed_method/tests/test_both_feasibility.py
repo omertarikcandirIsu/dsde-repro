@@ -57,6 +57,7 @@ def _entry(m, origin="local"):
     return PoolEntry(origin, m.route2, m.snapshot, m.evaluation, m.validation)
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_real_cv0_model_violating_candidate_is_not_feasible(chain):
     eo = [m for m in chain.moves if m.evaluator_only_feasible]
     assert eo, "Ca1-2,3,30 seed 2 population[4] has a CV-0 candidate with a model violation"
@@ -71,6 +72,7 @@ def test_real_cv0_model_violating_candidate_is_not_feasible(chain):
         sum(s.both_feasible + s.evaluator_only_feasible for s in chain.stats)
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_evaluator_only_split_on_a_synthetic_violation(chain):
     good = next(m for m in chain.moves if m.both_feasible)
     bad = _broken(good)
@@ -89,6 +91,7 @@ def _inst_of(chain):
     return load_instance("Ca1-2,3,30")
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_no_feasible_left_front_uses_both_violation_axes(chain):
     """Nothing both-feasible: the front is non-dominated in (CV, normalised model violation)."""
     sc = ViolationScales.of(_inst_of(chain))
@@ -118,6 +121,7 @@ def test_improves_base_is_the_source_view_and_both_is_a_check(chain):
     assert EjectionMove.improves_base_both.fget(fake2) is True
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_egecs_feasible_sets_are_evaluator_and_both_is_reported(run30):
     inst, b = run30[0], run30[2].population[4]
     res = egecs_result(start_egecs(inst, b, DEFAULT_CONFIG, EGECSConfig(k=5, max_depth=2, max_evals=800)).run())
@@ -137,6 +141,7 @@ def test_egecs_feasible_sets_are_evaluator_and_both_is_reported(run30):
     assert s["best_both_feasible"] == best.both_feasible
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_best_by_cv_uses_the_source_evaluator_only(chain):
     from proposed_method.egecs import EGECSResult
     good = next(m for m in chain.moves if m.both_feasible)
@@ -145,6 +150,7 @@ def test_best_by_cv_uses_the_source_evaluator_only(chain):
     assert EGECSResult.best_by_cv.fget(fake) is bad  # the model verdict plays no part (index breaks the tie)
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_seed_order_and_representative_never_pick_cv0_violators(chain, run30):
     good = next(m for m in chain.moves if m.both_feasible)
     bad = _broken(good)
@@ -160,6 +166,7 @@ def test_seed_order_and_representative_never_pick_cv0_violators(chain, run30):
     assert [e.key for e in pareto_set([e_bad, e_good], "both")] == [good.route2]  # the check rejects the violator
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_feasibility_counters_once_per_route(run30):
     inst, b = run30[0], run30[2].population[4]
     ev, seen = RouteEvaluator(inst, DEFAULT_CONFIG), set()

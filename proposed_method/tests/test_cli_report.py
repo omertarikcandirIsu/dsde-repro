@@ -113,6 +113,7 @@ def test_docstring_names_existing_fields():
         assert n in names and n in bm.__doc__
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_summary_states_settings_rules_and_open_decisions(cli_run):
     _, _, out = cli_run
     text = (out / "summary.md").read_text()

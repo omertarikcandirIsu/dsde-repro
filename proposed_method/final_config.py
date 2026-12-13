@@ -11,6 +11,13 @@ This module only records and rebuilds that configuration; it changes no algorith
 (``BenchmarkConfig`` keeps every flag False). The Stage B record is kept unchanged in
 artifacts/stage_B/final_config_stage_b.yaml (written by stage_b_runner / stage_b_review).
 
+theta: ENS001 v1 was selected and run with theta = 5 (the value time_violate.m:25 hard-codes).
+On branch experiment/theta0-transition DEFAULT_CONFIG.theta is 0 (the paper's benchmark value), so
+this record is rebuilt with the explicit ``ENS001_DSDE_CONFIG`` (theta 5) and never with
+DEFAULT_CONFIG; final_config.yaml stays a historical record. The theta = 0 basic configuration is
+proposed_method.theta0_config (artifacts/theta0_transition/theta0_basic_config.yaml); the
+A1+A2+V1 selection made at theta = 5 is not carried over to it.
+
   PYTHONPATH=. python -m proposed_method.final_config     # rewrite final_config.yaml from the code
 """
 from __future__ import annotations
@@ -19,7 +26,7 @@ import hashlib
 from dataclasses import asdict
 from pathlib import Path
 
-from baseline_py.config import DEFAULT_CONFIG
+from baseline_py.config import SOURCE_THETA5_CONFIG, BaselineConfig
 
 from . import benchmark as bm
 
@@ -33,6 +40,13 @@ FINAL_FLAGS = {"route_elimination": True, "load_aware": True, "f2_order": True} 
 FINAL_SHARED_CACHE = False  # the evaluated A1+A2 and V1 runs (same results; runtime not cache-assisted)
 FINAL_VARIANT = "Proposed Method"
 PROBE_INSTANCE = "Ca1-2,3,15"  # only to read the effective per-run objects (k does not depend on it)
+ENS001_DSDE_CONFIG = SOURCE_THETA5_CONFIG  # DSDE settings of every ENS001 v1 run (theta 5)
+
+
+def require_theta(theta: float, expected: float, what: str) -> None:
+    """Refuse to mix records of different theta (no tolerance: theta is a set value)."""
+    if float(theta) != float(expected):
+        raise ValueError(f"{what}: theta {theta:g} != expected {expected:g}")
 
 
 def final_benchmark_kwargs() -> dict:
@@ -44,7 +58,7 @@ def final_benchmark_kwargs() -> dict:
 
 def final_benchmark_config(instances, seeds, variants=(FINAL_VARIANT,)) -> bm.BenchmarkConfig:
     return bm.BenchmarkConfig(instances=tuple(instances), seeds=tuple(seeds), variants=tuple(variants),
-                              **final_benchmark_kwargs())
+                              dsde=ENS001_DSDE_CONFIG, **final_benchmark_kwargs())
 
 
 def _sha256(path: Path) -> str:
@@ -125,14 +139,16 @@ def load_final_config(path: Path = FINAL_YAML) -> dict:
 
 
 def benchmark_config_from_yaml(instances, seeds, path: Path = FINAL_YAML,
-                               variants=(FINAL_VARIANT,)) -> bm.BenchmarkConfig:
-    """BenchmarkConfig built only from the YAML (DSDE settings must equal DEFAULT_CONFIG)."""
+                               variants=(FINAL_VARIANT,),
+                               dsde: BaselineConfig = ENS001_DSDE_CONFIG) -> bm.BenchmarkConfig:
+    """BenchmarkConfig built only from the YAML (YAML N / theta must equal ``dsde``)."""
     doc = load_final_config(path)
     pm, f = doc["proposed_method"], doc["fixed"]
-    if (f["N"], f["theta"]) != (DEFAULT_CONFIG.N, DEFAULT_CONFIG.theta):
-        raise ValueError("final_config.yaml N / theta differ from baseline_py DEFAULT_CONFIG")
+    if (f["N"], f["theta"]) != (dsde.N, dsde.theta):
+        raise ValueError(f"{path}: N / theta ({f['N']}, {f['theta']:g}) differ from the DSDE config "
+                         f"({dsde.N}, {dsde.theta:g})")
     return bm.BenchmarkConfig(
-        instances=tuple(instances), seeds=tuple(seeds), variants=tuple(variants),
+        instances=tuple(instances), seeds=tuple(seeds), variants=tuple(variants), dsde=dsde,
         k=pm["k"], max_depth=pm["max_depth"], max_evals=f["max_evals_per_seed"], target_count=f["target_count"],
         feasibility=f["headline_feasibility"], seed_order=pm["seed_order"], seed_schedule=pm["seed_schedule"],
         seed_source=pm["seed_source"], es_mode=pm["es_mode"], route_elimination=f["route_elimination"],

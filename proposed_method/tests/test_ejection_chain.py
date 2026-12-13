@@ -435,6 +435,7 @@ def a1_feasible(run30):
     return run_ejection_chain(inst, b, DEFAULT_CONFIG, replace(A_ON, max_evaluations=800))
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_a1_infeasible_never_in_final_front(a1_feasible):
     """8. A candidate that is not evaluator- and model-feasible never enters the final ("both") set."""
     ms = a1_feasible.moves
@@ -447,6 +448,7 @@ def test_a1_infeasible_never_in_final_front(a1_feasible):
     assert not one_sided & {e.key for e in front}
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_a1_fc_down_oc_up_kept(a1_feasible):
     """9. A feasible candidate with lower FC but higher OC than the base is kept (no weighted score)."""
     from proposed_method.route_interface import Evaluation
@@ -715,6 +717,7 @@ def test_a2_seen_candidates_count_nothing_twice(run30):
     assert s.rule_counts["load_skipped"] == len(skipped)
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_a2_final_front_is_both_feasible(b30):
     """With B the final set still takes only evaluator- and model-feasible candidates."""
     pool = [_entry(m) for m in b30["B"].moves]
@@ -902,6 +905,7 @@ def test_a3_seen_candidates_count_nothing_twice(run30):
         assert again.rule_counts[k] == 0
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_a3_final_front_is_both_feasible_and_budget(c30, run30):
     pool = [_entry(m) for m in c30["C"].moves]
     front = pareto_set(pool, "both")

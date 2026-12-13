@@ -118,6 +118,7 @@ def test_es_dsde_reference_counts_only_points_that_enter_the_merged_front():
         ParetoESConfig(mode="other")
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_es_dsde_reference_in_the_hybrid(tmp_path):
     from proposed_method import stage_b_runner as sbr
     from proposed_method.stage_b_config import BASELINE
@@ -163,6 +164,7 @@ def test_r2_seed1_sweep_matches_stage_b_records():
     assert sweep["pareto_points"] == b5["pareto_points"]
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_method_rows_depth_contribution(tmp_path):
     from proposed_method import stage_b_runner as sbr
     from proposed_method.stage_b_config import BASELINE

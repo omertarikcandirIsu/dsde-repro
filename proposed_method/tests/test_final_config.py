@@ -70,6 +70,7 @@ def test_final_yaml_matches_the_v1_experiment_configs():
         assert (c["theta"], c["N"]) == (f["theta"], f["N"])
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 @pytest.mark.parametrize("seeds", [(1, 2, 3), (4, 5, 6)])
 def test_final_config_is_the_v1_run_configuration(run_f2, seeds):
     used = run_f2.config(seeds, {"f2_order": True})  # exactly what the V1 runs ran
@@ -79,6 +80,7 @@ def test_final_config_is_the_v1_run_configuration(run_f2, seeds):
     assert fc.effective(fc.benchmark_config_from_yaml(run_f2.INSTANCES, seeds)) == fc.load_final_config()["effective"]
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_defaults_and_v2_unchanged():
     assert DEFAULT_CONFIG.max_fe == 2000 and DEFAULT_CONFIG.N == 20 and DEFAULT_CONFIG.theta == 5.0
     d = bm.BenchmarkConfig()
@@ -99,7 +101,8 @@ def test_final_yaml_reproduces_stored_v1_runs(run_f2, tmp_path):
     stored V1 records (artifacts/f2_improvement/seed_1_3/runs.csv) on the CHECK columns."""
     inst, seeds = "Ca1-2,3,15", (1, 3)
     cfg = fc.benchmark_config_from_yaml((inst,), seeds)
-    res = bm.run_benchmark(cfg, dsde_cache=dict(dsde_runs((inst,), seeds, cfg.dsde_fe_budget, tmp_path)))
+    res = bm.run_benchmark(cfg, dsde_cache=dict(dsde_runs((inst,), seeds, cfg.dsde_fe_budget, tmp_path,
+                                                          dsde=fc.ENS001_DSDE_CONFIG)))
     stored = {(r["instance"], r["seed"]): r for r in csv.DictReader(
         Path("artifacts/f2_improvement/seed_1_3/runs.csv").open()) if r["method"] == fc.V1_METHOD}
     assert len(res.runs) == 2

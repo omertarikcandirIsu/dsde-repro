@@ -66,6 +66,7 @@ def bench30():
     return bm.run_benchmark(cfg)
 
 
+@pytest.mark.theta5  # expectation recorded at theta = 5 (ENS001 v1); theta0 run: ENS001_THETA unset
 def test_real_run_es_points_dominated_by_dsde(bench30):
     """Ca1-2,3,30 seed 2: the Proposed Method stops on 3 ES new points, all dominated by
     DSDE pool points, so no new point is left in the final f_both."""

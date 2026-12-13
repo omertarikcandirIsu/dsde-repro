@@ -283,16 +283,20 @@ def _check_sortie(inst, windows, k, d, ready, theta, violations):
                        tuple(waits), tuple(late), depart, energy)
 
 
-def validate_solution(inst: Instance, snap, theta: float = 5.0, evaluator=None,
+def validate_solution(inst: Instance, snap, theta: float | None = None, evaluator=None,
                       t1_row_fix: bool = False, windows: np.ndarray | None = None) -> ValidationReport:
     """Independent model check of one SolutionSnapshot (read only).
 
     theta: loading time per delivery customer (cfg.theta; the paper's
-    benchmark uses 0, the source hard-codes 5). evaluator: the source
+    benchmark uses 0, the source hard-codes 5); None = DEFAULT_CONFIG.theta,
+    the active configuration. evaluator: the source
     evaluation with original windows (route_interface.Evaluation), used only
     for the separate evaluator verdict and the source/model comparison.
     windows: defaults to the instance's original windows.
     """
+    if theta is None:
+        from baseline_py.config import DEFAULT_CONFIG
+        theta = DEFAULT_CONFIG.theta
     windows = inst.windows if windows is None else np.asarray(windows, dtype=float)
     violations: list = []
     # coverage

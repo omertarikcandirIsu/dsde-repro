@@ -57,6 +57,7 @@ def test_fresh_run_is_measured_and_travels_with_the_result():
     assert rec.dsde_time_source == "measured" and rec.dsde_time_s > 0 and rec.dsde_access_s == 0.0
 
 
+@pytest.mark.theta5  # Stage B machinery: theta-less legacy DSDE store / Stage B records (theta 5 only)
 def test_store_keeps_the_real_time(tmp_path):
     out = sbr.dsde_runs((NAME,), (1,), 200, tmp_path)
     t = getattr(out[(NAME, 1, 200)], bm.DSDE_WALL_TIME_ATTR)

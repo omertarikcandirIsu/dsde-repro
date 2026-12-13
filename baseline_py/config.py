@@ -3,8 +3,14 @@
 Defaults reproduce the upstream MATLAB code (DSDE-2EVRPLDTW-main), which is
 the single reference:
 
-* theta (tau_load) = 5: time_violate.m:25 hard-codes ``tau_load = 5``
-  (get_theta_value, default 0, is commented out) -> loading queue active.
+* theta (tau_load) = 0 (branch experiment/theta0-transition): the paper's
+  standard benchmark and algorithm-comparison setting (Article_2 §5.2.2 p.17,
+  §3.1, §5.7: theta = 0; theta = 1..5 min only in the sensitivity analysis).
+  The source's get_theta_value (default 0) is commented out and
+  time_violate.m:25 hard-codes ``tau_load = 5``; with theta = 0 the port
+  takes time_violate's no-queue path (eval_without_loading_queue).
+  ``SOURCE_THETA5_CONFIG`` keeps the hard-coded source value 5, the setting of
+  ENS001 v1 (tag ens001-final-v1) and of the unmodified-MATLAB parity tests.
 * DE parameters: DSDE.m:63 passes ``{rand(),rand(),rand(),rand()}``, i.e.
   CR, F, proM, disM are each drawn from U(0,1) once per generation, in that
   order, after Neighbor_Sort and before OperatorDE (de_params="random").
@@ -18,7 +24,21 @@ by default.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
+
+# Explicit theta = 5 regression runs only (``ENS001_THETA=5 python -m pytest ...``): the default
+# theta is 0; experiments assert DEFAULT_CONFIG.theta and key every stored run by theta.
+THETA_ENV = "ENS001_THETA"
+
+
+def _default_theta() -> float:
+    v = os.environ.get(THETA_ENV)
+    if v is None:
+        return 0.0
+    if float(v) not in (0.0, 5.0):
+        raise ValueError(f"{THETA_ENV}={v}: only 0 (default) or 5 (theta = 5 regression)")
+    return float(v)
 
 # Variable names follow the upstream MATLAB code (N, D, M, CR, F, proM, ...)
 # so the port can be compared line by line.
@@ -42,7 +62,7 @@ class BaselineConfig:
     disM: float = 20.0
 
     # Problem
-    theta: float = 5.0  # tau_load, time_violate.m:25
+    theta: float = _default_theta()  # tau_load: 0 = paper benchmark (source hard-codes 5, time_violate.m:25)
 
     # DSDE internals (DSDE.m)
     neighbor_size: int = 10
@@ -61,3 +81,7 @@ class BaselineConfig:
 
 
 DEFAULT_CONFIG = BaselineConfig()
+
+# time_violate.m:25 hard-codes tau_load = 5: the unmodified MATLAB source, the ENS001 v1 runs
+# (tag ens001-final-v1, artifacts/stage_B/final_config.yaml) and the theta = 5 sensitivity case.
+SOURCE_THETA5_CONFIG = BaselineConfig(theta=5.0)

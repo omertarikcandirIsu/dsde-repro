@@ -125,12 +125,13 @@ def record_fields(res) -> list:
 
 
 def build():
-    from baseline_py.config import DEFAULT_CONFIG
+    from proposed_method.final_config import ENS001_DSDE_CONFIG as DSDE_CFG, require_theta
     from baseline_py.instance import load_instance
     from baseline_py.routing import EvalContext, evaluate_route2
     from proposed_method.ejection_chain import sortie_flight_energy
     CLOSURE.mkdir(parents=True, exist_ok=True)
     cfg, res = d5.replay(d5.OUT / "raw_dsde_runs")
+    require_theta(DSDE_CFG.theta, d5.THETA, "D5 closure (unmodified MATLAB: tau_load = 5)")
     replay_ok = [d5.replay_matches(r, next(o for o in csv.DictReader(d5.RECORDS.open())
                                            if o["method"] == d5.RECORD_NAME[{"Original DSDE": d5.ORIG,
                                                                               "Proposed Method": d5.FINAL}[r.record.variant]]
@@ -170,7 +171,7 @@ def build():
     for name, routes in items.items():
         inst = load_instance(name)
         raw = d5.read_raw(name)
-        ctx = EvalContext(inst, inst.windows, DEFAULT_CONFIG.theta, DEFAULT_CONFIG.t1_row_fix)
+        ctx = EvalContext(inst, inst.windows, DSDE_CFG.theta, DSDE_CFG.t1_row_fix)
         for route, d in routes.items():
             py = evaluate_route2(ctx, list(route))
             po = (py["obj1"], py["obj2"])
@@ -238,7 +239,7 @@ def multitrip_parity():
     (data.vrp2e.fleet(1,1)) and Python (a copy of the instance) for the same synthetic route2
     vectors. A test of the port only; no model, algorithm or result uses this K1."""
     import dataclasses
-    from baseline_py.config import DEFAULT_CONFIG
+    from proposed_method.final_config import ENS001_DSDE_CONFIG as DSDE_CFG
     from baseline_py.instance import load_instance
     from baseline_py.routing import EvalContext, evaluate_route2
     rng = np.random.default_rng(SYNTH_SEED)
@@ -250,7 +251,7 @@ def multitrip_parity():
         fl = inst.fleet.copy()
         fl[0, 0] = MULTITRIP_K1
         inst = dataclasses.replace(inst, fleet=fl, cache={})
-        ctx = EvalContext(inst, inst.windows, DEFAULT_CONFIG.theta, DEFAULT_CONFIG.t1_row_fix)
+        ctx = EvalContext(inst, inst.windows, DSDE_CFG.theta, DSDE_CFG.t1_row_fix)  # MATLAB side: tau_load = 5
         for r in rs:
             py = evaluate_route2(ctx, list(r))
             mo, mc, ms, mcap = mat[name][r]

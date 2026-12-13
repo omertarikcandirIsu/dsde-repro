@@ -14,7 +14,8 @@ What this module does
   ``baseline_py.routing.evaluate_route2`` (which calls ``insert_sat``,
   ``msecond``, ``mfirst`` and ``time_violate``) with
   ``EvalContext.from_config(inst, cfg)``. That uses the original, unrelaxed
-  time windows and ``cfg.theta`` (source default 5, not EvalContext's bare 0).
+  time windows and ``cfg.theta`` (DEFAULT_CONFIG: 0, the paper's benchmark value; the source
+  hard-codes 5 = SOURCE_THETA5_CONFIG). Callers always pass a config, never EvalContext's bare default.
 * ``compare_stored_vs_reevaluated`` compares the values DSDE stored with this
   re-evaluation and explains every difference. DSDE evaluates each solution
   once, with the windows relaxed by the FE schedule of the problem file

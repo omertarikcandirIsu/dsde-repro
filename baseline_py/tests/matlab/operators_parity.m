@@ -134,5 +134,6 @@ out.decode = r;
 
 out.which_rand = which('rand');
 out.which_aimfcn6 = which('aimFcn6');
+out.which_tv = which('time_violate');
 save(out_file, '-struct', 'out');
 end

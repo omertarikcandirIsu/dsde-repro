@@ -44,8 +44,7 @@ SOURCES = ["artifacts/stage_d/D5_constraint_validation/data/solutions.json"]
 # --------------------------------------------------------------------------- source quantities
 @lru_cache(maxsize=None)
 def ctx_of(name):
-    from proposed_method.route_interface import evaluation_context
-    return evaluation_context(d7.instance(name))
+    return d7.record_context(d7.instance(name))  # theta of the ENS001 v1 records (5), checked
 
 
 def drone_energy(sol) -> list:
