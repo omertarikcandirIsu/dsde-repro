@@ -50,7 +50,7 @@ These are the same pools; the change is init → final.
   * 15 customers s3: 0.0715 → 0.1360.
   * 50 customers: + 0.0001 to + 0.0009 per run.
   * 100 customers: 0 / 0 / + 0.00016.
-* **New points:** new points entered the final front in 9 of 24 runs. Details are in es_statistics.csv (T5).
+* **New points:** new points entered the final front in 8 of 24 runs (10 points). Details are in es_statistics.csv (T5).
 * **Unchanged:** CV stayed the same at 100 customers (s2–s4) and at 50 customers (s6), where the remaining violations are small.
 
 ## Observations (no claims of benefit; T5 compares the methods)
