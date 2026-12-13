@@ -1,0 +1,73 @@
+{
+ "branch": "experiment/theta0-transition",
+ "theta": 0.0,
+ "instances": [
+  "Ca1-2,3,15",
+  "Ca1-2,3,30",
+  "Ca1-2,3,50",
+  "Ca1-2,3,100"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "methods": {
+  "Original DSDE": "independent 2000-FE DSDE run",
+  "DSDE + EGECS": "1000-FE DSDE pool + EGECS (<= 1000 local FE)",
+  "DSDE + EGECS + Pareto-ES": "same pool + EGECS + Pareto-ES (target 3)"
+ },
+ "commits_per_method": {
+  "Original DSDE": [
+   "ecd314b7452282db70c77aac78cd5509f7483211"
+  ],
+  "DSDE + EGECS": [
+   "8481591882bacf9e67ba96dfd7b83111cad768bb"
+  ],
+  "DSDE + EGECS + Pareto-ES": [
+   "4c43984ca215dbaed296d4af7214a0b41ffc73df"
+  ]
+ },
+ "workers": {
+  "dsde_2000": 5,
+  "dsde_1000": 6,
+  "method_steps": 6
+ },
+ "runs": 72,
+ "files": [
+  "T0_branch_report.md",
+  "T1_git_diff.txt",
+  "T1_theta_parameter_audit.csv",
+  "T1_theta_transition_report.md",
+  "T2_baseline_validation.md",
+  "T2_matlab_python_parity.md",
+  "T2_previous_theta0_investigation.md",
+  "T2_regression_report.md",
+  "T3_egecs_report.md",
+  "T4_basic_proposed_report.md",
+  "budget_validation.csv",
+  "cache_manifest.json",
+  "comparison_egecs_vs_dsde.csv",
+  "comparison_proposed_vs_dsde.csv",
+  "comparison_proposed_vs_egecs.csv",
+  "constraint_validation.csv",
+  "effective_configs.json",
+  "es_statistics.csv",
+  "improvement_summary.csv",
+  "make_report.py",
+  "pareto_points.csv",
+  "pool_signatures.json",
+  "recorded_vs_recomputed_cv.csv",
+  "reference_fronts.json",
+  "report_status.json",
+  "run.log",
+  "run_theta0.py",
+  "runs.csv",
+  "summary_by_instance.csv",
+  "summary_by_seed.csv",
+  "theta0_basic_config.yaml"
+ ]
+}

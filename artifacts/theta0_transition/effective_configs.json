@@ -1,0 +1,409 @@
+{
+ "distinct_configs_per_method": {
+  "Original DSDE": 1,
+  "DSDE + EGECS": 1,
+  "DSDE + EGECS + Pareto-ES": 1
+ },
+ "Original DSDE": [
+  {
+   "budget": {
+    "dsde_fe": 1000,
+    "dsde_fraction": 0.5,
+    "local_fe_budget": 1000,
+    "max_evals_per_seed": 500,
+    "total_fe": 2000
+   },
+   "hybrid_dsde": {
+    "CR": 1.0,
+    "D": 10,
+    "F": 0.5,
+    "M": 2,
+    "N": 20,
+    "algorithm_name": "DSDE",
+    "cp": 2.0,
+    "de_params": "random",
+    "disM": 20.0,
+    "epsilon_condition": "source",
+    "max_fe": 1000,
+    "neighbor_size": 10,
+    "proM": 1.0,
+    "t1_row_fix": false,
+    "tc_ratio": 0.8,
+    "theta": 0.0
+   },
+   "original_dsde": {
+    "CR": 1.0,
+    "D": 10,
+    "F": 0.5,
+    "M": 2,
+    "N": 20,
+    "algorithm_name": "DSDE",
+    "cp": 2.0,
+    "de_params": "random",
+    "disM": 20.0,
+    "epsilon_condition": "source",
+    "max_fe": 2000,
+    "neighbor_size": 10,
+    "proM": 1.0,
+    "t1_row_fix": false,
+    "tc_ratio": 0.8,
+    "theta": 0.0
+   },
+   "shared_cache": false,
+   "variants": {
+    "DSDE + EGECS": {
+     "benchmark_variant": "DSDE + EGECS",
+     "egecs": {
+      "allow_new_sortie": true,
+      "constraint_guided": false,
+      "f2_order": false,
+      "k": 5,
+      "load_aware": false,
+      "max_depth": 2,
+      "max_ejections_per_step": 1,
+      "max_evals": 500,
+      "max_neighbors": null,
+      "max_starts": null,
+      "new_sortie_sat_k": null,
+      "positions": [
+       "before",
+       "after"
+      ],
+      "route_elimination": false,
+      "sat_k": null
+     },
+     "es_never_stops": true,
+     "hybrid": {
+      "feasible_seeds_only": false,
+      "include_seed_in_pareto": false,
+      "local_budget": 1000,
+      "max_seeds": null,
+      "seed_cv_band": 0.0,
+      "seed_order": "pareto_balanced",
+      "seed_schedule": "sequential",
+      "seed_source": "population"
+     },
+     "pareto_es": {
+      "feasibility": "evaluator",
+      "max_evals": null,
+      "mode": "local",
+      "obj_tol": 1e-09,
+      "target_count": 1000000000
+     }
+    },
+    "DSDE + EGECS + Pareto-ES": {
+     "benchmark_variant": "Proposed Method",
+     "egecs": {
+      "allow_new_sortie": true,
+      "constraint_guided": false,
+      "f2_order": false,
+      "k": 5,
+      "load_aware": false,
+      "max_depth": 2,
+      "max_ejections_per_step": 1,
+      "max_evals": 500,
+      "max_neighbors": null,
+      "max_starts": null,
+      "new_sortie_sat_k": null,
+      "positions": [
+       "before",
+       "after"
+      ],
+      "route_elimination": false,
+      "sat_k": null
+     },
+     "es_never_stops": false,
+     "hybrid": {
+      "feasible_seeds_only": false,
+      "include_seed_in_pareto": false,
+      "local_budget": 1000,
+      "max_seeds": null,
+      "seed_cv_band": 0.0,
+      "seed_order": "pareto_balanced",
+      "seed_schedule": "sequential",
+      "seed_source": "population"
+     },
+     "pareto_es": {
+      "feasibility": "evaluator",
+      "max_evals": null,
+      "mode": "local",
+      "obj_tol": 1e-09,
+      "target_count": 3
+     }
+    },
+    "Original DSDE": {
+     "benchmark_variant": "Original DSDE",
+     "local_search": null
+    }
+   }
+  }
+ ],
+ "DSDE + EGECS": [
+  {
+   "budget": {
+    "dsde_fe": 1000,
+    "dsde_fraction": 0.5,
+    "local_fe_budget": 1000,
+    "max_evals_per_seed": 500,
+    "total_fe": 2000
+   },
+   "hybrid_dsde": {
+    "CR": 1.0,
+    "D": 10,
+    "F": 0.5,
+    "M": 2,
+    "N": 20,
+    "algorithm_name": "DSDE",
+    "cp": 2.0,
+    "de_params": "random",
+    "disM": 20.0,
+    "epsilon_condition": "source",
+    "max_fe": 1000,
+    "neighbor_size": 10,
+    "proM": 1.0,
+    "t1_row_fix": false,
+    "tc_ratio": 0.8,
+    "theta": 0.0
+   },
+   "original_dsde": {
+    "CR": 1.0,
+    "D": 10,
+    "F": 0.5,
+    "M": 2,
+    "N": 20,
+    "algorithm_name": "DSDE",
+    "cp": 2.0,
+    "de_params": "random",
+    "disM": 20.0,
+    "epsilon_condition": "source",
+    "max_fe": 2000,
+    "neighbor_size": 10,
+    "proM": 1.0,
+    "t1_row_fix": false,
+    "tc_ratio": 0.8,
+    "theta": 0.0
+   },
+   "shared_cache": false,
+   "variants": {
+    "DSDE + EGECS": {
+     "benchmark_variant": "DSDE + EGECS",
+     "egecs": {
+      "allow_new_sortie": true,
+      "constraint_guided": false,
+      "f2_order": false,
+      "k": 5,
+      "load_aware": false,
+      "max_depth": 2,
+      "max_ejections_per_step": 1,
+      "max_evals": 500,
+      "max_neighbors": null,
+      "max_starts": null,
+      "new_sortie_sat_k": null,
+      "positions": [
+       "before",
+       "after"
+      ],
+      "route_elimination": false,
+      "sat_k": null
+     },
+     "es_never_stops": true,
+     "hybrid": {
+      "feasible_seeds_only": false,
+      "include_seed_in_pareto": false,
+      "local_budget": 1000,
+      "max_seeds": null,
+      "seed_cv_band": 0.0,
+      "seed_order": "pareto_balanced",
+      "seed_schedule": "sequential",
+      "seed_source": "population"
+     },
+     "pareto_es": {
+      "feasibility": "evaluator",
+      "max_evals": null,
+      "mode": "local",
+      "obj_tol": 1e-09,
+      "target_count": 1000000000
+     }
+    },
+    "DSDE + EGECS + Pareto-ES": {
+     "benchmark_variant": "Proposed Method",
+     "egecs": {
+      "allow_new_sortie": true,
+      "constraint_guided": false,
+      "f2_order": false,
+      "k": 5,
+      "load_aware": false,
+      "max_depth": 2,
+      "max_ejections_per_step": 1,
+      "max_evals": 500,
+      "max_neighbors": null,
+      "max_starts": null,
+      "new_sortie_sat_k": null,
+      "positions": [
+       "before",
+       "after"
+      ],
+      "route_elimination": false,
+      "sat_k": null
+     },
+     "es_never_stops": false,
+     "hybrid": {
+      "feasible_seeds_only": false,
+      "include_seed_in_pareto": false,
+      "local_budget": 1000,
+      "max_seeds": null,
+      "seed_cv_band": 0.0,
+      "seed_order": "pareto_balanced",
+      "seed_schedule": "sequential",
+      "seed_source": "population"
+     },
+     "pareto_es": {
+      "feasibility": "evaluator",
+      "max_evals": null,
+      "mode": "local",
+      "obj_tol": 1e-09,
+      "target_count": 3
+     }
+    },
+    "Original DSDE": {
+     "benchmark_variant": "Original DSDE",
+     "local_search": null
+    }
+   }
+  }
+ ],
+ "DSDE + EGECS + Pareto-ES": [
+  {
+   "budget": {
+    "dsde_fe": 1000,
+    "dsde_fraction": 0.5,
+    "local_fe_budget": 1000,
+    "max_evals_per_seed": 500,
+    "total_fe": 2000
+   },
+   "hybrid_dsde": {
+    "CR": 1.0,
+    "D": 10,
+    "F": 0.5,
+    "M": 2,
+    "N": 20,
+    "algorithm_name": "DSDE",
+    "cp": 2.0,
+    "de_params": "random",
+    "disM": 20.0,
+    "epsilon_condition": "source",
+    "max_fe": 1000,
+    "neighbor_size": 10,
+    "proM": 1.0,
+    "t1_row_fix": false,
+    "tc_ratio": 0.8,
+    "theta": 0.0
+   },
+   "original_dsde": {
+    "CR": 1.0,
+    "D": 10,
+    "F": 0.5,
+    "M": 2,
+    "N": 20,
+    "algorithm_name": "DSDE",
+    "cp": 2.0,
+    "de_params": "random",
+    "disM": 20.0,
+    "epsilon_condition": "source",
+    "max_fe": 2000,
+    "neighbor_size": 10,
+    "proM": 1.0,
+    "t1_row_fix": false,
+    "tc_ratio": 0.8,
+    "theta": 0.0
+   },
+   "shared_cache": false,
+   "variants": {
+    "DSDE + EGECS": {
+     "benchmark_variant": "DSDE + EGECS",
+     "egecs": {
+      "allow_new_sortie": true,
+      "constraint_guided": false,
+      "f2_order": false,
+      "k": 5,
+      "load_aware": false,
+      "max_depth": 2,
+      "max_ejections_per_step": 1,
+      "max_evals": 500,
+      "max_neighbors": null,
+      "max_starts": null,
+      "new_sortie_sat_k": null,
+      "positions": [
+       "before",
+       "after"
+      ],
+      "route_elimination": false,
+      "sat_k": null
+     },
+     "es_never_stops": true,
+     "hybrid": {
+      "feasible_seeds_only": false,
+      "include_seed_in_pareto": false,
+      "local_budget": 1000,
+      "max_seeds": null,
+      "seed_cv_band": 0.0,
+      "seed_order": "pareto_balanced",
+      "seed_schedule": "sequential",
+      "seed_source": "population"
+     },
+     "pareto_es": {
+      "feasibility": "evaluator",
+      "max_evals": null,
+      "mode": "local",
+      "obj_tol": 1e-09,
+      "target_count": 1000000000
+     }
+    },
+    "DSDE + EGECS + Pareto-ES": {
+     "benchmark_variant": "Proposed Method",
+     "egecs": {
+      "allow_new_sortie": true,
+      "constraint_guided": false,
+      "f2_order": false,
+      "k": 5,
+      "load_aware": false,
+      "max_depth": 2,
+      "max_ejections_per_step": 1,
+      "max_evals": 500,
+      "max_neighbors": null,
+      "max_starts": null,
+      "new_sortie_sat_k": null,
+      "positions": [
+       "before",
+       "after"
+      ],
+      "route_elimination": false,
+      "sat_k": null
+     },
+     "es_never_stops": false,
+     "hybrid": {
+      "feasible_seeds_only": false,
+      "include_seed_in_pareto": false,
+      "local_budget": 1000,
+      "max_seeds": null,
+      "seed_cv_band": 0.0,
+      "seed_order": "pareto_balanced",
+      "seed_schedule": "sequential",
+      "seed_source": "population"
+     },
+     "pareto_es": {
+      "feasibility": "evaluator",
+      "max_evals": null,
+      "mode": "local",
+      "obj_tol": 1e-09,
+      "target_count": 3
+     }
+    },
+    "Original DSDE": {
+     "benchmark_variant": "Original DSDE",
+     "local_search": null
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "Ca1-2,3,15": {
+  "points": [
+   [
+    25.939999999999998,
+    1.6114829369191517
+   ],
+   [
+    29.3,
+    1.5959308914038801
+   ]
+  ],
+  "built_from": "non-dominated evaluator-feasible points of Original DSDE, DSDE + EGECS and DSDE + EGECS + Pareto-ES, seeds 1-6"
+ },
+ "Ca1-2,3,30": {
+  "points": [],
+  "built_from": "non-dominated evaluator-feasible points of Original DSDE, DSDE + EGECS and DSDE + EGECS + Pareto-ES, seeds 1-6"
+ },
+ "Ca1-2,3,50": {
+  "points": [
+   [
+    52.82,
+    4.717914819940319
+   ],
+   [
+    56.18,
+    4.44011469285386
+   ],
+   [
+    59.54,
+    4.3170620400392385
+   ],
+   [
+    62.9,
+    4.2972207226396275
+   ],
+   [
+    69.62,
+    4.188101241963482
+   ],
+   [
+    72.97999999999999,
+    4.157010888748582
+   ]
+  ],
+  "built_from": "non-dominated evaluator-feasible points of Original DSDE, DSDE + EGECS and DSDE + EGECS + Pareto-ES, seeds 1-6"
+ },
+ "Ca1-2,3,100": {
+  "points": [
+   [
+    79.7,
+    8.72770234524246
+   ],
+   [
+    83.06,
+    8.106305193799232
+   ],
+   [
+    86.42,
+    7.684876041137047
+   ]
+  ],
+  "built_from": "non-dominated evaluator-feasible points of Original DSDE, DSDE + EGECS and DSDE + EGECS + Pareto-ES, seeds 1-6"
+ }
+}

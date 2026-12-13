@@ -198,6 +198,42 @@ def main():
         write_csv(out / fname, crow)
     write_csv(out / "improvement_summary.csv", improve)
 
+    # ------------------------------------------------------------------ manifests
+    from proposed_method import dsde_store
+    cfgs = {m: {json.dumps(d["effective_config"], sort_keys=True) for (mm, n, s), d in data.items() if mm == m}
+            for m in METHODS}
+    (out / "effective_configs.json").write_text(json.dumps(
+        {"distinct_configs_per_method": {m: len(v) for m, v in cfgs.items()},
+         **{m: [json.loads(c) for c in sorted(v)] for m, v in cfgs.items()}}, indent=1))
+    side = dsde_store.stored_runs(out / "dsde_store")
+    (out / "cache_manifest.json").write_text(json.dumps(
+        {"store": "artifacts/theta0_transition/dsde_store", "keying": "instance, theta, seed, max_fe, sha256 of "
+         "the DSDE config, of baseline_py/*.py and of the instance data", "shared_evaluation_cache": False,
+         "runs": side}, indent=1))
+    (out / "experiment_manifest.json").write_text(json.dumps(
+        {"branch": "experiment/theta0-transition", "theta": 0.0, "instances": INSTANCES, "seeds": GROUPS["1-6"],
+         "methods": {O: "independent 2000-FE DSDE run", E: "1000-FE DSDE pool + EGECS (<= 1000 local FE)",
+                     P: "same pool + EGECS + Pareto-ES (target 3)"},
+         "commits_per_method": {m: sorted({d["commit"] for (mm, n, s), d in data.items() if mm == m}) for m in METHODS},
+         "workers": {"dsde_2000": 5, "dsde_1000": 6, "method_steps": 6}, "runs": len(data),
+         "files": sorted(p.name for p in out.iterdir() if p.is_file())}, indent=1))
+
+    # ------------------------------------------------------------------ overall table (1-6, all runs)
+    def cell(m, n, k):
+        r = next(x for x in summ if x["method"] == m and x["instance"] == n and x["seeds"] == "1,2,3,4,5,6")
+        if k == "feasible":
+            return r["feasible"]
+        v, sd, cnt = r[f"{k}_mean"], r[f"{k}_sd"], r[f"{k}_n"]
+        return "—" if nan(v) else (f"{v:.4g}" + ("" if nan(sd) else f" ± {sd:.2g}") + f" (n={cnt})")
+    lines = ["| Metric | Method | " + " | ".join(str(SCALE[n]) for n in INSTANCES) + " |",
+             "|---|---|" + "---|" * len(INSTANCES)]
+    for k, lab in (("feasible", "Feasible runs"), ("f1", "F1 min"), ("f2", "F2 min"), ("hv", "HV"),
+                   ("igd_plus", "IGD+"), ("cv", "min CV"), ("unique_pareto", "Pareto points"),
+                   ("total_fe", "FE"), ("runtime_s", "Runtime (s)")):
+        for m in METHODS:
+            lines.append(f"| {lab} | {m} | " + " | ".join(cell(m, n, k) for n in INSTANCES) + " |")
+    (out / "overall_table.md").write_text("\n".join(lines) + "\n")
+
     status = {"runs_found": len(data), "runs_expected": 72, "missing": [list(x) for x in missing]}
     (out / "report_status.json").write_text(json.dumps(status, indent=1))
     print(json.dumps(status))
