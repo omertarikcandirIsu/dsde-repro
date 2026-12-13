@@ -67,3 +67,22 @@ Violations after recomputation:
 * No port bug was found: parity holds at theta 0, and the recomputation reproduces the earlier measurement.
 * The low feasibility at 15/30 customers comes from the source mechanism (TWR plus solutions never re-evaluated, discrepancy #12). The protocol keeps that mechanism ("TWR'yi kapatma, epsilon mekanizmasını düzeltme").
 * It is a negative result for Original DSDE, not a technical error, so T3/T4 continue.
+
+## Protocol deviation (recorded, not hidden)
+
+* The 24 DSDE runs used 5 workers, not 6, because MATLAB parity was running at the same time. The method evaluation step used 6.
+* Results do not depend on the worker count: each run is seeded and single-process, and the T2.3 reproduction gives identical results.
+* Only the measured runtimes are affected. T3/T4 pools and runs use 6 workers.
+
+## T2 pass criteria
+
+| Criterion | Status |
+|---|---|
+| theta 0 default, theta 5 preserved | yes (T1, 44 θ5 tests pass at θ5) |
+| MATLAB parity at θ0 | 369/369 |
+| Regression, both modes | 0 failed |
+| Recorded vs recomputed CV reported | yes |
+| Earlier contradiction explained | yes (T2.3: recorded CV under relaxed windows; trajectory effect at 30 customers) |
+| Critical port bug | none found |
+
+T3 continues.

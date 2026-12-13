@@ -61,3 +61,28 @@ variant without TWR at theta 0 (discrepancy #9, `baseline_py/saved_runs_hypothes
 the source code and was not used here (protocol: TWR on).
 
 No diagnostic setting (fixed DE, seeds 7–8) was carried into the protocol runs.
+
+## Cross-theta check: 30 customers (θ5: 6/6 feasible, θ0: 0/6) and 100 customers seeds 1, 2, 5, 6
+
+Script: `previous_theta0/cross_theta_check.py`, output `cross_theta_check.csv`. It is read only and runs no DSDE.
+
+The final populations of two sets of stored 2000-FE runs were each re-evaluated with the original windows, at θ 0 and at θ 5, by both the source evaluator and the independent model check:
+* the θ5 runs (ENS001 v1, `artifacts/stage_d/D5_constraint_validation/raw_dsde_runs`, main checkout);
+* the θ0 runs (`dsde_store`).
+
+| Instance | Run θ | Feasible members re-evaluated at θ0 (seeds 1..6) | at θ5 |
+|---|---|---|---|
+| 30 | 5 | 5, 16, 8, 19, 4, 13 | 5, 16, 8, 19, 4, 13 |
+| 30 | 0 | 0 ×6 (min CV 1572, 95.4, 660, 34.7, 95.4, 1438) | 0 ×6 |
+| 100 | 5 | 0 ×6 (min CV 202–3344) | 0 ×6 |
+| 100 | 0 | 5, 13, 0, 0, 15, 12 | 0 ×6 (min CV 2008–2300) |
+
+* The evaluator and the model agree in all 48 (run, θ) cells.
+* For every run, the CV recomputed at θ0 is no larger than at θ5. c4 is monotone in θ, as expected.
+* **100 customers, seeds 1, 2, 5, 6:** the θ0 feasibility is confirmed independently by the model check (5 / 13 / 15 / 12 feasible members).
+* **30 customers:**
+  * The θ5 runs end in populations that are feasible at either θ.
+  * The θ0 runs, started from the same seeds, never reach that region.
+  * The difference therefore comes from the search trajectory, not from the evaluation. During the run θ changes the recorded c4 (under relaxed windows), which changes selection and the whole trajectory.
+  * A plausible reading, not verified further: at θ5 the stricter recorded lateness keeps time slack in the population; at θ0 the population fills with routes that are feasible only under the relaxed windows.
+* No evaluator, cache or port error was found. The low θ0 feasibility at 15 and 30 customers is a property of the source algorithm (TWR, solutions never re-evaluated) at θ0.
