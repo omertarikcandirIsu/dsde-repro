@@ -1,0 +1,10 @@
+command: audit_run_dsde(4, 'Ca1_23_100_TW', '/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpp5hs5dfq/Ca1-2_3_100__s4.mat');
+tau_load: 0
+returncode: 0
+wall_s: 930.1
+--- stdout ---
+Ca1-2,3,100 read
+Ca1_23_100_TW seed 4: HV 0.183010 fe 2000 (915.6s)
+
+--- stderr ---
+

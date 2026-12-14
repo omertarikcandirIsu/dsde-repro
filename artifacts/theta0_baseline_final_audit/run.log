@@ -1,0 +1,38 @@
+[2026-12-14 02:35:26] audit_runs: 33 jobs, 6 workers, MATLAB /Applications/MATLAB_R2026b.app/bin/matlab
+[2026-12-14 02:39:20] audit_runs stopped by user (33 jobs, none finished); restarted
+[2026-12-14 02:39:25] audit_runs: 33 jobs, 6 workers, MATLAB /Applications/MATLAB_R2026b.app/bin/matlab
+[2026-12-14 02:49:51]   matlab Ca1-2_3_100__s6: fe 2000 wall 625s
+[2026-12-14 02:51:08]   matlab Ca1-2_3_100__s1: fe 2000 wall 702s
+[2026-12-14 02:52:05]   matlab Ca1-2_3_100__s5: fe 2000 wall 759s
+[2026-12-14 02:53:39]   matlab Ca1-2_3_100__s3: fe 2000 wall 853s
+[2026-12-14 02:53:46]   matlab Ca1-2_3_100__s2: fe 2000 wall 861s
+[2026-12-14 02:54:52]   matlab Ca1-2_3_50__s1: fe 2000 wall 167s
+[2026-12-14 02:54:56]   matlab Ca1-2_3_100__s4: fe 2000 wall 930s
+[2026-12-14 02:56:38]   matlab Ca1-2_3_50__s2: fe 2000 wall 179s
+[2026-12-14 02:56:59]   matlab Ca1-2_3_50__s3: fe 2000 wall 192s
+[2026-12-14 02:57:43]   matlab Ca1-2_3_50__s4: fe 2000 wall 171s
+[2026-12-14 02:57:54]   matlab Ca1-2_3_50__s5: fe 2000 wall 179s
+[2026-12-14 02:59:03]   matlab Ca1-2_3_30__s1: fe 2000 wall 69s
+[2026-12-14 02:59:27]   matlab Ca1-2_3_50__s6: fe 2000 wall 169s
+[2026-12-14 03:00:31]   matlab Ca1-2_3_30__s2: fe 2000 wall 87s
+[2026-12-14 03:00:53]   matlab Ca1-2_3_30__s3: fe 2000 wall 86s
+[2026-12-14 03:01:55]   matlab Ca1-2_3_30__s4: fe 2000 wall 84s
+[2026-12-14 03:02:12]   matlab Ca1-2_3_30__s5: fe 2000 wall 79s
+[2026-12-14 03:03:14]   matlab Ca1-2_3_30__s6: fe 2000 wall 79s
+[2026-12-14 03:03:25]   genparity Ca1-2_3_50__fe2000__s1__theta0: EQUAL gens 99/99 used 97746/97746
+[2026-12-14 03:03:27]   genparity Ca1-2_3_50__fe2000__s2__theta0: MISMATCH {"record": 458, "gen": 66, "stage": "offspring", "field": "elite", "max_abs_diff": 0.34955772215067854, "discrete": false, "note": ""} gens 99/99 used 97147/97147
+[2026-12-14 03:03:56]   matlab Ca1-2_3_15__s2: fe 2000 wall 28s
+[2026-12-14 03:04:04]   genparity Ca1-2_3_30__fe2000__s1__theta0: EQUAL gens 99/99 used 97119/97119
+[2026-12-14 03:04:25]   matlab Ca1-2_3_15__s3: fe 2000 wall 29s
+[2026-12-14 03:04:34]   matlab Ca1-2_3_15__s4: fe 2000 wall 30s
+[2026-12-14 03:04:53]   matlab Ca1-2_3_15__s5: fe 2000 wall 29s
+[2026-12-14 03:05:02]   matlab Ca1-2_3_15__s6: fe 2000 wall 28s
+[2026-12-14 03:05:12]   genparity Ca1-2_3_30__fe2000__s2__theta0: EQUAL gens 99/99 used 97334/97334
+[2026-12-14 03:05:29]   genparity Ca1-2_3_15__fe2000__s1__theta0: EQUAL gens 99/99 used 99677/99677
+[2026-12-14 03:05:36]   genparity Ca1-2_3_30__fe2000__s3__theta0: EQUAL gens 99/99 used 97802/97802
+[2026-12-14 03:05:36]   genparity Ca1-2_3_15__fe2000__s2__theta0: EQUAL gens 99/99 used 99623/99623
+[2026-12-14 03:05:44]   genparity Ca1-2_3_15__fe2000__s3__theta0: EQUAL gens 99/99 used 99943/99943
+[2026-12-14 03:12:45]   genparity Ca1-2_3_100__fe2000__s1__theta0: MISMATCH {"record": 395, "gen": 57, "stage": "offspring", "field": "objs", "max_abs_diff": 0.027690117644079137, "discrete": false, "note": ""} gens 99/99 used 97743/97743
+[2026-12-14 03:13:35]   genparity Ca1-2_3_100__fe2000__s2__theta0: MISMATCH {"record": 465, "gen": 67, "stage": "offspring", "field": "objs", "max_abs_diff": 6.719999999999999, "discrete": false, "note": ""} gens 99/99 used 97798/97798
+[2026-12-14 03:13:35] audit_runs done: 33 ok, 0 failed
+[2026-12-14 03:36:27] audit analysis done: abc tables, divergence root cause, regression θ0 699/108/0, θ5 732/75/0; no code change

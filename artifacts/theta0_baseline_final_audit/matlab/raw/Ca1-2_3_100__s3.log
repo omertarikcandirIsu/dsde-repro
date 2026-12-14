@@ -1,0 +1,80 @@
+command: audit_run_dsde(3, 'Ca1_23_100_TW', '/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpwx7x8yap/Ca1-2_3_100__s3.mat');
+tau_load: 0
+returncode: 0
+wall_s: 853.0
+--- stdout ---
+Ca1-2,3,100 read
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+Ca1_23_100_TW seed 3: HV 0.179617 fe 2000 (839.7s)
+
+--- stderr ---
+

@@ -1,0 +1,42 @@
+command: matlab -batch "addpath('/Users/omertarikcandir/Desktop/dsde-repro-theta0/baseline_py/tests/matlab/gen_rng'); run_dsde_gen_parity('Ca1_23_15_TW', 2000, 'replay', '/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpz6c852lv/stream.mat', '/Users/omertarikcandir/Desktop/dsde-repro-theta0/baseline_py/tests/matlab/replay', '/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpz6c852lv/matlab_out.mat')"
+returncode: 0
+wall_s: 29.5
+--- stdout ---
+[Warning: Function rand has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+[> In path (line 89)
+In addpath (line 70)
+In run_dsde_gen_parity (line 18)] 
+[Warning: Function randi has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+[> In path (line 89)
+In addpath (line 70)
+In run_dsde_gen_parity (line 18)] 
+[Warning: Function randperm has the same name as a MATLAB built-in. We suggest
+you rename the function to avoid a potential name conflict.] 
+[> In path (line 89)
+In addpath (line 70)
+In run_dsde_gen_parity (line 18)] 
+Ca1-2,3,15 read
+[Warning: Function rand has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+[> In path (line 89)
+In addpath (line 70)
+In ALGORITHM/Solve (line 81)
+In run_dsde_gen_parity (line 26)] 
+[Warning: Function randi has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+[> In path (line 89)
+In addpath (line 70)
+In ALGORITHM/Solve (line 81)
+In run_dsde_gen_parity (line 26)] 
+[Warning: Function randperm has the same name as a MATLAB built-in. We suggest
+you rename the function to avoid a potential name conflict.] 
+[> In path (line 89)
+In addpath (line 70)
+In ALGORITHM/Solve (line 81)
+In run_dsde_gen_parity (line 26)] 
+Ca1_23_15_TW maxFE 2000 (replay): FE 2000, replay used 99623, 694 log records
+
+--- stderr ---
+

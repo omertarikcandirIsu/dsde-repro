@@ -1,0 +1,11 @@
+case,records_matlab,records_python,records_compared,generations,identical,first_mismatch_gen,first_mismatch_stage,first_mismatch_field,first_mismatch_max_abs_diff,first_mismatch_discrete,stages_with_later_mismatches,n_mismatch_entries,root_cause
+Ca1-2_3_100__fe2000__s1__theta0,694,694,694,99,False,57,offspring,objs,0.027690117644079137,False,offspring,1,"numeric: instert_cus positions before/after node 46 for node 66 are a mathematical tie; MATLAB eval_subroute E 357.59963516106922 vs ...916 (1 ULP), Python bit-equal; strict < keeps another position. Offspring not selected; later generations identical"
+Ca1-2_3_100__fe2000__s2__theta0,694,694,694,99,False,67,offspring,objs,6.719999999999999,False,offspring,2,"numeric: same tie type (node 66 before/after node 46), MATLAB E 347.85253826237062 vs ...056 (1 ULP), Python bit-equal. Offspring not selected; later generations identical"
+Ca1-2_3_15__fe2000__s1__theta0,694,694,694,99,True,,,,,,,0,
+Ca1-2_3_15__fe2000__s2__theta0,694,694,694,99,True,,,,,,,0,
+Ca1-2_3_15__fe2000__s3__theta0,694,694,694,99,True,,,,,,,0,
+Ca1-2_3_30__fe2000__s1__theta0,694,694,694,99,True,,,,,,,0,
+Ca1-2_3_30__fe2000__s2__theta0,694,694,694,99,True,,,,,,,0,
+Ca1-2_3_30__fe2000__s3__theta0,694,694,694,99,True,,,,,,,0,
+Ca1-2_3_50__fe2000__s1__theta0,694,694,694,99,True,,,,,,,0,
+Ca1-2_3_50__fe2000__s2__theta0,694,694,694,99,False,66,offspring,elite,0.34955772215067854,False,offspring,50,"numeric: two offspring with the same route; MATLAB f2 differs by 1 ULP (4.541339566643526 vs ...527), Python bit-equal; elite = argmin(sum objs) first-minimum picks row 17 vs 14"

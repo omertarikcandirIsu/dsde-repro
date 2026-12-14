@@ -1,0 +1,27 @@
+# git diff after the audit (tracked files vs HEAD f4b23ba)
+ discrepancy_log.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+diff --git a/discrepancy_log.md b/discrepancy_log.md
+index 3a3dc39..191163c 100644
+--- a/discrepancy_log.md
++++ b/discrepancy_log.md
+@@ -36,3 +36,15 @@ Kısaltmalar: TW = zaman penceresi, CV = toplam kısıt ihlali, ND = baskın olm
+ - #12: Gevşetmesiz + θ = 0 (H1b) Ca1-2,3,100 koşularıyla yeniden çözme bulgusu doğrulanmalı (8 tohum, uzun koşu; onay bekliyor).
+ - Makale protokolüyle karşılaştırma için ayrı bir profil (θ = 0, son popülasyonun orijinal pencerelerle değerlendirilmesi) baseline'dan ayrı tutulmalı; karar kullanıcıda.
+ - Upstream dosyaların hiçbiri değiştirilmeyecek. Tüm yamalar repo dışında ve ayrı kayıt altında tutulacak.
++
++## Nihai Original DSDE audit eklemeleri (2026-12-14, branch `experiment/theta0-transition`)
++
++Yukarıdaki satırlar silinmedi. 1–17 numaralı satırlar yeniden doğrulandı (`artifacts/theta0_baseline_final_audit/source_article_comparison.csv`); hepsinin kaynak konumu ve davranışı geçerli. `DSDE_Kodlama_Yonergesi_Eksiz.pdf` bu auditte okundu (aşağıda #22).
++
++| # | Bulgu | Konum | Ne oluyor | Yönerge/makale karşılığı | Karar |
++|---|---|---|---|---|---|
++| 18 | θ0 geçişi (#3'ün güncellemesi) | `time_violate.m:24-25,84-95,217-238` | Standart deney artık θ = 0: MATLAB tarafında `tau_load = 0` kopyası, Python'da `cfg.theta = 0`. Kodda hiçbir yerde theta alanı atanmadığı için yazarların yorum satırındaki `get_theta_value` da 0 döndürür. | Yazar yorumu "theta = 0 … standard benchmark setting", "Default must be 0"; makale §5.2.2 θ = 0; yönerge §03 ve varsayım 12. | Kategori 4. θ0 doğru; θ5 `ENS001_THETA=5` ile korunuyor. |
++| 19 | Benchmark Original havuzu = popülasyon ∪ arşiv | `proposed_method/benchmark.py:571`; MATLAB `ALGORITHM.m:101-130`, `DSDE.m:42` | MATLAB'ın çıktısı son popülasyon; benchmark Original için arşivi de ekliyor. Arşivin hiçbir üyesi orijinal pencerelerle fizibil değil (Original 24/24 koşu, hibrit 1000-FE havuzları 24/24), bu yüzden nihai cephe aynı. | Makale Algorithm 1 "return Arch"; kod popülasyon döndürüyor (#7). | Kategori 6. Sayılar değişmiyor; etiket değişikliği kullanıcı kararına bırakıldı. |
++| 20 | Kayıtlı `Data/DSDE` sonuçları ve makale tabloları, repodaki kodun çalıştırdığı protokolden farklı | `Data/DSDE/DSDE_Ca1_23_{15,30,50,100}_TW_*.mat` (48 dosya, rotalarla); `abc/abc_saved.csv` | Kayıtlı 960 çözümün 960'ında kayıtlı amaç/CV = θ0 ve orijinal pencerelerle yeniden değerlendirme; yeniden çözme hiçbir rotayı değiştirmiyor. θ5 ile yalnız 320/960 tutuyor. Bugünkü kod (TWR açık, θ0) ile MATLAB'da 480 üyenin 69'unda, Python'da 73'ünde tutuyor. Kayıtlı HV 0,1358 / 0,2420 / 0,1525 / 0,0357, makale A.11'e yakın (0,1358 / 0,2465 / 0,1529 / 0,0416); bugünkü kodun MATLAB sonuçları farklı (kayıtlı A: 0,282 / 0,385 / 0,301 / 0,178; B ve C daha düşük). | Makale tabloların nasıl üretildiğini söylemiyor. H1b (gevşetme yok + θ0) 30 müşteride kayıtlı sonuçları yeniden üretmişti (`baseline_py/saved_runs_hypothesis.md`). | Kategori 5. Port hatası değil: MATLAB ve Python aynı kodla birbirine uyuyor. Parametre ayarı yapılmadı. |
++| 21 | Tam uzunluk parity'de 1-ULP eşitlik bozma ayrışmaları | `gen_parity/Ca1-2_3_{50_s2,100_s1,100_s2}`; `divergence/README.md` | MATLAB matematiksel olarak eşit iki değeri 1 ULP farklı hesaplıyor (`instert_cus` konum eşitliği; aynı rotalı iki yavruda f2). Python'da değerler bit düzeyinde eşit. Karar kuralları iki dilde aynı (ilk kesin minimum). 10 vakanın 7'si 99 nesil birebir; 100 s1/s2'de yalnız bir yavru farklı, sonraki nesiller yine aynı; 50 s2 nesil 66'dan sonra ayrışıyor. | — | Kategori 7 (#11 ile aynı sınıf). Tolerans genişletilmedi; düzeltme yok. |
++| 22 | Yönerge okundu | `DSDE_Kodlama_Yonergesi_Eksiz.pdf` (19 sayfa) | Yönerge makaleyi özetliyor (CR = 1, F = 0,5, rastgele 1. cepheden elit, "return Arch") ama "actual code öncelikli doğrulama kaynağıdır" ve "kaynak sapmalarını sessizce düzeltmeyin" diyor. θ = 0 standart deney. Kılavuzun T01 örneği (1 kamyon + 4 drone turu = 25,94 $) 15 müşterideki en düşük F1 ile aynı. | — | #3b, #6, #7, #13 için kaynak davranışı korunuyor; açık işlerdeki "yönerge okunmadı" maddesi kapandı. |
+
+# untracked (new audit outputs only)
+ M discrepancy_log.md
+(all other untracked files are under artifacts/theta0_baseline_final_audit/)

@@ -1,0 +1,512 @@
+{
+ "records_matlab": 694,
+ "records_python": 694,
+ "generations_matlab": 99,
+ "generations_python": 99,
+ "records_compared": 694,
+ "first_mismatch": {
+  "record": 458,
+  "gen": 66,
+  "stage": "offspring",
+  "field": "elite",
+  "max_abs_diff": 0.34955772215067854,
+  "discrete": false,
+  "note": ""
+ },
+ "mismatches": [
+  {
+   "record": 458,
+   "gen": 66,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.34955772215067854,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 465,
+   "gen": 67,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.4143394209676539,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 465,
+   "gen": 67,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 13.43999999999999,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 465,
+   "gen": 67,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.658828479185823,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 472,
+   "gen": 68,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.8229744831250687,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 472,
+   "gen": 68,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 6.719999999999999,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 472,
+   "gen": 68,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.540654164847644,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 479,
+   "gen": 69,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.7401520044478769,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 479,
+   "gen": 69,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 13.43999999999999,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 479,
+   "gen": 69,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.7334268434342641,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 486,
+   "gen": 70,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.911107267552452,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 486,
+   "gen": 70,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 10.080000000000005,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 486,
+   "gen": 70,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.6105042967649406,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 493,
+   "gen": 71,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.892676963418556,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 493,
+   "gen": 71,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 6.720000000000006,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 493,
+   "gen": 71,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.7730780297022921,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 500,
+   "gen": 72,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 1.0,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 500,
+   "gen": 72,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 13.440000000000005,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 500,
+   "gen": 72,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.6647800624339836,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 507,
+   "gen": 73,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.9237561540280983,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 507,
+   "gen": 73,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 10.079999999999998,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 507,
+   "gen": 73,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.6701168272323327,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 514,
+   "gen": 74,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.9201799529184008,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 514,
+   "gen": 74,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 10.080000000000005,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 514,
+   "gen": 74,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.42538283450486913,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 521,
+   "gen": 75,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.8240484673618099,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 521,
+   "gen": 75,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 10.079999999999991,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 521,
+   "gen": 75,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.44126095887416805,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 528,
+   "gen": 76,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.8121535891166931,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 528,
+   "gen": 76,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 16.79999999999999,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 528,
+   "gen": 76,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.48513560044078263,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 535,
+   "gen": 77,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.5648807405406077,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 535,
+   "gen": 77,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 10.079999999999998,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 535,
+   "gen": 77,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.5311072902575262,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 542,
+   "gen": 78,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.8131904146357367,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 542,
+   "gen": 78,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 6.719999999999999,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 542,
+   "gen": 78,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.6230790875913713,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 549,
+   "gen": 79,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.9141543581806,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 549,
+   "gen": 79,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 10.080000000000005,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 549,
+   "gen": 79,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.7538639389846025,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 556,
+   "gen": 80,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.8530587561124371,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 556,
+   "gen": 80,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 13.43999999999999,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 556,
+   "gen": 80,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.5797042983111664,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 563,
+   "gen": 81,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.7242409500856399,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 563,
+   "gen": 81,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 10.080000000000005,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 563,
+   "gen": 81,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.42369904898920785,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 570,
+   "gen": 82,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.5691054446456656,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 570,
+   "gen": 82,
+   "stage": "offspring",
+   "field": "objs",
+   "max_abs_diff": 10.079999999999998,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 570,
+   "gen": 82,
+   "stage": "offspring",
+   "field": "elite",
+   "max_abs_diff": 0.2730965436216195,
+   "discrete": false,
+   "note": ""
+  },
+  {
+   "record": 577,
+   "gen": 83,
+   "stage": "offspring",
+   "field": "decs",
+   "max_abs_diff": 0.27210945611117177,
+   "discrete": false,
+   "note": ""
+  }
+ ],
+ "max_abs_diff": {
+  "init.FE": 0.0,
+  "init.used": 0.0,
+  "init.decs": 0.0,
+  "init.objs": 8.881784197001252e-16,
+  "init.cons": 0.0,
+  "init.archive_decs": 0.0,
+  "init.elite": 0.0,
+  "init.windows": 0.0,
+  "mating.gen": 0.0,
+  "mating.FE": 0.0,
+  "mating.epsilon": 0.0,
+  "mating.pool": 0.0,
+  "mating.used": 0.0,
+  "mating.hv": 5.551115123125783e-17,
+  "mating.cv": 0.0,
+  "neighbor.used": 0.0,
+  "neighbor.mat1_decs": 0.0,
+  "neighbor.mat2_decs": 0.0,
+  "offspring.FE": 0.0,
+  "offspring.de": 0.0,
+  "offspring.used": 0.0,
+  "offspring.decs": 1.0,
+  "offspring.objs": 20.160000000000004,
+  "offspring.cons": 12.111874296743835,
+  "offspring.elite": 0.7730780297022921,
+  "offspring.windows": 0.0,
+  "R.R": 0.0,
+  "R.zmin": 4.440892098500626e-16,
+  "R.used": 0.0,
+  "envsel.used": 0.0,
+  "envsel.decs": 0.0,
+  "envsel.objs": 1.3322676295501878e-15,
+  "envsel.cons": 0.0,
+  "archive.used": 0.0,
+  "archive.decs": 0.0,
+  "gen_end.used": 0.0,
+  "gen_end.PND": 0.0,
+  "gen_end.ROC_P": 1.4210854715202004e-14,
+  "gen_end.sigma": 0.0,
+  "gen_end.isCov": 0.0
+ },
+ "final": {},
+ "equal": false
+}

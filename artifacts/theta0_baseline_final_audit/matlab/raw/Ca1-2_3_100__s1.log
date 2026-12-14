@@ -1,0 +1,570 @@
+command: audit_run_dsde(1, 'Ca1_23_100_TW', '/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmp23o8bhkc/Ca1-2_3_100__s1.mat');
+tau_load: 0
+returncode: 0
+wall_s: 702.0
+--- stdout ---
+Ca1-2,3,100 read
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+Ca1_23_100_TW seed 1: HV 0.177162 fe 2000 (688.5s)
+
+--- stderr ---
+

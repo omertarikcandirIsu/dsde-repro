@@ -1,0 +1,11 @@
+stage,commit,item,status_label,audit_case,valid,evidence,action
+T0,135789e,"branch, tag ens001-final-v1, final_config, upstream unchanged",pre-audit,A,yes,"experiment_manifest.json pre_audit (tag 224571c, upstream/final_config diff vs tag empty)",keep
+T1,ecd314b,"theta parameter transition (cfg.theta 0, theta5 kept via ENS001_THETA=5)",pre-audit,A,yes,author_comments_audit.md §1; theta_runtime_validation.csv; regression θ5 rerun,keep
+T2,8481591,Python Original DSDE theta0 runs (24 x 2000 FE) and 24 hybrid 1000-FE stores,pre-audit,A,yes,generation_level_parity.csv; decoder_reassessment.csv (480/480); store fingerprints unchanged,keep
+T2,8481591,"MATLAB-Python parity 369/369, regression θ0/θ5",pre-audit,A,yes,T2_regression_report.md; regression_report.md (rerun),keep
+T2,8481591,T2 reporting of Original DSDE (pool population ∪ archive),pre-audit,C,yes (numbers unchanged),final_population_vs_archive.csv: 24/24 same final front,"relabel as 'population ∪ archive, protocol B'; source output is population only"
+T2,8481591,recorded vs recomputed feasibility (8/8 vs 0-1/8 earlier),pre-audit,A,yes,"recorded_vs_recomputed_cv.csv (A vs B, MATLAB shows the same gap)",keep; source of gap = TWR + Update_time disabled (DSDE.m:66-68)
+T3,4c43984 / f4b23ba,DSDE + EGECS (24 runs),pre-audit,A (C does not change numbers),yes,hybrid 1000-FE archives: 0/480 members feasible under original windows; EGECS seeds from population,keep
+T4,463b85a,"basic proposed method (EGECS + Pareto-ES, 24 runs)",pre-audit,A (C does not change numbers),yes,same as T3,keep
+T5,a54b146,final evaluation tables (Original vs EGECS vs proposed),pre-audit,C (label) / E (paper),yes,T5 Original = popUarchB in 24/24 (T5_equals_pop_U_archive_B); paper difference = protocol (discrepancy #20),keep numbers; add label; do not compare HV to paper as if same protocol
+T5,a54b146,HV comparison with paper Table A.11,pre-audit,E,yes as documented difference,paper_and_saved_results_comparison.csv,document; no tuning

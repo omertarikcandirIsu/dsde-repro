@@ -1,0 +1,98 @@
+[
+ {
+  "seed": 1,
+  "earlier_keys": [
+   "rt",
+   "objs",
+   "cons",
+   "decs",
+   "hv",
+   "fe",
+   "which_aim",
+   "which_pro"
+  ],
+  "identical_objs_cons_decs": true,
+  "hv_earlier": 0.1771619987803838,
+  "hv_now": 0.1771619987803838
+ },
+ {
+  "seed": 2,
+  "earlier_keys": [
+   "rt",
+   "objs",
+   "cons",
+   "decs",
+   "hv",
+   "fe",
+   "which_aim",
+   "which_pro"
+  ],
+  "identical_objs_cons_decs": true,
+  "hv_earlier": 0.17638342198708393,
+  "hv_now": 0.17638342198708393
+ },
+ {
+  "seed": 3,
+  "earlier_keys": [
+   "rt",
+   "objs",
+   "cons",
+   "decs",
+   "hv",
+   "fe",
+   "which_aim",
+   "which_pro"
+  ],
+  "identical_objs_cons_decs": true,
+  "hv_earlier": 0.17961725787118932,
+  "hv_now": 0.17961725787118932
+ },
+ {
+  "seed": 4,
+  "earlier_keys": [
+   "rt",
+   "objs",
+   "cons",
+   "decs",
+   "hv",
+   "fe",
+   "which_aim",
+   "which_pro"
+  ],
+  "identical_objs_cons_decs": true,
+  "hv_earlier": 0.18300970396252278,
+  "hv_now": 0.18300970396252278
+ },
+ {
+  "seed": 5,
+  "earlier_keys": [
+   "rt",
+   "objs",
+   "cons",
+   "decs",
+   "hv",
+   "fe",
+   "which_aim",
+   "which_pro"
+  ],
+  "identical_objs_cons_decs": true,
+  "hv_earlier": 0.177212319816057,
+  "hv_now": 0.177212319816057
+ },
+ {
+  "seed": 6,
+  "earlier_keys": [
+   "rt",
+   "objs",
+   "cons",
+   "decs",
+   "hv",
+   "fe",
+   "which_aim",
+   "which_pro"
+  ],
+  "identical_objs_cons_decs": true,
+  "hv_earlier": 0.17688017790481309,
+  "hv_now": 0.17688017790481309
+ }
+]

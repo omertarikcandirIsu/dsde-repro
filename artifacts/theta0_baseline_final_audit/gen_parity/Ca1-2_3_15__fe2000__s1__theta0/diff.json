@@ -1,0 +1,74 @@
+{
+ "records_matlab": 694,
+ "records_python": 694,
+ "generations_matlab": 99,
+ "generations_python": 99,
+ "records_compared": 694,
+ "first_mismatch": null,
+ "mismatches": [],
+ "max_abs_diff": {
+  "init.FE": 0.0,
+  "init.used": 0.0,
+  "init.decs": 0.0,
+  "init.objs": 2.220446049250313e-16,
+  "init.cons": 0.0,
+  "init.archive_decs": 0.0,
+  "init.elite": 0.0,
+  "init.windows": 0.0,
+  "mating.gen": 0.0,
+  "mating.FE": 0.0,
+  "mating.epsilon": 0.0,
+  "mating.pool": 0.0,
+  "mating.used": 0.0,
+  "mating.hv": 5.551115123125783e-17,
+  "mating.cv": 0.0,
+  "neighbor.used": 0.0,
+  "neighbor.mat1_decs": 4.440892098500626e-16,
+  "neighbor.mat2_decs": 4.440892098500626e-16,
+  "offspring.FE": 0.0,
+  "offspring.de": 0.0,
+  "offspring.used": 0.0,
+  "offspring.decs": 7.216449660063518e-16,
+  "offspring.objs": 4.440892098500626e-16,
+  "offspring.cons": 0.0,
+  "offspring.elite": 5.551115123125783e-16,
+  "offspring.windows": 0.0,
+  "R.R": 2.220446049250313e-16,
+  "R.zmin": 2.220446049250313e-16,
+  "R.used": 0.0,
+  "envsel.used": 0.0,
+  "envsel.decs": 5.551115123125783e-16,
+  "envsel.objs": 4.440892098500626e-16,
+  "envsel.cons": 0.0,
+  "archive.used": 0.0,
+  "archive.decs": 4.440892098500626e-16,
+  "gen_end.used": 0.0,
+  "gen_end.PND": 0.0,
+  "gen_end.ROC_P": 7.105427357601002e-15,
+  "gen_end.sigma": 0.0,
+  "gen_end.isCov": 0.0
+ },
+ "final": {
+  "decs": {
+   "ok": true,
+   "max_abs_diff": 3.3306690738754696e-16
+  },
+  "objs": {
+   "ok": true,
+   "max_abs_diff": 4.440892098500626e-16
+  },
+  "cons": {
+   "ok": true,
+   "max_abs_diff": 0.0
+  },
+  "used": {
+   "ok": true,
+   "matlab": 99677,
+   "python": 99677
+  },
+  "fe": {
+   "ok": true
+  }
+ },
+ "equal": true
+}

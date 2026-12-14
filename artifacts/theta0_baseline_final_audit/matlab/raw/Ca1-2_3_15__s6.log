@@ -1,0 +1,10 @@
+command: audit_run_dsde(6, 'Ca1_23_15_TW', '/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpri4obv3z/Ca1-2_3_15__s6.mat');
+tau_load: 0
+returncode: 0
+wall_s: 28.4
+--- stdout ---
+Ca1-2,3,15 read
+Ca1_23_15_TW seed 6: HV 0.281603 fe 2000 (22.4s)
+
+--- stderr ---
+

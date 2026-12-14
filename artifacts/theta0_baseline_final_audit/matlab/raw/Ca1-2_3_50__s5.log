@@ -1,0 +1,45 @@
+command: audit_run_dsde(5, 'Ca1_23_50_TW', '/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpxmzu4agt/Ca1-2_3_50__s5.mat');
+tau_load: 0
+returncode: 0
+wall_s: 178.6
+--- stdout ---
+Ca1-2,3,50 read
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+[Warning: Matrix is singular to working precision.] 
+[> In EnvironmentalSelection_M>LastSelection (line 63)
+In EnvironmentalSelection_M (line 39)
+In DSDE/main (line 70)
+In ALGORITHM/Solve (line 84)
+In audit_run_dsde (line 20)
+] 
+Ca1_23_50_TW seed 5: HV 0.348910 fe 2000 (170.9s)
+
+--- stderr ---
+

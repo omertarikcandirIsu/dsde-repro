@@ -1,0 +1,24 @@
+{
+ "instance": "Ca1-2,3,30",
+ "class": "Ca1_23_30_TW",
+ "max_fe": 2000,
+ "N": 20,
+ "stream_seed": 1,
+ "theta": 0.0,
+ "stream_generator": "numpy default_rng(stream_seed).random(n)",
+ "stream_length": 155000,
+ "stream_sha256": "30a8a94aed967e6297951ec5a0253ae3642bc9bd96049ea1431629030aadff49",
+ "used_matlab": 97119,
+ "used_python": 97119,
+ "which": {
+  "which_dsde": "/private/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpqjdwn_5k/patch/DSDE.m",
+  "which_rand": "/Users/omertarikcandir/Desktop/dsde-repro-theta0/baseline_py/tests/matlab/replay/rand.m",
+  "which_aim": "/private/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpqjdwn_5k/patch/aimFcn6.m",
+  "which_unifrnd": "/Users/omertarikcandir/Desktop/dsde-repro-theta0/baseline_py/tests/matlab/shims/unifrnd.m",
+  "time_violate": "/private/var/folders/4t/vmym2z291ylcs15yz1w4vdkr0000gn/T/tmpqjdwn_5k/patch/time_violate.m"
+ },
+ "wall_s": {
+  "matlab": 74.17762475000927,
+  "python": 37.571853292000014
+ }
+}
