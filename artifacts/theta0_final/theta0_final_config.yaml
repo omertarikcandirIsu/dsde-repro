@@ -1,0 +1,101 @@
+# ENS001 θ = 0 final configuration (written by proposed_method.theta0_final_config; do not edit by hand)
+stage: ENS001 θ = 0 final (parameter alternative)
+method: 'Proposed Method: DSDE + A1 route elimination + EGECS (A2 load-aware, V1 F2
+  order) + Pareto-ES'
+proposed_method:
+  seed_order: pareto_balanced
+  seed_schedule: sequential
+  seed_source: population
+  k: 5
+  max_depth: 2
+  es_mode: local
+  max_ejections_per_step: 1
+fixed:
+  headline_feasibility: evaluator
+  total_fe: 2000
+  dsde_fraction: 0.5
+  max_evals_per_seed: 500
+  route_elimination: true
+  load_aware: true
+  f2_order: true
+  constraint_guided: false
+  target_count: 3
+  include_seed_in_pareto: false
+  theta: 0.0
+  N: 20
+  shared_cache: false
+  variant: Proposed Method
+components:
+  original_dsde: baseline_py.run_dsde (source-faithful port, unchanged)
+  A1_route_elimination: 'on'
+  A2_load_aware: 'on'
+  V1_f2_order: 'on'
+  A3_constraint_guided: 'off'
+  H2_redecode: not used
+  evaluation_protocol: 'B: stored routes with the original time windows and θ (headline_feasibility
+    evaluator), as θ = 5'
+effective:
+  dsde:
+    N: 20
+    theta: 0.0
+    max_fe: 1000
+  original_dsde_max_fe: 2000
+  budget:
+    total_fe: 2000
+    dsde_fe: 1000
+    local_fe_budget: 1000
+    max_evals_per_seed: 500
+  hybrid:
+    seed_order: pareto_balanced
+    seed_schedule: sequential
+    seed_source: population
+    include_seed_in_pareto: false
+    seed_cv_band: 0.0
+    max_seeds: null
+    feasible_seeds_only: false
+  egecs:
+    k: 5
+    max_depth: 2
+    max_evals: 500
+    sat_k: null
+    max_starts: null
+    max_neighbors: null
+    positions:
+    - before
+    - after
+    max_ejections_per_step: 1
+    allow_new_sortie: true
+    new_sortie_sat_k: null
+    route_elimination: true
+    load_aware: true
+    constraint_guided: false
+    f2_order: true
+  pareto_es:
+    target_count: 3
+    max_evals: null
+    feasibility: evaluator
+    obj_tol: 1.0e-09
+    mode: local
+  shared_cache: false
+dsde_config:
+  N: 20
+  max_fe: 2000
+  D: 10
+  M: 2
+  de_params: random
+  CR: 1.0
+  F: 0.5
+  proM: 1.0
+  disM: 20.0
+  theta: 0.0
+  neighbor_size: 10
+  cp: 2.0
+  tc_ratio: 0.8
+  epsilon_condition: source
+  t1_row_fix: false
+  algorithm_name: DSDE
+reference:
+  theta5_final_config: artifacts/stage_B/final_config.yaml
+  theta5_final_config_sha256: 3b02ace3f0bce4d4edabc1aba618c2e7d09a336d210c2e4d9782464d76a48bc4
+  theta5_tag: ens001-final-v1
+  difference: theta 5 -> 0 only (effective_config_diff in artifacts/theta0_final)

@@ -1,6 +1,6 @@
 """Builds the audit CSVs from raw outputs (no DSDE run, no evaluation beyond analysis_abc).
 
-  PYTHONPATH=. python artifacts/theta0_baseline_final_audit/build_tables.py
+  PYTHONPATH=. python artifacts/archive/post_t5_theta0_audit/build_tables.py
 
 Inputs: abc/abc_{python,matlab,saved}.csv (analysis_abc.py), matlab/raw/*.mat|.log, gen_parity/*/diff.json,
 artifacts/theta0_transition/{runs.csv,dsde_store/*.json}.
@@ -19,7 +19,7 @@ import numpy as np
 import scipy.io as sio
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]  # artifacts/archive/post_t5_theta0_audit
 T = ROOT / "artifacts" / "theta0_transition"
 LEVELS = (15, 30, 50, 100)
 PAPER_A11 = {15: (0.13583, 2.051e-4, 37.45), 30: (0.24650, 0.011559, 109.53),

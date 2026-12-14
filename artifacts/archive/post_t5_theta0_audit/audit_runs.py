@@ -1,6 +1,6 @@
 """Final Original DSDE audit: MATLAB runs (no Python algorithm change).
 
-  PYTHONPATH=. python artifacts/theta0_baseline_final_audit/audit_runs.py [--workers 6] [--only matlab|genparity]
+  PYTHONPATH=. python artifacts/archive/post_t5_theta0_audit/audit_runs.py [--workers 6] [--only matlab|genparity]
 
 Jobs (one process each, at most --workers at a time; finished outputs are kept and skipped):
   matlab     upstream DSDE.m, rng(seed), N 20, maxFE 2000, theta 0 (tau_load copy), TWR on, random DE:
@@ -22,7 +22,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]  # artifacts/archive/post_t5_theta0_audit
 sys.path.insert(0, str(ROOT))
 
 from baseline_py.metrics import problem_class_name  # noqa: E402

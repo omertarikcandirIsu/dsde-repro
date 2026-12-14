@@ -1,0 +1,60 @@
+{
+ "instance": "Ca1-2,3,50",
+ "seed": 1,
+ "dsde_pool_reused": "Ca1-2_3_50__theta0__s1__fe1000__b75d24e44495.pkl",
+ "dsde_pool_sha256": "056458eede80a02084229266d5458f5c979ebfd9ed57d0e8f1cddf38bec293cd",
+ "wall_s_local_and_final": 1.5188928339630365,
+ "dsde_theta": 0.0,
+ "dsde_fe": 1000,
+ "local_budget": 1000,
+ "local_evaluations": 1000,
+ "egecs_flags": {
+  "route_elimination": true,
+  "load_aware": true,
+  "f2_order": true,
+  "constraint_guided": false
+ },
+ "ejection_rules": "A+B+D",
+ "A1_phase": {
+  "attempts": 97,
+  "evaluated_attempts": 93,
+  "successful_eliminations": 3,
+  "routes_removed": 3,
+  "elimination_fe": 93
+ },
+ "rule_counters_nonzero": {
+  "load_energy_reordered_items": 24,
+  "energy_prioritized_ejections": 7,
+  "route_elimination_attempts": 99,
+  "routes_removed": 93,
+  "feasible_route_eliminations": 3,
+  "fc_improving_route_eliminations": 93,
+  "both_feasible_candidates": 101,
+  "actual_evaluator_calls": 1000,
+  "search_runtime": 0.9709339552791789,
+  "mean_est_energy_delta": 13.074886877231169,
+  "min_est_energy_delta": -206.23642777600526,
+  "mean_model_energy_delta": 249.00474945117344,
+  "est_energy_lower_moves": 435,
+  "est_model_energy_sign_agree": 0.686
+ },
+ "es_stop_reason": "fe_budget",
+ "headline_feasibility": "evaluator",
+ "has_feasible_evaluator": true,
+ "pareto_points_evaluator": [
+  [
+   56.18,
+   4.4017247648292805
+  ],
+  [
+   59.54,
+   4.305568183104031
+  ]
+ ],
+ "total_fe": {
+  "dsde": 1000,
+  "local_budget": 1000,
+  "unused": 0,
+  "budget": 2000
+ }
+}

@@ -1,6 +1,6 @@
 """Final Original DSDE audit: protocols A / B / C on the final DSDE output (read only, no DSDE run).
 
-  PYTHONPATH=. python artifacts/theta0_baseline_final_audit/analysis_abc.py [--workers 3] [--only python|matlab|saved]
+  PYTHONPATH=. python artifacts/archive/post_t5_theta0_audit/analysis_abc.py [--workers 3] [--only python|matlab|saved]
 
 Sources (2000 FE, N 20, TWR on, random DE):
   python  baseline_py.run_dsde theta 0, T2 stored runs (artifacts/theta0_transition/dsde_store, seeds 1-6)
@@ -31,7 +31,7 @@ import numpy as np
 import scipy.io as sio
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]  # artifacts/archive/post_t5_theta0_audit
 sys.path.insert(0, str(ROOT))
 
 from baseline_py import DEFAULT_CONFIG, load_instance  # noqa: E402

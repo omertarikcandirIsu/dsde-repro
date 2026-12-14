@@ -8,4 +8,4 @@ Ca1-2_3_30__fe2000__s1__theta0,694,694,694,99,True,,,,,,,0,
 Ca1-2_3_30__fe2000__s2__theta0,694,694,694,99,True,,,,,,,0,
 Ca1-2_3_30__fe2000__s3__theta0,694,694,694,99,True,,,,,,,0,
 Ca1-2_3_50__fe2000__s1__theta0,694,694,694,99,True,,,,,,,0,
-Ca1-2_3_50__fe2000__s2__theta0,694,694,694,99,False,66,offspring,elite,0.34955772215067854,False,offspring,50,"numeric: two offspring with the same route; MATLAB f2 differs by 1 ULP (4.541339566643526 vs ...527), Python bit-equal; elite = argmin(sum objs) first-minimum picks row 17 vs 14"
+Ca1-2_3_50__fe2000__s2__theta0,694,694,694,99,False,66,offspring,elite,0.34955772215067854,False,offspring,50,"numeric: two offspring with the same route; MATLAB f2 differs by 1 ULP (4.541339566643526 vs ...527), Python bit-equal; elite = argmin(sum objs) first-minimum picks row 17 vs 14 (0-based)"
