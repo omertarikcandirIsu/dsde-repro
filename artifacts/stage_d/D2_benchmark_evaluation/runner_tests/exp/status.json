@@ -1,0 +1,12 @@
+{
+ "updated": "2026-12-14T19:04:57+03:00",
+ "pid": 77961,
+ "state": "complete",
+ "complete": 20,
+ "total": 20,
+ "remaining": 0,
+ "failed_this_session": 0,
+ "running": [],
+ "queued": 0,
+ "power": "AC Power"
+}

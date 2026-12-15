@@ -1,0 +1,106 @@
+{
+ "stage": "ENS001 D2 final independent benchmark evaluation (RUNNER TEST)",
+ "created": "2026-12-14T19:04:58+03:00",
+ "identity": {
+  "commit": "c6093f3491659fb6d4c2eedc51e444dcda860018",
+  "tag": "ens001-final-v1",
+  "tag_commit": "224571c9e9900c0f0671b053e70c09ba9134ed65",
+  "final_config_sha256": "3b02ace3f0bce4d4edabc1aba618c2e7d09a336d210c2e4d9782464d76a48bc4",
+  "runner_sha256": "9c934a7f3e41e6e2fc913ff7eacfe6cab4f72cc6c8b8f56ba18ee91d96c36983",
+  "python": "3.14.6",
+  "executable": "/opt/anaconda3/bin/python"
+ },
+ "effective_config": {
+  "dsde": {
+   "N": 20,
+   "theta": 5.0,
+   "max_fe": 1000
+  },
+  "original_dsde_max_fe": 2000,
+  "budget": {
+   "total_fe": 2000,
+   "dsde_fe": 1000,
+   "local_fe_budget": 1000,
+   "max_evals_per_seed": 500
+  },
+  "hybrid": {
+   "seed_order": "pareto_balanced",
+   "seed_schedule": "sequential",
+   "seed_source": "population",
+   "include_seed_in_pareto": false,
+   "seed_cv_band": 0.0,
+   "max_seeds": null,
+   "feasible_seeds_only": false
+  },
+  "egecs": {
+   "k": 5,
+   "max_depth": 2,
+   "max_evals": 500,
+   "sat_k": null,
+   "max_starts": null,
+   "max_neighbors": null,
+   "positions": [
+    "before",
+    "after"
+   ],
+   "max_ejections_per_step": 1,
+   "allow_new_sortie": true,
+   "new_sortie_sat_k": null,
+   "route_elimination": true,
+   "load_aware": true,
+   "constraint_guided": false,
+   "f2_order": true
+  },
+  "pareto_es": {
+   "target_count": 3,
+   "max_evals": null,
+   "feasibility": "evaluator",
+   "obj_tol": 1e-09,
+   "mode": "local"
+  },
+  "shared_cache": false
+ },
+ "seeds": [
+  7
+ ],
+ "methods": [
+  "Original DSDE",
+  "Proposed Method"
+ ],
+ "workers": 6,
+ "unique_problems": 1,
+ "runs": 2,
+ "duplicate_names_mapped": {
+  "Cd5-6,4,100": "Ca5-6,4,100"
+ },
+ "jobs": [
+  {
+   "instance": "Cc1-2,3,15",
+   "unique_problem_id": "Cc1-2,3,15",
+   "family": "Cc",
+   "family_index": 1,
+   "layout": "2,3",
+   "customers": 15,
+   "file_sha256": "bd78b90d3655d1178d0ad6286b3e157ee2b4237bd1ecfa5dc0d877b71501b625",
+   "seed": 7,
+   "method": "Original DSDE",
+   "run_id": "Cc1-2,3,15|s7|original",
+   "cost_weight": 1.0,
+   "order": 0
+  },
+  {
+   "instance": "Cc1-2,3,15",
+   "unique_problem_id": "Cc1-2,3,15",
+   "family": "Cc",
+   "family_index": 1,
+   "layout": "2,3",
+   "customers": 15,
+   "file_sha256": "bd78b90d3655d1178d0ad6286b3e157ee2b4237bd1ecfa5dc0d877b71501b625",
+   "seed": 7,
+   "method": "Proposed Method",
+   "run_id": "Cc1-2,3,15|s7|proposed",
+   "cost_weight": 0.6,
+   "order": 1
+  }
+ ]
+}

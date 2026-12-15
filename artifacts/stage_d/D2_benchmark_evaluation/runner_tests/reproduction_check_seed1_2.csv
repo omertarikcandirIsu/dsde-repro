@@ -1,0 +1,9 @@
+run_id,matches_stored_record,differences,feasible,f1,f2,hv,cv,total_fe,es_stop_reason
+"Ca1-2,3,15|s1|original",True,{},False,,,,736.1257252162002,2000,none
+"Ca1-2,3,15|s1|proposed",True,{},False,,,,159.0225489190093,2000,fe_budget
+"Ca1-2,3,15|s2|original",True,{},False,,,,293.8035630058554,2000,none
+"Ca1-2,3,15|s2|proposed",True,{},False,,,,211.3763953105346,2000,fe_budget
+"Ca1-2,3,30|s1|original",True,{},True,42.739999999999995,2.5140023096539617,0.13800091372904258,0.0,2000,none
+"Ca1-2,3,30|s1|proposed",True,{},True,42.739999999999995,2.49414600562505,0.13815537475532777,0.0,2000,fe_budget
+"Ca1-2,3,30|s2|original",True,{},True,36.019999999999996,2.4942934199409414,0.21251348571444656,0.0,2000,none
+"Ca1-2,3,30|s2|proposed",True,{},True,36.019999999999996,2.4640480347368663,0.21162998073433717,0.0,1094,pareto_target

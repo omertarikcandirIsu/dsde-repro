@@ -1,0 +1,34 @@
+2026-12-14T19:02:57+03:00 LAUNCH runner pid 77570 (own session, pgid 77570); caffeinate pid 77571; log artifacts/stage_d/D2_benchmark_evaluation/runner_tests/exp/logs/runner_20261214_190257.out
+2026-12-14T19:02:57+03:00 START pid 77570 workers 6: 0/20 complete, 20 to run; commit c6093f3; power AC Power
+2026-12-14T19:03:00+03:00 done 1/20 Cb1-2,3,15|s1|proposed 3.1s
+2026-12-14T19:03:00+03:00 done 2/20 Ca1-2,3,15|s1|proposed 3.2s
+2026-12-14T19:03:03+03:00 done 3/20 Ca1-2,3,15|s1|original 5.4s
+2026-12-14T19:03:03+03:00 done 4/20 Cb1-2,3,15|s1|original 5.7s
+2026-12-14T19:03:06+03:00 STOP requested for pid 77570: no new runs start; running runs finish
+2026-12-14T19:03:07+03:00 done 5/20 Cc2-3,5,15|s1|proposed 6.2s
+2026-12-14T19:03:07+03:00 stop: 10 queued runs not started; waiting for 5 running runs
+2026-12-14T19:03:07+03:00 done 6/20 Cd3-6,4,15|s1|proposed 3.9s
+2026-12-14T19:03:09+03:00 done 7/20 Cd3-6,4,15|s1|original 6.6s
+2026-12-14T19:03:12+03:00 done 8/20 Cc2-3,5,15|s1|original 11.4s
+2026-12-14T19:03:17+03:00 done 9/20 Ca1-2,3,30|s1|proposed 20.2s
+2026-12-14T19:03:30+03:00 done 10/20 Ca1-2,3,30|s1|original 33.0s
+2026-12-14T19:03:30+03:00 END state stopped: 10/20 complete, 0 failed this session
+2026-12-14T19:03:41+03:00 LAUNCH runner pid 77647 (own session, pgid 77647); caffeinate pid 77648; log artifacts/stage_d/D2_benchmark_evaluation/runner_tests/exp/logs/runner_20261214_190341.out
+2026-12-14T19:03:41+03:00 START pid 77647 workers 6: 10/20 complete, 10 to run; commit c6093f3; power AC Power
+2026-12-14T19:03:44+03:00 done 11/20 Ca1-2,3,15|s2|proposed 3.1s
+2026-12-14T19:03:44+03:00 done 12/20 Cb1-2,3,15|s2|proposed 3.3s
+2026-12-14T19:03:46+03:00 done 13/20 Ca1-2,3,15|s2|original 5.4s
+2026-12-14T19:03:47+03:00 done 14/20 Cb1-2,3,15|s2|original 6.4s
+2026-12-14T19:03:49+03:00 done 15/20 Cc2-3,5,15|s2|proposed 5.1s
+2026-12-14T19:03:51+03:00 done 16/20 Cd3-6,4,15|s2|proposed 3.4s
+2026-12-14T19:03:52+03:00 done 17/20 Cd3-6,4,15|s2|original 5.6s
+2026-12-14T19:03:54+03:00 done 18/20 Cc2-3,5,15|s2|original 9.8s
+2026-12-14T19:04:03+03:00 LAUNCH runner pid 77892 (own session, pgid 77892); caffeinate pid 77893; log artifacts/stage_d/D2_benchmark_evaluation/runner_tests/exp/logs/runner_20261214_190403.out
+2026-12-14T19:04:03+03:00 START pid 77892 workers 6: 18/20 complete, 2 to run; commit c6093f3; power AC Power
+2026-12-14T19:04:17+03:00 done 19/20 Ca1-2,3,30|s2|proposed 14.0s
+2026-12-14T19:04:34+03:00 done 20/20 Ca1-2,3,30|s2|original 30.4s
+2026-12-14T19:04:34+03:00 END state complete: 20/20 complete, 0 failed this session
+2026-12-14T19:04:54+03:00 INVALID record moved aside: Cb1-2,3,15|s2|proposed (corrupt: Compressed file ended before the end-of-stream marker was reached)
+2026-12-14T19:04:54+03:00 START pid 77961 workers 6: 19/20 complete, 1 to run; commit c6093f3; power AC Power
+2026-12-14T19:04:57+03:00 done 20/20 Cb1-2,3,15|s2|proposed 2.8s
+2026-12-14T19:04:57+03:00 END state complete: 20/20 complete, 0 failed this session
