@@ -1,0 +1,3 @@
+instance,seed,solution_id,evaluator_c4_source_queue_min,evaluator_c2,route_validation_codes,route_validation_model_feasible,independent_model_feasible,independent_strict_feasible,independent_lateness_model_min,independent_late_customers_model,independent_violated_checks,final_verdict_protocol_B
+"Ca1-3,5,50",9,"Ca1-3,5,50|s9|prop|min_cv_infeasible1",1.1234446170621553,0.0,none,True,True,True,0.0,0,none,infeasible (evaluator CV > 0); not reclassified
+"Ca4-3,5,50",9,"Ca4-3,5,50|s9|prop|min_cv_infeasible1",3.376568488102805,0.0,none,True,True,True,0.0,0,none,infeasible (evaluator CV > 0); not reclassified

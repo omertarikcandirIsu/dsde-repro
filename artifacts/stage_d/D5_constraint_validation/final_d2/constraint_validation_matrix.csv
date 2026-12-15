@@ -1,0 +1,191 @@
+constraint,method,customers,solutions,pass,fail,status
+every customer served exactly once,Original DSDE,TOTAL,515,515,0,PASS
+every customer served exactly once,Original DSDE,15,143,143,0,PASS
+every customer served exactly once,Original DSDE,30,110,110,0,PASS
+every customer served exactly once,Original DSDE,50,113,113,0,PASS
+every customer served exactly once,Original DSDE,100,149,149,0,PASS
+every customer served exactly once,Proposed Method,TOTAL,733,733,0,PASS
+every customer served exactly once,Proposed Method,15,179,179,0,PASS
+every customer served exactly once,Proposed Method,30,182,182,0,PASS
+every customer served exactly once,Proposed Method,50,175,175,0,PASS
+every customer served exactly once,Proposed Method,100,197,197,0,PASS
+pickup and delivery demand met,Original DSDE,TOTAL,515,515,0,PASS
+pickup and delivery demand met,Original DSDE,15,143,143,0,PASS
+pickup and delivery demand met,Original DSDE,30,110,110,0,PASS
+pickup and delivery demand met,Original DSDE,50,113,113,0,PASS
+pickup and delivery demand met,Original DSDE,100,149,149,0,PASS
+pickup and delivery demand met,Proposed Method,TOTAL,733,733,0,PASS
+pickup and delivery demand met,Proposed Method,15,179,179,0,PASS
+pickup and delivery demand met,Proposed Method,30,182,182,0,PASS
+pickup and delivery demand met,Proposed Method,50,175,175,0,PASS
+pickup and delivery demand met,Proposed Method,100,197,197,0,PASS
+drone load along the route (flows),Original DSDE,TOTAL,515,515,0,PASS
+drone load along the route (flows),Original DSDE,15,143,143,0,PASS
+drone load along the route (flows),Original DSDE,30,110,110,0,PASS
+drone load along the route (flows),Original DSDE,50,113,113,0,PASS
+drone load along the route (flows),Original DSDE,100,149,149,0,PASS
+drone load along the route (flows),Proposed Method,TOTAL,733,733,0,PASS
+drone load along the route (flows),Proposed Method,15,179,179,0,PASS
+drone load along the route (flows),Proposed Method,30,182,182,0,PASS
+drone load along the route (flows),Proposed Method,50,175,175,0,PASS
+drone load along the route (flows),Proposed Method,100,197,197,0,PASS
+drone capacity K2,Original DSDE,TOTAL,515,515,0,PASS
+drone capacity K2,Original DSDE,15,143,143,0,PASS
+drone capacity K2,Original DSDE,30,110,110,0,PASS
+drone capacity K2,Original DSDE,50,113,113,0,PASS
+drone capacity K2,Original DSDE,100,149,149,0,PASS
+drone capacity K2,Proposed Method,TOTAL,733,732,1,FAIL
+drone capacity K2,Proposed Method,15,179,179,0,PASS
+drone capacity K2,Proposed Method,30,182,182,0,PASS
+drone capacity K2,Proposed Method,50,175,175,0,PASS
+drone capacity K2,Proposed Method,100,197,196,1,FAIL
+truck capacity K1,Original DSDE,TOTAL,515,515,0,PASS
+truck capacity K1,Original DSDE,15,143,143,0,PASS
+truck capacity K1,Original DSDE,30,110,110,0,PASS
+truck capacity K1,Original DSDE,50,113,113,0,PASS
+truck capacity K1,Original DSDE,100,149,149,0,PASS
+truck capacity K1,Proposed Method,TOTAL,733,733,0,PASS
+truck capacity K1,Proposed Method,15,179,179,0,PASS
+truck capacity K1,Proposed Method,30,182,182,0,PASS
+truck capacity K1,Proposed Method,50,175,175,0,PASS
+truck capacity K1,Proposed Method,100,197,197,0,PASS
+battery capacity (model timing),Original DSDE,TOTAL,515,515,0,PASS
+battery capacity (model timing),Original DSDE,15,143,143,0,PASS
+battery capacity (model timing),Original DSDE,30,110,110,0,PASS
+battery capacity (model timing),Original DSDE,50,113,113,0,PASS
+battery capacity (model timing),Original DSDE,100,149,149,0,PASS
+battery capacity (model timing),Proposed Method,TOTAL,733,733,0,PASS
+battery capacity (model timing),Proposed Method,15,179,179,0,PASS
+battery capacity (model timing),Proposed Method,30,182,182,0,PASS
+battery capacity (model timing),Proposed Method,50,175,175,0,PASS
+battery capacity (model timing),Proposed Method,100,197,197,0,PASS
+battery capacity (source timing),Original DSDE,TOTAL,515,515,0,PASS
+battery capacity (source timing),Original DSDE,15,143,143,0,PASS
+battery capacity (source timing),Original DSDE,30,110,110,0,PASS
+battery capacity (source timing),Original DSDE,50,113,113,0,PASS
+battery capacity (source timing),Original DSDE,100,149,149,0,PASS
+battery capacity (source timing),Proposed Method,TOTAL,733,733,0,PASS
+battery capacity (source timing),Proposed Method,15,179,179,0,PASS
+battery capacity (source timing),Proposed Method,30,182,182,0,PASS
+battery capacity (source timing),Proposed Method,50,175,175,0,PASS
+battery capacity (source timing),Proposed Method,100,197,197,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Original DSDE,TOTAL,515,515,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Original DSDE,15,143,143,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Original DSDE,30,110,110,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Original DSDE,50,113,113,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Original DSDE,100,149,149,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Proposed Method,TOTAL,733,733,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Proposed Method,15,179,179,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Proposed Method,30,182,182,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Proposed Method,50,175,175,0,PASS
+load-dependent flight and hover energy (F2 recomputed),Proposed Method,100,197,197,0,PASS
+original time windows (model timing),Original DSDE,TOTAL,515,515,0,PASS
+original time windows (model timing),Original DSDE,15,143,143,0,PASS
+original time windows (model timing),Original DSDE,30,110,110,0,PASS
+original time windows (model timing),Original DSDE,50,113,113,0,PASS
+original time windows (model timing),Original DSDE,100,149,149,0,PASS
+original time windows (model timing),Proposed Method,TOTAL,733,733,0,PASS
+original time windows (model timing),Proposed Method,15,179,179,0,PASS
+original time windows (model timing),Proposed Method,30,182,182,0,PASS
+original time windows (model timing),Proposed Method,50,175,175,0,PASS
+original time windows (model timing),Proposed Method,100,197,197,0,PASS
+original time windows (strict Eq. 25 reading),Original DSDE,TOTAL,515,515,0,PASS
+original time windows (strict Eq. 25 reading),Original DSDE,15,143,143,0,PASS
+original time windows (strict Eq. 25 reading),Original DSDE,30,110,110,0,PASS
+original time windows (strict Eq. 25 reading),Original DSDE,50,113,113,0,PASS
+original time windows (strict Eq. 25 reading),Original DSDE,100,149,149,0,PASS
+original time windows (strict Eq. 25 reading),Proposed Method,TOTAL,733,733,0,PASS
+original time windows (strict Eq. 25 reading),Proposed Method,15,179,179,0,PASS
+original time windows (strict Eq. 25 reading),Proposed Method,30,182,182,0,PASS
+original time windows (strict Eq. 25 reading),Proposed Method,50,175,175,0,PASS
+original time windows (strict Eq. 25 reading),Proposed Method,100,197,197,0,PASS
+truck depot - satellite - depot routes,Original DSDE,TOTAL,515,515,0,PASS
+truck depot - satellite - depot routes,Original DSDE,15,143,143,0,PASS
+truck depot - satellite - depot routes,Original DSDE,30,110,110,0,PASS
+truck depot - satellite - depot routes,Original DSDE,50,113,113,0,PASS
+truck depot - satellite - depot routes,Original DSDE,100,149,149,0,PASS
+truck depot - satellite - depot routes,Proposed Method,TOTAL,733,733,0,PASS
+truck depot - satellite - depot routes,Proposed Method,15,179,179,0,PASS
+truck depot - satellite - depot routes,Proposed Method,30,182,182,0,PASS
+truck depot - satellite - depot routes,Proposed Method,50,175,175,0,PASS
+truck depot - satellite - depot routes,Proposed Method,100,197,197,0,PASS
+truck arc used once (paper only),Original DSDE,TOTAL,515,515,0,PASS
+truck arc used once (paper only),Original DSDE,15,143,143,0,PASS
+truck arc used once (paper only),Original DSDE,30,110,110,0,PASS
+truck arc used once (paper only),Original DSDE,50,113,113,0,PASS
+truck arc used once (paper only),Original DSDE,100,149,149,0,PASS
+truck arc used once (paper only),Proposed Method,TOTAL,733,733,0,PASS
+truck arc used once (paper only),Proposed Method,15,179,179,0,PASS
+truck arc used once (paper only),Proposed Method,30,182,182,0,PASS
+truck arc used once (paper only),Proposed Method,50,175,175,0,PASS
+truck arc used once (paper only),Proposed Method,100,197,197,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Original DSDE,TOTAL,515,515,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Original DSDE,15,143,143,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Original DSDE,30,110,110,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Original DSDE,50,113,113,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Original DSDE,100,149,149,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Proposed Method,TOTAL,733,733,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Proposed Method,15,179,179,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Proposed Method,30,182,182,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Proposed Method,50,175,175,0,PASS
+"drone launch, customer visits, recovery at nearest satellite",Proposed Method,100,197,197,0,PASS
+active satellites supplied by a truck,Original DSDE,TOTAL,515,515,0,PASS
+active satellites supplied by a truck,Original DSDE,15,143,143,0,PASS
+active satellites supplied by a truck,Original DSDE,30,110,110,0,PASS
+active satellites supplied by a truck,Original DSDE,50,113,113,0,PASS
+active satellites supplied by a truck,Original DSDE,100,149,149,0,PASS
+active satellites supplied by a truck,Proposed Method,TOTAL,733,733,0,PASS
+active satellites supplied by a truck,Proposed Method,15,179,179,0,PASS
+active satellites supplied by a truck,Proposed Method,30,182,182,0,PASS
+active satellites supplied by a truck,Proposed Method,50,175,175,0,PASS
+active satellites supplied by a truck,Proposed Method,100,197,197,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Original DSDE,TOTAL,515,515,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Original DSDE,15,143,143,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Original DSDE,30,110,110,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Original DSDE,50,113,113,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Original DSDE,100,149,149,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Proposed Method,TOTAL,733,733,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Proposed Method,15,179,179,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Proposed Method,30,182,182,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Proposed Method,50,175,175,0,PASS
+"truck - satellite - drone synchronisation (Eq. 25, earliest truck)",Proposed Method,100,197,197,0,PASS
+"synchronisation, strict Eq. 25 reading",Original DSDE,TOTAL,515,515,0,PASS
+"synchronisation, strict Eq. 25 reading",Original DSDE,15,143,143,0,PASS
+"synchronisation, strict Eq. 25 reading",Original DSDE,30,110,110,0,PASS
+"synchronisation, strict Eq. 25 reading",Original DSDE,50,113,113,0,PASS
+"synchronisation, strict Eq. 25 reading",Original DSDE,100,149,149,0,PASS
+"synchronisation, strict Eq. 25 reading",Proposed Method,TOTAL,733,733,0,PASS
+"synchronisation, strict Eq. 25 reading",Proposed Method,15,179,179,0,PASS
+"synchronisation, strict Eq. 25 reading",Proposed Method,30,182,182,0,PASS
+"synchronisation, strict Eq. 25 reading",Proposed Method,50,175,175,0,PASS
+"synchronisation, strict Eq. 25 reading",Proposed Method,100,197,197,0,PASS
+two-echelon integrity (all model checks),Original DSDE,TOTAL,515,515,0,PASS
+two-echelon integrity (all model checks),Original DSDE,15,143,143,0,PASS
+two-echelon integrity (all model checks),Original DSDE,30,110,110,0,PASS
+two-echelon integrity (all model checks),Original DSDE,50,113,113,0,PASS
+two-echelon integrity (all model checks),Original DSDE,100,149,149,0,PASS
+two-echelon integrity (all model checks),Proposed Method,TOTAL,733,732,1,FAIL
+two-echelon integrity (all model checks),Proposed Method,15,179,179,0,PASS
+two-echelon integrity (all model checks),Proposed Method,30,182,182,0,PASS
+two-echelon integrity (all model checks),Proposed Method,50,175,175,0,PASS
+two-echelon integrity (all model checks),Proposed Method,100,197,196,1,FAIL
+F1 recomputed from vehicle counts,Original DSDE,TOTAL,515,515,0,PASS
+F1 recomputed from vehicle counts,Original DSDE,15,143,143,0,PASS
+F1 recomputed from vehicle counts,Original DSDE,30,110,110,0,PASS
+F1 recomputed from vehicle counts,Original DSDE,50,113,113,0,PASS
+F1 recomputed from vehicle counts,Original DSDE,100,149,149,0,PASS
+F1 recomputed from vehicle counts,Proposed Method,TOTAL,733,733,0,PASS
+F1 recomputed from vehicle counts,Proposed Method,15,179,179,0,PASS
+F1 recomputed from vehicle counts,Proposed Method,30,182,182,0,PASS
+F1 recomputed from vehicle counts,Proposed Method,50,175,175,0,PASS
+F1 recomputed from vehicle counts,Proposed Method,100,197,197,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Original DSDE,TOTAL,515,515,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Original DSDE,15,143,143,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Original DSDE,30,110,110,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Original DSDE,50,113,113,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Original DSDE,100,149,149,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Proposed Method,TOTAL,733,733,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Proposed Method,15,179,179,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Proposed Method,30,182,182,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Proposed Method,50,175,175,0,PASS
+evaluator CV = 0 and fresh evaluation equal to the record (protocol B),Proposed Method,100,197,197,0,PASS

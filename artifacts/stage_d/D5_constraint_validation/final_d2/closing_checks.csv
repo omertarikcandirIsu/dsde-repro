@@ -1,0 +1,10 @@
+no,check,status,detail
+1,1434 D2 runs audited (239 problems x seeds 7-9 x 2 methods),PASS,1434 runs
+2,48 seed 1-6 runs taken from the committed Stage D5 audit (not repeated); unique runs 48 + 1434 = 1482,PASS,"48 runs, 86 solutions in the Stage D5 audit"
+3,Every stored final Pareto solution has evaluator CV = 0 under protocol B (fresh call),PASS,1248 solutions
+4,Fresh evaluator objectives and c1..c5 equal the records,PASS,2131/2131
+5,c1 = 0 everywhere and c5 = c1 + c2 + c3 + c4 (source definition),PASS,2131 solutions
+6,Recorded Pareto sets equal the run summaries and are non-dominated,PASS,1434/1434 runs
+7,No infeasible solution is counted as an accepted final solution,PASS,883 min-CV solutions kept apart
+8,Final algorithm and configuration unchanged; D1-D4 and Stage D5 outputs unchanged; θ = 0 branch untouched,PASS,protected paths clean True; code = ens001-final-v1 (224571c) True; D2/D3/D3-add/D4 commits in history True; theta0 7f945be
+9,Earlier Stage D5 files unchanged,PASS,22 files hash-identical

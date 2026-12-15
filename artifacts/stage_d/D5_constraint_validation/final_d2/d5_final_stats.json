@@ -1,0 +1,22 @@
+{
+ "runtime_s": 2.429002046585083,
+ "runs_audited_d2": 1434,
+ "runs_from_stage_d5": 48,
+ "unique_runs": 1482,
+ "solutions_audited_d2": 2131,
+ "feasible_pareto_solutions_d2": 1248,
+ "pass_d2": 1247,
+ "fail_d2": 1,
+ "min_cv_infeasible_d2": 883,
+ "stage_d5_solutions": 86,
+ "stage_d5_feasible_pass": 63,
+ "stage_d5_feasible": 63,
+ "a1": {
+  "a1_successful_eliminations_recorded": 104,
+  "after_solutions_stored_in_final_front": 59,
+  "after_solutions_not_stored": 45
+ },
+ "mismatches": 25,
+ "checks_pass": 9,
+ "checks": 9
+}

@@ -1,0 +1,25 @@
+id,paper_equation,type,physical_meaning,independent_checks,original_pass,original_solutions,proposed_pass,proposed_solutions,status,note
+OBJ1,(1),objective,fixed activation cost of truck trips and drone trips,f1,515,515,733,733,PASS,
+OBJ2,(2),objective,truck distance cost + load-dependent drone flight and hover energy cost,f2,515,515,733,733,PASS,
+C3,(3),constraint,a first-echelon arc is used by at most one truck,truck_arc_unique,515,515,733,733,PASS,paper only; no source code checks it (Stage D5 discrepancy)
+C4-5,(4)-(5),constraint,an active truck leaves and returns to a depot once,truck_depot,515,515,733,733,PASS,
+C6,(6),constraint,satellite visits are consistent with truck arcs,truck_degree,515,515,733,733,PASS,
+C7,(7),constraint,only active trucks travel,truck_activation,515,515,733,733,PASS,
+C8-9,(8)-(9),constraint,no subtours among satellites,truck_degree,515,515,733,733,PASS,
+C10-13,(10)-(13),constraint,every customer is served exactly once by one active drone,coverage,515,515,733,733,PASS,
+C14-16,(14)-(16),constraint,a drone trip is S -> customers -> S,sortie_structure,515,515,733,733,PASS,
+C17-18,(17)-(18),constraint,one launch/supply satellite per customer = its trip's launch satellite,coverage sortie_structure,515,515,733,733,PASS,
+C19,(19),constraint,the drone returns to the nearest satellite of its last customer,nearest_return,515,515,733,733,PASS,
+C20,(20),constraint,trucks bring every satellite at least the delivery load its drones take out,satellite_supply sync_supply,515,515,733,733,PASS,
+C21-22,(21)-(22),constraint,no subtours among customers,sortie_structure,515,515,733,733,PASS,
+C23-24,(23)-(24),definition,truck leave and arrival times,truck_timing,515,515,733,733,PASS,"definitional (Eq. 23-24): times are computed, nothing to violate"
+C25,(25),constraint,a drone leaves only after the truck delivered and its parcels were prepared,sync_eq25 sync_eq25_strict sync_supply,515,515,733,733,PASS,"verdict uses the earliest visiting truck, as implemented; the strict reading is reported apart"
+C26-31,(26)-(31),constraint,time windows with hovering before early service,time_window_model,515,515,733,733,PASS,
+C32,(32),constraint,truck load at most 100 kg,truck_capacity,515,515,733,733,PASS,
+C33,(33),constraint,drone payload at most 10 kg on every leg,drone_capacity,515,515,732,733,FAIL,
+C34-35,(34)-(35),constraint,pickup and delivery load balance,load_balance,515,515,733,733,PASS,
+C36,(36),constraint,"no pickup load leaving a satellite, no delivery load returning",load_boundary,515,515,733,733,PASS,
+C37,(37),definition,load-dependent power,battery_model f2,515,515,733,733,PASS,
+C38-39,(38)-(39),constraint,full battery at launch; battery state bounded,battery_model,515,515,733,733,PASS,
+C40-41,(40)-(41),constraint,"flight + hover energy within E, enough to return",battery_model,515,515,733,733,PASS,
+CV43-44,(43)-(44),definition,feasibility definition,evaluator,515,515,733,733,PASS,

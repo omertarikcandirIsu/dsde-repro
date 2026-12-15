@@ -1,0 +1,6 @@
+component,source,meaning,code_fact
+c1,msecond (c_weight),drone payload excess,"initialised to 0 and never updated upstream (routing.py msecond, discrepancy row 4): always 0; payload K2 is enforced by the decoder and, for local moves, the capacity guard"
+c2,msecond (c_energy),drone energy above E per sortie,"sum over sorties of max(0, energy - E_max)"
+c3,mfirst (fvlt1),truck load above K1 plus trucks above the fleet size,"sum of max(load - K1, 0) per trip + max(trips - fleet, 0)"
+c4,time_violate,time-window lateness,"sum over customers of max(0, arrival - l) with the source per-satellite loading queue (theta = 5)"
+c5,evaluate_route2,"c1 + c2 + c3 + c4 (sum, duplicate)",present in the source PopCon; CV and feasibility use c1..c4 only (route_interface.Evaluation.cv / .feasible)

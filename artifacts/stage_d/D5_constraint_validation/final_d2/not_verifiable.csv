@@ -1,0 +1,5 @@
+item,count,reason,status
+A1 before-solutions (D2),104,D2 stores final solutions only; drones - 1 and delta F1 per elimination cannot be recomputed,NOT VERIFIABLE
+A1 after-solutions outside the final Pareto set (D2),45,routes not stored,NOT VERIFIABLE
+Non-final population / archive members (D2),all,"D2 keeps the final Pareto set and, for infeasible runs, one min-CV solution",NOT VERIFIABLE
+A2 candidate ordering and V1 order (D2),717 runs,ordering decisions are not logged; only their outcome (real evaluator F2) is checkable,NOT VERIFIABLE
