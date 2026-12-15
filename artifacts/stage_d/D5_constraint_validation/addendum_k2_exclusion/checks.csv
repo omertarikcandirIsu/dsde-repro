@@ -1,0 +1,7 @@
+no,check,status,detail
+1,Before pipeline reproduces committed D4 Wilcoxon values,PASS,391 tests
+2,Before pipeline reproduces committed D3 table 3,PASS,250 rows
+3,Only the affected instance changes in D2 and D3 run rows,PASS,"12 D2 values; the seed 9 Proposed run changes, the other 5 runs of Cc1-6,4,100 only igd_reference_size (no feasible point, IGD+ undefined): ['igd_reference_size']"
+4,"Remaining solution of the run is stored, evaluator- and model-feasible",PASS,"Cc1-6,4,100|s9|prop|pareto2"
+5,Raw D2 record unchanged,PASS,Cc1-6_4_100__s9__proposed.json.gz
+6,Protected paths and earlier D5 outputs unchanged,PASS,clean; θ0 7f945be

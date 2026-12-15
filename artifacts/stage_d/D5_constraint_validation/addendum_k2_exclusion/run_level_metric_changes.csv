@@ -1,0 +1,9 @@
+run_id,field,before,after
+"Cc1-6,4,100|s9|proposed",f1,59.54,62.9
+"Cc1-6,4,100|s9|proposed",hv,0.17774871719658528,0.16264060309030515
+"Cc1-6,4,100|s9|proposed",unique_pareto,2.0,1.0
+"Cc1-6,4,100|s9|proposed",n_pareto,2.0,1.0
+"Cc1-6,4,100|s9|proposed",distinct_f1_levels,2,1
+"Cc1-6,4,100|s9|proposed",drones_min_f1,14.0,15.0
+"Cc1-6,4,100|s9|proposed",drone_km_min_f1,132.59246912723697,135.1200979912762
+"Cc1-6,4,100|s9|proposed",drone_energy_min_f1,5534.015833117131,5524.413758170148

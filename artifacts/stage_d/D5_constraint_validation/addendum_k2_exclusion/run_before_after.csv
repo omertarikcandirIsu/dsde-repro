@@ -1,0 +1,2 @@
+run_id,solutions_stored,pareto_before,pareto_after,remaining_solution,remaining_origin,remaining_f1,remaining_f2,remaining_evaluator_cv,remaining_model_feasible,run_feasible_after,igd_reference_size_before,igd_reference_size_after,remaining_in_verified_ids,removed_in_verified_ids,verified_ids_total
+"Cc1-6,4,100|s9|proposed",2,2,1,"Cc1-6,4,100|s9|prop|pareto2",egecs,62.9,6.093750228106863,0.0,True,True,2,1,True,False,1247

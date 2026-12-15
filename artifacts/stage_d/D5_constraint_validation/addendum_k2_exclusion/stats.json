@@ -1,0 +1,42 @@
+{
+ "runtime_s": 3.993424892425537,
+ "d2_changed_values": 12,
+ "d2_changed_runs": [
+  "Cc1-6,4,100|s7|original",
+  "Cc1-6,4,100|s7|proposed",
+  "Cc1-6,4,100|s8|original",
+  "Cc1-6,4,100|s8|proposed",
+  "Cc1-6,4,100|s9|original",
+  "Cc1-6,4,100|s9|proposed"
+ ],
+ "d3_changed_values": 58,
+ "d3_changed_rows": 14,
+ "d3_feasibility_changed_values": 0,
+ "run_level_changes": 8,
+ "d4_tests_changed": 11,
+ "d4_decisions_changed": 0,
+ "run": {
+  "run_id": "Cc1-6,4,100|s9|proposed",
+  "solutions_stored": 2,
+  "pareto_before": 2,
+  "pareto_after": 1,
+  "remaining_solution": "Cc1-6,4,100|s9|prop|pareto2",
+  "remaining_origin": "egecs",
+  "remaining_f1": 62.9,
+  "remaining_f2": 6.093750228106863,
+  "remaining_evaluator_cv": 0.0,
+  "remaining_model_feasible": true,
+  "run_feasible_after": true,
+  "igd_reference_size_before": 2,
+  "igd_reference_size_after": 1,
+  "remaining_in_verified_ids": true,
+  "removed_in_verified_ids": false,
+  "verified_ids_total": 1247
+ },
+ "committed_match": {
+  "d4_tests": 391,
+  "d4_mismatching_values": 0,
+  "d3_table03_rows": 250,
+  "d3_mismatching_rows": 0
+ }
+}

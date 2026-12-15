@@ -1,0 +1,13 @@
+run_id,instance,seed,method,field,before,after
+"Cc1-6,4,100|s7|original","Cc1-6,4,100",7,Original DSDE,igd_reference_size,2,1
+"Cc1-6,4,100|s7|proposed","Cc1-6,4,100",7,Proposed Method,igd_reference_size,2,1
+"Cc1-6,4,100|s8|original","Cc1-6,4,100",8,Original DSDE,igd_reference_size,2,1
+"Cc1-6,4,100|s8|proposed","Cc1-6,4,100",8,Proposed Method,igd_reference_size,2,1
+"Cc1-6,4,100|s9|original","Cc1-6,4,100",9,Original DSDE,igd_reference_size,2,1
+"Cc1-6,4,100|s9|proposed","Cc1-6,4,100",9,Proposed Method,f1_min,59.54,62.9
+"Cc1-6,4,100|s9|proposed","Cc1-6,4,100",9,Proposed Method,f1_solution_f2,6.103352303053847,6.093750228106863
+"Cc1-6,4,100|s9|proposed","Cc1-6,4,100",9,Proposed Method,f1_f2_same_solution,False,True
+"Cc1-6,4,100|s9|proposed","Cc1-6,4,100",9,Proposed Method,hv,0.17774871719658528,0.16264060309030515
+"Cc1-6,4,100|s9|proposed","Cc1-6,4,100",9,Proposed Method,igd_reference_size,2,1
+"Cc1-6,4,100|s9|proposed","Cc1-6,4,100",9,Proposed Method,n_pareto,2,1
+"Cc1-6,4,100|s9|proposed","Cc1-6,4,100",9,Proposed Method,unique_pareto,2,1

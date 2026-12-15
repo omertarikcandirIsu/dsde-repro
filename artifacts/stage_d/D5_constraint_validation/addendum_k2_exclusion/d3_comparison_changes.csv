@@ -1,0 +1,59 @@
+dataset,breakdown,subset,metric,field,before,after
+C,total,TOTAL,unique_pareto,prop_mean_instances,1.0223152022315203,1.0209205020920502
+C,total,TOTAL,unique_pareto,prop_mean_pairs,1.0223152022315203,1.0209205020920502
+C,total,TOTAL,unique_pareto,advantage_mean_instances,0.30404463040446306,0.30264993026499304
+C,total,TOTAL,unique_pareto,pct_of_instance_means,42.33009708737864,42.13592233009708
+C,total,TOTAL,n_pareto,prop_mean_instances,1.0223152022315203,1.0209205020920502
+C,total,TOTAL,n_pareto,prop_mean_pairs,1.0223152022315203,1.0209205020920502
+C,total,TOTAL,n_pareto,advantage_mean_instances,0.30404463040446306,0.30264993026499304
+C,total,TOTAL,n_pareto,pct_of_instance_means,42.33009708737864,42.13592233009708
+C,customers,100,unique_pareto,prop_mean_instances,1.112994350282486,1.1073446327683616
+C,customers,100,unique_pareto,prop_mean_pairs,1.112994350282486,1.1073446327683616
+C,customers,100,unique_pareto,advantage_mean_instances,0.2711864406779661,0.2655367231638418
+C,customers,100,unique_pareto,pct_of_instance_means,32.214765100671144,31.543624161073826
+C,customers,100,n_pareto,prop_mean_instances,1.112994350282486,1.1073446327683616
+C,customers,100,n_pareto,prop_mean_pairs,1.112994350282486,1.1073446327683616
+C,customers,100,n_pareto,advantage_mean_instances,0.2711864406779661,0.2655367231638418
+C,customers,100,n_pareto,pct_of_instance_means,32.214765100671144,31.543624161073826
+C,family,Cc,unique_pareto,prop_mean_instances,0.5888888888888889,0.5833333333333334
+C,family,Cc,unique_pareto,prop_mean_pairs,0.5888888888888889,0.5833333333333334
+C,family,Cc,unique_pareto,advantage_mean_instances,0.2388888888888889,0.23333333333333334
+C,family,Cc,unique_pareto,pct_of_instance_means,68.25396825396827,66.66666666666669
+C,family,Cc,n_pareto,prop_mean_instances,0.5888888888888889,0.5833333333333334
+C,family,Cc,n_pareto,prop_mean_pairs,0.5888888888888889,0.5833333333333334
+C,family,Cc,n_pareto,advantage_mean_instances,0.2388888888888889,0.23333333333333334
+C,family,Cc,n_pareto,pct_of_instance_means,68.25396825396827,66.66666666666669
+C,family_x_customers,Cc x 100,unique_pareto,prop_mean_instances,1.1777777777777778,1.1555555555555554
+C,family_x_customers,Cc x 100,unique_pareto,prop_mean_pairs,1.1777777777777778,1.1555555555555554
+C,family_x_customers,Cc x 100,unique_pareto,prop_median_pairs,2.0,1.0
+C,family_x_customers,Cc x 100,unique_pareto,advantage_mean_instances,0.5555555555555556,0.5333333333333333
+C,family_x_customers,Cc x 100,unique_pareto,pct_of_instance_means,89.28571428571429,85.7142857142857
+C,family_x_customers,Cc x 100,n_pareto,prop_mean_instances,1.1777777777777778,1.1555555555555554
+C,family_x_customers,Cc x 100,n_pareto,prop_mean_pairs,1.1777777777777778,1.1555555555555554
+C,family_x_customers,Cc x 100,n_pareto,prop_median_pairs,2.0,1.0
+C,family_x_customers,Cc x 100,n_pareto,advantage_mean_instances,0.5555555555555556,0.5333333333333333
+C,family_x_customers,Cc x 100,n_pareto,pct_of_instance_means,89.28571428571429,85.7142857142857
+C,seed,seed 9,unique_pareto,prop_mean_instances,1.00418410041841,1.0
+C,seed,seed 9,unique_pareto,prop_mean_pairs,1.00418410041841,1.0
+C,seed,seed 9,unique_pareto,advantage_mean_instances,0.2301255230125523,0.22594142259414227
+C,seed,seed 9,unique_pareto,pct_of_instance_means,29.72972972972973,29.189189189189197
+C,seed,seed 9,n_pareto,prop_mean_instances,1.00418410041841,1.0
+C,seed,seed 9,n_pareto,prop_mean_pairs,1.00418410041841,1.0
+C,seed,seed 9,n_pareto,advantage_mean_instances,0.2301255230125523,0.22594142259414227
+C,seed,seed 9,n_pareto,pct_of_instance_means,29.72972972972973,29.189189189189197
+C,independent_235,TOTAL,unique_pareto,prop_mean_instances,1.0113475177304965,1.0099290780141843
+C,independent_235,TOTAL,unique_pareto,prop_mean_pairs,1.0113475177304965,1.0099290780141843
+C,independent_235,TOTAL,unique_pareto,advantage_mean_instances,0.29645390070921984,0.2950354609929078
+C,independent_235,TOTAL,unique_pareto,pct_of_instance_means,41.46825396825397,41.26984126984125
+C,independent_235,TOTAL,n_pareto,prop_mean_instances,1.0113475177304965,1.0099290780141843
+C,independent_235,TOTAL,n_pareto,prop_mean_pairs,1.0113475177304965,1.0099290780141843
+C,independent_235,TOTAL,n_pareto,advantage_mean_instances,0.29645390070921984,0.2950354609929078
+C,independent_235,TOTAL,n_pareto,pct_of_instance_means,41.46825396825397,41.26984126984125
+C,independent_235,100,unique_pareto,prop_mean_instances,1.132183908045977,1.1264367816091954
+C,independent_235,100,unique_pareto,prop_mean_pairs,1.132183908045977,1.1264367816091954
+C,independent_235,100,unique_pareto,advantage_mean_instances,0.27586206896551724,0.27011494252873564
+C,independent_235,100,unique_pareto,pct_of_instance_means,32.21476510067114,31.54362416107382
+C,independent_235,100,n_pareto,prop_mean_instances,1.132183908045977,1.1264367816091954
+C,independent_235,100,n_pareto,prop_mean_pairs,1.132183908045977,1.1264367816091954
+C,independent_235,100,n_pareto,advantage_mean_instances,0.27586206896551724,0.27011494252873564
+C,independent_235,100,n_pareto,pct_of_instance_means,32.21476510067114,31.54362416107382
