@@ -94,7 +94,7 @@
    "no": 5,
    "check": "48 seed 1-6 runs kept; earlier D3 files unchanged",
    "status": "PASS",
-   "detail": "48 seed 1-6 runs; 18 earlier D3 files hash-identical and clean in git"
+   "detail": "48 seed 1-6 runs; 17 earlier D3 files hash-identical and clean in git"
   },
   {
    "no": 6,

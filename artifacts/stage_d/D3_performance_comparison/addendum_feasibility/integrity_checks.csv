@@ -1,0 +1,7 @@
+check,result,pass
+ES target counts evaluator-feasible points; no ES target stop in a final-infeasible run,es_feasibility = evaluator in 717/717; target stops without feasibility: 0,True
+"717 pairs, feasibility case equal to D3 final paired_performance_metrics.csv","717 pairs, 717 equal",True
+evaluator feasible <=> final min CV = 0 (both methods),1434/1434,True
+Original: final pool = DSDE pool (no local phase),717/717,True
+min-CV solution: c1 + c2 + c3 + c4 = min CV,1434/1434,True
+Proposed: final min CV <= DSDE-pool min CV (pool only grows),717/717,True

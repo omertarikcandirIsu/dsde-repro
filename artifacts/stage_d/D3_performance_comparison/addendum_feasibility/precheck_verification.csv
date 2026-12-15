@@ -1,0 +1,8 @@
+statement,pre_check,recomputed,result
+losses at 15 customers,38,38,confirmed
+Proposed DSDE pool (1000 FE) infeasible,all 38,38,confirmed
+local phase lowers the min CV (strictly),32,32,confirmed
+local phase lowers the min CV beyond the D2 CV tolerance (1 % rel),(not stated),32,n/a
+Pareto-ES target triggered,0,0,confirmed
+min-CV solution has time-window lateness (evaluator c4 > 0),all 38,38,confirmed
+min-CV solution has model code TIME_WINDOW,all 38,38,confirmed

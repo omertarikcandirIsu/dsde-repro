@@ -804,7 +804,7 @@ def checks(rows_a, rows_b, rows_c, prs_b, prs_c, long_c, feas, mech, cov, preser
         and {r["instance"] for r in rows_b} == set(DEV_INSTANCES), f"{len(rows_b)} rows, seeds 1-8, 4 instances")
     old_d3 = {p: sha256(D3 / p) for p in preserved_before}
     chk(5, "48 seed 1-6 runs kept; earlier D3 files unchanged", len(rows_a) == 48 and old_d3 == preserved_before
-        and git("diff", "--quiet", "HEAD", "--", str(D3.relative_to(REPO) / "*.csv"), str(D3.relative_to(REPO) / "*.md"),
+        and git("diff", "--quiet", "HEAD", "--", *(str(D3.relative_to(REPO) / p) for p in preserved_before),
                 str(SEED16.relative_to(REPO))).returncode == 0,
         f"{len(rows_a)} seed 1-6 runs; {len(old_d3)} earlier D3 files hash-identical and clean in git")
     ka = {(r["instance"], int(r["seed"]), OLD_METHODS[r["method"]]) for r in rows_a}
@@ -913,7 +913,8 @@ def wtl_table(long_rows) -> list:
 # ------------------------------------------------------------------------------------------------ build
 def build(out: Path = OUT) -> dict:
     out.mkdir(parents=True, exist_ok=True)
-    preserved = sorted(p.name for p in D3.iterdir() if p.is_file())
+    # the seed 1-6 D3 files; README.md is the folder index written with the final update, not an earlier result
+    preserved = sorted(p.name for p in D3.iterdir() if p.is_file() and p.name != "README.md")
     before = {p: sha256(D3 / p) for p in preserved}
     mech, cov = load_raw_counters()
     rows_c = runs_c(cov)

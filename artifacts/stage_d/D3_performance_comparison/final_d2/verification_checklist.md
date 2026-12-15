@@ -8,7 +8,7 @@ Computed by `reporting/d3_final.py` on every run (`verification_checklist.csv` h
 | 2 | 239 unique benchmarks | PASS | 239 unique instances |
 | 3 | 717 D2 runs per method | PASS | {'Original DSDE': 717, 'Proposed Method': 717} |
 | 4 | 64 representative runs (seeds 1-8) | PASS | 64 rows, seeds 1-8, 4 instances |
-| 5 | 48 seed 1-6 runs kept; earlier D3 files unchanged | PASS | 48 seed 1-6 runs; 18 earlier D3 files hash-identical and clean in git |
+| 5 | 48 seed 1-6 runs kept; earlier D3 files unchanged | PASS | 48 seed 1-6 runs; 17 earlier D3 files hash-identical and clean in git |
 | 6 | 1482 unique runs (A ∪ C) | PASS | /A ∪ C/ = 1482, A∩C = 0 |
 | 7 | Seed 7-8 overlap (16 runs) counted once and identical to D2 | PASS | B∩C = 16; B ⊆ A ∪ C; values equal to the D2 records |
 | 8 | Paired comparisons matched on instance, seed, config, protocol | PASS | C: 717 pairs equal to D2 paired_comparison.csv feas_case; B: 32 pairs; both methods of a pair share config hash and evaluator |
