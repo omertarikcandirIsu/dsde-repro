@@ -1,0 +1,12 @@
+goal,metric,total_C,p_holm,rank_biserial,hl_pct,by_customer_level,independent_235
+Fixed cost (F1) reduction,f1,n.s. (-),0.9702683866844016,-0.14823008849557523,-0.11179363427463536,15: n.s. (+); 30: n.s. (-); 50: n.s. (-); 100: raw only -,n.s. (-)
+Operational cost (F2) improved or preserved,f2,sig. better,1.4855285016543983e-07,0.63125,2.4871295172788557,15: sig. better; 30: raw only +; 50: n.s. (+); 100: n.s. (+),sig. better
+Feasibility preserved,feasible,n.s. (-),0.9702683866844016,-0.14872364039955605,N/A,15: sig. worse; 30: n.s. (+); 50: n.s. (+); 100: n.s. (+),n.s. (-)
+CV reduction,cv,sig. better,7.466883857218771e-07,0.4278575890068707,20.688296811149975,15: n.s. (-); 30: sig. better; 50: sig. better; 100: raw only +,sig. better
+Pareto quality and diversity,hv,n.s. (-),0.9702683866844016,-0.008821170809943865,0.2862624190287606,15: n.s. (+); 30: n.s. (-); 50: n.s. (+); 100: n.s. (-),n.s. (-)
+Pareto quality and diversity,igd_plus,n.s. (+),0.9702683866844016,0.1359375,-37.242862943223045,15: raw only +; 30: n.s. (-); 50: n.s. (-); 100: n.s. (-),n.s. (+)
+Pareto quality and diversity,unique_pareto,sig. better,4.996228947991847e-08,0.572460688482788,25.0,15: n.s. (+); 30: sig. better; 50: sig. better; 100: sig. better,sig. better
+FE saving,total_fe,sig. better,1.0587911840678754e-21,1.0,7.0249999999999995,15: sig. better; 30: sig. better; 50: sig. better; 100: sig. better,sig. better
+Runtime reduction,runtime_s,sig. better,2.490311746677346e-71,1.0,46.87160774466507,15: sig. better; 30: sig. better; 50: sig. better; 100: sig. better,sig. better
+Energy efficiency,drone_energy_min_f2,sig. better,4.996228947991847e-08,0.653125,3.03720373700318,15: sig. better; 30: sig. better; 50: raw only +; 100: n.s. (+),sig. better
+Energy efficiency,drone_energy_min_f1,n.s. (-),0.33613222456981917,-0.22242990654205608,-1.2486805989184513,15: n.s. (-); 30: n.s. (-); 50: n.s. (-); 100: n.s. (+),n.s. (-)

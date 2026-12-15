@@ -1,0 +1,392 @@
+dataset,breakdown,subset,metric,n_units,n_nonzero,w_plus,w_minus,rank_biserial,effect_magnitude,effect_direction,na_reason
+C,total,TOTAL,f1,97,58,192.5,259.5,-0.14823008849557523,small,Original better,N/A
+C,total,TOTAL,f2,97,97,1044.0,236.0,0.63125,large,Proposed better,N/A
+C,total,TOTAL,hv,97,96,618.0,629.0,-0.008821170809943865,negligible,Original better,N/A
+C,total,TOTAL,igd_plus,97,97,727.0,553.0,0.1359375,small,Proposed better,N/A
+C,total,TOTAL,unique_pareto,239,131,1850.0,503.0,0.572460688482788,large,Proposed better,N/A
+C,total,TOTAL,cv,239,194,3429.0,1374.0,0.4278575890068707,medium,Proposed better,N/A
+C,total,TOTAL,feasible,239,80,383.5,517.5,-0.14872364039955605,small,Original better,N/A
+C,total,TOTAL,total_fe,239,74,731.0,0.0,1.0,large,Proposed better,N/A
+C,total,TOTAL,runtime_s,239,239,7260.0,0.0,1.0,large,Proposed better,N/A
+C,total,TOTAL,drone_energy_min_f1,97,90,416.0,654.0,-0.22242990654205608,small,Original better,N/A
+C,total,TOTAL,drone_energy_min_f2,97,97,1058.0,222.0,0.653125,large,Proposed better,N/A
+C,customers,15,f1,33,16,83.5,52.5,0.22794117647058823,small,Proposed better,N/A
+C,customers,15,f2,33,33,517.0,44.0,0.8431372549019608,large,Proposed better,N/A
+C,customers,15,hv,33,32,304.0,224.0,0.15151515151515152,small,Proposed better,N/A
+C,customers,15,igd_plus,33,33,425.0,136.0,0.5151515151515151,large,Proposed better,N/A
+C,customers,15,unique_pareto,60,47,743.0,385.0,0.3173758865248227,medium,Proposed better,N/A
+C,customers,15,cv,60,48,556.0,620.0,-0.05442176870748299,negligible,Original better,N/A
+C,customers,15,feasible,60,29,76.0,359.0,-0.6505747126436782,large,Original better,N/A
+C,customers,15,total_fe,60,19,190.0,0.0,1.0,large,Proposed better,N/A
+C,customers,15,runtime_s,60,60,1830.0,0.0,1.0,large,Proposed better,N/A
+C,customers,15,drone_energy_min_f1,33,26,110.0,241.0,-0.3732193732193732,medium,Original better,N/A
+C,customers,15,drone_energy_min_f2,33,33,491.0,70.0,0.750445632798574,large,Proposed better,N/A
+C,customers,30,f1,23,15,53.5,66.5,-0.10833333333333334,small,Original better,N/A
+C,customers,30,f2,23,23,219.0,57.0,0.5869565217391305,large,Proposed better,N/A
+C,customers,30,hv,23,23,136.0,140.0,-0.014492753623188406,negligible,Original better,N/A
+C,customers,30,igd_plus,23,23,127.0,149.0,-0.07971014492753623,negligible,Original better,N/A
+C,customers,30,unique_pareto,60,31,447.0,49.0,0.8024193548387096,large,Proposed better,N/A
+C,customers,30,cv,60,48,991.0,185.0,0.685374149659864,large,Proposed better,N/A
+C,customers,30,feasible,60,20,134.0,76.0,0.2761904761904762,small,Proposed better,N/A
+C,customers,30,total_fe,60,19,190.0,0.0,1.0,large,Proposed better,N/A
+C,customers,30,runtime_s,60,60,1830.0,0.0,1.0,large,Proposed better,N/A
+C,customers,30,drone_energy_min_f1,23,23,74.0,202.0,-0.463768115942029,medium,Original better,N/A
+C,customers,30,drone_energy_min_f2,23,23,249.0,27.0,0.8043478260869565,large,Proposed better,N/A
+C,customers,50,f1,19,13,43.0,48.0,-0.054945054945054944,negligible,Original better,N/A
+C,customers,50,f2,19,19,124.0,66.0,0.30526315789473685,medium,Proposed better,N/A
+C,customers,50,hv,19,19,105.0,85.0,0.10526315789473684,small,Proposed better,N/A
+C,customers,50,igd_plus,19,19,88.0,102.0,-0.07368421052631578,negligible,Original better,N/A
+C,customers,50,unique_pareto,60,26,315.0,36.0,0.7948717948717948,large,Proposed better,N/A
+C,customers,50,cv,60,50,1012.0,263.0,0.5874509803921568,large,Proposed better,N/A
+C,customers,50,feasible,60,16,91.0,45.0,0.3382352941176471,medium,Proposed better,N/A
+C,customers,50,total_fe,60,21,231.0,0.0,1.0,large,Proposed better,N/A
+C,customers,50,runtime_s,60,60,1830.0,0.0,1.0,large,Proposed better,N/A
+C,customers,50,drone_energy_min_f1,19,19,52.0,138.0,-0.45263157894736844,medium,Original better,N/A
+C,customers,50,drone_energy_min_f2,19,19,147.0,43.0,0.5473684210526316,large,Proposed better,N/A
+C,customers,100,f1,22,14,12.5,92.5,-0.7619047619047619,large,Original better,N/A
+C,customers,100,f2,22,22,184.0,69.0,0.45454545454545453,medium,Proposed better,N/A
+C,customers,100,hv,22,22,73.0,180.0,-0.42292490118577075,medium,Original better,N/A
+C,customers,100,igd_plus,22,22,87.0,166.0,-0.31225296442687744,medium,Original better,N/A
+C,customers,100,unique_pareto,59,27,345.0,33.0,0.8253968253968254,large,Proposed better,N/A
+C,customers,100,cv,59,48,870.0,306.0,0.47959183673469385,medium,Proposed better,N/A
+C,customers,100,feasible,59,15,82.5,37.5,0.375,medium,Proposed better,N/A
+C,customers,100,total_fe,59,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,customers,100,runtime_s,59,59,1770.0,0.0,1.0,large,Proposed better,N/A
+C,customers,100,drone_energy_min_f1,22,22,180.0,73.0,0.42292490118577075,medium,Proposed better,N/A
+C,customers,100,drone_energy_min_f2,22,22,171.0,82.0,0.35177865612648224,medium,Proposed better,N/A
+C,family,Ca,f1,29,18,28.5,37.5,-0.13636363636363635,small,Original better,N/A
+C,family,Ca,f2,29,29,113.0,42.0,0.45806451612903226,medium,Proposed better,N/A
+C,family,Ca,hv,29,28,72.0,74.0,-0.0136986301369863,negligible,Original better,N/A
+C,family,Ca,igd_plus,29,29,88.0,67.0,0.13548387096774195,small,Proposed better,N/A
+C,family,Ca,unique_pareto,60,39,215.0,51.0,0.6165413533834586,large,Proposed better,N/A
+C,family,Ca,cv,60,44,170.0,106.0,0.2318840579710145,small,Proposed better,N/A
+C,family,Ca,feasible,60,22,49.5,39.5,0.11235955056179775,small,Proposed better,N/A
+C,family,Ca,total_fe,60,29,154.0,0.0,1.0,large,Proposed better,N/A
+C,family,Ca,runtime_s,60,60,480.0,0.0,1.0,large,Proposed better,N/A
+C,family,Ca,drone_energy_min_f1,29,27,40.0,98.0,-0.42028985507246375,medium,Original better,N/A
+C,family,Ca,drone_energy_min_f2,29,29,137.0,18.0,0.7677419354838709,large,Proposed better,N/A
+C,family,Cb,f1,29,17,30.0,31.0,-0.01639344262295082,negligible,Original better,N/A
+C,family,Cb,f2,29,29,151.0,14.0,0.8303030303030303,large,Proposed better,N/A
+C,family,Cb,hv,29,29,94.0,71.0,0.1393939393939394,small,Proposed better,N/A
+C,family,Cb,igd_plus,29,29,98.0,67.0,0.18787878787878787,small,Proposed better,N/A
+C,family,Cb,unique_pareto,60,31,163.0,21.0,0.7717391304347826,large,Proposed better,N/A
+C,family,Cb,cv,60,45,187.0,99.0,0.3076923076923077,medium,Proposed better,N/A
+C,family,Cb,feasible,60,15,20.0,29.0,-0.1836734693877551,small,Original better,N/A
+C,family,Cb,total_fe,60,22,92.0,0.0,1.0,large,Proposed better,N/A
+C,family,Cb,runtime_s,60,60,480.0,0.0,1.0,large,Proposed better,N/A
+C,family,Cb,drone_energy_min_f1,29,28,41.0,113.0,-0.4675324675324675,medium,Original better,N/A
+C,family,Cb,drone_energy_min_f2,29,29,150.0,15.0,0.8181818181818182,large,Proposed better,N/A
+C,family,Cc,f1,21,12,16.0,27.0,-0.2558139534883721,small,Original better,N/A
+C,family,Cc,f2,21,21,84.0,27.0,0.5135135135135135,large,Proposed better,N/A
+C,family,Cc,hv,21,21,57.0,54.0,0.02702702702702703,negligible,Proposed better,N/A
+C,family,Cc,igd_plus,21,21,72.0,39.0,0.2972972972972973,small,Proposed better,N/A
+C,family,Cc,unique_pareto,60,30,166.5,23.5,0.7526315789473684,large,Proposed better,N/A
+C,family,Cc,cv,60,57,332.0,106.0,0.5159817351598174,large,Proposed better,N/A
+C,family,Cc,feasible,60,24,76.0,47.0,0.23577235772357724,small,Proposed better,N/A
+C,family,Cc,total_fe,60,5,9.0,0.0,1.0,large,Proposed better,N/A
+C,family,Cc,runtime_s,60,60,480.0,0.0,1.0,large,Proposed better,N/A
+C,family,Cc,drone_energy_min_f1,21,18,48.0,36.0,0.14285714285714285,small,Proposed better,N/A
+C,family,Cc,drone_energy_min_f2,21,21,76.0,35.0,0.36936936936936937,medium,Proposed better,N/A
+C,family,Cd,f1,18,11,11.5,35.5,-0.5106382978723404,large,Original better,N/A
+C,family,Cd,f2,18,18,62.0,28.0,0.37777777777777777,medium,Proposed better,N/A
+C,family,Cd,hv,18,18,25.0,65.0,-0.4444444444444444,medium,Original better,N/A
+C,family,Cd,igd_plus,18,18,25.0,65.0,-0.4444444444444444,medium,Original better,N/A
+C,family,Cd,unique_pareto,59,31,114.5,47.5,0.41358024691358025,medium,Proposed better,N/A
+C,family,Cd,cv,59,48,277.0,89.0,0.5136612021857924,large,Proposed better,N/A
+C,family,Cd,feasible,59,19,27.5,49.5,-0.2857142857142857,small,Original better,N/A
+C,family,Cd,total_fe,59,18,90.0,0.0,1.0,large,Proposed better,N/A
+C,family,Cd,runtime_s,59,59,465.0,0.0,1.0,large,Proposed better,N/A
+C,family,Cd,drone_energy_min_f1,18,17,59.0,28.0,0.3563218390804598,medium,Proposed better,N/A
+C,family,Cd,drone_energy_min_f2,18,18,64.0,26.0,0.4222222222222222,medium,Proposed better,N/A
+C,family_x_customers,Ca x 15,f1,9,4,7.0,3.0,0.4,medium,Proposed better,N/A
+C,family_x_customers,Ca x 15,f2,9,9,45.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 15,hv,9,8,21.0,15.0,0.16666666666666666,small,Proposed better,N/A
+C,family_x_customers,Ca x 15,igd_plus,9,9,42.0,3.0,0.8666666666666667,large,Proposed better,N/A
+C,family_x_customers,Ca x 15,unique_pareto,15,14,77.5,27.5,0.47619047619047616,medium,Proposed better,N/A
+C,family_x_customers,Ca x 15,cv,15,11,8.0,58.0,-0.7575757575757576,large,Original better,N/A
+C,family_x_customers,Ca x 15,feasible,15,7,7.5,20.5,-0.4642857142857143,medium,Original better,N/A
+C,family_x_customers,Ca x 15,total_fe,15,6,21.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 15,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 15,drone_energy_min_f1,9,7,7.0,21.0,-0.5,large,Original better,N/A
+C,family_x_customers,Ca x 15,drone_energy_min_f2,9,9,45.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 30,f1,10,7,6.0,22.0,-0.5714285714285714,large,Original better,N/A
+C,family_x_customers,Ca x 30,f2,10,10,32.0,23.0,0.16363636363636364,small,Proposed better,N/A
+C,family_x_customers,Ca x 30,hv,10,10,18.0,37.0,-0.34545454545454546,medium,Original better,N/A
+C,family_x_customers,Ca x 30,igd_plus,10,10,20.0,35.0,-0.2727272727272727,small,Original better,N/A
+C,family_x_customers,Ca x 30,unique_pareto,15,14,92.5,12.5,0.7619047619047619,large,Proposed better,N/A
+C,family_x_customers,Ca x 30,cv,15,9,38.0,7.0,0.6888888888888889,large,Proposed better,N/A
+C,family_x_customers,Ca x 30,feasible,15,9,33.5,11.5,0.4888888888888889,medium,Proposed better,N/A
+C,family_x_customers,Ca x 30,total_fe,15,11,66.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 30,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 30,drone_energy_min_f1,10,10,15.0,40.0,-0.45454545454545453,medium,Original better,N/A
+C,family_x_customers,Ca x 30,drone_energy_min_f2,10,10,45.0,10.0,0.6363636363636364,large,Proposed better,N/A
+C,family_x_customers,Ca x 50,f1,10,7,15.5,12.5,0.10714285714285714,small,Proposed better,N/A
+C,family_x_customers,Ca x 50,f2,10,10,36.0,19.0,0.3090909090909091,medium,Proposed better,N/A
+C,family_x_customers,Ca x 50,hv,10,10,33.0,22.0,0.2,small,Proposed better,N/A
+C,family_x_customers,Ca x 50,igd_plus,10,10,26.0,29.0,-0.05454545454545454,negligible,Original better,N/A
+C,family_x_customers,Ca x 50,unique_pareto,15,10,44.0,11.0,0.6,large,Proposed better,N/A
+C,family_x_customers,Ca x 50,cv,15,9,21.0,24.0,-0.06666666666666667,negligible,Original better,N/A
+C,family_x_customers,Ca x 50,feasible,15,5,7.5,7.5,0.0,negligible,none,N/A
+C,family_x_customers,Ca x 50,total_fe,15,11,66.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 50,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 50,drone_energy_min_f1,10,10,18.0,37.0,-0.34545454545454546,medium,Original better,N/A
+C,family_x_customers,Ca x 50,drone_energy_min_f2,10,10,47.0,8.0,0.7090909090909091,large,Proposed better,N/A
+C,family_x_customers,Ca x 100,f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Ca x 100,f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Ca x 100,hv,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Ca x 100,igd_plus,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Ca x 100,unique_pareto,15,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 100,cv,15,15,103.0,17.0,0.7166666666666667,large,Proposed better,N/A
+C,family_x_customers,Ca x 100,feasible,15,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 100,total_fe,15,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 100,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Ca x 100,drone_energy_min_f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Ca x 100,drone_energy_min_f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cb x 15,f1,11,4,7.0,3.0,0.4,medium,Proposed better,N/A
+C,family_x_customers,Cb x 15,f2,11,11,61.0,5.0,0.8484848484848485,large,Proposed better,N/A
+C,family_x_customers,Cb x 15,hv,11,11,44.0,22.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cb x 15,igd_plus,11,11,50.0,16.0,0.5151515151515151,large,Proposed better,N/A
+C,family_x_customers,Cb x 15,unique_pareto,15,12,57.0,21.0,0.46153846153846156,medium,Proposed better,N/A
+C,family_x_customers,Cb x 15,cv,15,10,17.0,38.0,-0.38181818181818183,medium,Original better,N/A
+C,family_x_customers,Cb x 15,feasible,15,7,3.0,25.0,-0.7857142857142857,large,Original better,N/A
+C,family_x_customers,Cb x 15,total_fe,15,7,28.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 15,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 15,drone_energy_min_f1,11,10,17.0,38.0,-0.38181818181818183,medium,Original better,N/A
+C,family_x_customers,Cb x 15,drone_energy_min_f2,11,11,60.0,6.0,0.8181818181818182,large,Proposed better,N/A
+C,family_x_customers,Cb x 30,f1,12,8,20.0,16.0,0.1111111111111111,small,Proposed better,N/A
+C,family_x_customers,Cb x 30,f2,12,12,76.0,2.0,0.9487179487179487,large,Proposed better,N/A
+C,family_x_customers,Cb x 30,hv,12,12,43.0,35.0,0.10256410256410256,small,Proposed better,N/A
+C,family_x_customers,Cb x 30,igd_plus,12,12,43.0,35.0,0.10256410256410256,small,Proposed better,N/A
+C,family_x_customers,Cb x 30,unique_pareto,15,12,78.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 30,cv,15,9,41.0,4.0,0.8222222222222222,large,Proposed better,N/A
+C,family_x_customers,Cb x 30,feasible,15,5,12.5,2.5,0.6666666666666666,large,Proposed better,N/A
+C,family_x_customers,Cb x 30,total_fe,15,8,36.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 30,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 30,drone_energy_min_f1,12,12,20.0,58.0,-0.48717948717948717,medium,Original better,N/A
+C,family_x_customers,Cb x 30,drone_energy_min_f2,12,12,76.0,2.0,0.9487179487179487,large,Proposed better,N/A
+C,family_x_customers,Cb x 50,f1,6,5,3.0,12.0,-0.6,large,Original better,N/A
+C,family_x_customers,Cb x 50,f2,6,6,14.0,7.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cb x 50,hv,6,6,7.0,14.0,-0.3333333333333333,medium,Original better,N/A
+C,family_x_customers,Cb x 50,igd_plus,6,6,5.0,16.0,-0.5238095238095238,large,Original better,N/A
+C,family_x_customers,Cb x 50,unique_pareto,15,7,28.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 50,cv,15,11,44.0,22.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cb x 50,feasible,15,3,4.5,1.5,0.5,large,Proposed better,N/A
+C,family_x_customers,Cb x 50,total_fe,15,7,28.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 50,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 50,drone_energy_min_f1,6,6,4.0,17.0,-0.6190476190476191,large,Original better,N/A
+C,family_x_customers,Cb x 50,drone_energy_min_f2,6,6,14.0,7.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cb x 100,f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cb x 100,f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cb x 100,hv,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cb x 100,igd_plus,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cb x 100,unique_pareto,15,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+C,family_x_customers,Cb x 100,cv,15,15,85.0,35.0,0.4166666666666667,medium,Proposed better,N/A
+C,family_x_customers,Cb x 100,feasible,15,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+C,family_x_customers,Cb x 100,total_fe,15,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+C,family_x_customers,Cb x 100,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cb x 100,drone_energy_min_f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cb x 100,drone_energy_min_f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cc x 15,f1,10,7,16.0,12.0,0.14285714285714285,small,Proposed better,N/A
+C,family_x_customers,Cc x 15,f2,10,10,40.0,15.0,0.45454545454545453,medium,Proposed better,N/A
+C,family_x_customers,Cc x 15,hv,10,10,32.0,23.0,0.16363636363636364,small,Proposed better,N/A
+C,family_x_customers,Cc x 15,igd_plus,10,10,34.0,21.0,0.23636363636363636,small,Proposed better,N/A
+C,family_x_customers,Cc x 15,unique_pareto,15,12,67.5,10.5,0.7307692307692307,large,Proposed better,N/A
+C,family_x_customers,Cc x 15,cv,15,12,59.0,19.0,0.5128205128205128,large,Proposed better,N/A
+C,family_x_customers,Cc x 15,feasible,15,6,9.0,12.0,-0.14285714285714285,small,Original better,N/A
+C,family_x_customers,Cc x 15,total_fe,15,3,6.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 15,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 15,drone_energy_min_f1,10,7,7.0,21.0,-0.5,large,Original better,N/A
+C,family_x_customers,Cc x 15,drone_energy_min_f2,10,10,40.0,15.0,0.45454545454545453,medium,Proposed better,N/A
+C,family_x_customers,Cc x 30,f1,1,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+C,family_x_customers,Cc x 30,f2,1,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 30,hv,1,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 30,igd_plus,1,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 30,unique_pareto,15,3,3.0,3.0,0.0,negligible,none,N/A
+C,family_x_customers,Cc x 30,cv,15,15,98.0,22.0,0.6333333333333333,large,Proposed better,N/A
+C,family_x_customers,Cc x 30,feasible,15,4,2.0,8.0,-0.6,large,Original better,N/A
+C,family_x_customers,Cc x 30,total_fe,15,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+C,family_x_customers,Cc x 30,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 30,drone_energy_min_f1,1,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 30,drone_energy_min_f2,1,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 50,f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cc x 50,f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cc x 50,hv,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cc x 50,igd_plus,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cc x 50,unique_pareto,15,1,0.0,1.0,-1.0,large,Original better,N/A
+C,family_x_customers,Cc x 50,cv,15,15,107.0,13.0,0.7833333333333333,large,Proposed better,N/A
+C,family_x_customers,Cc x 50,feasible,15,1,0.0,1.0,-1.0,large,Original better,N/A
+C,family_x_customers,Cc x 50,total_fe,15,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+C,family_x_customers,Cc x 50,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 50,drone_energy_min_f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cc x 50,drone_energy_min_f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cc x 100,f1,10,5,0.0,15.0,-1.0,large,Original better,N/A
+C,family_x_customers,Cc x 100,f2,10,10,43.0,12.0,0.5636363636363636,large,Proposed better,N/A
+C,family_x_customers,Cc x 100,hv,10,10,24.0,31.0,-0.12727272727272726,small,Original better,N/A
+C,family_x_customers,Cc x 100,igd_plus,10,10,37.0,18.0,0.34545454545454546,medium,Proposed better,N/A
+C,family_x_customers,Cc x 100,unique_pareto,15,14,96.0,9.0,0.8285714285714286,large,Proposed better,N/A
+C,family_x_customers,Cc x 100,cv,15,15,68.0,52.0,0.13333333333333333,small,Proposed better,N/A
+C,family_x_customers,Cc x 100,feasible,15,13,65.0,26.0,0.42857142857142855,medium,Proposed better,N/A
+C,family_x_customers,Cc x 100,total_fe,15,2,3.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 100,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cc x 100,drone_energy_min_f1,10,10,40.0,15.0,0.45454545454545453,medium,Proposed better,N/A
+C,family_x_customers,Cc x 100,drone_energy_min_f2,10,10,35.0,20.0,0.2727272727272727,small,Proposed better,N/A
+C,family_x_customers,Cd x 15,f1,3,1,0.0,1.0,-1.0,large,Original better,N/A
+C,family_x_customers,Cd x 15,f2,3,3,6.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 15,hv,3,3,3.0,3.0,0.0,negligible,none,N/A
+C,family_x_customers,Cd x 15,igd_plus,3,3,6.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 15,unique_pareto,15,9,9.0,36.0,-0.6,large,Original better,N/A
+C,family_x_customers,Cd x 15,cv,15,15,72.0,48.0,0.2,small,Proposed better,N/A
+C,family_x_customers,Cd x 15,feasible,15,9,2.0,43.0,-0.9111111111111111,large,Original better,N/A
+C,family_x_customers,Cd x 15,total_fe,15,3,6.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 15,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 15,drone_energy_min_f1,3,2,2.0,1.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cd x 15,drone_energy_min_f2,3,3,4.0,2.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cd x 30,f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cd x 30,f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cd x 30,hv,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cd x 30,igd_plus,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cd x 30,unique_pareto,15,2,2.0,1.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cd x 30,cv,15,15,100.0,20.0,0.6666666666666666,large,Proposed better,N/A
+C,family_x_customers,Cd x 30,feasible,15,2,1.5,1.5,0.0,negligible,none,N/A
+C,family_x_customers,Cd x 30,total_fe,15,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+C,family_x_customers,Cd x 30,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 30,drone_energy_min_f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cd x 30,drone_energy_min_f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+C,family_x_customers,Cd x 50,f1,3,1,1.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 50,f2,3,3,4.0,2.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cd x 50,hv,3,3,5.0,1.0,0.6666666666666666,large,Proposed better,N/A
+C,family_x_customers,Cd x 50,igd_plus,3,3,5.0,1.0,0.6666666666666666,large,Proposed better,N/A
+C,family_x_customers,Cd x 50,unique_pareto,15,8,34.5,1.5,0.9166666666666666,large,Proposed better,N/A
+C,family_x_customers,Cd x 50,cv,15,15,103.0,17.0,0.7166666666666667,large,Proposed better,N/A
+C,family_x_customers,Cd x 50,feasible,15,7,24.0,4.0,0.7142857142857143,large,Proposed better,N/A
+C,family_x_customers,Cd x 50,total_fe,15,3,6.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 50,runtime_s,15,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 50,drone_energy_min_f1,3,3,2.0,4.0,-0.3333333333333333,medium,Original better,N/A
+C,family_x_customers,Cd x 50,drone_energy_min_f2,3,3,4.0,2.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cd x 100,f1,12,9,10.5,34.5,-0.5333333333333333,large,Original better,N/A
+C,family_x_customers,Cd x 100,f2,12,12,52.0,26.0,0.3333333333333333,medium,Proposed better,N/A
+C,family_x_customers,Cd x 100,hv,12,12,17.0,61.0,-0.5641025641025641,large,Original better,N/A
+C,family_x_customers,Cd x 100,igd_plus,12,12,14.0,64.0,-0.6410256410256411,large,Original better,N/A
+C,family_x_customers,Cd x 100,unique_pareto,14,12,69.0,9.0,0.7692307692307693,large,Proposed better,N/A
+C,family_x_customers,Cd x 100,cv,14,3,2.0,4.0,-0.3333333333333333,medium,Original better,N/A
+C,family_x_customers,Cd x 100,feasible,14,1,0.0,1.0,-1.0,large,Original better,N/A
+C,family_x_customers,Cd x 100,total_fe,14,12,78.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 100,runtime_s,14,14,105.0,0.0,1.0,large,Proposed better,N/A
+C,family_x_customers,Cd x 100,drone_energy_min_f1,12,12,55.0,23.0,0.41025641025641024,medium,Proposed better,N/A
+C,family_x_customers,Cd x 100,drone_energy_min_f2,12,12,56.0,22.0,0.4358974358974359,medium,Proposed better,N/A
+C,independent_235,TOTAL,f1,95,56,176.0,248.0,-0.16981132075471697,small,Original better,N/A
+C,independent_235,TOTAL,f2,95,95,1012.0,226.0,0.6348949919224556,large,Proposed better,N/A
+C,independent_235,TOTAL,hv,95,94,593.0,612.0,-0.015767634854771784,negligible,Original better,N/A
+C,independent_235,TOTAL,igd_plus,95,95,703.0,535.0,0.13570274636510501,small,Proposed better,N/A
+C,independent_235,TOTAL,unique_pareto,235,128,1762.5,486.5,0.5673632725655847,large,Proposed better,N/A
+C,independent_235,TOTAL,cv,235,192,3346.0,1361.0,0.42171234331846186,medium,Proposed better,N/A
+C,independent_235,TOTAL,feasible,235,79,371.0,501.0,-0.14908256880733944,small,Original better,N/A
+C,independent_235,TOTAL,total_fe,235,72,691.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,TOTAL,runtime_s,235,235,7021.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,TOTAL,drone_energy_min_f1,95,88,403.0,625.0,-0.21595330739299612,small,Original better,N/A
+C,independent_235,TOTAL,drone_energy_min_f2,95,95,1025.0,213.0,0.6558966074313409,large,Proposed better,N/A
+C,independent_235,15,f1,33,16,83.5,52.5,0.22794117647058823,small,Proposed better,N/A
+C,independent_235,15,f2,33,33,517.0,44.0,0.8431372549019608,large,Proposed better,N/A
+C,independent_235,15,hv,33,32,304.0,224.0,0.15151515151515152,small,Proposed better,N/A
+C,independent_235,15,igd_plus,33,33,425.0,136.0,0.5151515151515151,large,Proposed better,N/A
+C,independent_235,15,unique_pareto,59,46,710.5,370.5,0.3145235892691952,medium,Proposed better,N/A
+C,independent_235,15,cv,59,47,517.0,611.0,-0.08333333333333333,negligible,Original better,N/A
+C,independent_235,15,feasible,59,28,63.5,342.5,-0.687192118226601,large,Original better,N/A
+C,independent_235,15,total_fe,59,19,190.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,15,runtime_s,59,59,1770.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,15,drone_energy_min_f1,33,26,110.0,241.0,-0.3732193732193732,medium,Original better,N/A
+C,independent_235,15,drone_energy_min_f2,33,33,491.0,70.0,0.750445632798574,large,Proposed better,N/A
+C,independent_235,30,f1,22,14,43.5,61.5,-0.17142857142857143,small,Original better,N/A
+C,independent_235,30,f2,22,22,203.0,50.0,0.6047430830039525,large,Proposed better,N/A
+C,independent_235,30,hv,22,22,118.0,135.0,-0.06719367588932806,negligible,Original better,N/A
+C,independent_235,30,igd_plus,22,22,109.0,144.0,-0.1383399209486166,small,Original better,N/A
+C,independent_235,30,unique_pareto,59,30,416.0,49.0,0.789247311827957,large,Proposed better,N/A
+C,independent_235,30,cv,59,48,991.0,185.0,0.685374149659864,large,Proposed better,N/A
+C,independent_235,30,feasible,59,20,134.0,76.0,0.2761904761904762,small,Proposed better,N/A
+C,independent_235,30,total_fe,59,18,171.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,30,runtime_s,59,59,1770.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,30,drone_energy_min_f1,22,22,73.0,180.0,-0.42292490118577075,medium,Original better,N/A
+C,independent_235,30,drone_energy_min_f2,22,22,232.0,21.0,0.83399209486166,large,Proposed better,N/A
+C,independent_235,50,f1,18,12,36.5,41.5,-0.0641025641025641,negligible,Original better,N/A
+C,independent_235,50,f2,18,18,108.0,63.0,0.2631578947368421,small,Proposed better,N/A
+C,independent_235,50,hv,18,18,98.0,73.0,0.14619883040935672,small,Proposed better,N/A
+C,independent_235,50,igd_plus,18,18,82.0,89.0,-0.04093567251461988,negligible,Original better,N/A
+C,independent_235,50,unique_pareto,59,25,291.0,34.0,0.7907692307692308,large,Proposed better,N/A
+C,independent_235,50,cv,59,50,1012.0,263.0,0.5874509803921568,large,Proposed better,N/A
+C,independent_235,50,feasible,59,16,91.0,45.0,0.3382352941176471,medium,Proposed better,N/A
+C,independent_235,50,total_fe,59,20,210.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,50,runtime_s,59,59,1770.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,50,drone_energy_min_f1,18,18,40.0,131.0,-0.5321637426900585,large,Original better,N/A
+C,independent_235,50,drone_energy_min_f2,18,18,131.0,40.0,0.5321637426900585,large,Proposed better,N/A
+C,independent_235,100,f1,22,14,12.5,92.5,-0.7619047619047619,large,Original better,N/A
+C,independent_235,100,f2,22,22,184.0,69.0,0.45454545454545453,medium,Proposed better,N/A
+C,independent_235,100,hv,22,22,73.0,180.0,-0.42292490118577075,medium,Original better,N/A
+C,independent_235,100,igd_plus,22,22,87.0,166.0,-0.31225296442687744,medium,Original better,N/A
+C,independent_235,100,unique_pareto,58,27,345.0,33.0,0.8253968253968254,large,Proposed better,N/A
+C,independent_235,100,cv,58,47,826.0,302.0,0.4645390070921986,medium,Proposed better,N/A
+C,independent_235,100,feasible,58,15,82.5,37.5,0.375,medium,Proposed better,N/A
+C,independent_235,100,total_fe,58,15,120.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,100,runtime_s,58,58,1711.0,0.0,1.0,large,Proposed better,N/A
+C,independent_235,100,drone_energy_min_f1,22,22,180.0,73.0,0.42292490118577075,medium,Proposed better,N/A
+C,independent_235,100,drone_energy_min_f2,22,22,171.0,82.0,0.35177865612648224,medium,Proposed better,N/A
+B,instance,"Ca1-2,3,15",f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,instance,"Ca1-2,3,30",f1,8,2,3.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,50",f1,8,6,16.0,5.0,0.5238095238095238,large,Proposed better,N/A
+B,instance,"Ca1-2,3,100",f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,total,TOTAL,f1,16,8,19.0,5.0,0.5833333333333334,large,Proposed better,N/A
+B,instance,"Ca1-2,3,15",f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,instance,"Ca1-2,3,30",f2,8,8,24.0,12.0,0.3333333333333333,medium,Proposed better,N/A
+B,instance,"Ca1-2,3,50",f2,8,7,23.0,5.0,0.6428571428571429,large,Proposed better,N/A
+B,instance,"Ca1-2,3,100",f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,total,TOTAL,f2,16,15,47.0,17.0,0.46875,medium,Proposed better,N/A
+B,instance,"Ca1-2,3,15",hv,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,instance,"Ca1-2,3,30",hv,8,8,28.0,8.0,0.5555555555555556,large,Proposed better,N/A
+B,instance,"Ca1-2,3,50",hv,8,8,24.0,12.0,0.3333333333333333,medium,Proposed better,N/A
+B,instance,"Ca1-2,3,100",hv,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,total,TOTAL,hv,16,16,52.0,20.0,0.4444444444444444,medium,Proposed better,N/A
+B,instance,"Ca1-2,3,15",igd_plus,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,instance,"Ca1-2,3,30",igd_plus,8,8,21.0,15.0,0.16666666666666666,small,Proposed better,N/A
+B,instance,"Ca1-2,3,50",igd_plus,8,8,22.0,14.0,0.2222222222222222,small,Proposed better,N/A
+B,instance,"Ca1-2,3,100",igd_plus,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,total,TOTAL,igd_plus,16,16,43.0,29.0,0.19444444444444445,small,Proposed better,N/A
+B,instance,"Ca1-2,3,15",unique_pareto,8,2,3.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,30",unique_pareto,8,7,28.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,50",unique_pareto,8,5,15.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,100",unique_pareto,8,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+B,total,TOTAL,unique_pareto,32,14,46.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,15",cv,8,8,31.0,5.0,0.7222222222222222,large,Proposed better,N/A
+B,instance,"Ca1-2,3,30",cv,8,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+B,instance,"Ca1-2,3,50",cv,8,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+B,instance,"Ca1-2,3,100",cv,8,8,36.0,0.0,1.0,large,Proposed better,N/A
+B,total,TOTAL,cv,32,16,67.0,5.0,0.8611111111111112,large,Proposed better,N/A
+B,instance,"Ca1-2,3,15",feasible,8,2,3.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,30",feasible,8,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+B,instance,"Ca1-2,3,50",feasible,8,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+B,instance,"Ca1-2,3,100",feasible,8,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+B,total,TOTAL,feasible,32,2,3.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,15",total_fe,8,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+B,instance,"Ca1-2,3,30",total_fe,8,5,15.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,50",total_fe,8,8,36.0,0.0,1.0,large,Proposed better,N/A
+B,instance,"Ca1-2,3,100",total_fe,8,0,0.0,0.0,N/A,N/A,N/A,all differences are zero
+B,total,TOTAL,total_fe,32,13,51.0,0.0,1.0,large,Proposed better,N/A
+B,session,"Ca1-2,3,15 | seeds 1-6 (serial, earlier session)",runtime_s,6,6,21.0,0.0,1.0,large,Proposed better,N/A
+B,session,"Ca1-2,3,15 | seeds 7-8 (D2, 6 parallel workers)",runtime_s,2,2,3.0,0.0,1.0,large,Proposed better,N/A
+B,session,"Ca1-2,3,30 | seeds 1-6 (serial, earlier session)",runtime_s,6,6,21.0,0.0,1.0,large,Proposed better,N/A
+B,session,"Ca1-2,3,30 | seeds 7-8 (D2, 6 parallel workers)",runtime_s,2,2,3.0,0.0,1.0,large,Proposed better,N/A
+B,session,"Ca1-2,3,50 | seeds 1-6 (serial, earlier session)",runtime_s,6,6,21.0,0.0,1.0,large,Proposed better,N/A
+B,session,"Ca1-2,3,50 | seeds 7-8 (D2, 6 parallel workers)",runtime_s,2,2,3.0,0.0,1.0,large,Proposed better,N/A
+B,session,"Ca1-2,3,100 | seeds 1-6 (serial, earlier session)",runtime_s,6,6,21.0,0.0,1.0,large,Proposed better,N/A
+B,session,"Ca1-2,3,100 | seeds 7-8 (D2, 6 parallel workers)",runtime_s,2,2,3.0,0.0,1.0,large,Proposed better,N/A
+B,session,"seeds 1-6 (serial, earlier session)",runtime_s,24,24,84.0,0.0,1.0,large,Proposed better,N/A
+B,session,"seeds 7-8 (D2, 6 parallel workers)",runtime_s,8,8,12.0,0.0,1.0,large,Proposed better,N/A
+B,total,TOTAL,runtime_s,0,N/A,N/A,N/A,N/A,N/A,N/A,runtime of the serial (seeds 1-6) and parallel (seeds 7-8) sessions is not pooled: see breakdown 'session'
+B,instance,"Ca1-2,3,15",drone_energy_min_f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,instance,"Ca1-2,3,30",drone_energy_min_f1,8,N/A,N/A,N/A,N/A,N/A,N/A,value not stored for 6 of 8 eligible pairs (seeds 1-6 keep no routes)
+B,instance,"Ca1-2,3,50",drone_energy_min_f1,8,N/A,N/A,N/A,N/A,N/A,N/A,value not stored for 6 of 8 eligible pairs (seeds 1-6 keep no routes)
+B,instance,"Ca1-2,3,100",drone_energy_min_f1,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,total,TOTAL,drone_energy_min_f1,16,N/A,N/A,N/A,N/A,N/A,N/A,value not stored for 12 of 16 eligible pairs (seeds 1-6 keep no routes)
+B,instance,"Ca1-2,3,15",drone_energy_min_f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,instance,"Ca1-2,3,30",drone_energy_min_f2,8,N/A,N/A,N/A,N/A,N/A,N/A,value not stored for 6 of 8 eligible pairs (seeds 1-6 keep no routes)
+B,instance,"Ca1-2,3,50",drone_energy_min_f2,8,N/A,N/A,N/A,N/A,N/A,N/A,value not stored for 6 of 8 eligible pairs (seeds 1-6 keep no routes)
+B,instance,"Ca1-2,3,100",drone_energy_min_f2,0,N/A,N/A,N/A,N/A,N/A,N/A,no pair where both runs are feasible
+B,total,TOTAL,drone_energy_min_f2,16,N/A,N/A,N/A,N/A,N/A,N/A,value not stored for 12 of 16 eligible pairs (seeds 1-6 keep no routes)

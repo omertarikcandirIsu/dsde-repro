@@ -1,0 +1,12 @@
+no,check,status,detail
+1,"Group C: 717 pairs, 239 unique instances, seeds 7-9",PASS,"717 pairs, 239 instances"
+2,"Group B: 32 pairs, 4 instances, seeds 1-8",PASS,32 pairs
+3,"Sample sizes (instances, pairs) and instance-mean % equal the D3 final tables",PASS,0 differences
+4,Feasibility categories equal D3 Table 7 and the D3 feasibility addendum,PASS,"13 subsets; addendum TOTAL {'only_original': 67, 'only_proposed': 58, 'both': 213, 'neither': 379}"
+5,No C test uses pairs as independent units (n_units <= 239 instances),PASS,largest C sample 239 instances
+6,Zero differences: n_nonzero + zero_differences = units in every test,PASS,0 mismatches
+7,"Holm: adjusted p >= raw p, <= 1; families as pre-defined",PASS,C1 primary: full benchmark total: 11; C2 customer level: 44; C3 problem family: 44; C4 family x customer level (exploratory): 145; C5 independent 235 (supporting): 55; B1 representative seeds 1-8 per instance (exploratory): 16; B2 representative seeds 1-8 stratified (exploratory): 8; B3 representative runtime per session (exploratory): 10
+8,Large samples: exact p agrees with the tie-corrected normal approximation (|diff| < 0.01),PASS,37 tests with >= 50 non-zero units; max |diff| 6.02e-03
+9,Existing D4 (seeds 1-6) reproduced byte-identically and left unchanged,PASS,9/9 CSV files identical
+10,Ablation: the three existing mechanism comparisons reproduce the committed D4 raw and Holm p-values,PASS,"117 tests compared, 0 differ"
+11,"Final algorithm, raw D2 records, D3 outputs (f92c65a, feae394) and θ = 0 branch unchanged",PASS,working tree clean for protected paths: True; code = ens001-final-v1: True; D3 commits in history: True; theta0 branch 7f945be
