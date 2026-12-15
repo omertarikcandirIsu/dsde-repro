@@ -1,0 +1,6 @@
+group,benchmarks,seeds,seed_count,methods,expected_runs,actual_runs,unique_runs,duplicate_records,missing_runs,note,paired_comparisons
+A development (seeds 1-6),4,1 2 3 4 5 6,6,2,48,48,48,0,0,existing analysis kept (parent folder); subset of B; config compatible with the final: True,24
+B representative (seeds 1-8),4,1 2 3 4 5 6 7 8,8,2,64,64,64,0,0,A (48) + 16 seed-7/8 D2 records of the same 4 instances (not rerun); seed 9 not included,32
+C full benchmark (seeds 7-9),239,7 8 9,3,2,1434,1434,1434,0,0,"239 unique problems (240 named; Cd5-6,4,100 = Ca5-6,4,100 counted once); 717 runs per method",717
+A ∪ C (all unique runs),239,1 2 3 4 5 6 7 8 9,9,2,1482,1482,1482,0,0,B adds no run outside A ∪ C,741
+intersections,,,,,,,,,,"A∩B = 48, B∩C = 16, A∩C = 0, B \ (A∪C) = 0; named benchmarks in inventory = 240",
