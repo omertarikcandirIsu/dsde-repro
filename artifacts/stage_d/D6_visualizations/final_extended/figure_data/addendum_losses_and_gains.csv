@@ -1,0 +1,90 @@
+panel,case,subset,pairs,category,infeasible_side,type,instance,seed,customers,local_cv_change_rel_pct
+count,only_original,15,38,,,,,,,
+count,only_original,30,11,,,,,,,
+count,only_original,50,7,,,,,,,
+count,only_original,100,11,,,,,,,
+count,only_original,Cd,22,,,,,,,
+count,only_proposed,15,10,,,,,,,
+count,only_proposed,30,18,,,,,,,
+count,only_proposed,50,13,,,,,,,
+count,only_proposed,100,17,,,,,,,
+count,only_proposed,Cd,11,,,,,,,
+pool,only_original,,0,pool feasible,,,,,,
+pool,only_original,,0,"pool infeasible, repaired",,,,,,
+pool,only_original,,67,"pool infeasible, not repaired",,,,,,
+pool,only_proposed,,45,pool feasible,,,,,,
+pool,only_proposed,,13,"pool infeasible, repaired",,,,,,
+pool,only_proposed,,0,"pool infeasible, not repaired",,,,,,
+violation,only_original,,50,,prop,time window,,,,
+violation,only_original,,17,,prop,time window + battery,,,,
+violation,only_original,,0,,prop,battery,,,,
+violation,only_proposed,,53,,orig,time window,,,,
+violation,only_proposed,,5,,orig,time window + battery,,,,
+violation,only_proposed,,0,,orig,battery,,,,
+loss_local_cv_change,,,,,,,"Ca1-3,5,15",7,15,38.7966897439486
+loss_local_cv_change,,,,,,,"Ca1-3,5,15",8,15,38.7966897439486
+loss_local_cv_change,,,,,,,"Ca1-3,5,15",9,15,38.7966897439486
+loss_local_cv_change,,,,,,,"Ca1-3,5,50",9,50,0.0
+loss_local_cv_change,,,,,,,"Ca1-6,4,15",7,15,45.53415508789326
+loss_local_cv_change,,,,,,,"Ca1-6,4,15",9,15,20.51843047285072
+loss_local_cv_change,,,,,,,"Ca1-6,4,30",9,30,0.0
+loss_local_cv_change,,,,,,,"Ca2-6,4,15",9,15,30.492129420139214
+loss_local_cv_change,,,,,,,"Ca3-3,5,50",7,50,12.244720888046547
+loss_local_cv_change,,,,,,,"Ca4-2,3,15",7,15,34.8352521115146
+loss_local_cv_change,,,,,,,"Ca4-2,3,15",8,15,25.73230713294741
+loss_local_cv_change,,,,,,,"Ca4-3,5,30",8,30,0.0
+loss_local_cv_change,,,,,,,"Ca4-3,5,30",9,30,22.5954972683623
+loss_local_cv_change,,,,,,,"Ca4-3,5,50",9,50,0.0
+loss_local_cv_change,,,,,,,"Ca5-3,5,15",7,15,25.382076065447766
+loss_local_cv_change,,,,,,,"Ca5-6,4,15",7,15,23.031342059756184
+loss_local_cv_change,,,,,,,"Cb1-2,3,30",8,30,0.0
+loss_local_cv_change,,,,,,,"Cb1-6,4,15",8,15,80.67654502225098
+loss_local_cv_change,,,,,,,"Cb2-3,5,15",7,15,55.19722564786609
+loss_local_cv_change,,,,,,,"Cb3-3,5,15",7,15,43.656553212142676
+loss_local_cv_change,,,,,,,"Cb3-3,5,15",9,15,40.3625949994373
+loss_local_cv_change,,,,,,,"Cb4-2,3,30",9,30,20.740250594280976
+loss_local_cv_change,,,,,,,"Cb4-3,5,15",9,15,47.2893706344947
+loss_local_cv_change,,,,,,,"Cb4-6,4,15",8,15,50.52624103825792
+loss_local_cv_change,,,,,,,"Cb5-2,3,15",8,15,22.753124216635307
+loss_local_cv_change,,,,,,,"Cb5-2,3,15",9,15,17.60798328197597
+loss_local_cv_change,,,,,,,"Cb5-2,3,50",7,50,8.632039222480833
+loss_local_cv_change,,,,,,,"Cc1-2,3,100",9,100,13.501177130434316
+loss_local_cv_change,,,,,,,"Cc1-2,3,15",9,15,0.0
+loss_local_cv_change,,,,,,,"Cc1-3,5,100",7,100,0.6867184516534545
+loss_local_cv_change,,,,,,,"Cc1-6,4,15",7,15,34.715123944747845
+loss_local_cv_change,,,,,,,"Cc1-6,4,30",9,30,10.858945308913063
+loss_local_cv_change,,,,,,,"Cc2-3,5,100",7,100,3.0714830793612133
+loss_local_cv_change,,,,,,,"Cc2-3,5,15",9,15,0.0
+loss_local_cv_change,,,,,,,"Cc2-6,4,30",9,30,12.050991986772422
+loss_local_cv_change,,,,,,,"Cc3-3,5,100",9,100,23.37444127309366
+loss_local_cv_change,,,,,,,"Cc3-3,5,50",9,50,7.624357990644551
+loss_local_cv_change,,,,,,,"Cc3-6,4,100",9,100,4.847719355855206
+loss_local_cv_change,,,,,,,"Cc4-2,3,15",8,15,0.0
+loss_local_cv_change,,,,,,,"Cc4-2,3,30",7,30,27.440351253460005
+loss_local_cv_change,,,,,,,"Cc4-2,3,30",9,30,28.569831285363172
+loss_local_cv_change,,,,,,,"Cc4-3,5,100",9,100,6.77126644186685
+loss_local_cv_change,,,,,,,"Cc4-6,4,100",8,100,14.323813979644829
+loss_local_cv_change,,,,,,,"Cc4-6,4,100",9,100,3.3139193403127196
+loss_local_cv_change,,,,,,,"Cc5-3,5,30",9,30,6.514246440910326
+loss_local_cv_change,,,,,,,"Cd1-3,5,100",8,100,1.1506787574258994
+loss_local_cv_change,,,,,,,"Cd1-3,5,15",7,15,35.70052028866583
+loss_local_cv_change,,,,,,,"Cd2-2,3,15",7,15,23.521108981351254
+loss_local_cv_change,,,,,,,"Cd2-2,3,15",8,15,31.30713959128448
+loss_local_cv_change,,,,,,,"Cd2-2,3,15",9,15,34.39369993518191
+loss_local_cv_change,,,,,,,"Cd2-3,5,15",8,15,28.748502033141392
+loss_local_cv_change,,,,,,,"Cd2-6,4,50",8,50,5.98397802282044
+loss_local_cv_change,,,,,,,"Cd3-2,3,100",8,100,2.845978938534379
+loss_local_cv_change,,,,,,,"Cd3-2,3,15",8,15,26.005439089551846
+loss_local_cv_change,,,,,,,"Cd3-2,3,15",9,15,25.53596457006367
+loss_local_cv_change,,,,,,,"Cd3-3,5,30",8,30,13.37227163233276
+loss_local_cv_change,,,,,,,"Cd3-6,4,50",9,50,4.4393690522826725
+loss_local_cv_change,,,,,,,"Cd4-2,3,15",7,15,84.0477973310072
+loss_local_cv_change,,,,,,,"Cd4-2,3,15",8,15,84.0477973310072
+loss_local_cv_change,,,,,,,"Cd4-2,3,15",9,15,84.0477973310072
+loss_local_cv_change,,,,,,,"Cd4-6,4,15",7,15,0.0
+loss_local_cv_change,,,,,,,"Cd4-6,4,15",8,15,0.0
+loss_local_cv_change,,,,,,,"Cd5-2,3,100",9,100,0.0
+loss_local_cv_change,,,,,,,"Cd5-3,5,15",7,15,66.68320863125703
+loss_local_cv_change,,,,,,,"Cd5-3,5,15",8,15,0.0
+loss_local_cv_change,,,,,,,"Cd5-6,4,15",7,15,59.31364955897026
+loss_local_cv_change,,,,,,,"Cd5-6,4,15",8,15,59.31364955897026

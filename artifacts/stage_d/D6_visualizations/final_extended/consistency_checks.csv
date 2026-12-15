@@ -1,0 +1,11 @@
+no,check,status,detail
+1,"Runs: C 1434 (239 problems, seeds 7-9), B 64 (4 problems, seeds 1-8), 16 shared, 1482 unique",PASS,"C 1434, B 64, shared 16"
+2,1247 verified D2 Pareto solutions; the excluded K2 solution is absent from every figure,PASS,1247 D2 solutions; Stage D5 seeds 1-6: 63
+3,Total Pareto increase 42.14 % (verified) instead of 42.33 % (stored),PASS,42.1359 %
+4,Feasibility classes unchanged (D3 table07),PASS,C both/only-P/only-O/neither = 213/58/67/379
+5,Significance decisions equal committed D4 (391 tests),PASS,"391 tests, 0 differ"
+6,Verified D3 values equal committed D3 except the rows changed by the K2 exclusion,PASS,1400 committed rows; 0 unexpected differences; 14 documented changed rows
+7,"Figure data equal their source tables (overview, forest, four classes)",PASS,"overview True, forest True, four classes True"
+8,"Undefined values are stored as N/A, never as 0",PASS,0 zero values without data
+9,"Earlier D6, D7, D8, D1-D5 outputs, algorithm and config unchanged; θ0 branch and tag intact",PASS,clean True; code = tag True; θ0 7f945be; tag 224571c
+10,"Every figure has PNG (300 dpi), SVG and data",PASS,29 figures

@@ -1,0 +1,25 @@
+customers,method,origin,verified_solutions
+15,Original DSDE,dsde,143
+15,Original DSDE,egecs,0
+15,Original DSDE,elimination,0
+15,Proposed Method,dsde,53
+15,Proposed Method,egecs,112
+15,Proposed Method,elimination,14
+30,Original DSDE,dsde,110
+30,Original DSDE,egecs,0
+30,Original DSDE,elimination,0
+30,Proposed Method,dsde,48
+30,Proposed Method,egecs,114
+30,Proposed Method,elimination,20
+50,Original DSDE,dsde,113
+50,Original DSDE,egecs,0
+50,Original DSDE,elimination,0
+50,Proposed Method,dsde,52
+50,Proposed Method,egecs,101
+50,Proposed Method,elimination,22
+100,Original DSDE,dsde,149
+100,Original DSDE,egecs,0
+100,Original DSDE,elimination,0
+100,Proposed Method,dsde,57
+100,Proposed Method,egecs,136
+100,Proposed Method,elimination,3

@@ -1,0 +1,115 @@
+instance,seed,method,solution_id,f1,f2,source
+"Ca1-2,3,15",1,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",1,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",2,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",2,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",3,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",3,Proposed Method,"Ca1-2,3,15|s3|prop|stageD5-6",25.94,1.61148293692,Stage D5 (seeds 1-6)
+"Ca1-2,3,15",4,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",4,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",5,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",5,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",6,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",6,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",7,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",7,Proposed Method,"Ca1-2,3,15|s7|prop|pareto1",25.939999999999998,1.6114829369191517,D2 (seeds 7-9)
+"Ca1-2,3,15",8,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,15",8,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,30",1,Original DSDE,"Ca1-2,3,30|s1|orig|stageD5-13",42.74,2.51400230965,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",1,Proposed Method,"Ca1-2,3,30|s1|prop|stageD5-14",42.74,2.54991056957,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",1,Proposed Method,"Ca1-2,3,30|s1|prop|stageD5-15",46.1,2.49414600563,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",2,Original DSDE,"Ca1-2,3,30|s2|orig|stageD5-16",39.38,2.49429341994,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",2,Original DSDE,"Ca1-2,3,30|s2|orig|stageD5-17",36.02,2.72760162684,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",2,Proposed Method,"Ca1-2,3,30|s2|prop|stageD5-18",42.74,2.57274195554,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",2,Proposed Method,"Ca1-2,3,30|s2|prop|stageD5-19",36.02,2.72760162684,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",2,Proposed Method,"Ca1-2,3,30|s2|prop|stageD5-20",39.38,2.59140924033,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",2,Proposed Method,"Ca1-2,3,30|s2|prop|stageD5-21",46.1,2.46404803474,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",3,Original DSDE,"Ca1-2,3,30|s3|orig|stageD5-22",42.74,2.51400230965,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",3,Proposed Method,"Ca1-2,3,30|s3|prop|stageD5-23",42.74,2.4487296041,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",3,Proposed Method,"Ca1-2,3,30|s3|prop|stageD5-24",46.1,2.41077139309,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",4,Original DSDE,"Ca1-2,3,30|s4|orig|stageD5-25",39.38,2.41991447683,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",4,Proposed Method,"Ca1-2,3,30|s4|prop|stageD5-26",46.1,2.46160287845,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",4,Proposed Method,"Ca1-2,3,30|s4|prop|stageD5-27",42.74,2.51680515608,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",4,Proposed Method,"Ca1-2,3,30|s4|prop|stageD5-28",39.38,2.66082473493,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",4,Proposed Method,"Ca1-2,3,30|s4|prop|stageD5-29",36.02,2.77772160815,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",5,Original DSDE,"Ca1-2,3,30|s5|orig|stageD5-30",42.74,2.51981259868,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",5,Original DSDE,"Ca1-2,3,30|s5|orig|stageD5-31",39.38,2.60548014419,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",5,Proposed Method,"Ca1-2,3,30|s5|prop|stageD5-32",39.38,2.49429341994,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",5,Proposed Method,"Ca1-2,3,30|s5|prop|stageD5-33",46.1,2.46585944369,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",6,Original DSDE,"Ca1-2,3,30|s6|orig|stageD5-34",39.38,2.52799940455,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",6,Proposed Method,"Ca1-2,3,30|s6|prop|stageD5-35",42.74,2.51542041613,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",6,Proposed Method,"Ca1-2,3,30|s6|prop|stageD5-36",39.38,2.58845290741,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",6,Proposed Method,"Ca1-2,3,30|s6|prop|stageD5-37",46.1,2.45612355408,Stage D5 (seeds 1-6)
+"Ca1-2,3,30",7,Original DSDE,"Ca1-2,3,30|s7|orig|pareto1",39.379999999999995,2.4199144768277154,D2 (seeds 7-9)
+"Ca1-2,3,30",7,Proposed Method,"Ca1-2,3,30|s7|prop|pareto1",39.379999999999995,2.6276186789548572,D2 (seeds 7-9)
+"Ca1-2,3,30",7,Proposed Method,"Ca1-2,3,30|s7|prop|pareto2",42.739999999999995,2.520129078339817,D2 (seeds 7-9)
+"Ca1-2,3,30",7,Proposed Method,"Ca1-2,3,30|s7|prop|pareto3",46.1,2.4446457692467374,D2 (seeds 7-9)
+"Ca1-2,3,30",8,Original DSDE,"Ca1-2,3,30|s8|orig|pareto1",39.379999999999995,2.527999404553051,D2 (seeds 7-9)
+"Ca1-2,3,30",8,Proposed Method,"Ca1-2,3,30|s8|prop|pareto1",36.019999999999996,2.838967686089541,D2 (seeds 7-9)
+"Ca1-2,3,30",8,Proposed Method,"Ca1-2,3,30|s8|prop|pareto2",39.379999999999995,2.8095079717498534,D2 (seeds 7-9)
+"Ca1-2,3,30",8,Proposed Method,"Ca1-2,3,30|s8|prop|pareto3",42.739999999999995,2.5920688679534645,D2 (seeds 7-9)
+"Ca1-2,3,50",1,Original DSDE,"Ca1-2,3,50|s1|orig|stageD5-38",66.26,4.5512588116,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",1,Original DSDE,"Ca1-2,3,50|s1|orig|stageD5-39",59.54,4.93612415887,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",1,Original DSDE,"Ca1-2,3,50|s1|orig|stageD5-40",62.9,4.56581869015,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",1,Proposed Method,"Ca1-2,3,50|s1|prop|stageD5-41",66.26,4.5512588116,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",1,Proposed Method,"Ca1-2,3,50|s1|prop|stageD5-42",59.54,5.06275015509,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",1,Proposed Method,"Ca1-2,3,50|s1|prop|stageD5-43",62.9,4.76148985737,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",2,Original DSDE,"Ca1-2,3,50|s2|orig|stageD5-44",66.26,4.5514911585,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",2,Original DSDE,"Ca1-2,3,50|s2|orig|stageD5-45",56.18,4.94902665163,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",2,Original DSDE,"Ca1-2,3,50|s2|orig|stageD5-46",62.9,4.86974080197,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",2,Proposed Method,"Ca1-2,3,50|s2|prop|stageD5-47",66.26,4.5512588116,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",2,Proposed Method,"Ca1-2,3,50|s2|prop|stageD5-48",59.54,5.06275015509,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",2,Proposed Method,"Ca1-2,3,50|s2|prop|stageD5-49",62.9,4.76148985737,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",3,Original DSDE,"Ca1-2,3,50|s3|orig|stageD5-50",66.26,4.36309608698,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",3,Original DSDE,"Ca1-2,3,50|s3|orig|stageD5-51",59.54,4.50528982033,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",3,Original DSDE,"Ca1-2,3,50|s3|orig|stageD5-52",62.9,4.45571200375,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",3,Original DSDE,"Ca1-2,3,50|s3|orig|stageD5-53",56.18,4.56478486341,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",3,Proposed Method,"Ca1-2,3,50|s3|prop|stageD5-54",69.62,4.40753064616,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",3,Proposed Method,"Ca1-2,3,50|s3|prop|stageD5-55",59.54,4.73241577037,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",3,Proposed Method,"Ca1-2,3,50|s3|prop|stageD5-56",66.26,4.50197897878,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",3,Proposed Method,"Ca1-2,3,50|s3|prop|stageD5-57",62.9,4.51683253426,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",4,Original DSDE,"Ca1-2,3,50|s4|orig|stageD5-58",69.62,4.69651735169,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",4,Original DSDE,"Ca1-2,3,50|s4|orig|stageD5-59",62.9,4.96363565981,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",4,Proposed Method,"Ca1-2,3,50|s4|prop|stageD5-60",69.62,4.69651735169,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",4,Proposed Method,"Ca1-2,3,50|s4|prop|stageD5-61",62.9,4.79217753098,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",4,Proposed Method,"Ca1-2,3,50|s4|prop|stageD5-62",59.54,4.98978224382,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",4,Proposed Method,"Ca1-2,3,50|s4|prop|stageD5-63",72.98,4.62514078043,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",5,Original DSDE,"Ca1-2,3,50|s5|orig|stageD5-64",66.26,4.62753464155,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",5,Original DSDE,"Ca1-2,3,50|s5|orig|stageD5-65",62.9,4.79188685768,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",5,Proposed Method,"Ca1-2,3,50|s5|prop|stageD5-66",66.26,4.5512588116,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",5,Proposed Method,"Ca1-2,3,50|s5|prop|stageD5-67",59.54,5.06275015509,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",5,Proposed Method,"Ca1-2,3,50|s5|prop|stageD5-68",62.9,4.76148985737,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",6,Original DSDE,"Ca1-2,3,50|s6|orig|stageD5-69",62.9,4.79188685768,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",6,Original DSDE,"Ca1-2,3,50|s6|orig|stageD5-70",66.26,4.5512588116,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",6,Proposed Method,"Ca1-2,3,50|s6|prop|stageD5-71",66.26,4.46884723358,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",6,Proposed Method,"Ca1-2,3,50|s6|prop|stageD5-72",59.54,4.74845941715,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",6,Proposed Method,"Ca1-2,3,50|s6|prop|stageD5-73",56.18,4.87707278392,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",6,Proposed Method,"Ca1-2,3,50|s6|prop|stageD5-74",62.9,4.50694899051,Stage D5 (seeds 1-6)
+"Ca1-2,3,50",7,Original DSDE,"Ca1-2,3,50|s7|orig|pareto1",62.9,4.79188685767813,D2 (seeds 7-9)
+"Ca1-2,3,50",7,Original DSDE,"Ca1-2,3,50|s7|orig|pareto2",66.25999999999999,4.551258811603705,D2 (seeds 7-9)
+"Ca1-2,3,50",7,Original DSDE,"Ca1-2,3,50|s7|orig|pareto3",69.62,4.531852619576838,D2 (seeds 7-9)
+"Ca1-2,3,50",7,Proposed Method,"Ca1-2,3,50|s7|prop|pareto1",56.18,4.877072783916222,D2 (seeds 7-9)
+"Ca1-2,3,50",7,Proposed Method,"Ca1-2,3,50|s7|prop|pareto2",59.54,4.748459417152927,D2 (seeds 7-9)
+"Ca1-2,3,50",7,Proposed Method,"Ca1-2,3,50|s7|prop|pareto3",66.25999999999999,4.651790745409376,D2 (seeds 7-9)
+"Ca1-2,3,50",7,Proposed Method,"Ca1-2,3,50|s7|prop|pareto4",69.62,4.431737323107726,D2 (seeds 7-9)
+"Ca1-2,3,50",8,Original DSDE,"Ca1-2,3,50|s8|orig|pareto1",56.18,4.453484992248907,D2 (seeds 7-9)
+"Ca1-2,3,50",8,Original DSDE,"Ca1-2,3,50|s8|orig|pareto2",62.9,4.347037878209255,D2 (seeds 7-9)
+"Ca1-2,3,50",8,Proposed Method,"Ca1-2,3,50|s8|prop|pareto1",56.18,4.530537242536586,D2 (seeds 7-9)
+"Ca1-2,3,50",8,Proposed Method,"Ca1-2,3,50|s8|prop|pareto2",59.54,4.444461091809053,D2 (seeds 7-9)
+"Ca1-2,3,50",8,Proposed Method,"Ca1-2,3,50|s8|prop|pareto3",69.62,4.401725765357412,D2 (seeds 7-9)
+"Ca1-2,3,100",1,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",1,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",2,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",2,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",3,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",3,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",4,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",4,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",5,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",5,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",6,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",6,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",7,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",7,Proposed Method,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",8,Original DSDE,,N/A,N/A,no feasible solution
+"Ca1-2,3,100",8,Proposed Method,,N/A,N/A,no feasible solution

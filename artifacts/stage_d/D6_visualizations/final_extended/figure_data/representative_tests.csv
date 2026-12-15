@@ -1,0 +1,61 @@
+metric,breakdown,subset,rank_biserial,n_units,p_holm,significance,na_reason
+f1,instance,"Ca1-2,3,15",N/A,0,,n.s.,no pair where both runs are feasible
+f1,instance,"Ca1-2,3,30",1.0,8,1.0,n.s.,
+f1,instance,"Ca1-2,3,50",0.5238095238095238,8,1.0,n.s.,
+f1,instance,"Ca1-2,3,100",N/A,0,,n.s.,no pair where both runs are feasible
+f1,total,TOTAL,0.5833333333333334,16,0.59967041015625,n.s.,
+f2,instance,"Ca1-2,3,15",N/A,0,,n.s.,no pair where both runs are feasible
+f2,instance,"Ca1-2,3,30",0.3333333333333333,8,1.0,n.s.,
+f2,instance,"Ca1-2,3,50",0.6428571428571429,8,1.0,n.s.,
+f2,instance,"Ca1-2,3,100",N/A,0,,n.s.,no pair where both runs are feasible
+f2,total,TOTAL,0.46875,16,0.59967041015625,n.s.,
+hv,instance,"Ca1-2,3,15",N/A,0,,n.s.,no pair where both runs are feasible
+hv,instance,"Ca1-2,3,30",0.5555555555555556,8,1.0,n.s.,
+hv,instance,"Ca1-2,3,50",0.3333333333333333,8,1.0,n.s.,
+hv,instance,"Ca1-2,3,100",N/A,0,,n.s.,no pair where both runs are feasible
+hv,total,TOTAL,0.4444444444444444,16,0.59967041015625,n.s.,
+igd_plus,instance,"Ca1-2,3,15",N/A,0,,n.s.,no pair where both runs are feasible
+igd_plus,instance,"Ca1-2,3,30",0.16666666666666666,8,1.0,n.s.,
+igd_plus,instance,"Ca1-2,3,50",0.2222222222222222,8,1.0,n.s.,
+igd_plus,instance,"Ca1-2,3,100",N/A,0,,n.s.,no pair where both runs are feasible
+igd_plus,total,TOTAL,0.19444444444444445,16,1.0,n.s.,
+unique_pareto,instance,"Ca1-2,3,15",1.0,8,1.0,n.s.,
+unique_pareto,instance,"Ca1-2,3,30",1.0,8,0.21875,*,
+unique_pareto,instance,"Ca1-2,3,50",1.0,8,0.8125,n.s.,
+unique_pareto,instance,"Ca1-2,3,100",N/A,8,,n.s.,all differences are zero
+unique_pareto,total,TOTAL,1.0,32,0.0009765625,**,
+cv,instance,"Ca1-2,3,15",0.7222222222222222,8,0.8125,n.s.,
+cv,instance,"Ca1-2,3,30",N/A,8,,n.s.,all differences are zero
+cv,instance,"Ca1-2,3,50",N/A,8,,n.s.,all differences are zero
+cv,instance,"Ca1-2,3,100",1.0,8,0.125,*,
+cv,total,TOTAL,0.8611111111111112,32,0.00567626953125,**,
+feasible,instance,"Ca1-2,3,15",1.0,8,1.0,n.s.,
+feasible,instance,"Ca1-2,3,30",N/A,8,,n.s.,all differences are zero
+feasible,instance,"Ca1-2,3,50",N/A,8,,n.s.,all differences are zero
+feasible,instance,"Ca1-2,3,100",N/A,8,,n.s.,all differences are zero
+feasible,total,TOTAL,1.0,32,1.0,n.s.,
+total_fe,instance,"Ca1-2,3,15",N/A,8,,n.s.,all differences are zero
+total_fe,instance,"Ca1-2,3,30",1.0,8,0.8125,n.s.,
+total_fe,instance,"Ca1-2,3,50",1.0,8,0.125,*,
+total_fe,instance,"Ca1-2,3,100",N/A,8,,n.s.,all differences are zero
+total_fe,total,TOTAL,1.0,32,0.001708984375,**,
+drone_energy_min_f1,instance,"Ca1-2,3,15",N/A,0,,n.s.,no pair where both runs are feasible
+drone_energy_min_f1,instance,"Ca1-2,3,30",N/A,8,,n.s.,value not stored for 6 of 8 eligible pairs (seeds 1-6 keep no routes)
+drone_energy_min_f1,instance,"Ca1-2,3,50",N/A,8,,n.s.,value not stored for 6 of 8 eligible pairs (seeds 1-6 keep no routes)
+drone_energy_min_f1,instance,"Ca1-2,3,100",N/A,0,,n.s.,no pair where both runs are feasible
+drone_energy_min_f1,total,TOTAL,N/A,16,,n.s.,value not stored for 12 of 16 eligible pairs (seeds 1-6 keep no routes)
+drone_energy_min_f2,instance,"Ca1-2,3,15",N/A,0,,n.s.,no pair where both runs are feasible
+drone_energy_min_f2,instance,"Ca1-2,3,30",N/A,8,,n.s.,value not stored for 6 of 8 eligible pairs (seeds 1-6 keep no routes)
+drone_energy_min_f2,instance,"Ca1-2,3,50",N/A,8,,n.s.,value not stored for 6 of 8 eligible pairs (seeds 1-6 keep no routes)
+drone_energy_min_f2,instance,"Ca1-2,3,100",N/A,0,,n.s.,no pair where both runs are feasible
+drone_energy_min_f2,total,TOTAL,N/A,16,,n.s.,value not stored for 12 of 16 eligible pairs (seeds 1-6 keep no routes)
+runtime_s,session,"Ca1-2,3,15 | seeds 1-6 (serial, earlier session)",1.0,6,0.25,*,
+runtime_s,session,"Ca1-2,3,15 | seeds 7-8 (D2, 6 parallel workers)",1.0,2,1.0,n.s.,
+runtime_s,session,"Ca1-2,3,30 | seeds 1-6 (serial, earlier session)",1.0,6,0.25,*,
+runtime_s,session,"Ca1-2,3,30 | seeds 7-8 (D2, 6 parallel workers)",1.0,2,1.0,n.s.,
+runtime_s,session,"Ca1-2,3,50 | seeds 1-6 (serial, earlier session)",1.0,6,0.25,*,
+runtime_s,session,"Ca1-2,3,50 | seeds 7-8 (D2, 6 parallel workers)",1.0,2,1.0,n.s.,
+runtime_s,session,"Ca1-2,3,100 | seeds 1-6 (serial, earlier session)",1.0,6,0.25,*,
+runtime_s,session,"Ca1-2,3,100 | seeds 7-8 (D2, 6 parallel workers)",1.0,2,1.0,n.s.,
+runtime_s,session,"seeds 1-6 (serial, earlier session)",1.0,24,1.1920928955078125e-06,**,
+runtime_s,session,"seeds 7-8 (D2, 6 parallel workers)",1.0,8,0.0703125,*,

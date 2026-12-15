@@ -1,0 +1,17 @@
+panel,customers,reason,share_pct,runs,es_new_points,kept_in_final
+stop_reason,15,pareto_target,18.333333333333332,180,,
+stop_reason,15,fe_budget,81.11111111111111,180,,
+stop_reason,15,exhausted,0.5555555555555556,180,,
+es_points,15,,,,178,126
+stop_reason,30,pareto_target,21.11111111111111,180,,
+stop_reason,30,fe_budget,78.88888888888889,180,,
+stop_reason,30,exhausted,0.0,180,,
+es_points,30,,,,174,134
+stop_reason,50,pareto_target,22.22222222222222,180,,
+stop_reason,50,fe_budget,77.77777777777779,180,,
+stop_reason,50,exhausted,0.0,180,,
+es_points,50,,,,155,123
+stop_reason,100,pareto_target,18.07909604519774,177,,
+stop_reason,100,fe_budget,81.92090395480226,177,,
+stop_reason,100,exhausted,0.0,177,,
+es_points,100,,,,158,139

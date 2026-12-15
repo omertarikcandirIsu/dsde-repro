@@ -1,0 +1,33 @@
+panel,method,customers,mean_total_fe,dsde_time_s,local_time_s,final_time_s,runs,session,instance,mean_runtime_s
+fe,Original DSDE,15,2000.0,,,,,,,
+fe,Original DSDE,30,2000.0,,,,,,,
+fe,Original DSDE,50,2000.0,,,,,,,
+fe,Original DSDE,100,2000.0,,,,,,,
+runtime_parallel_D2,Original DSDE,15,,6.175655224304259,0.0,0.0016927850196629555,180,,,
+runtime_parallel_D2,Original DSDE,30,,44.688693518522065,0.0,0.002575479857235526,180,,,
+runtime_parallel_D2,Original DSDE,50,,157.53856466044962,0.0,0.00496725001398267,180,,,
+runtime_parallel_D2,Original DSDE,100,,622.1469007348694,0.0,0.011537624755216563,177,,,
+fe,Proposed Method,15,1836.2444444444445,,,,,,,
+fe,Proposed Method,30,1808.6055555555556,,,,,,,
+fe,Proposed Method,50,1797.838888888889,,,,,,,
+fe,Proposed Method,100,1833.5480225988701,,,,,,,
+runtime_parallel_D2,Proposed Method,15,,3.180008228272264,0.2310718205896491,0.0028155648078407266,180,,,
+runtime_parallel_D2,Proposed Method,30,,23.114683530570215,0.3554310002192829,0.005060926359793585,180,,,
+runtime_parallel_D2,Proposed Method,50,,79.79851006877661,0.5396045041739449,0.0074463252036366615,180,,,
+runtime_parallel_D2,Proposed Method,100,,314.6123919973879,1.1403444203940132,0.013434910986606706,177,,,
+runtime_B_sessions,Original DSDE,,,,,,,"seeds 1-6 (serial, earlier session)","Ca1-2,3,15",4.355658139005148
+runtime_B_sessions,Original DSDE,,,,,,,"seeds 1-6 (serial, earlier session)","Ca1-2,3,30",31.626801680152614
+runtime_B_sessions,Original DSDE,,,,,,,"seeds 1-6 (serial, earlier session)","Ca1-2,3,50",101.13611450700749
+runtime_B_sessions,Original DSDE,,,,,,,"seeds 1-6 (serial, earlier session)","Ca1-2,3,100",249.38909340965134
+runtime_B_sessions,Original DSDE,,,,,,,"seeds 7-8 (D2, 6 parallel workers)","Ca1-2,3,15",4.712029021466151
+runtime_B_sessions,Original DSDE,,,,,,,"seeds 7-8 (D2, 6 parallel workers)","Ca1-2,3,30",37.365795896039344
+runtime_B_sessions,Original DSDE,,,,,,,"seeds 7-8 (D2, 6 parallel workers)","Ca1-2,3,50",105.99742274949676
+runtime_B_sessions,Original DSDE,,,,,,,"seeds 7-8 (D2, 6 parallel workers)","Ca1-2,3,100",353.6678118960117
+runtime_B_sessions,Proposed Method,,,,,,,"seeds 1-6 (serial, earlier session)","Ca1-2,3,15",2.5361307084929043
+runtime_B_sessions,Proposed Method,,,,,,,"seeds 1-6 (serial, earlier session)","Ca1-2,3,30",17.034412166850718
+runtime_B_sessions,Proposed Method,,,,,,,"seeds 1-6 (serial, earlier session)","Ca1-2,3,50",54.11739864600823
+runtime_B_sessions,Proposed Method,,,,,,,"seeds 1-6 (serial, earlier session)","Ca1-2,3,100",162.02531165298038
+runtime_B_sessions,Proposed Method,,,,,,,"seeds 7-8 (D2, 6 parallel workers)","Ca1-2,3,15",2.9159938955272082
+runtime_B_sessions,Proposed Method,,,,,,,"seeds 7-8 (D2, 6 parallel workers)","Ca1-2,3,30",22.056529624474933
+runtime_B_sessions,Proposed Method,,,,,,,"seeds 7-8 (D2, 6 parallel workers)","Ca1-2,3,50",58.55882612551795
+runtime_B_sessions,Proposed Method,,,,,,,"seeds 7-8 (D2, 6 parallel workers)","Ca1-2,3,100",172.8599209994427

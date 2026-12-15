@@ -1,0 +1,11 @@
+panel,method,origin,pass,fail,item,value
+validation,Original DSDE,dsde,515,0,,
+validation,Proposed Method,dsde,210,1,,
+validation,Proposed Method,egecs,463,0,,
+validation,Proposed Method,elimination,59,0,,
+addendum,,,,,Excluded solution,"Cc1-6,4,100 | seed 9 | Proposed | DSDE phase"
+addendum,,,,,Mechanism,inherited from the source: in-decoder 1-0 relocate local search (aimFcn6.m) with c1 = 0; not EGECS / A1 / A2 / V1 / ES
+addendum,,,,,Run feasibility,feasible before and after (EGECS solution kept)
+addendum,,,,,Total Pareto increase (D3),+42.33 %  ->  +42.14 %
+addendum,,,,,Feasibility classes,unchanged (0 changed values)
+addendum,,,,,D4 significance decisions,0 of 391 changed

@@ -91,6 +91,7 @@ def test_the_14_reviewed_figures_are_kept_as_300_dpi_png():
 
 @needs
 def test_no_vector_or_empty_files_left():
-    files = [p for p in d6.OUT.rglob("*") if p.is_file()]
+    # the earlier D6 outputs only; final_extended/ (D6 final extension) ships SVG by requirement
+    files = [p for p in d6.OUT.rglob("*") if p.is_file() and "final_extended" not in p.relative_to(d6.OUT).parts]
     assert not [p for p in files if p.suffix in (".pdf", ".svg")]
     assert all(p.stat().st_size > 0 for p in files)

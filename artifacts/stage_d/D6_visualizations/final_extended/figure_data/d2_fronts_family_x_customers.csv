@@ -1,0 +1,168 @@
+family,customers,instance,seed,method,f1,f2,note
+Ca,15,"Ca2-3,5,15",7,Original DSDE,32.66,2.0724875566674665,
+Ca,15,"Ca2-3,5,15",8,Original DSDE,32.66,2.0724875566674665,
+Ca,15,"Ca2-3,5,15",9,Original DSDE,32.66,2.0724875566674665,
+Ca,15,"Ca2-3,5,15",7,Proposed Method,29.3,2.2443379676743476,
+Ca,15,"Ca2-3,5,15",7,Proposed Method,32.66,2.0411974041772036,
+Ca,15,"Ca2-3,5,15",7,Proposed Method,36.019999999999996,1.988009188821193,
+Ca,15,"Ca2-3,5,15",8,Proposed Method,29.3,2.2443379676743476,
+Ca,15,"Ca2-3,5,15",8,Proposed Method,32.66,2.0411974041772036,
+Ca,15,"Ca2-3,5,15",8,Proposed Method,36.019999999999996,1.988009188821193,
+Ca,15,"Ca2-3,5,15",9,Proposed Method,29.3,2.1381396104651316,
+Ca,15,"Ca2-3,5,15",9,Proposed Method,32.66,1.9349990469679879,
+Ca,15,"Ca2-3,5,15",9,Proposed Method,36.019999999999996,1.8626194621442898,
+Ca,30,"Ca1-2,3,30",7,Original DSDE,39.379999999999995,2.4199144768277154,
+Ca,30,"Ca1-2,3,30",8,Original DSDE,39.379999999999995,2.527999404553051,
+Ca,30,"Ca1-2,3,30",9,Original DSDE,42.739999999999995,2.5140023096539617,
+Ca,30,"Ca1-2,3,30",7,Proposed Method,39.379999999999995,2.6276186789548572,
+Ca,30,"Ca1-2,3,30",7,Proposed Method,42.739999999999995,2.520129078339817,
+Ca,30,"Ca1-2,3,30",7,Proposed Method,46.1,2.4446457692467374,
+Ca,30,"Ca1-2,3,30",8,Proposed Method,36.019999999999996,2.838967686089541,
+Ca,30,"Ca1-2,3,30",8,Proposed Method,39.379999999999995,2.8095079717498534,
+Ca,30,"Ca1-2,3,30",8,Proposed Method,42.739999999999995,2.5920688679534645,
+Ca,30,"Ca1-2,3,30",9,Proposed Method,39.379999999999995,2.5884529074093843,
+Ca,30,"Ca1-2,3,30",9,Proposed Method,42.739999999999995,2.514002309653962,
+Ca,30,"Ca1-2,3,30",9,Proposed Method,46.1,2.4582377457096314,
+Ca,50,"Ca1-2,3,50",7,Original DSDE,62.9,4.79188685767813,
+Ca,50,"Ca1-2,3,50",7,Original DSDE,66.25999999999999,4.551258811603705,
+Ca,50,"Ca1-2,3,50",7,Original DSDE,69.62,4.531852619576838,
+Ca,50,"Ca1-2,3,50",8,Original DSDE,56.18,4.453484992248907,
+Ca,50,"Ca1-2,3,50",8,Original DSDE,62.9,4.347037878209255,
+Ca,50,"Ca1-2,3,50",9,Original DSDE,56.18,4.949026651634437,
+Ca,50,"Ca1-2,3,50",9,Original DSDE,59.54,4.733584262018034,
+Ca,50,"Ca1-2,3,50",9,Original DSDE,69.62,4.565811466340213,
+Ca,50,"Ca1-2,3,50",7,Proposed Method,56.18,4.877072783916222,
+Ca,50,"Ca1-2,3,50",7,Proposed Method,59.54,4.748459417152927,
+Ca,50,"Ca1-2,3,50",7,Proposed Method,66.25999999999999,4.651790745409376,
+Ca,50,"Ca1-2,3,50",7,Proposed Method,69.62,4.431737323107726,
+Ca,50,"Ca1-2,3,50",8,Proposed Method,56.18,4.530537242536586,
+Ca,50,"Ca1-2,3,50",8,Proposed Method,59.54,4.444461091809053,
+Ca,50,"Ca1-2,3,50",8,Proposed Method,69.62,4.401725765357412,
+Ca,50,"Ca1-2,3,50",9,Proposed Method,66.25999999999999,4.5800752556504225,
+Ca,50,"Ca1-2,3,50",9,Proposed Method,69.62,4.5119381752971295,
+Ca,50,"Ca1-2,3,50",9,Proposed Method,72.97999999999999,4.412457618066036,
+Ca,100,"Ca1-2,3,100",7,Original DSDE,N/A,N/A,no feasible solution
+Ca,100,"Ca1-2,3,100",8,Original DSDE,N/A,N/A,no feasible solution
+Ca,100,"Ca1-2,3,100",9,Original DSDE,N/A,N/A,no feasible solution
+Ca,100,"Ca1-2,3,100",7,Proposed Method,N/A,N/A,no feasible solution
+Ca,100,"Ca1-2,3,100",8,Proposed Method,N/A,N/A,no feasible solution
+Ca,100,"Ca1-2,3,100",9,Proposed Method,N/A,N/A,no feasible solution
+Cb,15,"Cb1-2,3,15",7,Original DSDE,25.939999999999998,1.858011979567495,
+Cb,15,"Cb1-2,3,15",7,Original DSDE,29.3,1.7563997840972343,
+Cb,15,"Cb1-2,3,15",8,Original DSDE,25.939999999999998,1.858011979567495,
+Cb,15,"Cb1-2,3,15",8,Original DSDE,29.3,1.7563997840972343,
+Cb,15,"Cb1-2,3,15",9,Original DSDE,25.939999999999998,1.858011979567495,
+Cb,15,"Cb1-2,3,15",9,Original DSDE,29.3,1.7563997840972343,
+Cb,15,"Cb1-2,3,15",7,Proposed Method,25.939999999999998,1.858011979567495,
+Cb,15,"Cb1-2,3,15",7,Proposed Method,29.3,1.7563997840972343,
+Cb,15,"Cb1-2,3,15",7,Proposed Method,32.66,1.6980404375197864,
+Cb,15,"Cb1-2,3,15",8,Proposed Method,25.939999999999998,1.858011979567495,
+Cb,15,"Cb1-2,3,15",8,Proposed Method,29.3,1.7563997840972343,
+Cb,15,"Cb1-2,3,15",8,Proposed Method,32.66,1.6980404375197864,
+Cb,15,"Cb1-2,3,15",9,Proposed Method,25.939999999999998,1.858011979567495,
+Cb,15,"Cb1-2,3,15",9,Proposed Method,29.3,1.7563997840972343,
+Cb,15,"Cb1-2,3,15",9,Proposed Method,32.66,1.6980404375197864,
+Cb,30,"Cb1-2,3,30",7,Original DSDE,42.739999999999995,2.3254919675214722,
+Cb,30,"Cb1-2,3,30",8,Original DSDE,39.379999999999995,2.4000470562267586,
+Cb,30,"Cb1-2,3,30",8,Original DSDE,42.739999999999995,2.279718071394636,
+Cb,30,"Cb1-2,3,30",9,Original DSDE,N/A,N/A,no feasible solution
+Cb,30,"Cb1-2,3,30",7,Proposed Method,39.379999999999995,2.303179590832825,
+Cb,30,"Cb1-2,3,30",7,Proposed Method,42.739999999999995,2.231386309255783,
+Cb,30,"Cb1-2,3,30",7,Proposed Method,46.1,2.183220434779002,
+Cb,30,"Cb1-2,3,30",8,Proposed Method,N/A,N/A,no feasible solution
+Cb,30,"Cb1-2,3,30",9,Proposed Method,39.379999999999995,2.303179590832825,
+Cb,30,"Cb1-2,3,30",9,Proposed Method,42.739999999999995,2.2465035348835376,
+Cb,30,"Cb1-2,3,30",9,Proposed Method,46.1,2.184574327209103,
+Cb,50,"Cb1-2,3,50",7,Original DSDE,N/A,N/A,no feasible solution
+Cb,50,"Cb1-2,3,50",8,Original DSDE,52.82,4.245200463570131,
+Cb,50,"Cb1-2,3,50",9,Original DSDE,52.82,4.532725745790092,
+Cb,50,"Cb1-2,3,50",7,Proposed Method,N/A,N/A,no feasible solution
+Cb,50,"Cb1-2,3,50",8,Proposed Method,52.82,4.584469083715766,
+Cb,50,"Cb1-2,3,50",8,Proposed Method,56.18,4.444568532300176,
+Cb,50,"Cb1-2,3,50",8,Proposed Method,59.54,4.34520512676018,
+Cb,50,"Cb1-2,3,50",9,Proposed Method,52.82,4.979634286798434,
+Cb,50,"Cb1-2,3,50",9,Proposed Method,56.18,4.327792633487417,
+Cb,50,"Cb1-2,3,50",9,Proposed Method,59.54,4.2138790739867495,
+Cb,100,"Cb1-2,3,100",7,Original DSDE,N/A,N/A,no feasible solution
+Cb,100,"Cb1-2,3,100",8,Original DSDE,N/A,N/A,no feasible solution
+Cb,100,"Cb1-2,3,100",9,Original DSDE,N/A,N/A,no feasible solution
+Cb,100,"Cb1-2,3,100",7,Proposed Method,N/A,N/A,no feasible solution
+Cb,100,"Cb1-2,3,100",8,Proposed Method,N/A,N/A,no feasible solution
+Cb,100,"Cb1-2,3,100",9,Proposed Method,N/A,N/A,no feasible solution
+Cc,15,"Cc1-6,4,15",7,Original DSDE,22.58,1.350305928999962,
+Cc,15,"Cc1-6,4,15",7,Original DSDE,25.939999999999998,1.2507972180674287,
+Cc,15,"Cc1-6,4,15",8,Original DSDE,22.58,1.350305928999962,
+Cc,15,"Cc1-6,4,15",9,Original DSDE,22.58,1.350305928999962,
+Cc,15,"Cc1-6,4,15",7,Proposed Method,N/A,N/A,no feasible solution
+Cc,15,"Cc1-6,4,15",8,Proposed Method,22.58,1.3503059289999624,
+Cc,15,"Cc1-6,4,15",8,Proposed Method,25.939999999999998,1.258263837295687,
+Cc,15,"Cc1-6,4,15",9,Proposed Method,22.58,1.350305928999962,
+Cc,15,"Cc1-6,4,15",9,Proposed Method,25.939999999999998,1.258263837295687,
+Cc,15,"Cc1-6,4,15",9,Proposed Method,29.3,1.2542566207989156,
+Cc,30,"Cc1-6,4,30",7,Original DSDE,32.66,1.8532637457039955,
+Cc,30,"Cc1-6,4,30",8,Original DSDE,N/A,N/A,no feasible solution
+Cc,30,"Cc1-6,4,30",9,Original DSDE,32.66,1.8455861898025825,
+Cc,30,"Cc1-6,4,30",7,Proposed Method,32.66,1.8455861898025825,
+Cc,30,"Cc1-6,4,30",7,Proposed Method,36.019999999999996,1.8366947540804177,
+Cc,30,"Cc1-6,4,30",8,Proposed Method,N/A,N/A,no feasible solution
+Cc,30,"Cc1-6,4,30",9,Proposed Method,N/A,N/A,no feasible solution
+Cc,50,"Cc1-2,3,50",7,Original DSDE,N/A,N/A,no feasible solution
+Cc,50,"Cc1-2,3,50",8,Original DSDE,N/A,N/A,no feasible solution
+Cc,50,"Cc1-2,3,50",9,Original DSDE,N/A,N/A,no feasible solution
+Cc,50,"Cc1-2,3,50",7,Proposed Method,N/A,N/A,no feasible solution
+Cc,50,"Cc1-2,3,50",8,Proposed Method,N/A,N/A,no feasible solution
+Cc,50,"Cc1-2,3,50",9,Proposed Method,N/A,N/A,no feasible solution
+Cc,100,"Cc1-2,3,100",7,Original DSDE,59.54,6.665691952595792,
+Cc,100,"Cc1-2,3,100",8,Original DSDE,59.54,6.80421085430921,
+Cc,100,"Cc1-2,3,100",8,Original DSDE,62.9,6.679617974539792,
+Cc,100,"Cc1-2,3,100",9,Original DSDE,59.54,6.625647198232252,
+Cc,100,"Cc1-2,3,100",9,Original DSDE,62.9,6.4664588908129135,
+Cc,100,"Cc1-2,3,100",7,Proposed Method,59.54,6.515917228568215,
+Cc,100,"Cc1-2,3,100",7,Proposed Method,62.9,6.507379644105342,
+Cc,100,"Cc1-2,3,100",8,Proposed Method,62.9,7.306881013345685,
+Cc,100,"Cc1-2,3,100",8,Proposed Method,66.25999999999999,7.266543466737621,
+Cc,100,"Cc1-2,3,100",8,Proposed Method,69.62,7.244196959958296,
+Cc,100,"Cc1-2,3,100",9,Proposed Method,N/A,N/A,no feasible solution
+Cd,15,"Cd1-6,4,15",7,Original DSDE,N/A,N/A,no feasible solution
+Cd,15,"Cd1-6,4,15",8,Original DSDE,32.66,1.654464124163713,
+Cd,15,"Cd1-6,4,15",9,Original DSDE,N/A,N/A,no feasible solution
+Cd,15,"Cd1-6,4,15",7,Proposed Method,N/A,N/A,no feasible solution
+Cd,15,"Cd1-6,4,15",8,Proposed Method,32.66,1.6195683068333637,
+Cd,15,"Cd1-6,4,15",9,Proposed Method,N/A,N/A,no feasible solution
+Cd,30,"Cd1-2,3,30",7,Original DSDE,N/A,N/A,no feasible solution
+Cd,30,"Cd1-2,3,30",8,Original DSDE,N/A,N/A,no feasible solution
+Cd,30,"Cd1-2,3,30",9,Original DSDE,N/A,N/A,no feasible solution
+Cd,30,"Cd1-2,3,30",7,Proposed Method,N/A,N/A,no feasible solution
+Cd,30,"Cd1-2,3,30",8,Proposed Method,N/A,N/A,no feasible solution
+Cd,30,"Cd1-2,3,30",9,Proposed Method,N/A,N/A,no feasible solution
+Cd,50,"Cd1-2,3,50",7,Original DSDE,N/A,N/A,no feasible solution
+Cd,50,"Cd1-2,3,50",8,Original DSDE,N/A,N/A,no feasible solution
+Cd,50,"Cd1-2,3,50",9,Original DSDE,62.9,4.036304975567833,
+Cd,50,"Cd1-2,3,50",7,Proposed Method,N/A,N/A,no feasible solution
+Cd,50,"Cd1-2,3,50",8,Proposed Method,49.46,4.583677204802002,
+Cd,50,"Cd1-2,3,50",8,Proposed Method,52.82,4.3126224305905785,
+Cd,50,"Cd1-2,3,50",8,Proposed Method,59.54,4.305702585451671,
+Cd,50,"Cd1-2,3,50",8,Proposed Method,62.9,4.190089825202517,
+Cd,50,"Cd1-2,3,50",9,Proposed Method,52.82,4.345189705617861,
+Cd,50,"Cd1-2,3,50",9,Proposed Method,56.18,4.16770021040333,
+Cd,50,"Cd1-2,3,50",9,Proposed Method,62.9,4.142771086034227,
+Cd,100,"Cd1-2,3,100",7,Original DSDE,79.7,8.392248621820354,
+Cd,100,"Cd1-2,3,100",7,Original DSDE,83.06,7.665243060035164,
+Cd,100,"Cd1-2,3,100",8,Original DSDE,79.7,8.181701561947069,
+Cd,100,"Cd1-2,3,100",8,Original DSDE,83.06,7.916308630385104,
+Cd,100,"Cd1-2,3,100",8,Original DSDE,89.78,7.908456561210011,
+Cd,100,"Cd1-2,3,100",8,Original DSDE,93.14,7.720177534883348,
+Cd,100,"Cd1-2,3,100",9,Original DSDE,79.7,8.237691372599821,
+Cd,100,"Cd1-2,3,100",9,Original DSDE,83.06,7.890473018717336,
+Cd,100,"Cd1-2,3,100",7,Proposed Method,79.7,8.437042923345782,
+Cd,100,"Cd1-2,3,100",7,Proposed Method,83.06,8.257116802924,
+Cd,100,"Cd1-2,3,100",7,Proposed Method,86.42,7.8805819154735195,
+Cd,100,"Cd1-2,3,100",7,Proposed Method,89.78,7.778057272747913,
+Cd,100,"Cd1-2,3,100",8,Proposed Method,79.7,8.270863136079,
+Cd,100,"Cd1-2,3,100",8,Proposed Method,83.06,8.067678918853415,
+Cd,100,"Cd1-2,3,100",8,Proposed Method,86.42,7.762234379284891,
+Cd,100,"Cd1-2,3,100",8,Proposed Method,89.78,7.675044292386464,
+Cd,100,"Cd1-2,3,100",9,Proposed Method,79.7,8.582509247384259,
+Cd,100,"Cd1-2,3,100",9,Proposed Method,83.06,7.9378137938167725,
+Cd,100,"Cd1-2,3,100",9,Proposed Method,86.42,7.8620876389519685,
+Cd,100,"Cd1-2,3,100",9,Proposed Method,89.78,7.786130444845853,
