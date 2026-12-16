@@ -40,7 +40,7 @@ def _f(x, d=2):
 
 def write_all(out, manifest, checks, stats, V):
     rec = {n: ("report + slides" if n in SLIDES else "report") for n in REPORT}
-    keys = ("figure", "folder", "status", "purpose", "scope", "source", "verification", "limitations", "png", "svg",
+    keys = ("figure", "folder", "status", "purpose", "scope", "source", "verification", "limitations", "png", "vector_copies",
             "data", "rows")
     with open(out / "figure_index.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys + ("recommended",))
@@ -65,7 +65,8 @@ def write_all(out, manifest, checks, stats, V):
              "validation, on the **verified record set** defined by the D5 K2 addendum (the one K2-violating "
              "DSDE-phase solution of Cc1-6,4,100 seed 9 Proposed removed; raw records unchanged).", "",
              "Reproduce: `PYTHONPATH=. /opt/anaconda3/bin/python -m reporting.d6_final` "
-             f"({stats['runtime_s']:.0f} s).", "",
+             f"({stats['runtime_s']:.0f} s). Figures are written as PNG (300 dpi) only; `--vector` adds PDF and SVG "
+             "copies (same option as `reporting.d6_visualizations`).", "",
              "## Contents", "",
              "| Folder | Figures |", "|---|---|"]
     folders = {}
@@ -76,6 +77,7 @@ def write_all(out, manifest, checks, stats, V):
               "| `data/` | verified run, pair, D3, D4 and Pareto-solution tables (sources for a later interface) |",
               "| `figure_index.csv` | purpose, scope, source, verification, limitations, status, recommendation |",
               "| `figure_captions.md` | short academic captions |", "| `consistency_checks.csv` | automated checks |",
+              "| `data/metric_coverage.csv` | which metric exists for which scope; reasons for N/A |",
               "", "## Headline values (verified)", "",
               "| Metric (C total) | D3 % of instance means | D4 HL % [95 % CI] | r | p (Holm) | decision |",
               "|---|---|---|---|---|---|"]
@@ -103,7 +105,16 @@ def write_all(out, manifest, checks, stats, V):
     lines += ["", "## Missing data and limitations", "",
               "- FE-based convergence curves exist only for seeds 1–6 (earlier D6 `convergence/`); D2 stores no "
               "per-generation trajectories, so no convergence figure for seeds 7–9 is drawn.",
-              "- Routes of seeds 1–6 are not stored for all runs: fleet size, distances and energy are C-only.",
+              "- Seeds 1–6 records keep no routes, so D3/D4 leave their distances and energy N/A (unchanged). D6 "
+              "derives them from the routes stored by the Stage D5 replay (63 final Pareto solutions, 48/48 runs "
+              "reproduced) with a function that reproduces all 1248 D2 Pareto solution records "
+              f"(max difference {max(v for k, v in V['deriv']['validation'].items() if k.startswith('max_abs')):.1e}); "
+              "used only in the representative overview, hatched and labelled. Fleet / distance figures stay C-only.",
+              "- Representative runtime is shown per session only (seeds 1–6 serial, seeds 7–8 parallel).",
+              "- Representative energy at 15 and 100 customers: N/A, no both-feasible pair.",
+              "- CV %: extreme values (to about −2.4·10^5 %) come from a near-zero Original CV in the denominator; "
+              "they are kept and shown in full on a symlog axis (`instance_distributions_cv_full_range`).",
+              "- Coverage of every metric by scope and the reason for each N/A: `data/metric_coverage.csv`.",
               "- A1 eliminations not kept in the final front are not stored and appear only as counters, never as "
               "verified solutions. No A1-only or A2-only controlled run exists (joint A1 + A2 only).",
               "- Ablation figures use seeds 1–6 controlled records (EGECS and ES: 50 and 100 customers only).",

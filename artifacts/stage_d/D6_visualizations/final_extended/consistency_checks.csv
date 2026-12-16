@@ -8,4 +8,6 @@ no,check,status,detail
 7,"Figure data equal their source tables (overview, forest, four classes)",PASS,"overview True, forest True, four classes True"
 8,"Undefined values are stored as N/A, never as 0",PASS,0 zero values without data
 9,"Earlier D6, D7, D8, D1-D5 outputs, algorithm and config unchanged; θ0 branch and tag intact",PASS,clean True; code = tag True; θ0 7f945be; tag 224571c
-10,"Every figure has PNG (300 dpi), SVG and data",PASS,29 figures
+10,Every figure has a 300-dpi PNG and its data; no SVG / PDF unless --vector,PASS,30 figures; vector files present: 0; formats png
+11,All 37 earlier D6 figures are preserved unchanged (the earlier report said 36 in error),PASS,37 figures in ../figure_manifest.csv
+12,Seed 1-6 derivation: function reproduces all 1248 D2 Pareto records; seed 1-6 F1/F2 and fleet counts reproduced; other B values unchanged,PASS,max diff 2.6e-12; 25 feasible seed 1-6 runs filled; other B rows equal: True

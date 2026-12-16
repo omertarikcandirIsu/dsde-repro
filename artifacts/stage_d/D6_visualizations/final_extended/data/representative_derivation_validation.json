@@ -1,0 +1,14 @@
+{
+ "d2_pareto_solutions_compared": 1248,
+ "max_abs_diff_trucks": 0.0,
+ "max_abs_diff_drones": 0.0,
+ "max_abs_diff_truck_km": 0.0,
+ "max_abs_diff_drone_km": 2.842170943040401e-14,
+ "max_abs_diff_drone_energy_Wh": 1.8189894035458565e-12,
+ "max_abs_diff_flight_Wh": 9.094947017729282e-13,
+ "max_abs_diff_hover_Wh": 2.6147972675971687e-12,
+ "seed16_feasible_solutions": 63,
+ "seed16_f1_f2_mismatches": 0,
+ "seed16_runs_filled": 25,
+ "seed16_count_mismatches_vs_D3": 0
+}

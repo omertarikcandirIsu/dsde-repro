@@ -2,9 +2,11 @@
 
 Sign convention everywhere: positive = Proposed Method better. `*` marks metrics compared on both-feasible pairs only. B = 4 representative problems × seeds 1–8 (64 runs); C = 239 problems × seeds 7–9 (1434 runs); the 16 shared runs are counted once (1482 unique runs). All values use the verified record set of the D5 K2 addendum.
 
-**overview_descriptive_improvement** (performance). Headline descriptive comparison of all metrics for both experiment groups. Scope: C: 239 problems x seeds 7-9; B: 4 problems x seeds 1-8 (not pooled). Source: verified D3 performance_long. Limitations: Descriptive; percentages of instance means; B is not independent evidence.
+**overview_descriptive_improvement** (performance). Headline descriptive comparison of all metrics for both experiment groups. Scope: C: 239 problems x seeds 7-9; B: 4 problems x seeds 1-8 (not pooled). Source: verified D3 performance_long; B energy: D6 derivation (seeds 1-6) + D2 records (seeds 7-8). Limitations: Descriptive; B runtime only per session (serial vs parallel); B energy N/A at 15 and 100 customers (no both-feasible pair); B is not independent evidence.
 
-**instance_distributions_by_customers** (performance). Spread of problem-level improvements per size (boxplot + points). Scope: C, 239 problems, seeds 7-9. Source: verified D4 instance-level units. Limitations: Percentages unstable when the Original value is near 0 (CV, IGD+); Pareto % undefined when 0.
+**instance_distributions_by_customers** (performance). Spread of problem-level improvements per size (boxplot + points). Scope: C, 239 problems, seeds 7-9. Source: verified D4 instance-level units. Limitations: Linear zoom; CV / IGD+ cut at -300 % (counted); full CV range in a companion figure.
+
+**instance_distributions_cv_full_range** (performance). Full-range view of the problem-level CV comparison and the cause of the extremes. Scope: C, 239 problems, seeds 7-9. Source: verified D4 instance-level units (cv). Limitations: symlog axes (stated on the axes); % undefined when the Original mean CV is 0.
 
 **heatmap_family_x_customers** (performance). Where (family, size) the method gains or loses. Scope: C, 16 family x size cells. Source: verified D3 performance_long (family_x_customers). Limitations: Small cells (few both-feasible pairs) are noisy.
 
@@ -14,7 +16,7 @@ Sign convention everywhere: positive = Proposed Method better. `*` marks metrics
 
 **absolute_values_both_feasible** (performance). Absolute quality values behind the percentages. Scope: C, both-feasible pairs. Source: verified D3 pairs. Limitations: Values of different problems share an axis; differences are read along the lines.
 
-**fleet_and_distance** (performance). Truck / drone counts and distances at the two extreme solutions. Scope: C, both-feasible pairs. Source: verified D3 performance_long. Limitations: B N/A (seeds 1-6 routes not stored).
+**fleet_and_distance** (performance). Truck / drone counts and distances at the two extreme solutions. Scope: C, both-feasible pairs. Source: verified D3 performance_long. Limitations: C only; seed 1-6 records keep no distances (D6-derived values in data/).
 
 **drone_energy** (performance). Energy saving at the two extreme solutions, kept separate. Scope: C, both-feasible pairs. Source: verified D3 performance_long + verified D4 tests. Limitations: min-F1 energy is not significant overall; flight/hover split only for the min-F2 solution.
 

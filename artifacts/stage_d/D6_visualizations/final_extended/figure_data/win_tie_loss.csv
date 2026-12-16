@@ -1,21 +1,21 @@
-dataset,metric,wins,ties,losses,pairs
-C,f1,46,110,57,213
-C,f2,154,1,58,213
-C,hv,114,5,94,213
-C,igd_plus,116,2,95,213
-C,unique_pareto,204,427,86,717
-C,cv,324,231,162,717
-C,total_fe,144,573,0,717
-C,runtime_s,715,0,2,717
-C,drone_energy_min_f1,85,19,109,213
-C,drone_energy_min_f2,156,0,57,213
-B,f1,6,8,2,16
-B,f2,9,2,5,16
-B,hv,10,0,6,16
-B,igd_plus,9,0,7,16
-B,unique_pareto,14,18,0,32
-B,cv,15,16,1,32
-B,total_fe,13,19,0,32
-B,runtime_s,0,0,0,0
-B,drone_energy_min_f1,0,0,0,0
-B,drone_energy_min_f2,0,0,0,0
+dataset,metric,wins,ties,losses,pairs,na_reason
+C,f1,46,110,57,213,
+C,f2,154,1,58,213,
+C,hv,114,5,94,213,
+C,igd_plus,116,2,95,213,
+C,unique_pareto,204,427,86,717,
+C,cv,324,231,162,717,
+C,total_fe,144,573,0,717,
+C,runtime_s,715,0,2,717,
+C,drone_energy_min_f1,85,19,109,213,
+C,drone_energy_min_f2,156,0,57,213,
+B,f1,6,8,2,16,
+B,f2,9,2,5,16,
+B,hv,10,0,6,16,
+B,igd_plus,9,0,7,16,
+B,unique_pareto,14,18,0,32,
+B,cv,15,16,1,32,
+B,total_fe,13,19,0,32,
+B,runtime_s,0,0,0,0,N/A pooled: serial vs parallel sessions (per session: overview)
+B,drone_energy_min_f1,0,0,0,0,N/A in D3: seeds 1-6 keep no energy (D6-derived values: overview)
+B,drone_energy_min_f2,0,0,0,0,N/A in D3: seeds 1-6 keep no energy (D6-derived values: overview)

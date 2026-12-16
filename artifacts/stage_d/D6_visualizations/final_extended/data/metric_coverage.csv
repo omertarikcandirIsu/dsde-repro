@@ -1,0 +1,7 @@
+metric,C (seeds 7-9),B seeds 7-8,B seeds 1-6,B seeds 1-8 comparison,note
+"F1, F2, HV, IGD+, Pareto count, min CV, feasibility, FE",D2 records,D2 records,seed 1-6 records (F2 experiment),available (D3 / D4),
+runtime,"D2, 6 parallel workers","D2, 6 parallel workers","serial, earlier session","N/A pooled; shown per session (seeds 1-6 serial, seeds 7-8 parallel)","wall-clock of different sessions is not comparable, so D3 / D4 report it per session only"
+"truck / drone counts (min-F1, min-F2 solution)",D2 records,D2 records,seed 1-6 records,available (D3),D6 derivation reproduces the seed 1-6 counts exactly
+"truck km, drone km, drone energy (min-F1 / min-F2), flight / hover (min-F2)",D2 records,D2 records,not in the seed 1-6 records (no routes); derived in D6 from the Stage D5 stored routes,"D6 derived, labelled; D3 / D4 tables keep N/A (unchanged)",derivation function reproduces all 1248 D2 Pareto solution records (max diff ~1e-12)
+any metric of a run without a feasible solution,N/A,N/A,N/A,pair not eligible,never drawn as 0 (Pareto count is 0 by the D3 definition)
+energy at 15 and 100 customers (B),-,-,-,"N/A: no both-feasible pair (Ca1-2,3,15 has only Proposed-feasible runs, Ca1-2,3,100 none)",

@@ -2,13 +2,13 @@
 
 Extension of the earlier D6 (seeds 1–6, 4 problems, `../figure_manifest.csv`), which is kept unchanged. Nothing was run: all figures are drawn from the D2 records, the D3/D4 analysis functions and the D5 validation, on the **verified record set** defined by the D5 K2 addendum (the one K2-violating DSDE-phase solution of Cc1-6,4,100 seed 9 Proposed removed; raw records unchanged).
 
-Reproduce: `PYTHONPATH=. /opt/anaconda3/bin/python -m reporting.d6_final` (22 s).
+Reproduce: `PYTHONPATH=. /opt/anaconda3/bin/python -m reporting.d6_final` (16 s). Figures are written as PNG (300 dpi) only; `--vector` adds PDF and SVG copies (same option as `reporting.d6_visualizations`).
 
 ## Contents
 
 | Folder | Figures |
 |---|---|
-| `performance/` | overview_descriptive_improvement, instance_distributions_by_customers, heatmap_family_x_customers, win_tie_loss, seed_variation, absolute_values_both_feasible, fleet_and_distance, drone_energy, efficiency_fe_runtime |
+| `performance/` | overview_descriptive_improvement, instance_distributions_by_customers, instance_distributions_cv_full_range, heatmap_family_x_customers, win_tie_loss, seed_variation, absolute_values_both_feasible, fleet_and_distance, drone_energy, efficiency_fe_runtime |
 | `representative/` | representative_runs_seed1_8 |
 | `pareto/` | pareto_count_distribution, representative_fronts_seed1_8, d2_fronts_family_x_customers, front_origin_by_phase |
 | `feasibility/` | feasibility_rates, feasibility_four_classes, addendum_losses_and_gains |
@@ -20,6 +20,7 @@ Reproduce: `PYTHONPATH=. /opt/anaconda3/bin/python -m reporting.d6_final` (22 s)
 | `figure_index.csv` | purpose, scope, source, verification, limitations, status, recommendation |
 | `figure_captions.md` | short academic captions |
 | `consistency_checks.csv` | automated checks |
+| `data/metric_coverage.csv` | which metric exists for which scope; reasons for N/A |
 
 ## Headline values (verified)
 
@@ -60,6 +61,7 @@ Updated versions in this folder (old files kept):
 New figures:
 
 - `performance/instance_distributions_by_customers`
+- `performance/instance_distributions_cv_full_range`
 - `performance/heatmap_family_x_customers`
 - `performance/fleet_and_distance`
 - `performance/drone_energy`
@@ -100,7 +102,11 @@ New figures:
 ## Missing data and limitations
 
 - FE-based convergence curves exist only for seeds 1–6 (earlier D6 `convergence/`); D2 stores no per-generation trajectories, so no convergence figure for seeds 7–9 is drawn.
-- Routes of seeds 1–6 are not stored for all runs: fleet size, distances and energy are C-only.
+- Seeds 1–6 records keep no routes, so D3/D4 leave their distances and energy N/A (unchanged). D6 derives them from the routes stored by the Stage D5 replay (63 final Pareto solutions, 48/48 runs reproduced) with a function that reproduces all 1248 D2 Pareto solution records (max difference 2.6e-12); used only in the representative overview, hatched and labelled. Fleet / distance figures stay C-only.
+- Representative runtime is shown per session only (seeds 1–6 serial, seeds 7–8 parallel).
+- Representative energy at 15 and 100 customers: N/A, no both-feasible pair.
+- CV %: extreme values (to about −2.4·10^5 %) come from a near-zero Original CV in the denominator; they are kept and shown in full on a symlog axis (`instance_distributions_cv_full_range`).
+- Coverage of every metric by scope and the reason for each N/A: `data/metric_coverage.csv`.
 - A1 eliminations not kept in the final front are not stored and appear only as counters, never as verified solutions. No A1-only or A2-only controlled run exists (joint A1 + A2 only).
 - Ablation figures use seeds 1–6 controlled records (EGECS and ES: 50 and 100 customers only).
 - CV values are final-evaluator CVs under the original windows (protocol B); the raw search CV (TWR) and the source DSDE log CV (stale, c5 double count) are never presented as verified CV.
@@ -121,4 +127,6 @@ New figures:
 | 7 | Figure data equal their source tables (overview, forest, four classes) | PASS | overview True, forest True, four classes True |
 | 8 | Undefined values are stored as N/A, never as 0 | PASS | 0 zero values without data |
 | 9 | Earlier D6, D7, D8, D1-D5 outputs, algorithm and config unchanged; θ0 branch and tag intact | PASS | clean True; code = tag True; θ0 7f945be; tag 224571c |
-| 10 | Every figure has PNG (300 dpi), SVG and data | PASS | 29 figures |
+| 10 | Every figure has a 300-dpi PNG and its data; no SVG / PDF unless --vector | PASS | 30 figures; vector files present: 0; formats png |
+| 11 | All 37 earlier D6 figures are preserved unchanged (the earlier report said 36 in error) | PASS | 37 figures in ../figure_manifest.csv |
+| 12 | Seed 1-6 derivation: function reproduces all 1248 D2 Pareto records; seed 1-6 F1/F2 and fleet counts reproduced; other B values unchanged | PASS | max diff 2.6e-12; 25 feasible seed 1-6 runs filled; other B rows equal: True |

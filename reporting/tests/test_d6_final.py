@@ -19,13 +19,14 @@ def test_all_checks_pass():
     assert all(r["status"] == "PASS" for r in rows(OUT / "consistency_checks.csv"))
 
 
-def test_every_figure_has_png_svg_data():
+def test_every_figure_has_png_and_data_and_no_vector_copies():
     idx = rows(OUT / "figure_index.csv")
     assert len(idx) >= 25
     for r in idx:
-        for k in ("png", "svg", "data"):
+        for k in ("png", "data"):
             assert (OUT / r[k]).exists(), r[k]
         assert r["purpose"] and r["scope"] and r["source"] and r["limitations"]
+    assert not [p for p in OUT.rglob("*") if p.suffix in (".svg", ".pdf")]
 
 
 def test_verified_solutions_exclude_k2():
@@ -46,3 +47,16 @@ def test_run_counts():
 def test_old_d6_untouched():
     assert D.git("status", "--porcelain", "--", "artifacts/stage_d/D6_visualizations/figure_manifest.csv",
                  "artifacts/stage_d/D6_visualizations/summary.md").stdout.strip() == ""
+
+
+def test_seed16_derivation_validated():
+    import json
+    v = json.loads((OUT / "data/representative_derivation_validation.json").read_text())
+    assert v["d2_pareto_solutions_compared"] == 1248
+    assert max(x for k, x in v.items() if k.startswith("max_abs")) < 1e-6
+    assert v["seed16_f1_f2_mismatches"] == 0 and v["seed16_count_mismatches_vs_D3"] == 0
+
+
+def test_vector_flag_kept():
+    import inspect
+    assert "--vector" in inspect.getsource(D.main) and D.FORMATS == ["png"]

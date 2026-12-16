@@ -57,6 +57,7 @@ LAB = dict(METS)
 BOTH = ("f1", "f2", "hv", "igd_plus", "drone_energy_min_f1", "drone_energy_min_f2")  # both-feasible pairs only
 SIGN = "positive = Proposed Method better (D3 orientation)"
 MANIFEST: list = []
+FORMATS = ["png"]  # default PNG (300 dpi) only; `--vector` adds PDF and SVG copies (same as reporting.d6_visualizations)
 
 
 def git(*a):
@@ -137,6 +138,99 @@ def verified_solutions():
     return out
 
 
+PHYS = ("trucks_min_f1", "drones_min_f1", "truck_km_min_f1", "drone_km_min_f1", "drone_energy_min_f1",
+        "trucks_min_f2", "drones_min_f2", "truck_km_min_f2", "drone_km_min_f2", "drone_energy_min_f2", "flight_min_f2",
+        "hover_min_f2")
+
+
+def route_metrics(raw, trucks, sorties, seq_sat) -> dict:
+    """Fleet, distance and energy of one stored solution from the D5 independent audit (source timing for energy,
+    as msecond.m). Validated against the D2 solution records in derive_seed16."""
+    from reporting import d5_constraint_validation as d5
+    a = d5.audit(raw, trucks, sorties, seq_sat)
+    flight = sum(g["power_W"] * g["fly_min"] / 60.0 for g in a["legs"])
+    return {"trucks": len(trucks), "drones": len(sorties), "truck_km": a["truck_km"],
+            "drone_km": sum(g["distance_km"] for g in a["legs"]), "drone_energy_Wh": a["energy_source"],
+            "flight_Wh": flight, "hover_Wh": a["energy_source"] - flight, "f1": a["f1"], "f2": a["f2_source"]}
+
+
+def derive_seed16(V) -> dict:
+    """Seeds 1-6 of the representative set: D3 left distances and energy N/A because the seed 1-6 records keep no
+    routes. The Stage D5 replay stored the routes of all 63 final Pareto solutions (48/48 runs reproduced). Nothing
+    is run: the same quantities are computed from those stored routes with route_metrics, after checking that
+    route_metrics reproduces the D2 solution records exactly on all 1248 stored D2 Pareto solutions."""
+    import gzip
+    from reporting import d5_constraint_validation as d5
+    from reporting import d5_final as D5F
+    rec = {(r["run_id"], int(r["solution"])): r for r in read(F.D2 / "solution_energy_records.csv")}
+    raws, worst, n = {}, Counter(), 0
+    keys = {"trucks": "trucks", "drones": "drones", "truck_km": "truck_km", "drone_km": "drone_km",
+            "drone_energy_Wh": "drone_energy_Wh", "flight_Wh": "flight_Wh", "hover_Wh": "hover_Wh"}
+    for p in sorted(D5F.RUNS.glob("*.json.gz")):
+        d = json.load(gzip.open(p))
+        job = d["job"]
+        raw = raws.setdefault(job["instance"], d5.read_raw(job["instance"]))
+        for i, sol in enumerate(d["solutions"]):
+            if sol["kind"] != "pareto":
+                continue
+            r = rec[(job["run_id"], i)]
+            assert abs(float(r["f2"]) - sol["f2"]) <= 1e-9
+            tr, so = D5F.routes(sol)
+            m = route_metrics(raw, tr, so, sol["seq_sat"])
+            n += 1
+            for k, rk in keys.items():
+                worst[k] = max(worst[k], abs(m[k] - float(r[rk])))
+    S16 = json.load(open(D5 / "data/solutions.json"))
+    runs, f12_bad = defaultdict(list), 0
+    for s_ in S16:
+        if not s_["evaluator_feasible"]:
+            continue
+        raw = raws.get(s_["instance"]) or raws.setdefault(s_["instance"], d5.read_raw(s_["instance"]))
+        tr = [(t["depot"], tuple(t["satellites"]), tuple(t["drops_kg"])) for t in s_["trucks"]]
+        so = [(x["start_sat"], tuple(x["customers"]), x["end_sat"]) for x in s_["sorties"]]
+        m = route_metrics(raw, tr, so, s_["seq_sat"])
+        f12_bad += abs(m["f1"] - s_["f1"]) > 1e-9 or abs(m["f2"] - s_["f2"]) > 1e-9
+        meth = M_O if "Original" in s_["method"] else M_P
+        runs[(s_["instance"], int(s_["seed"]), meth)].append({**m, "f1_rec": s_["f1"], "f2_rec": s_["f2"]})
+    import copy
+    rows_b = copy.deepcopy(V["rows_b"])
+    filled, count_bad, deriv_rows = 0, 0, []
+    for r in rows_b:
+        r["physical_source"] = ("D2 solution records" if r["seed"] >= 7 else
+                                "N/A (no feasible solution)" if r["feasible"] != 1.0 else
+                                "derived from Stage D5 stored routes (route_metrics)")
+        if r["seed"] >= 7 or r["feasible"] != 1.0:
+            continue
+        sols = runs[(r["instance"], r["seed"], r["method"])]
+        a = min(sols, key=lambda x: (x["f1_rec"], x["f2_rec"]))  # min-F1 (equal F1: non-dominated, lower F2)
+        b = min(sols, key=lambda x: (x["f2_rec"], x["f1_rec"]))  # min-F2 (D2 energy solution)
+        count_bad += (a["trucks"], a["drones"], b["trucks"], b["drones"]) != tuple(
+            r.get(k) for k in ("trucks_min_f1", "drones_min_f1", "trucks_min_f2", "drones_min_f2"))
+        r.update({"truck_km_min_f1": a["truck_km"], "drone_km_min_f1": a["drone_km"],
+                  "drone_energy_min_f1": a["drone_energy_Wh"], "truck_km_min_f2": b["truck_km"],
+                  "drone_km_min_f2": b["drone_km"], "drone_energy_min_f2": b["drone_energy_Wh"],
+                  "flight_min_f2": b["flight_Wh"], "hover_min_f2": b["hover_Wh"]})
+        filled += 1
+        deriv_rows.append({"instance": r["instance"], "seed": r["seed"], "method": r["method"],
+                           "pareto_solutions": len(sols), **{k: r[k] for k in PHYS}})
+    prs = F.make_pairs(rows_b)
+    longd = [x for x in F.performance_long(prs, "B")]
+    return {"rows_b": rows_b, "prs_b": prs, "long_b": longd, "rows": deriv_rows,
+            "validation": {"d2_pareto_solutions_compared": n, **{f"max_abs_diff_{k}": float(v) for k, v in
+                                                                 worst.items()},
+                           "seed16_feasible_solutions": sum(len(v) for v in runs.values()),
+                           "seed16_f1_f2_mismatches": f12_bad, "seed16_runs_filled": filled,
+                           "seed16_count_mismatches_vs_D3": count_bad}}
+
+
+def lrow_b(V, sub_br, sub, m):
+    """Representative rows including the seed 1-6 derived physical metrics (D6 only; D3/D4 files unchanged)."""
+    for r in V["deriv"]["long_b"]:
+        if r["breakdown"] == sub_br and str(r["subset"]) == str(sub) and r["metric"] == m:
+            return r
+    return None
+
+
 # ======================================================================================== plotting helpers
 def setup():
     import matplotlib
@@ -153,18 +247,36 @@ def setup():
 def save(fig, folder, name, rows, meta):
     import matplotlib.pyplot as plt
     (OUT / folder).mkdir(parents=True, exist_ok=True)
-    for ext in ("png", "svg"):
+    for ext in FORMATS:
         fig.savefig(OUT / folder / f"{name}.{ext}", dpi=300, facecolor="white", bbox_inches="tight")
     plt.close(fig)
     write_csv(FD / f"{name}.csv", rows)
-    MANIFEST.append({"figure": name, "folder": folder, "png": f"{folder}/{name}.png", "svg": f"{folder}/{name}.svg",
+    MANIFEST.append({"figure": name, "folder": folder, "png": f"{folder}/{name}.png",
+                     "vector_copies": ";".join(f"{folder}/{name}.{e}" for e in FORMATS if e != "png"),
                      "data": f"figure_data/{name}.csv", "rows": len(rows), **meta})
 
 
-def scope_note(ax, text, y=None):
+def wrap_note(fig, text, width_in=None):
+    import textwrap
+    w = width_in or fig.get_size_inches()[0]
+    return "\n".join(textwrap.fill(par, int(w * 17.5)) for par in text.split("\n"))
+
+
+def scope_note(ax, text, y=None, fy=-0.01):
     """Scope / caveat line placed below the figure (figure coordinates; ignored by tight_layout, kept by the
-    tight bounding box at save time)."""
-    ax.figure.text(0.01, -0.01, text, fontsize=6.8, color="#444444", va="top", ha="left", wrap=True)
+    tight bounding box at save time); wrapped to the figure width."""
+    ax.figure.text(0.01, fy, wrap_note(ax.figure, text), fontsize=6.8, color="#444444", va="top", ha="left")
+
+
+def sig_legend(ax_or_fig, plt, raw=False, better=("Proposed", "Original"), **kw):
+    """Colour key of all forest plots: direction from the rank-biserial r, decision from Holm."""
+    h = [plt.Line2D([], [], marker="D", color=C_P, ls="-", label=f"Holm-significant, {better[0]} better"),
+         plt.Line2D([], [], marker="D", color=C_O, ls="-", label=f"Holm-significant, {better[1]} better"),
+         plt.Line2D([], [], marker="o", color="#9E9E9E", ls="-", label="not significant (not evidence of equality)")]
+    if raw:
+        h.insert(2, plt.Line2D([], [], marker="o", color="#E0A47F", ls="-",
+                               label="raw p < 0.05 only (pale colour of the direction)"))
+    ax_or_fig.legend(handles=h, fontsize=6.8, **kw)
 
 
 def div_cmap():
@@ -198,50 +310,101 @@ def headline(r, m):
 # ======================================================================================== performance
 def fig_overview(V, plt):
     rows = []
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.4), sharey=True)
+    sess = (("seeds 1-6 (serial, earlier session)", "seeds 1-6, serial"), ("seeds 7-8 (D2, 6 parallel workers)",
+                                                                          "seeds 7-8, parallel"))
+
+    def draw(ax, y, r, m, ds, h=0.62, hatch=None, prefix="", source="verified D3 performance_long (total)"):
+        v, unit = headline(r, m)
+        med = fl(r.get("pct_median_pairs")) if r and m != "feasible" else math.nan
+        n = int(fl(r.get("n_eligible"))) if r and not nan(r.get("n_eligible")) else 0
+        wtl = f"{r.get('wins')}/{r.get('ties')}/{r.get('losses')}" if r else "N/A"
+        rows.append({"dataset": ds, "metric": m, "label": prefix + LAB[m], "value": v, "unit": unit,
+                     "median_paired_pct": med, "n_eligible_pairs": n, "win_tie_loss_pairs": wtl, "source": source})
+        if nan(v):
+            ax.text(2, y, f"{prefix}N/A" + (" (no both-feasible pair)" if n == 0 else ""), va="center", fontsize=6.6,
+                    color="#777777")
+            return
+        vv = float(np.clip(v, -100, 100))
+        ax.barh(y, vv, color=C_P if v > 0 else C_O, height=h, edgecolor="white", hatch=hatch, lw=0.3)
+        if not nan(med):
+            ax.plot(float(np.clip(med, -100, 100)), y, marker="D", ms=4.2, color="black", mec="white", mew=0.6,
+                    zorder=4)
+        txt = f"{prefix}{v:+.2f} {unit}  n={n}  W/T/L {wtl}" + ("  (clipped)" if abs(v) > 100 else "")
+        x0 = max(vv, 0, float(np.clip(med, -100, 100)) if not nan(med) else 0) + 3
+        ax.text(x0, y, txt, va="center", ha="left", fontsize=6.3)
+
+    ys = np.arange(len(METS))[::-1]
     for ax, (ds, title) in zip(axes, (("C", "Full benchmark: 239 problems, seeds 7-9 (1434 runs)"),
                                       ("B", "Representative: 4 problems, seeds 1-8 (64 runs)"))):
-        ys = np.arange(len(METS))[::-1]
         for y, (m, lab) in zip(ys, METS):
-            r = lrow(V, ds, "total", "TOTAL", m)
-            v, unit = headline(r, m)
-            med = fl(r.get("pct_median_pairs")) if r and m != "feasible" else math.nan
-            n = int(fl(r.get("n_eligible"))) if r and not nan(r.get("n_eligible")) else 0
-            wtl = f"{r.get('wins')}/{r.get('ties')}/{r.get('losses')}" if r else "N/A"
-            rows.append({"dataset": ds, "metric": m, "label": lab, "value": v, "unit": unit,
-                         "median_paired_pct": med, "n_eligible_pairs": n, "win_tie_loss_pairs": wtl,
-                         "source": "verified D3 performance_long (total)"})
-            if nan(v):
-                ax.text(0, y, "N/A (no defined pairs)", va="center", fontsize=7, color="#777777")
-                continue
-            vv = float(np.clip(v, -100, 100))
-            ax.barh(y, vv, color=C_P if v > 0 else C_O, height=0.62, edgecolor="white")
-            if not nan(med):
-                ax.plot(float(np.clip(med, -100, 100)), y, marker="|", color="black", ms=9, mew=1.4)
-            txt = f"{v:+.2f} {unit}  n={n}  W/T/L {wtl}" + ("  (clipped)" if abs(v) > 100 else "")
-            x0 = max(vv, 0, float(np.clip(med, -100, 100)) if not nan(med) else 0) + 3
-            ax.text(x0, y, txt, va="center", ha="left", fontsize=6.6)
+            if ds == "B" and m == "runtime_s":  # sessions are never pooled
+                for k, (sub, sl) in enumerate(sess):
+                    draw(ax, y + (0.17 if k == 0 else -0.17), lrow(V, "B", "session", sub, m), m, ds, h=0.3,
+                         prefix=f"{sl}: ", source=f"verified D3 performance_long (session: {sub})")
+            elif ds == "B" and m.startswith("drone_energy"):
+                draw(ax, y, lrow_b(V, "total", "TOTAL", m), m, ds, hatch="////",
+                     source="D6: D3 function on seeds 1-6 values derived from stored routes + seeds 7-8 D2 records")
+            else:
+                draw(ax, y, lrow(V, ds, "total", "TOTAL", m), m, ds)
         ax.axvline(0, color="#333333", lw=0.8)
-        ax.set_xlim(-110, 160)
+        ax.set_xlim(-110, 175)
         ax.set_yticks(ys, [lab + (" *" if m in BOTH else "") for m, lab in METS])
         ax.set_title(title)
-        ax.set_xlabel("Proposed vs Original: % of instance means (bars), median paired % (|)")
-    scope_note(axes[0], "* both-feasible pairs only. Feasibility: difference of feasible-run shares in percentage "
-                        "points. " + SIGN + ". D3 descriptive values, not tests (see statistics/).", -0.13)
+        ax.set_xlabel("Proposed vs Original (%; feasibility in pp)")
+    from matplotlib.patches import Patch
+    h = [Patch(fc=C_P, label="bar: % of instance means (D3), Proposed better"),
+         Patch(fc=C_O, label="bar: % of instance means (D3), Original better"),
+         plt.Line2D([], [], marker="D", color="black", mec="white", ls="", ms=5,
+                    label="diamond: median of the paired % (D3)"),
+         Patch(fc="white", ec="#555555", hatch="////", label="B energy: seeds 1-6 derived from stored routes")]
+    fig.legend(handles=h, loc="lower center", ncol=4, fontsize=7, bbox_to_anchor=(0.5, -0.04), frameon=False)
+    fig.text(0.01, -0.07, wrap_note(fig, "* both-feasible pairs only. Feasibility: difference of feasible-run shares in percentage "
+                          "points (pp), not %. " + SIGN + ". D3 descriptive values, not tests (D4 tests: "
+                          "statistics/). B runtime: two sessions shown apart (serial vs parallel wall-clock, never "
+                          "pooled). B energy: seeds 1-6 have no stored route records, so their energy is computed in "
+                          "D6 from the routes stored by the Stage D5 replay\nwith a function that reproduces all "
+                          "1248 D2 Pareto solution records; seeds 7-8 use the D2 records. No both-feasible pair at 15 "
+                          "and 100 customers in B."), fontsize=6.6, color="#444444", va="top")
     fig.suptitle("D3 descriptive improvement overview (verified, after the D5 K2 exclusion)", y=1.0)
+    fig.tight_layout()
     save(fig, "performance", "overview_descriptive_improvement", rows, {
         "status": "updated (supersedes performance/overall_improvement, seeds 1-6)",
         "purpose": "Headline descriptive comparison of all metrics for both experiment groups",
         "scope": "C: 239 problems x seeds 7-9; B: 4 problems x seeds 1-8 (not pooled)",
-        "source": "verified D3 performance_long", "verification": "checked against D3 table03 / table02",
-        "limitations": "Descriptive; percentages of instance means; B is not independent evidence"})
+        "source": "verified D3 performance_long; B energy: D6 derivation (seeds 1-6) + D2 records (seeds 7-8)",
+        "verification": "checked against D3 table03 / table02; derivation validated on 1248 D2 solutions",
+        "limitations": "Descriptive; B runtime only per session (serial vs parallel); B energy N/A at 15 and 100 "
+                       "customers (no both-feasible pair); B is not independent evidence"})
+
+
+def _box_points(ax, data, lo=None, hi=None):
+    pos = [i for i, d in enumerate(data) if d]
+    if pos:
+        bp = ax.boxplot([data[i] for i in pos], positions=pos, widths=0.55, showfliers=False, patch_artist=True)
+        for b in bp["boxes"]:
+            b.set(facecolor="#F3D3C2", edgecolor="#555555", linewidth=0.8)
+        for med in bp["medians"]:
+            med.set(color="black")
+    outs = []
+    for i, d in enumerate(data):
+        if not d:
+            ax.text(i, 0, "N/A", ha="center", fontsize=7, color="#777777")
+            outs.append(0)
+            continue
+        x = i + (np.random.default_rng(i).random(len(d)) - 0.5) * 0.3
+        a = np.array(d)
+        dd = a if lo is None else np.clip(a, lo, hi)
+        ax.scatter(x, dd, s=5, color=C_P, alpha=0.45, lw=0, zorder=3)
+        outs.append(int(((a < lo) | (a > hi)).sum()) if lo is not None else 0)
+    return outs
 
 
 def fig_instance_distributions(V, plt):
     mets = ("f1", "f2", "hv", "igd_plus", "unique_pareto", "cv", "total_fe", "runtime_s", "drone_energy_min_f1",
             "drone_energy_min_f2")
     rows = []
-    fig, axes = plt.subplots(2, 5, figsize=(13, 6.2))
+    fig, axes = plt.subplots(2, 5, figsize=(15, 8.2))
     for ax, m in zip(axes.flat, mets):
         data, ns = [], []
         for c in LEVELS:
@@ -256,47 +419,98 @@ def fig_instance_distributions(V, plt):
         lo, hi = np.percentile(allv, [2.5, 97.5]) if len(allv) > 4 else (allv.min(), allv.max())
         pad = 0.1 * (hi - lo + 1e-9)
         lo, hi = lo - pad, hi + pad
-        if m in ("cv", "igd_plus"):  # unbounded below when the Original value is near 0
+        zoom = ""
+        if m in ("cv", "igd_plus"):  # % unbounded below when the Original value is near 0
             lo, hi = max(lo, -300.0), min(max(hi, 10.0), 110.0)
-        pos = [i for i, d in enumerate(data) if d]
-        if pos:
-            bp = ax.boxplot([data[i] for i in pos], positions=pos, widths=0.55, showfliers=False, patch_artist=True)
-            for b in bp["boxes"]:
-                b.set(facecolor="#F3D3C2", edgecolor="#555555", linewidth=0.8)
-            for med in bp["medians"]:
-                med.set(color="black")
-        for i, d in enumerate(data):
-            if not d:
-                ax.text(i, 0, "N/A", ha="center", fontsize=7, color="#777777")
-                continue
-            x = i + (np.random.default_rng(i).random(len(d)) - 0.5) * 0.3
-            dd = np.clip(d, lo, hi)
-            ax.scatter(x, dd, s=5, color=C_P, alpha=0.45, lw=0, zorder=3)
-            out = sum((np.array(d) < lo) | (np.array(d) > hi))
-            if out:
-                ax.text(i, hi, f"{out} beyond", fontsize=5.8, ha="center", va="bottom", color="#555555")
+            zoom = " [zoom -300..110 %]"
+        outs = _box_points(ax, data, lo, hi)
         ax.axhline(0, color="#333333", lw=0.8)
-        ax.set_ylim(lo, hi * 1.08 if hi > 0 else hi + abs(hi) * 0.1 + 1)
-        ax.set_xticks(range(4), [f"{c}\nn={n}" for c, n in zip(LEVELS, ns)])
-        ax.set_title(LAB[m] + (" *" if m in BOTH else ""), fontsize=8.5, pad=10)
+        ax.set_ylim(lo, hi)
+        ax.set_xticks(range(4), [f"{c}\nn={n}" + (f"\n{o} off" if o else "\n") for c, n, o in zip(LEVELS, ns, outs)],
+                      fontsize=6.8)
+        ax.set_title(LAB[m] + (" *" if m in BOTH else "") + zoom, fontsize=8.3, pad=6)
+    for ax in axes[1]:
+        ax.set_xlabel("customers", fontsize=7)
     for ax in axes[:, 0]:
-        ax.set_ylabel("problem-level % (Proposed better > 0)", fontsize=7)
-    fig.suptitle("Instance-level paired differences by customer count (seeds 7-9; one point per problem)", y=1.0)
-    scope_note(axes[1, 0], "Unit = problem (mean of its eligible seed pairs, D4 definition). * both-feasible pairs. "
-                           "Points beyond the 2.5-97.5 % range are drawn at the edge and counted. n = problems with a "
-                           "defined %. CV and IGD+ panels cut at -300 %.", -0.28)
-    fig.tight_layout(h_pad=2.5)
+        ax.set_ylabel("problem-level % (Proposed better > 0)", fontsize=7.5)
+    fig.suptitle("Instance-level paired differences by customer count (seeds 7-9; one point per problem)", y=0.995)
+    fig.subplots_adjust(hspace=0.55, wspace=0.32, top=0.91, bottom=0.13)
+    fig.text(0.01, 0.005, wrap_note(fig, "Unit = problem (mean of its eligible seed pairs, D4 definition). * both-feasible pairs. "
+                         "n = problems with a defined %. Linear axes show the 2.5-97.5 % range; points outside are drawn "
+                         "at the edge and counted under the axis ('k off'). CV and IGD+: zoomed to -300..110 % because a near-zero Original value makes "
+                         "the % unbounded; the full CV distribution (symlog) and the absolute CV difference are in "
+                         "instance_distributions_cv_full_range. Source values are unchanged (figure_data)."),
+             fontsize=6.7, color="#444444", va="bottom")
     save(fig, "performance", "instance_distributions_by_customers", rows, {
         "status": "new", "purpose": "Spread of problem-level improvements per size (boxplot + points)",
         "scope": "C, 239 problems, seeds 7-9", "source": "verified D4 instance-level units",
         "verification": "units recomputed on the verified record set", "limitations":
-            "Percentages unstable when the Original value is near 0 (CV, IGD+); Pareto % undefined when 0"})
+            "Linear zoom; CV / IGD+ cut at -300 % (counted); full CV range in a companion figure"})
+
+
+def fig_cv_full(V, plt):
+    U = V["units"]["cv"]
+    rows = []
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
+    pct, diff, ns = [], [], []
+    for c in LEVELS:
+        g = [u for u in U if int(u["customers"]) == c]
+        pct.append([fl(u["pct_mean"]) for u in g if not nan(fl(u["pct_mean"]))])
+        diff.append([fl(u["d_mean"]) for u in g if not nan(fl(u["d_mean"]))])
+        ns.append((len(pct[-1]), len(diff[-1])))
+        for u in g:
+            rows.append({"customers": c, "instance": u["instance"], "seeds_used": u["seeds_used"],
+                         "orig_mean_cv": fl(u["orig_mean"]), "prop_mean_cv": fl(u["prop_mean"]),
+                         "instance_pct": fl(u["pct_mean"]), "instance_diff_orig_minus_prop": fl(u["d_mean"])})
+    _box_points(axes[0], pct)
+    axes[0].set_yscale("symlog", linthresh=100)
+    axes[0].axhline(0, color="#333333", lw=0.8)
+    axes[0].set_xticks(range(4), [f"{c}\n(n={n[0]})" for c, n in zip(LEVELS, ns)])
+    axes[0].set_ylabel("problem-level CV % (symlog: linear within +-100 %)")
+    axes[0].set_title("Full distribution of the CV % (all points, no clipping)")
+    seedcv = defaultdict(list)
+    for pr in V["prs_c"]:
+        if not nan(fl(pr.get("cv_pct"))):
+            seedcv[pr["instance"]].append((fl(pr["cv_orig"]), fl(pr["cv_prop"]), fl(pr["cv_pct"]), pr["seed"]))
+    for r in rows:
+        w = min(seedcv.get(r["instance"], []), key=lambda x: x[2], default=None)
+        r.update({"lowest_seed": w[3] if w else "N/A", "lowest_seed_orig_cv": w[0] if w else math.nan,
+                  "lowest_seed_prop_cv": w[1] if w else math.nan, "lowest_seed_pct": w[2] if w else math.nan})
+    lowest = sorted((r for r in rows if not nan(r["instance_pct"])), key=lambda r: r["instance_pct"])[:5]
+    for k, r in enumerate(lowest, 1):
+        axes[0].annotate(str(k), (LEVELS.index(r["customers"]), r["instance_pct"]), xytext=(-9 - 9 * (k % 3), 0),
+                         textcoords="offset points", fontsize=6.5, fontweight="bold", va="center", ha="center")
+    ext = "; ".join(f"({k}) {r['instance']} {r['instance_pct']:,.0f} % (seed {r['lowest_seed']}: Original "
+                    f"{r['lowest_seed_orig_cv']:.2f} vs Proposed {r['lowest_seed_prop_cv']:.1f})"
+                    for k, r in enumerate(lowest, 1))
+    _box_points(axes[1], diff)
+    axes[1].set_yscale("symlog", linthresh=1)
+    axes[1].axhline(0, color="#333333", lw=0.8)
+    axes[1].set_xticks(range(4), [f"{c}\n(n={n[1]})" for c, n in zip(LEVELS, ns)])
+    axes[1].set_ylabel("Original - Proposed min CV (symlog: linear within +-1)")
+    axes[1].set_title("Alternative scale: absolute CV difference (Proposed lower > 0)")
+    for ax in axes:
+        ax.set_xlabel("customers (n = problems)")
+    fig.suptitle("Minimum CV: why the % has extreme values, and the full distribution", y=1.02)
+    fig.text(0.01, -0.02, wrap_note(fig, "C, seeds 7-9, problem level (D4 units, unchanged). The % is (Original - Proposed) / "
+                          "Original; when the Original min CV is close to 0 (e.g. 0.14) and the Proposed one is not, "
+                          "it reaches about -10^5 %. These are real values and are kept; the symlog axis shows all of "
+                          "them. The absolute difference has no such denominator effect. Problems with an Original "
+                          "mean of 0 have no defined %, but a defined difference (n differs between the panels). "
+                          "Problem % = mean of its seed %. Most negative: " + ext + "."),
+             fontsize=6.7, color="#444444", va="top")
+    fig.tight_layout()
+    save(fig, "performance", "instance_distributions_cv_full_range", rows, {
+        "status": "new", "purpose": "Full-range view of the problem-level CV comparison and the cause of the extremes",
+        "scope": "C, 239 problems, seeds 7-9", "source": "verified D4 instance-level units (cv)",
+        "verification": "same units as instance_distributions_by_customers (no value changed)",
+        "limitations": "symlog axes (stated on the axes); % undefined when the Original mean CV is 0"})
 
 
 def fig_heatmap(V, plt):
     mets = ("f1", "f2", "hv", "igd_plus", "unique_pareto", "feasible", "runtime_s", "drone_energy_min_f2")
     rows = []
-    fig, axes = plt.subplots(2, 4, figsize=(13, 6.3))
+    fig, axes = plt.subplots(2, 4, figsize=(14, 7.6))
     cm = div_cmap()
     cm.set_bad(C_NA)
     for ax, m in zip(axes.flat, mets):
@@ -325,10 +539,10 @@ def fig_heatmap(V, plt):
     for ax in axes[1]:
         ax.set_xlabel("customers")
     fig.suptitle("Family x customer count: D3 % of instance means (orange = Proposed better, blue = Original "
-                 "better, grey = undefined)", y=1.0)
+                 "better, grey = undefined)", y=0.97)
     scope_note(axes[1, 0], "C, seeds 7-9. n = eligible pairs (both-feasible for *). Colour scale per panel "
                            "(95th percentile of |value|). Descriptive, not tests.", -0.25)
-    fig.tight_layout(h_pad=2.0)
+    fig.subplots_adjust(hspace=0.42, wspace=0.22, top=0.88, bottom=0.08, left=0.04, right=0.99)
     save(fig, "performance", "heatmap_family_x_customers", rows, {
         "status": "new", "purpose": "Where (family, size) the method gains or loses",
         "scope": "C, 16 family x size cells", "source": "verified D3 performance_long (family_x_customers)",
@@ -347,7 +561,11 @@ def fig_wtl(V, plt):
             n = w + t + l_
             rows.append({"dataset": ds, "metric": m, "wins": w, "ties": t, "losses": l_, "pairs": n})
             if not n:
-                ax.text(0.02, y, "N/A", va="center", fontsize=7)
+                why = ("N/A pooled: serial vs parallel sessions (per session: overview)" if m == "runtime_s" else
+                       "N/A in D3: seeds 1-6 keep no energy (D6-derived values: overview)"
+                       if m.startswith("drone_energy") else "N/A")
+                rows[-1]["na_reason"] = why
+                ax.text(2, y, why, va="center", fontsize=6.3, color="#555555")
                 continue
             left = 0
             for v, col in ((w, C_WIN), (t, C_TIE), (l_, C_LOSS)):
@@ -361,10 +579,10 @@ def fig_wtl(V, plt):
         ax.set_xlabel("share of paired comparisons (%)")
         ax.set_title(title)
     h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (C_WIN, C_TIE, C_LOSS)]
-    axes[1].legend(h, ["Proposed better (win)", "tie (D2 tolerance)", "Original better (loss)"], loc="lower right",
-                   frameon=True)
+    fig.legend(h, ["Proposed better (win)", "tie (D2 tolerance)", "Original better (loss)"], loc="upper center",
+               bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False)
     scope_note(axes[0], "Seed-level pairs with the D2/D3 tie tolerances. * both-feasible pairs only. Counts are "
-                        "descriptive; seeds of one problem are not independent.", -0.14)
+                        "descriptive; seeds of one problem are not independent.", fy=-0.07)
     fig.suptitle("Win / tie / loss of paired runs", y=1.0)
     save(fig, "performance", "win_tie_loss", rows, {
         "status": "updated (supersedes statistical_figures/hodges_lehmann_and_win_tie_loss W/T/L panel, seeds 1-6)",
@@ -475,13 +693,15 @@ def fig_vehicles(V, plt):
     axes[0].set_ylabel("% of instance means (fewer / shorter = positive)")
     axes[1].legend(fontsize=6.8)
     scope_note(axes[0], "C, both-feasible pairs, seeds 7-9. Dot on the zero line = exactly 0 % (truck counts are "
-                        "equal in every subset). Not available for seeds 1-6 (routes not stored), so no "
-                        "B panel. min-F1 and min-F2 are different solutions of the same run.", -0.2)
+                        "equal in every subset). No representative panel: the seed 1-6 records keep no distances (D6 derives "
+                        "them from the Stage D5 stored routes only for the overview and "
+                        "data/representative_seed1_6_derived_physical_metrics.csv). min-F1 and min-F2 are different "
+                        "solutions of the same run.", -0.2)
     fig.suptitle("Fleet size and travel distance of the extreme Pareto solutions", y=1.02)
     save(fig, "performance", "fleet_and_distance", rows, {
         "status": "new", "purpose": "Truck / drone counts and distances at the two extreme solutions",
         "scope": "C, both-feasible pairs", "source": "verified D3 performance_long",
-        "verification": "checked against D3 table03", "limitations": "B N/A (seeds 1-6 routes not stored)"})
+        "verification": "checked against D3 table03", "limitations": "C only; seed 1-6 records keep no distances (D6-derived values in data/)"})
 
 
 def fig_energy(V, plt):
@@ -797,7 +1017,8 @@ def fig_pareto_count(V, plt):
         ax.set_xticks(range(1, mx + 1))
         ax.set_xlabel("Pareto solutions per feasible run")
         ax.set_title(f"{c} customers")
-        ax.legend(fontsize=5.8)
+        ax.legend(fontsize=5.8, loc="upper right")
+        ax.set_ylim(0, 92)
     axes[0].set_ylabel("share of feasible runs (%)")
     scope_note(axes[0], "C, seeds 7-9, verified (the excluded K2 solution lowers one Proposed run from 2 to 1). "
                         "Runs without a feasible solution are not counted here (see feasibility/).", -0.22)
@@ -830,7 +1051,7 @@ def fig_front_origin(plt):
     ax.set_xticks(range(4), LEVELS)
     ax.set_xlabel("customers")
     ax.set_ylabel("verified final Pareto solutions")
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     scope_note(ax, "C, seeds 7-9, 1247 verified solutions (O = Original, P = Proposed). Origin as recorded by the "
                    "final method; the one excluded K2 solution was a DSDE-phase solution.", -0.18)
     ax.set_title("Where the verified final Pareto solutions come from")
@@ -893,7 +1114,7 @@ def fig_feas_rates(V, plt):
     axes[3].set_xlabel("customers")
     axes[3].set_ylabel("feasible runs (%)")
     axes[3].set_title("By size, with D4 test (problem level)")
-    axes[3].legend(fontsize=6, loc="lower left")
+    axes[3].legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False)
     scope_note(axes[0], "C, 239 problems x seeds 7-9, protocol B (original windows, final evaluator). Unchanged by "
                         "the K2 exclusion (the affected run stays feasible).", -0.22)
     fig.tight_layout()
@@ -1022,7 +1243,7 @@ def fig_addendum(plt):
 def fig_forest(V, plt):
     mets = [m for m, _ in METS if m != "feasible"]
     rows = []
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6), sharey=True)
     for ax, ds, title in ((axes[0], "C", "Full benchmark (239 problems), Holm family C1"),
                           (axes[1], "B", "Representative (4 problems x 8 seeds), exploratory")):
         ys = np.arange(len(mets))[::-1]
@@ -1039,25 +1260,33 @@ def fig_forest(V, plt):
                          "na_reason": t.get("na_reason") or t.get("pct_ci_na")})
             col = (C_P if r_ > 0 else C_O) if sig else "#9E9E9E"  # direction from the test statistic (r)
             if nan(est):
-                ax.text(-48, y, "HL N/A" + (f" (r={r_:+.2f})" if not nan(r_) else ""), va="center", fontsize=6.5,
-                        color="#777777")
+                why = ("N/A: two sessions (serial / parallel) not pooled; per-session tests in "
+                       "representative_tests" if ds == "B" and m == "runtime_s" else
+                       "N/A in D4: seeds 1-6 records keep no energy (D6 descriptive derivation: overview)"
+                       if ds == "B" and m.startswith("drone_energy") else
+                       "HL N/A" + (f" (r={r_:+.2f})" if not nan(r_) else ""))
+                rows[-1]["na_reason"] = rows[-1]["na_reason"] or why
+                ax.text(-57, y, why, va="center", fontsize=6.0, color="#555555",
+                        bbox=dict(fc="white", ec="none", pad=1.0))
                 continue
             if not nan(lo) and not nan(hi):
                 ax.plot([max(lo, -60), min(hi, 60)], [y, y], color=col, lw=1.6)
             ax.scatter(np.clip(est, -60, 60), y, color=col, s=28 + 60 * abs(r_ if not nan(r_) else 0), zorder=3,
                        marker="D" if sig else "o", edgecolor="white")
             p = fl(t.get("p_holm"))
-            ax.text(62, y, f"r={r_:+.2f}  pHolm={p:.2g}  n={t.get('n_units')}" + ("" if sig else
+            ax.text(68, y, f"r={r_:+.2f}  pHolm={p:.2g}  n={t.get('n_units')}" + ("" if sig else
                                                                                    (" raw<0.05" if raw else " n.s.")),
                     va="center", fontsize=6.3)
         ax.axvline(0, color="#333333", lw=0.8)
-        ax.set_xlim(-60, 110)
+        ax.set_xlim(-60, 120)
+        ax.set_xticks([-60, -40, -20, 0, 20, 40, 60])
         ax.set_yticks(ys, [LAB[m] + (" *" if m in BOTH else "") for m in mets])
         ax.set_xlabel("Hodges-Lehmann estimate of the problem-level % difference [95 % CI]")
         ax.set_title(title, fontsize=8.8)
+    sig_legend(fig, plt, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), frameon=False)
     scope_note(axes[0], "Diamond/colour = Holm-significant (orange Proposed better, blue Original better); grey = not "
                         "significant (not evidence of equality). Marker size ~ |rank-biserial r|. CI N/A when 95 % "
-                        "is not attainable. Clipped at +-60 %.", -0.14)
+                        "is not attainable. Clipped at +-60 %.", fy=-0.075)
     fig.suptitle("D4 problem-level tests (verified after the D5 K2 exclusion)", y=1.0)
     save(fig, "statistics", "forest_total", rows, {
         "status": "updated (supersedes statistical_figures/effect_sizes and hodges_lehmann_and_win_tie_loss, seeds "
@@ -1135,12 +1364,14 @@ def fig_forest_subsets(V, plt):
         ax.axvline(0, color="#333333", lw=0.8)
         ax.axhline(3.5, color="#CCCCCC", lw=0.8)
         ax.set_xlim(-80, 80)
+        ax.set_xticks([-80, -40, 0, 40, 80])
         ax.set_yticks(ys, [s[2] for s in subs])
         ax.set_title(LAB[m] + (" (pp)" if m == "feasible" else " (%)") + (" *" if m in BOTH else ""), fontsize=8.3)
+    sig_legend(fig, plt, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), frameon=False)
     scope_note(axes[1, 0], "HL estimate [95 % CI] per problem; diamond = Holm-significant within C2 (size) or C3 "
-                           "(family). Grey = not significant. Clipped at +-80.", -0.2)
+                           "(family). Grey = not significant. Clipped at +-80.", fy=-0.06)
     fig.suptitle("D4 estimates by customer count and family", y=1.0)
-    fig.tight_layout()
+    fig.tight_layout(w_pad=2.2)
     save(fig, "statistics", "forest_by_size_and_family", rows, {
         "status": "new", "purpose": "Size and family dependence of the effects",
         "scope": "C, Holm families C2 and C3", "source": "verified D4 tests",
@@ -1297,9 +1528,10 @@ def fig_ablation(plt):
         ax.set_yticks(ys, [LAB[m] for m in mets])
         ax.set_title(f"{mech}\n{g[0]['comparison'] if g else ''}", fontsize=7.8)
         ax.set_xlabel("HL paired % [CI] (positive = mechanism better)")
+    sig_legend(fig, plt, raw=True, better=("mechanism", "comparator"), loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.0), frameon=False)
     scope_note(axes[0], "D4 ablation, seeds 1-6, controlled records (EGECS / ES: 50 and 100 customers only). "
                         "Diamond = Holm-significant; pale = raw p < 0.05 only; grey = n.s. A1 and A2 have no "
-                        "separate controlled run: only their joint effect is shown.", -0.17)
+                        "separate controlled run: only their joint effect is shown.", fy=-0.09)
     fig.suptitle("Ablation: contribution of each mechanism (controlled comparisons)", y=1.03)
     save(fig, "ablation_mechanisms", "ablation_forest", rows, {
         "status": "updated (summarises mechanism_contributions/evolution_*, seeds 1-6; those are kept)",
@@ -1332,6 +1564,7 @@ def fig_phases(V, plt):
         axes[1].bar(j, t[1] / tot * 100, 0.6, color=C_P)
         axes[1].text(j, t[1] / tot * 100 + 0.05, f"{t[1] / tot * 100:.2f} %\n(unused FE {unused / 20:.0f} %)",
                      ha="center", fontsize=6.5)
+        axes[1].set_ylim(0, 8.2)
     axes[0].set_xticks(range(4), LEVELS)
     axes[0].set_ylabel("mean FE per Proposed run")
     axes[0].set_title("FE by phase (Proposed, budget 2000)")
@@ -1435,9 +1668,12 @@ def fig_es(V, plt):
         ax.set_xlabel("customers")
     axes[0].set_ylabel("share of Proposed runs (%)")
     axes[0].set_title("Pareto-ES stop reason")
-    axes[0].legend(fontsize=6.5)
+    axes[0].set_ylim(0, 122)
+    axes[0].set_yticks(range(0, 101, 20))
+    axes[0].legend(fontsize=6.5, loc="upper center", ncol=3)
     axes[1].set_title("ES points and their final-front contribution")
-    axes[1].legend(fontsize=6.5)
+    axes[1].legend(fontsize=6.5, loc="upper right", ncol=2)
+    axes[1].set_ylim(0, axes[1].get_ylim()[1] * 1.15)
     scope_note(axes[0], "C, 717 Proposed runs. The ES target counts evaluator-feasible points only; runs without a "
                         "feasible point never stop on the target. The D5 K2 exclusion removed one DSDE-phase "
                         "point, no ES point.", -0.2)
@@ -1549,6 +1785,38 @@ def write_data(V, S):
     write_csv(DATA / "runs_without_feasible_solution.csv",
               [{k: r[k] for k in ("dataset", "run_id", "instance", "family", "customers", "seed", "method", "cv")}
                for r in V["rows_c"] + V["rows_b"] if r["feasible"] != 1.0])
+    D_ = V["deriv"]
+    write_csv(DATA / "representative_seed1_6_derived_physical_metrics.csv", D_["rows"])
+    write_csv(DATA / "representative_derived_d3_comparisons.csv",
+              [x for x in D_["long_b"] if x["metric"] in PHYS + ("flight_min_f2", "hover_min_f2")])
+    (DATA / "representative_derivation_validation.json").write_text(
+        json.dumps({k: (float(v) if isinstance(v, float) else int(v)) for k, v in D_["validation"].items()}, indent=1))
+    write_csv(DATA / "metric_coverage.csv", COVERAGE)
+
+
+COVERAGE = [
+    {"metric": "F1, F2, HV, IGD+, Pareto count, min CV, feasibility, FE", "C (seeds 7-9)": "D2 records",
+     "B seeds 7-8": "D2 records", "B seeds 1-6": "seed 1-6 records (F2 experiment)",
+     "B seeds 1-8 comparison": "available (D3 / D4)", "note": ""},
+    {"metric": "runtime", "C (seeds 7-9)": "D2, 6 parallel workers", "B seeds 7-8": "D2, 6 parallel workers",
+     "B seeds 1-6": "serial, earlier session", "B seeds 1-8 comparison":
+         "N/A pooled; shown per session (seeds 1-6 serial, seeds 7-8 parallel)",
+     "note": "wall-clock of different sessions is not comparable, so D3 / D4 report it per session only"},
+    {"metric": "truck / drone counts (min-F1, min-F2 solution)", "C (seeds 7-9)": "D2 records",
+     "B seeds 7-8": "D2 records", "B seeds 1-6": "seed 1-6 records", "B seeds 1-8 comparison":
+         "available (D3)", "note": "D6 derivation reproduces the seed 1-6 counts exactly"},
+    {"metric": "truck km, drone km, drone energy (min-F1 / min-F2), flight / hover (min-F2)",
+     "C (seeds 7-9)": "D2 records", "B seeds 7-8": "D2 records",
+     "B seeds 1-6": "not in the seed 1-6 records (no routes); derived in D6 from the Stage D5 stored routes",
+     "B seeds 1-8 comparison": "D6 derived, labelled; D3 / D4 tables keep N/A (unchanged)",
+     "note": "derivation function reproduces all 1248 D2 Pareto solution records (max diff ~1e-12)"},
+    {"metric": "any metric of a run without a feasible solution", "C (seeds 7-9)": "N/A",
+     "B seeds 7-8": "N/A", "B seeds 1-6": "N/A", "B seeds 1-8 comparison": "pair not eligible",
+     "note": "never drawn as 0 (Pareto count is 0 by the D3 definition)"},
+    {"metric": "energy at 15 and 100 customers (B)", "C (seeds 7-9)": "-", "B seeds 7-8": "-", "B seeds 1-6": "-",
+     "B seeds 1-8 comparison": "N/A: no both-feasible pair (Ca1-2,3,15 has only Proposed-feasible runs, "
+                               "Ca1-2,3,100 none)", "note": ""},
+]
 
 
 # ======================================================================================== checks
@@ -1642,9 +1910,31 @@ def checks(V, S):
     chk("Earlier D6, D7, D8, D1-D5 outputs, algorithm and config unchanged; θ0 branch and tag intact",
         clean and code and th == "7f945be" and tag == "224571c", f"clean {clean}; code = tag {code}; θ0 {th}; "
                                                                   f"tag {tag}")
-    files = all((OUT / m["png"]).exists() and (OUT / m["svg"]).exists() and (OUT / m["data"]).exists()
-                for m in MANIFEST)
-    chk("Every figure has PNG (300 dpi), SVG and data", files, f"{len(MANIFEST)} figures")
+    files = all((OUT / m["png"]).exists() and (OUT / m["data"]).exists() and
+                all((OUT / v).exists() for v in m["vector_copies"].split(";") if v) for m in MANIFEST)
+    vec = [p for p in OUT.rglob("*") if p.suffix in (".svg", ".pdf")]
+    from PIL import Image
+    dpi_ok = all(round(Image.open(OUT / m["png"]).info.get("dpi", (0, 0))[0]) == 300 for m in MANIFEST)
+    chk("Every figure has a 300-dpi PNG and its data; no SVG / PDF unless --vector",
+        files and dpi_ok and (not vec if FORMATS == ["png"] else True),
+        f"{len(MANIFEST)} figures; vector files present: {len(vec)}; formats {'/'.join(FORMATS)}")
+    om = read(D6 / "figure_manifest.csv")
+    old_ok = len(om) == 37 and len(list(D6.glob("[!f]*/*.png"))) == 37 and all((D6 / f).exists() for m in om for f in m["files"].split(";") if f) and \
+        git("status", "--porcelain", "--", *[str((D6 / f).relative_to(REPO)) for m in om
+                                             for f in m["files"].split(";") if f]).stdout.strip() == "" and \
+        git("diff", "--quiet", "HEAD", "--", str((D6 / "figure_manifest.csv").relative_to(REPO))).returncode == 0
+    chk("All 37 earlier D6 figures are preserved unchanged (the earlier report said 36 in error)", old_ok, f"{len(om)} figures in ../figure_manifest.csv")
+    dv = V["deriv"]["validation"]
+    dok = dv["d2_pareto_solutions_compared"] == 1248 and max(v for k, v in dv.items() if k.startswith("max_abs")) \
+        < 1e-6 and dv["seed16_f1_f2_mismatches"] == 0 and dv["seed16_count_mismatches_vs_D3"] == 0 and \
+        dv["seed16_feasible_solutions"] == 63
+    same_other = all(K.same(x["pct_of_instance_means"], (lrow(V, "B", x["breakdown"], x["subset"], x["metric"]) or {})
+                            .get("pct_of_instance_means"), 1e-9)
+                     for x in V["deriv"]["long_b"] if x["metric"] not in PHYS)
+    chk("Seed 1-6 derivation: function reproduces all 1248 D2 Pareto records; seed 1-6 F1/F2 and fleet counts "
+        "reproduced; other B values unchanged", dok and same_other,
+        f"max diff {max(v for k, v in dv.items() if k.startswith('max_abs')):.1e}; "
+        f"{dv['seed16_runs_filled']} feasible seed 1-6 runs filled; other B rows equal: {same_other}")
     return out
 
 
@@ -1657,9 +1947,10 @@ def build() -> dict:
     plt = setup()
     with tempfile.TemporaryDirectory() as td:
         V = verified_layer(Path(td))
+    V["deriv"] = derive_seed16(V)
     S = verified_solutions()
     write_data(V, S)
-    for fn in (fig_overview, fig_instance_distributions, fig_heatmap, fig_wtl, fig_seed, fig_absolute, fig_vehicles,
+    for fn in (fig_overview, fig_instance_distributions, fig_cv_full, fig_heatmap, fig_wtl, fig_seed, fig_absolute, fig_vehicles,
                fig_energy, fig_efficiency, fig_representative, fig_pareto_count, fig_feas_rates, fig_four_class,
                fig_forest, fig_sig_matrix, fig_forest_subsets, fig_235, fig_rep_stats, fig_d3_vs_d4, fig_phases,
                fig_a1, fig_es, fig_validation):
@@ -1679,7 +1970,12 @@ def build() -> dict:
     return {"checks": chk, "stats": stats}
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--vector", action="store_true", help="also write PDF and SVG copies (default: PNG only)")
+    a = ap.parse_args(argv)
+    FORMATS[:] = ["png", "pdf", "svg"] if a.vector else ["png"]
     res = build()
     for c in res["checks"]:
         print(c["no"], c["status"], c["check"], "|", c["detail"])

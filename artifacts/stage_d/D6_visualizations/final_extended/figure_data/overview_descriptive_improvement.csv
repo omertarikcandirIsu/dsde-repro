@@ -18,6 +18,7 @@ B,unique_pareto,Pareto solutions,70.96774193548387,%,100.0,32,14/18/0,verified D
 B,cv,Min constraint violation,40.503068237796846,%,32.47774891379582,32,15/16/1,verified D3 performance_long (total)
 B,feasible,Feasibility,6.25,pp,N/A,32,2/30/0,verified D3 performance_long (total)
 B,total_fe,Function evaluations,19.165625,%,0.0,32,13/19/0,verified D3 performance_long (total)
-B,runtime_s,Runtime,N/A,%,N/A,32,nan/nan/nan,verified D3 performance_long (total)
-B,drone_energy_min_f1,Drone energy (min-F1 sol.),N/A,%,N/A,16,nan/nan/nan,verified D3 performance_long (total)
-B,drone_energy_min_f2,Drone energy (min-F2 sol.),N/A,%,N/A,16,nan/nan/nan,verified D3 performance_long (total)
+B,runtime_s,"seeds 1-6, serial: Runtime",39.01459845411255,%,42.784071514725355,24,24/0/0,"verified D3 performance_long (session: seeds 1-6 (serial, earlier session))"
+B,runtime_s,"seeds 7-8, parallel: Runtime",48.89988695244472,%,41.92996034462651,8,8/0/0,"verified D3 performance_long (session: seeds 7-8 (D2, 6 parallel workers))"
+B,drone_energy_min_f1,Drone energy (min-F1 sol.),-3.4242346914239734,%,-2.3586848057225076,16,2/1/13,D6: D3 function on seeds 1-6 values derived from stored routes + seeds 7-8 D2 records
+B,drone_energy_min_f2,Drone energy (min-F2 sol.),0.7797361441268358,%,1.1197112352477918,16,10/1/5,D6: D3 function on seeds 1-6 values derived from stored routes + seeds 7-8 D2 records
