@@ -813,7 +813,7 @@ MISSING = """# ENS001 D8 — limits of the stored records
 | Truck return to the depot, drone flight back to the recovery satellite (times) | **Derived** | Not timed by the source; derived at 30 and 10 km/h and hatched/marked as in D7. Their distance and energy are part of F2 in the source. |
 | Pickups on the truck | **Not in the source** | insert_sat.m loads only delivery parcels; drone pickups are not hauled by the truck. |
 | V1 per-candidate contribution | **Not recorded** | Only final-solution differences are shown. |
-| Truck payload profile over several satellites | **Does not occur** | Every feasible benchmark solution uses one truck trip to one satellite. |
+| Truck payload profile over several satellites | **Does not occur (seeds 1-6 scope)** | Every feasible seed 1-6 benchmark solution covered by this report uses one truck trip to one satellite. In the final scope (seeds 1-9) 8 feasible solutions use a truck trip to two satellites; see D8 final `technical_data/truck_visits.csv` and D9. |
 | 100 customers | **No feasible solution** | Not used in D8. |
 """
 

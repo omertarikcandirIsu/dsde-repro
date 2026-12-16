@@ -82,7 +82,7 @@ Nothing below was reconstructed, interpolated in time or filled with assumed val
 | Drone flight to the recovery satellite (time) | **Derived** | time_violate.m stops at the last customer; arrival derived at 10 km/h, `derived = 1`. Its energy is part of msecond.m. |
 | Pickups beyond the recovery satellite | **Outside the model horizon** | Pickups end at the recovery satellite; carrying them to the depot is not modelled (insert_sat.m loads deliveries only) and is not drawn. |
 | Two drone timings | **Source behaviour** | time_violate.m (queue) vs msecond.m (no queue) differ for {nd} of {nr} feasible drone routes (max {qd:.2f} min); D5 Eq. 25 vs time_violate for {nm}. All three are stored; events use time_violate only. Earlier D8 `timeline_differences.csv` is reproduced exactly. |
-| Multi-satellite truck trips | **Do not occur** | Every stored solution ({onets} of {nall}) uses one truck and one satellite; the source row-5 behaviour for multi-satellite trips therefore does not affect any drawn timeline. |
+| Multi-satellite truck trips | **Occur ({nmulti} of {nall})** | Every stored solution uses one truck; {onets} of {nall} trucks visit one satellite and {nmulti} visit two satellites (8 feasible, all Proposed Method, seeds 7-9; 97 diagnostic). For these the source row-5 timing (discrepancy row 5) is kept in the drawn timelines; its size is measured in D8 final `technical_data/row5_sensitivity.csv`. Corrected in D9 (`D9_research_closure/tables/documentation_corrections.csv`). |
 | Relaxed time windows (TWR) | **Not used** | Protocol B (original windows, theta = 5) everywhere. |
 | Group B at 15 and 100 customers | **No both-feasible seed** | 15: seeds 1-8 have no both-feasible pair; 100: no feasible solution in seeds 1-8. Earlier D7 maps (15: seed 3 final; 100: seed 1 diagnostic) are kept. |
 | Battery curve over time, energy decomposition, payload / technical charts | **D8 scope** | Not produced here; earlier D8 outputs are unchanged. |
@@ -101,6 +101,7 @@ def write_reports(stats, checks, sel_rows, manifest):
         nd=stats["timeline_departure_differs_msecond"], nr=stats["drone_routes_feasible"],
         qd=stats["max_queue_delay_min"], nm=stats["timeline_departure_differs_model"],
         onets=stats["solutions_one_truck_one_satellite"], nall=stats["stored_solutions"],
+        nmulti=stats["stored_solutions"] - stats["solutions_one_truck_one_satellite"],
         feasible=stats["feasible_simulations"]))
     figs = [m for m in manifest]
     rec = [

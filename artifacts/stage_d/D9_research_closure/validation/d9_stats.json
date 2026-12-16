@@ -1,0 +1,44 @@
+{
+ "base_commit": "7d5720c",
+ "truck_satellite": {
+  "feasible_solutions": 1310,
+  "feasible_trucks_1": 1310,
+  "feasible_max_sats_1": 1302,
+  "feasible_solutions_with_pickup_only_unvisited_start": 123,
+  "feasible_max_sats_2": 8,
+  "diagnostic_solutions": 907,
+  "diagnostic_trucks_1": 907,
+  "diagnostic_max_sats_1": 810,
+  "diagnostic_max_sats_2": 97,
+  "diagnostic_solutions_with_pickup_only_unvisited_start": 82,
+  "stored_solutions": 2217,
+  "two_sat_feasible_all_proposed": true,
+  "two_sat_feasible_seeds": [
+   7,
+   8,
+   9
+  ],
+  "two_sat_seed_le6": 11,
+  "two_sat_feasible_seed_le6": 0,
+  "pickup_only_drones_all_P": true,
+  "pickup_only_drones_initial_load_zero": true,
+  "pickup_only_drones": 205,
+  "delivery_demand_min_kg": 8.8,
+  "delivery_demand_max_kg": 80.0,
+  "delivery_demand_below_K1_all": true,
+  "instances": 239
+ },
+ "tables": {
+  "final_configuration": 34,
+  "model_code_mapping": 24,
+  "discrepancy_register": 28,
+  "limitations_register": 19,
+  "documentation_corrections": 8,
+  "master_results": 638,
+  "metric_dictionary": 32,
+  "artifact_index": 104,
+  "data_manifest": 333
+ },
+ "checks_pass": 15,
+ "checks_total": 15
+}

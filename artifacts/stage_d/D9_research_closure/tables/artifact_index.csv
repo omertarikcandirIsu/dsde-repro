@@ -1,0 +1,105 @@
+path,stage,purpose,tracked_files,bytes,types,last_commit_at_base
+artifacts/ablation_50_theta5,pre-D (ENS001 development),,108,18928664,.csv:49 .json:37 .log:1 .md:18 .py:2 .txt:1,354beeb
+artifacts/benchmark_100_theta0,pre-D (ENS001 development),,3,17432,.csv:1 .md:2,577156f
+artifacts/benchmark_15_100,pre-D (ENS001 development),,18,16047097,.csv:1 .json:2 .log:1 .md:2 .png:12,dfaa861
+artifacts/benchmark_30_50,pre-D (ENS001 development),,18,8126160,.csv:1 .json:2 .log:1 .md:2 .png:12,dfaa861
+artifacts/benchmark_50_100_theta5,pre-D (ENS001 development),,35,8917131,.csv:13 .json:12 .log:1 .md:6 .py:2 .txt:1,5c42b6c
+artifacts/ens001_a1,pre-D (ENS001 development),,13,17650666,.csv:3 .json:3 .log:1 .md:5 .txt:1,ec57a3e
+artifacts/ens001_a2,pre-D (ENS001 development),,19,40473767,.csv:5 .json:5 .log:1 .md:7 .txt:1,5cf75f8
+artifacts/ens001_a3,pre-D (ENS001 development),,19,48825033,.csv:5 .json:5 .log:1 .md:7 .txt:1,bebee41
+artifacts/ens001_a4,pre-D (ENS001 development),,13,18703265,.csv:3 .json:3 .log:1 .md:5 .txt:1,1bfbdc2
+artifacts/ens001_a5,pre-D (ENS001 development),,15,13831609,.csv:5 .json:3 .log:1 .md:5 .txt:1,a1b69d9
+artifacts/ens001_a6,pre-D (ENS001 development),,15,3028382,.csv:4 .json:6 .md:4 .txt:1,f7240e8
+artifacts/ens001_a7,pre-D (ENS001 development),,15,2904906,.csv:6 .json:4 .md:4 .txt:1,d91a827
+artifacts/ens001_a8,pre-D (ENS001 development),,16,2938069,.csv:6 .json:4 .md:5 .txt:1,2df66b5
+artifacts/ens001_a9,pre-D (ENS001 development),,12,221714,.csv:3 .json:2 .md:2 .txt:5,bb6f352
+artifacts/ens001_task2_task4,pre-D (ENS001 development),,4,22928,.json:1 .log:1 .md:1 .txt:1,2972f00
+artifacts/ens001_task5,pre-D (ENS001 development),,8,1927661,.csv:1 .json:2 .log:1 .md:3 .txt:1,b01f9f1
+artifacts/ens001_task7,pre-D (ENS001 development),,20,6181124,.csv:5 .json:6 .log:1 .md:7 .txt:1,e728633
+artifacts/f2_improvement,pre-D (ENS001 development),,30,339269,.csv:20 .json:2 .log:2 .md:4 .py:1 .txt:1,b5df3c0
+artifacts/fe_budget_sensitivity_theta5,pre-D (ENS001 development),,47,889616,.csv:19 .json:16 .log:1 .md:8 .py:2 .txt:1,7aed959
+artifacts/gen_rng_parity,pre-D (ENS001 development),,4,21340,.json:1 .md:2 .txt:1,e0796c2
+artifacts/matlab_100,pre-D (ENS001 development),,2,13279,.json:1 .md:1,e0796c2
+artifacts/matlab_100_theta0,pre-D (ENS001 development),,3,30052,.json:1 .md:1 .txt:1,577156f
+artifacts/matlab_parity,pre-D (ENS001 development),,1,2963,.md:1,577156f
+artifacts/route_elimination_A1_A2,pre-D (ENS001 development),,30,469982,.csv:20 .json:2 .log:2 .md:3 .py:1 .txt:2,6ebc25c
+artifacts/stage_B,pre-D (ENS001 development),,196,3388566,.csv:97 .json:24 .log:20 .md:25 .png:9 .py:3 .txt:16 .yaml:2,224571c
+artifacts/stage_d/D2_benchmark_evaluation,D2,"D2 benchmark (1434 runs, raw records and aggregates)",20,3174173,.csv:14 .json:1 .md:3 .py:2,7705dc5
+artifacts/stage_d/D2_benchmark_evaluation/experiment,D2,"D2 benchmark (1434 runs, raw records and aggregates)",1439,5471352,.gz:1434 .json:2 .lock:1 .log:1 .out:1,7705dc5
+artifacts/stage_d/D2_benchmark_evaluation/runner_tests,D2,"D2 benchmark (1434 runs, raw records and aggregates)",38,83840,.1797264294:1 .csv:1 .gz:22 .json:6 .lock:2 .log:2 .md:1 .out:3,7705dc5
+artifacts/stage_d/D3_performance_comparison,D3,D3 performance comparison (seeds 1-6 parent; final_d2; addendum),18,625999,.csv:14 .md:4,feae394
+artifacts/stage_d/D3_performance_comparison/addendum_feasibility,D3,D3 performance comparison (seeds 1-6 parent; final_d2; addendum),6,292838,.csv:5 .md:1,feae394
+artifacts/stage_d/D3_performance_comparison/final_d2,D3,D3 performance comparison (seeds 1-6 parent; final_d2; addendum),28,5729046,.csv:22 .json:1 .md:4 .xlsx:1,feae394
+artifacts/stage_d/D4_statistical_analysis,D4,D4 statistics (seeds 1-6 parent; final_d2),13,273865,.csv:9 .md:4,97a3425
+artifacts/stage_d/D4_statistical_analysis/final_d2,D4,D4 statistics (seeds 1-6 parent; final_d2),17,3390946,.csv:12 .json:1 .md:3 .xlsx:1,97a3425
+artifacts/stage_d/D5_constraint_validation,D5,"D5 constraint validation (seeds 1-6, closure, final_d2, K2 addendum)",23,168362,.csv:18 .json:1 .md:4,55a31a2
+artifacts/stage_d/D5_constraint_validation/addendum_k2_exclusion,D5,"D5 constraint validation (seeds 1-6, closure, final_d2, K2 addendum)",9,25590,.csv:7 .json:1 .md:1,55a31a2
+artifacts/stage_d/D5_constraint_validation/closure,D5,"D5 constraint validation (seeds 1-6, closure, final_d2, K2 addendum)",8,1714787,.csv:5 .json:1 .md:1 .txt:1,d7e6ecf
+artifacts/stage_d/D5_constraint_validation/data,D5,"D5 constraint validation (seeds 1-6, closure, final_d2, K2 addendum)",4,1160742,.csv:3 .json:1,0f5f091
+artifacts/stage_d/D5_constraint_validation/final_d2,D5,"D5 constraint validation (seeds 1-6, closure, final_d2, K2 addendum)",15,1972572,.csv:12 .json:1 .md:2,680bdc9
+artifacts/stage_d/D5_constraint_validation/raw_dsde_runs,D5,"D5 constraint validation (seeds 1-6, closure, final_d2, K2 addendum)",49,1149666,.csv:1 .pkl:48,0f5f091
+artifacts/stage_d/D6_visualizations,D6,D6 performance figures (earlier; final_extended),4,45653,.csv:1 .md:3,58d05dc
+artifacts/stage_d/D6_visualizations/computational_efficiency,D6,D6 performance figures (earlier; final_extended),2,320967,.png:2,b298993
+artifacts/stage_d/D6_visualizations/convergence,D6,D6 performance figures (earlier; final_extended),10,2987765,.png:10,b298993
+artifacts/stage_d/D6_visualizations/figure_data,D6,D6 performance figures (earlier; final_extended),44,2816866,.csv:43 .json:1,b298993
+artifacts/stage_d/D6_visualizations/final_extended,D6,D6 performance figures (earlier; final_extended),76,13246019,.csv:41 .json:2 .md:3 .png:30,58d05dc
+artifacts/stage_d/D6_visualizations/mechanism_contributions,D6,D6 performance figures (earlier; final_extended),12,1980674,.png:12,b298993
+artifacts/stage_d/D6_visualizations/pareto_fronts,D6,D6 performance figures (earlier; final_extended),7,981637,.png:7,b298993
+artifacts/stage_d/D6_visualizations/performance,D6,D6 performance figures (earlier; final_extended),4,956719,.png:4,b298993
+artifacts/stage_d/D6_visualizations/statistical_figures,D6,D6 performance figures (earlier; final_extended),2,404904,.png:2,b298993
+artifacts/stage_d/D7_route_simulation,D7,D7 route simulation (earlier; final_extended),5,38826,.csv:2 .md:3,d2563b0
+artifacts/stage_d/D7_route_simulation/a1_route_elimination,D7,D7 route simulation (earlier; final_extended),5,2986981,.png:5,8e3a635
+artifacts/stage_d/D7_route_simulation/animations,D7,D7 route simulation (earlier; final_extended),2,8816321,.gif:2,8e3a635
+artifacts/stage_d/D7_route_simulation/figure_data,D7,D7 route simulation (earlier; final_extended),31,117514,.csv:28 .json:3,8e3a635
+artifacts/stage_d/D7_route_simulation/final_extended,D7,D7 route simulation (earlier; final_extended),63,26926537,.csv:30 .gif:1 .gz:4 .json:1 .md:5 .png:22,d2563b0
+artifacts/stage_d/D7_route_simulation/method_comparisons,D7,D7 route simulation (earlier; final_extended),12,6504810,.png:12,8e3a635
+artifacts/stage_d/D7_route_simulation/route_maps,D7,D7 route simulation (earlier; final_extended),2,1269557,.png:2,8e3a635
+artifacts/stage_d/D7_route_simulation/v1_comparisons,D7,D7 route simulation (earlier; final_extended),4,1867497,.png:4,8e3a635
+artifacts/stage_d/D8_technical_visualizations,D8,D8 technical figures (earlier; final_extended),5,25903,.csv:2 .md:3,7d5720c
+artifacts/stage_d/D8_technical_visualizations/battery_energy_profiles,D8,D8 technical figures (earlier; final_extended),1,376160,.png:1,c6093f3
+artifacts/stage_d/D8_technical_visualizations/figure_data,D8,D8 technical figures (earlier; final_extended),16,413431,.csv:15 .json:1,c6093f3
+artifacts/stage_d/D8_technical_visualizations/final_extended,D8,D8 technical figures (earlier; final_extended),57,16078275,.csv:28 .gz:4 .json:1 .md:6 .png:18,7d5720c
+artifacts/stage_d/D8_technical_visualizations/load_energy_relationship,D8,D8 technical figures (earlier; final_extended),1,297900,.png:1,c6093f3
+artifacts/stage_d/D8_technical_visualizations/mechanism_impacts,D8,D8 technical figures (earlier; final_extended),2,557599,.png:2,c6093f3
+artifacts/stage_d/D8_technical_visualizations/operation_timeline,D8,D8 technical figures (earlier; final_extended),2,480236,.png:2,c6093f3
+artifacts/stage_d/D8_technical_visualizations/payload_profiles,D8,D8 technical figures (earlier; final_extended),1,212548,.png:1,c6093f3
+artifacts/stage_d/D8_technical_visualizations/technical_comparisons,D8,D8 technical figures (earlier; final_extended),2,942462,.png:2,c6093f3
+artifacts/stage_d/D8_technical_visualizations/time_windows,D8,D8 technical figures (earlier; final_extended),2,536402,.png:2,c6093f3
+artifacts/stage_d/D8_technical_visualizations/truck_payload,D8,D8 technical figures (earlier; final_extended),1,502935,.png:1,c6093f3
+artifacts/stage_d/preparation,preparation,"D1 closure, configuration freeze, regression record",10,485181,.csv:4 .md:3 .txt:2 .yaml:1,224571c
+artifacts/test_rerun,pre-D (ENS001 development),,2,2999,.txt:2,577156f
+artifacts/benchmark_100_theta0/figures/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/benchmark_100_theta0/run.log,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/benchmark_100_theta0/runs.json,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/ens001_task6/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_100__fe200__s1/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_100__fe200__s2/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_15__fe2000__s1/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_15__fe2000__s2/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_15__fe2000__s3/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_15__fe200__s1/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_15__fe200__s2/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_15__fe200__s3/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_30__fe2000__s1/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_30__fe2000__s2/diff.json,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_30__fe2000__s2/diff.md,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_30__fe2000__s2/matlab_batch.log,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_30__fe2000__s2/matlab_log.json.gz,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_30__fe2000__s2/python_log.json.gz,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/gen_rng_parity/Ca1-2_3_30__fe2000__s2/stream_meta.json,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/matlab_100/raw/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/matlab_100_theta0/raw/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/matlab_100_theta0/run_matrix.py,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/matlab_parity/junit.xml,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/matlab_parity/matlab_calls.json,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/matlab_parity/matlab_calls.log,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/matlab_parity/matlab_log_plugin.py,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/matlab_parity/pytest_raw.txt,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/proposed_task1/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/proposed_task2/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/proposed_task3/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/proposed_task4/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/proposed_task5/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/proposed_task6/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/proposed_task7/,untracked (pre-existing),not touched by D9; not indexed by content,0,,,
+artifacts/test_rerun/junit_matlab.xml,untracked (pre-existing),not touched by D9; not indexed by content,0,,,

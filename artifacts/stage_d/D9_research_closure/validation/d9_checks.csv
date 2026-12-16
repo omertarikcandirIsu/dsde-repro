@@ -1,0 +1,16 @@
+check,status,detail
+Base commit is the D8 commit,PASS,HEAD 7d5720c
+Tags and protected branch unchanged,PASS,224571c / a4125e9 / 7f945be
+No algorithm or upstream change since the final tag,PASS,"git diff ens001-final-v1..HEAD on baseline_py, proposed_method, DSDE-2EVRPLDTW-main"
+Final configuration values,PASS,"N 20, theta 5, 2000 / 1000 + 1000, ES 3, A1 A2 V1 on, A3 off"
+"No customer-count threshold, no Elite Selection or H2 component in proposed_method",PASS,text search over tracked proposed_method/*.py
+All stored solutions use one truck,PASS,2217 solutions
+Two-satellite trucks 105 = 8 feasible + 97 diagnostic,PASS,"feasible seeds [7, 8, 9]; all Proposed True"
+Earlier D8 one-satellite statement true for seeds 1-6,PASS,feasible two-satellite solutions with seed <= 6: 0
+Pickup-only sorties from unvisited satellites carry no initial load,PASS,"205 sorties; feasible solutions 123, diagnostic 82"
+Total delivery demand <= K1 in every instance,PASS,8.8-80.0 kg over 239 instances
+K2 exclusion recorded,PASS,"Cc1-6,4,100|s9|prop|pareto1 excluded; 0 of 391 D4 decisions change"
+Pareto-count % 42.33 (stored) vs 42.14 (verified),PASS,"group C total, % of instance means"
+Discrepancy log rows 1-17 all in the register,PASS,28 register entries
+Register statuses from the allowed set,PASS,"Not verifiable with existing records, Partially verified, Unresolved, Verified — Documentation discrepancy, Verified — Documented adaptation, Verified — Source behavior preserved, Verified — Source limitation"
+Documentation corrections applied,PASS,"DC01, DC03 text present; old text absent"
