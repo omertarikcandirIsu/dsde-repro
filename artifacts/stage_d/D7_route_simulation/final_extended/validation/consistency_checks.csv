@@ -1,0 +1,14 @@
+no,check,status,detail
+1,Unique runs; shared runs counted once,PASS,"1482 unique runs; C 1434, B 64, shared 16"
+2,Feasible simulations = D5-verified solutions,PASS,1310 feasible (D2 1247 = verified_solution_ids 1247; Stage D5 63); each once; unexpected 0
+3,K2-violating solution excluded from feasible simulations,PASS,"Cc1-6,4,100|s9|prop|pareto1: diagnostics only (excluded: K2 payload violation (D5 addendum 55a31a2)); same-run EGECS solution pareto2 kept"
+4,Per-solution route checks (all feasible simulations),PASS,"23 checks x 1310 solutions; failures 0: f1_eq_record, f2_eq_record, cv_eq_record, sorties_eq_record, trucks_eq_record, customers_once, visit_order_eq_route2, truck_route_integrity, depot_satellite_links, load_balance, drone_capacity_dynamic, truck_capacity, battery_msecond, battery_model, nearest_return, time_windows_time_violate, time_windows_model, sync_departure_after_ready, sync_model_eq25, events_non_decreasing_per_vehicle, lateness_eq_c4, f1_f2_route_metrics_eq_record, d5_model_verdict"
+5,Solution id <-> stored record (route2 hash),PASS,1247 hashes equal verified_solution_ids; mismatches 0
+6,D5 model verdict recomputed = recorded (not redefined),PASS,2217 solutions compared; differences 0
+7,Distance / energy / fleet = D2 records and D6 seed 1-6 derivation (same mechanism),PASS,"D2 (2131 solutions) max abs diff truck_km 5.0e-07, drone_km 5.0e-07, drone_energy_Wh_msecond 5.0e-07, drones 0.0e+00; D6 seed 1-6 derived (25 runs) max diff 4.9e-07 (data rounded to 1e-6)"
+8,"min-F1 / min-F2 solutions = D2 flags (separate solutions, never combined)",PASS,"0 differences; K2 run Cc1-6,4,100 s9 Proposed: pareto2 is min-F1 and min-F2 after the exclusion (as in D5 addendum)"
+9,Timeline views kept apart; earlier D8 timeline differences reproduced,PASS,"15529 feasible drone routes: time_violate vs msecond departure differ in 1061, D5 model (Eq. 25) vs time_violate in 621; all three stored per route, events use time_violate only; D8 rows 48, mismatches 0"
+10,"Earlier D7 solutions and A1 records reproduced (kept, not overwritten)",PASS,"24 earlier D7 solution ids found with equal F1/F2 (missing 0, different 0); 12/12 A1 operations match their attempt records, all route checks PASS before and after"
+11,Feasibility classes of group C pairs = D3 / D5 addendum,PASS,"{'neither feasible': 379, 'only Proposed feasible': 58, 'both feasible': 213, 'only Original feasible': 67}"
+12,"Protected work untouched (D1-D6, earlier D7/D8, algorithms, θ0 branch, tags)",PASS,tracked changes outside D7 final: 0; θ0 7f945be; ens001-final-v1 224571c
+13,Static figures PNG 300 dpi with data; vector copies only with --vector,PASS,22 PNG at 300 dpi; 1 GIF; vector copies 0

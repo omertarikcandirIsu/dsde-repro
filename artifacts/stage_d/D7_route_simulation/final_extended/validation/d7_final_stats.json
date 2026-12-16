@@ -1,0 +1,56 @@
+{
+ "runtime_s": 47.6,
+ "unique_runs": 1482,
+ "runs_C": 1434,
+ "runs_B": 64,
+ "runs_shared": 16,
+ "runs_with_feasible": 576,
+ "stored_solutions": 2217,
+ "feasible_simulations": 1310,
+ "feasible_D2": 1247,
+ "feasible_stageD5": 63,
+ "diagnostics": 907,
+ "diagnostic_status": {
+  "infeasible min-CV (diagnostic; run has no feasible solution)": 906,
+  "excluded: K2 payload violation (D5 addendum 55a31a2)": 1
+ },
+ "events_feasible": 182053,
+ "drone_routes_feasible": 15529,
+ "drone_routes_return_elsewhere": 11808,
+ "solutions_one_truck_one_satellite": 2112,
+ "timeline_departure_differs_msecond": 1061,
+ "timeline_departure_differs_model": 621,
+ "max_queue_delay_min": 17.370130548294657,
+ "min_queue_delay_min": 0.0,
+ "a1_seed16_operations": 12,
+ "a1_new_figures": [
+  "a1_30_seed4_a11",
+  "a1_30_seed5_a13",
+  "a1_50_seed2_a16",
+  "a1_50_seed5_a111",
+  "a1_50_seed6_a112"
+ ],
+ "a1_d2_successes": 104,
+ "a1_d2_after_stored": 59,
+ "a1_d2_elimination_origin_verified": 59,
+ "figures_png": 22,
+ "animations": 1,
+ "pair_classes_C": {
+  "neither feasible": 379,
+  "only Proposed feasible": 58,
+  "both feasible": 213,
+  "only Original feasible": 67
+ },
+ "data_bytes": {
+  "SCHEMA.md": 4491,
+  "diagnostics.json.gz": 1516030,
+  "drone_timing_views.csv.gz": 414840,
+  "instances.json.gz": 86301,
+  "run_index.csv": 295381,
+  "solution_index.csv": 926610,
+  "solutions.json.gz": 1684058
+ },
+ "checks_pass": 13,
+ "checks_total": 13,
+ "base_commit": "58d05dc"
+}

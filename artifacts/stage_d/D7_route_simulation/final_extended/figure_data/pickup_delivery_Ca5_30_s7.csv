@@ -1,0 +1,11 @@
+solution_id,drone,stop,customer,type,demand_kg,load_before_kg,load_after_kg
+"Ca5-3,5,30|s7|prop|pareto4",D4,1,24,pickup,1.0,0.0,1.0
+"Ca5-3,5,30|s7|prop|pareto4",D4,2,20,pickup,2.0,1.0,3.0
+"Ca5-3,5,30|s7|prop|pareto4",D4,3,16,pickup,2.0,3.0,5.0
+"Ca5-3,5,30|s7|prop|pareto4",D1,1,17,delivery,1.0,3.0,2.0
+"Ca5-3,5,30|s7|prop|pareto4",D1,2,22,pickup,1.0,2.0,3.0
+"Ca5-3,5,30|s7|prop|pareto4",D1,3,7,delivery,2.0,3.0,1.0
+"Ca5-3,5,30|s7|prop|pareto4",D1,4,6,pickup,1.0,1.0,2.0
+"Ca5-3,5,30|s7|prop|pareto4",D2,1,13,delivery,1.0,3.0,2.0
+"Ca5-3,5,30|s7|prop|pareto4",D2,2,9,delivery,1.0,2.0,1.0
+"Ca5-3,5,30|s7|prop|pareto4",D2,3,19,delivery,1.0,1.0,0.0
