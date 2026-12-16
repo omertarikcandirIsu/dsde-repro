@@ -1,0 +1,610 @@
+{
+ "solutions_feasible": 1310,
+ "solutions_diagnostic": 907,
+ "drone_routes_feasible": 15529,
+ "drone_legs_feasible": 80634,
+ "drone_routes_diagnostic": 8975,
+ "pair_classes": {
+  "neither feasible": 379,
+  "only Proposed feasible": 58,
+  "both feasible": 213,
+  "only Original feasible": 67
+ },
+ "pair_classes_group_B": {
+  "neither feasible": 14,
+  "only Proposed feasible": 2,
+  "both feasible": 16
+ },
+ "trucks_per_solution": {
+  "1": 2217
+ },
+ "two_satellite_trucks": {
+  "feasible": 8,
+  "diagnostic": 97
+ },
+ "multi_satellite_feasible_ids": [
+  "Ca4-2,3,30|s7|prop|pareto1",
+  "Ca4-2,3,30|s9|prop|pareto1",
+  "Ca4-2,3,30|s9|prop|pareto2",
+  "Cb3-3,5,30|s8|prop|pareto1",
+  "Cb3-3,5,50|s8|prop|pareto1",
+  "Cb3-3,5,50|s8|prop|pareto2",
+  "Cc1-2,3,100|s8|prop|pareto2",
+  "Cc1-2,3,100|s8|prop|pareto3"
+ ],
+ "drone_start_sats_feasible": {
+  "1": 1179,
+  "2": 131
+ },
+ "drone_end_sats_feasible": {
+  "1": 3,
+  "3": 594,
+  "2": 96,
+  "5": 233,
+  "4": 384
+ },
+ "drone_sats_total_feasible": {
+  "1": 2,
+  "3": 595,
+  "5": 254,
+  "4": 397,
+  "2": 62
+ },
+ "solutions_with_pickup_only_start_sat": {
+  "feasible": 123,
+  "diagnostic": 82
+ },
+ "routes_end_ne_start_feasible": 11808,
+ "max_total_delivery_kg": 80.0,
+ "min_total_delivery_kg": 8.8,
+ "battery_use_route_median": 0.5360200109683337,
+ "battery_use_route_max": 0.9997278270579765,
+ "hover_share_of_drone_energy": 0.05860720092494367,
+ "max_route_payload_kg": 10.0,
+ "routes_at_K2": 90,
+ "truck_cost_share_median": 0.11864749678853982,
+ "f2_max_abs_diff": 3.552713678800501e-15,
+ "tv_ms_diff": 1061,
+ "tv_ms_max": 17.37013098050514,
+ "eq25_tv_diff": 621,
+ "ms_arrival_after_l": 0,
+ "row5_feasible": [
+  {
+   "solution_id": "Ca4-2,3,30|s7|prop|pareto1",
+   "row5_shift_min": 1.439045137883646,
+   "c4_source_min": 0.0,
+   "c4_satellite_row_min": 0.0
+  },
+  {
+   "solution_id": "Ca4-2,3,30|s9|prop|pareto1",
+   "row5_shift_min": 1.439045137883646,
+   "c4_source_min": 0.0,
+   "c4_satellite_row_min": 0.0
+  },
+  {
+   "solution_id": "Ca4-2,3,30|s9|prop|pareto2",
+   "row5_shift_min": 1.264628812910182,
+   "c4_source_min": 0.0,
+   "c4_satellite_row_min": 0.0
+  },
+  {
+   "solution_id": "Cb3-3,5,30|s8|prop|pareto1",
+   "row5_shift_min": 4.357595149860593,
+   "c4_source_min": 0.0,
+   "c4_satellite_row_min": 0.0
+  },
+  {
+   "solution_id": "Cb3-3,5,50|s8|prop|pareto1",
+   "row5_shift_min": 5.542653792953804,
+   "c4_source_min": 0.0,
+   "c4_satellite_row_min": 0.0
+  },
+  {
+   "solution_id": "Cb3-3,5,50|s8|prop|pareto2",
+   "row5_shift_min": 5.542653792953804,
+   "c4_source_min": 0.0,
+   "c4_satellite_row_min": 0.0
+  },
+  {
+   "solution_id": "Cc1-2,3,100|s8|prop|pareto2",
+   "row5_shift_min": 1.5393501072070137,
+   "c4_source_min": 0.0,
+   "c4_satellite_row_min": 0.0
+  },
+  {
+   "solution_id": "Cc1-2,3,100|s8|prop|pareto3",
+   "row5_shift_min": 1.5393501072070137,
+   "c4_source_min": 0.0,
+   "c4_satellite_row_min": 0.0
+  }
+ ],
+ "row5_diagnostic_lower_c4": 2.0,
+ "a1_tradeoffs": 9,
+ "sync_example": "Cb3-3,5,30|s8|prop|pareto1",
+ "example_pair": "Cd1-2,3,50 s9",
+ "figures": 18,
+ "checks_pass": 15,
+ "checks": 15,
+ "paired": [
+  {
+   "solution": "min-F1",
+   "metric": "drone_Wh",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "84",
+   "equal": "20",
+   "proposed_higher": "109",
+   "median_pct": "0.33152",
+   "q1_pct": "-2.671916",
+   "q3_pct": "5.610888"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "drone_Wh",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "2",
+   "equal": "1",
+   "proposed_higher": "13",
+   "median_pct": "2.358685",
+   "q1_pct": "1.349388",
+   "q3_pct": "4.863171"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "flight_Wh",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "98",
+   "equal": "20",
+   "proposed_higher": "95",
+   "median_pct": "0.0",
+   "q1_pct": "-2.591749",
+   "q3_pct": "2.46225"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "flight_Wh",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "9",
+   "equal": "1",
+   "proposed_higher": "6",
+   "median_pct": "-0.939832",
+   "q1_pct": "-2.620113",
+   "q3_pct": "1.220479"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "hover_Wh",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "78",
+   "equal": "36",
+   "proposed_higher": "99",
+   "median_pct": "0.0",
+   "q1_pct": "-25.120948",
+   "q3_pct": "61.790225"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "hover_Wh",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "2",
+   "equal": "1",
+   "proposed_higher": "13",
+   "median_pct": "52.064891",
+   "q1_pct": "4.255529",
+   "q3_pct": "111.756958"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "max_battery_used_ratio",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "80",
+   "equal": "37",
+   "proposed_higher": "96",
+   "median_pct": "0.0",
+   "q1_pct": "-1.874277",
+   "q3_pct": "6.335587"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "max_battery_used_ratio",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "3",
+   "equal": "2",
+   "proposed_higher": "11",
+   "median_pct": "6.834425",
+   "q1_pct": "0.0",
+   "q3_pct": "10.541723"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "max_load_kg",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "54",
+   "equal": "99",
+   "proposed_higher": "60",
+   "median_pct": "0.0",
+   "q1_pct": "-1.351351",
+   "q3_pct": "8.695652"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "max_load_kg",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "3",
+   "equal": "10",
+   "proposed_higher": "3",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "truck_km",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "25",
+   "equal": "153",
+   "proposed_higher": "35",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "truck_km",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "0",
+   "equal": "16",
+   "proposed_higher": "0",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "drone_km",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "103",
+   "equal": "20",
+   "proposed_higher": "90",
+   "median_pct": "0.0",
+   "q1_pct": "-3.85055",
+   "q3_pct": "3.288093"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "drone_km",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "10",
+   "equal": "1",
+   "proposed_higher": "5",
+   "median_pct": "-2.536289",
+   "q1_pct": "-3.418707",
+   "q3_pct": "1.265034"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "drone_routes",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "46",
+   "equal": "110",
+   "proposed_higher": "57",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "5.0"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "drone_routes",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "6",
+   "equal": "8",
+   "proposed_higher": "2",
+   "median_pct": "0.0",
+   "q1_pct": "-8.125",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "ms_hover_min",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "79",
+   "equal": "36",
+   "proposed_higher": "98",
+   "median_pct": "0.0",
+   "q1_pct": "-27.210518",
+   "q3_pct": "75.148178"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "ms_hover_min",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "2",
+   "equal": "1",
+   "proposed_higher": "13",
+   "median_pct": "51.927402",
+   "q1_pct": "4.454284",
+   "q3_pct": "132.598871"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "drone_sats_total",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "19",
+   "equal": "180",
+   "proposed_higher": "14",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F1",
+   "metric": "drone_sats_total",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "0",
+   "equal": "16",
+   "proposed_higher": "0",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "drone_Wh",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "156",
+   "equal": "0",
+   "proposed_higher": "57",
+   "median_pct": "-2.588231",
+   "q1_pct": "-6.319819",
+   "q3_pct": "0.762353"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "drone_Wh",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "10",
+   "equal": "1",
+   "proposed_higher": "5",
+   "median_pct": "-1.119711",
+   "q1_pct": "-2.18808",
+   "q3_pct": "1.160961"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "flight_Wh",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "135",
+   "equal": "0",
+   "proposed_higher": "78",
+   "median_pct": "-1.239507",
+   "q1_pct": "-5.006852",
+   "q3_pct": "1.316258"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "flight_Wh",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "5",
+   "equal": "1",
+   "proposed_higher": "10",
+   "median_pct": "2.904816",
+   "q1_pct": "-0.823279",
+   "q3_pct": "4.562219"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "hover_Wh",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "126",
+   "equal": "26",
+   "proposed_higher": "61",
+   "median_pct": "-17.140291",
+   "q1_pct": "-53.834617",
+   "q3_pct": "10.444988"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "hover_Wh",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "12",
+   "equal": "1",
+   "proposed_higher": "3",
+   "median_pct": "-35.3161",
+   "q1_pct": "-55.08948",
+   "q3_pct": "-2.318633"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "max_battery_used_ratio",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "129",
+   "equal": "20",
+   "proposed_higher": "64",
+   "median_pct": "-2.348768",
+   "q1_pct": "-15.059241",
+   "q3_pct": "1.630411"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "max_battery_used_ratio",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "6",
+   "equal": "3",
+   "proposed_higher": "7",
+   "median_pct": "0.0",
+   "q1_pct": "-2.56036",
+   "q3_pct": "2.776711"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "max_load_kg",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "56",
+   "equal": "97",
+   "proposed_higher": "60",
+   "median_pct": "0.0",
+   "q1_pct": "-8.888889",
+   "q3_pct": "6.666667"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "max_load_kg",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "0",
+   "equal": "11",
+   "proposed_higher": "5",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "14.880952"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "truck_km",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "21",
+   "equal": "162",
+   "proposed_higher": "30",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "truck_km",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "0",
+   "equal": "16",
+   "proposed_higher": "0",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "drone_km",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "100",
+   "equal": "0",
+   "proposed_higher": "113",
+   "median_pct": "0.500496",
+   "q1_pct": "-4.117114",
+   "q3_pct": "4.15136"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "drone_km",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "6",
+   "equal": "1",
+   "proposed_higher": "9",
+   "median_pct": "0.55995",
+   "q1_pct": "-3.849758",
+   "q3_pct": "14.652704"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "drone_routes",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "18",
+   "equal": "43",
+   "proposed_higher": "152",
+   "median_pct": "11.111111",
+   "q1_pct": "0.0",
+   "q3_pct": "20.0"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "drone_routes",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "0",
+   "equal": "5",
+   "proposed_higher": "11",
+   "median_pct": "11.111111",
+   "q1_pct": "0.0",
+   "q3_pct": "16.25"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "ms_hover_min",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "126",
+   "equal": "27",
+   "proposed_higher": "60",
+   "median_pct": "-19.415051",
+   "q1_pct": "-52.791562",
+   "q3_pct": "5.665236"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "ms_hover_min",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "12",
+   "equal": "1",
+   "proposed_higher": "3",
+   "median_pct": "-27.696165",
+   "q1_pct": "-55.249658",
+   "q3_pct": "-2.054412"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "drone_sats_total",
+   "group": "C",
+   "pairs": "213",
+   "proposed_lower": "10",
+   "equal": "183",
+   "proposed_higher": "20",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  },
+  {
+   "solution": "min-F2",
+   "metric": "drone_sats_total",
+   "group": "B",
+   "pairs": "16",
+   "proposed_lower": "0",
+   "equal": "16",
+   "proposed_higher": "0",
+   "median_pct": "0.0",
+   "q1_pct": "0.0",
+   "q3_pct": "0.0"
+  }
+ ]
+}

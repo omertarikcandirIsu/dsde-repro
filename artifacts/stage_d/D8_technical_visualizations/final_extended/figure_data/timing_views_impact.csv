@@ -1,0 +1,5 @@
+metric,value,of,max_min
+arrival_shift_visits,3364,65105,17.370131
+eq25_energy_diff_routes,388,15529,
+msecond_arrival_after_l_visits,0,65105,-0.0
+time_violate_min_margin,0.0,65105,

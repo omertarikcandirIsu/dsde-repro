@@ -1,0 +1,27 @@
+metric,series,value,pairs
+drone_sats_total,Original DSDE min-F1,2,16
+drone_sats_total,Original DSDE min-F1,3,110
+drone_sats_total,Original DSDE min-F1,4,65
+drone_sats_total,Original DSDE min-F1,5,34
+drone_sats_total,Original DSDE min-F2,2,14
+drone_sats_total,Original DSDE min-F2,3,107
+drone_sats_total,Original DSDE min-F2,4,63
+drone_sats_total,Original DSDE min-F2,5,41
+drone_sats_total,Proposed Method min-F1,2,14
+drone_sats_total,Proposed Method min-F1,3,116
+drone_sats_total,Proposed Method min-F1,4,64
+drone_sats_total,Proposed Method min-F1,5,31
+drone_sats_total,Proposed Method min-F2,2,8
+drone_sats_total,Proposed Method min-F2,3,109
+drone_sats_total,Proposed Method min-F2,4,67
+drone_sats_total,Proposed Method min-F2,5,41
+drone_start_sats,Original DSDE min-F1,1,225
+drone_start_sats,Original DSDE min-F2,1,225
+drone_start_sats,Proposed Method min-F1,1,217
+drone_start_sats,Proposed Method min-F1,2,8
+drone_start_sats,Proposed Method min-F2,1,150
+drone_start_sats,Proposed Method min-F2,2,75
+share_routes_end_ne_start,orig min-f1,0.777778,225
+share_routes_end_ne_start,orig min-f2,0.777778,225
+share_routes_end_ne_start,prop min-f1,0.769231,225
+share_routes_end_ne_start,prop min-f2,0.733333,225

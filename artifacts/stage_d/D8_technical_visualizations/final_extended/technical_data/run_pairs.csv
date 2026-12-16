@@ -1,0 +1,742 @@
+instance,seed,customers_n,family,class,group_C,group_B,orig_minf1_id,orig_minf2_id,orig_diagnostic_id,prop_minf1_id,prop_minf2_id,prop_diagnostic_id
+"Ca1-2,3,100",1,100,Ca,neither feasible,0,1,,,"Ca1-2,3,100|s1|orig|stageD5-75",,,"Ca1-2,3,100|s1|prop|stageD5-76"
+"Ca1-2,3,100",2,100,Ca,neither feasible,0,1,,,"Ca1-2,3,100|s2|orig|stageD5-77",,,"Ca1-2,3,100|s2|prop|stageD5-78"
+"Ca1-2,3,100",3,100,Ca,neither feasible,0,1,,,"Ca1-2,3,100|s3|orig|stageD5-79",,,"Ca1-2,3,100|s3|prop|stageD5-80"
+"Ca1-2,3,100",4,100,Ca,neither feasible,0,1,,,"Ca1-2,3,100|s4|orig|stageD5-81",,,"Ca1-2,3,100|s4|prop|stageD5-82"
+"Ca1-2,3,100",5,100,Ca,neither feasible,0,1,,,"Ca1-2,3,100|s5|orig|stageD5-83",,,"Ca1-2,3,100|s5|prop|stageD5-84"
+"Ca1-2,3,100",6,100,Ca,neither feasible,0,1,,,"Ca1-2,3,100|s6|orig|stageD5-85",,,"Ca1-2,3,100|s6|prop|stageD5-86"
+"Ca1-2,3,100",7,100,Ca,neither feasible,1,1,,,"Ca1-2,3,100|s7|orig|min_cv_infeasible1",,,"Ca1-2,3,100|s7|prop|min_cv_infeasible1"
+"Ca1-2,3,100",8,100,Ca,neither feasible,1,1,,,"Ca1-2,3,100|s8|orig|min_cv_infeasible1",,,"Ca1-2,3,100|s8|prop|min_cv_infeasible1"
+"Ca1-2,3,100",9,100,Ca,neither feasible,1,0,,,"Ca1-2,3,100|s9|orig|min_cv_infeasible1",,,"Ca1-2,3,100|s9|prop|min_cv_infeasible1"
+"Ca1-2,3,15",1,15,Ca,neither feasible,0,1,,,"Ca1-2,3,15|s1|orig|stageD5-1",,,"Ca1-2,3,15|s1|prop|stageD5-2"
+"Ca1-2,3,15",2,15,Ca,neither feasible,0,1,,,"Ca1-2,3,15|s2|orig|stageD5-3",,,"Ca1-2,3,15|s2|prop|stageD5-4"
+"Ca1-2,3,15",3,15,Ca,only Proposed feasible,0,1,,,"Ca1-2,3,15|s3|orig|stageD5-5","Ca1-2,3,15|s3|prop|stageD5-6","Ca1-2,3,15|s3|prop|stageD5-6",
+"Ca1-2,3,15",4,15,Ca,neither feasible,0,1,,,"Ca1-2,3,15|s4|orig|stageD5-7",,,"Ca1-2,3,15|s4|prop|stageD5-8"
+"Ca1-2,3,15",5,15,Ca,neither feasible,0,1,,,"Ca1-2,3,15|s5|orig|stageD5-9",,,"Ca1-2,3,15|s5|prop|stageD5-10"
+"Ca1-2,3,15",6,15,Ca,neither feasible,0,1,,,"Ca1-2,3,15|s6|orig|stageD5-11",,,"Ca1-2,3,15|s6|prop|stageD5-12"
+"Ca1-2,3,15",7,15,Ca,only Proposed feasible,1,1,,,"Ca1-2,3,15|s7|orig|min_cv_infeasible1","Ca1-2,3,15|s7|prop|pareto1","Ca1-2,3,15|s7|prop|pareto1",
+"Ca1-2,3,15",8,15,Ca,neither feasible,1,1,,,"Ca1-2,3,15|s8|orig|min_cv_infeasible1",,,"Ca1-2,3,15|s8|prop|min_cv_infeasible1"
+"Ca1-2,3,15",9,15,Ca,neither feasible,1,0,,,"Ca1-2,3,15|s9|orig|min_cv_infeasible1",,,"Ca1-2,3,15|s9|prop|min_cv_infeasible1"
+"Ca1-2,3,30",1,30,Ca,both feasible,0,1,"Ca1-2,3,30|s1|orig|stageD5-13","Ca1-2,3,30|s1|orig|stageD5-13",,"Ca1-2,3,30|s1|prop|stageD5-14","Ca1-2,3,30|s1|prop|stageD5-15",
+"Ca1-2,3,30",2,30,Ca,both feasible,0,1,"Ca1-2,3,30|s2|orig|stageD5-17","Ca1-2,3,30|s2|orig|stageD5-16",,"Ca1-2,3,30|s2|prop|stageD5-19","Ca1-2,3,30|s2|prop|stageD5-21",
+"Ca1-2,3,30",3,30,Ca,both feasible,0,1,"Ca1-2,3,30|s3|orig|stageD5-22","Ca1-2,3,30|s3|orig|stageD5-22",,"Ca1-2,3,30|s3|prop|stageD5-23","Ca1-2,3,30|s3|prop|stageD5-24",
+"Ca1-2,3,30",4,30,Ca,both feasible,0,1,"Ca1-2,3,30|s4|orig|stageD5-25","Ca1-2,3,30|s4|orig|stageD5-25",,"Ca1-2,3,30|s4|prop|stageD5-29","Ca1-2,3,30|s4|prop|stageD5-26",
+"Ca1-2,3,30",5,30,Ca,both feasible,0,1,"Ca1-2,3,30|s5|orig|stageD5-31","Ca1-2,3,30|s5|orig|stageD5-30",,"Ca1-2,3,30|s5|prop|stageD5-32","Ca1-2,3,30|s5|prop|stageD5-33",
+"Ca1-2,3,30",6,30,Ca,both feasible,0,1,"Ca1-2,3,30|s6|orig|stageD5-34","Ca1-2,3,30|s6|orig|stageD5-34",,"Ca1-2,3,30|s6|prop|stageD5-36","Ca1-2,3,30|s6|prop|stageD5-37",
+"Ca1-2,3,30",7,30,Ca,both feasible,1,1,"Ca1-2,3,30|s7|orig|pareto1","Ca1-2,3,30|s7|orig|pareto1",,"Ca1-2,3,30|s7|prop|pareto1","Ca1-2,3,30|s7|prop|pareto3",
+"Ca1-2,3,30",8,30,Ca,both feasible,1,1,"Ca1-2,3,30|s8|orig|pareto1","Ca1-2,3,30|s8|orig|pareto1",,"Ca1-2,3,30|s8|prop|pareto1","Ca1-2,3,30|s8|prop|pareto3",
+"Ca1-2,3,30",9,30,Ca,both feasible,1,0,"Ca1-2,3,30|s9|orig|pareto1","Ca1-2,3,30|s9|orig|pareto1",,"Ca1-2,3,30|s9|prop|pareto1","Ca1-2,3,30|s9|prop|pareto3",
+"Ca1-2,3,50",1,50,Ca,both feasible,0,1,"Ca1-2,3,50|s1|orig|stageD5-39","Ca1-2,3,50|s1|orig|stageD5-38",,"Ca1-2,3,50|s1|prop|stageD5-42","Ca1-2,3,50|s1|prop|stageD5-41",
+"Ca1-2,3,50",2,50,Ca,both feasible,0,1,"Ca1-2,3,50|s2|orig|stageD5-45","Ca1-2,3,50|s2|orig|stageD5-44",,"Ca1-2,3,50|s2|prop|stageD5-48","Ca1-2,3,50|s2|prop|stageD5-47",
+"Ca1-2,3,50",3,50,Ca,both feasible,0,1,"Ca1-2,3,50|s3|orig|stageD5-53","Ca1-2,3,50|s3|orig|stageD5-50",,"Ca1-2,3,50|s3|prop|stageD5-55","Ca1-2,3,50|s3|prop|stageD5-54",
+"Ca1-2,3,50",4,50,Ca,both feasible,0,1,"Ca1-2,3,50|s4|orig|stageD5-59","Ca1-2,3,50|s4|orig|stageD5-58",,"Ca1-2,3,50|s4|prop|stageD5-62","Ca1-2,3,50|s4|prop|stageD5-63",
+"Ca1-2,3,50",5,50,Ca,both feasible,0,1,"Ca1-2,3,50|s5|orig|stageD5-65","Ca1-2,3,50|s5|orig|stageD5-64",,"Ca1-2,3,50|s5|prop|stageD5-67","Ca1-2,3,50|s5|prop|stageD5-66",
+"Ca1-2,3,50",6,50,Ca,both feasible,0,1,"Ca1-2,3,50|s6|orig|stageD5-69","Ca1-2,3,50|s6|orig|stageD5-70",,"Ca1-2,3,50|s6|prop|stageD5-73","Ca1-2,3,50|s6|prop|stageD5-71",
+"Ca1-2,3,50",7,50,Ca,both feasible,1,1,"Ca1-2,3,50|s7|orig|pareto1","Ca1-2,3,50|s7|orig|pareto3",,"Ca1-2,3,50|s7|prop|pareto1","Ca1-2,3,50|s7|prop|pareto4",
+"Ca1-2,3,50",8,50,Ca,both feasible,1,1,"Ca1-2,3,50|s8|orig|pareto1","Ca1-2,3,50|s8|orig|pareto2",,"Ca1-2,3,50|s8|prop|pareto1","Ca1-2,3,50|s8|prop|pareto3",
+"Ca1-2,3,50",9,50,Ca,both feasible,1,0,"Ca1-2,3,50|s9|orig|pareto1","Ca1-2,3,50|s9|orig|pareto3",,"Ca1-2,3,50|s9|prop|pareto1","Ca1-2,3,50|s9|prop|pareto3",
+"Ca1-3,5,100",7,100,Ca,neither feasible,1,0,,,"Ca1-3,5,100|s7|orig|min_cv_infeasible1",,,"Ca1-3,5,100|s7|prop|min_cv_infeasible1"
+"Ca1-3,5,100",8,100,Ca,neither feasible,1,0,,,"Ca1-3,5,100|s8|orig|min_cv_infeasible1",,,"Ca1-3,5,100|s8|prop|min_cv_infeasible1"
+"Ca1-3,5,100",9,100,Ca,neither feasible,1,0,,,"Ca1-3,5,100|s9|orig|min_cv_infeasible1",,,"Ca1-3,5,100|s9|prop|min_cv_infeasible1"
+"Ca1-3,5,15",7,15,Ca,only Original feasible,1,0,"Ca1-3,5,15|s7|orig|pareto1","Ca1-3,5,15|s7|orig|pareto2",,,,"Ca1-3,5,15|s7|prop|min_cv_infeasible1"
+"Ca1-3,5,15",8,15,Ca,only Original feasible,1,0,"Ca1-3,5,15|s8|orig|pareto1","Ca1-3,5,15|s8|orig|pareto2",,,,"Ca1-3,5,15|s8|prop|min_cv_infeasible1"
+"Ca1-3,5,15",9,15,Ca,only Original feasible,1,0,"Ca1-3,5,15|s9|orig|pareto1","Ca1-3,5,15|s9|orig|pareto2",,,,"Ca1-3,5,15|s9|prop|min_cv_infeasible1"
+"Ca1-3,5,30",7,30,Ca,both feasible,1,0,"Ca1-3,5,30|s7|orig|pareto1","Ca1-3,5,30|s7|orig|pareto2",,"Ca1-3,5,30|s7|prop|pareto1","Ca1-3,5,30|s7|prop|pareto3",
+"Ca1-3,5,30",8,30,Ca,both feasible,1,0,"Ca1-3,5,30|s8|orig|pareto1","Ca1-3,5,30|s8|orig|pareto2",,"Ca1-3,5,30|s8|prop|pareto1","Ca1-3,5,30|s8|prop|pareto4",
+"Ca1-3,5,30",9,30,Ca,both feasible,1,0,"Ca1-3,5,30|s9|orig|pareto1","Ca1-3,5,30|s9|orig|pareto2",,"Ca1-3,5,30|s9|prop|pareto1","Ca1-3,5,30|s9|prop|pareto3",
+"Ca1-3,5,50",7,50,Ca,both feasible,1,0,"Ca1-3,5,50|s7|orig|pareto1","Ca1-3,5,50|s7|orig|pareto1",,"Ca1-3,5,50|s7|prop|pareto1","Ca1-3,5,50|s7|prop|pareto2",
+"Ca1-3,5,50",8,50,Ca,both feasible,1,0,"Ca1-3,5,50|s8|orig|pareto1","Ca1-3,5,50|s8|orig|pareto5",,"Ca1-3,5,50|s8|prop|pareto1","Ca1-3,5,50|s8|prop|pareto4",
+"Ca1-3,5,50",9,50,Ca,only Original feasible,1,0,"Ca1-3,5,50|s9|orig|pareto1","Ca1-3,5,50|s9|orig|pareto3",,,,"Ca1-3,5,50|s9|prop|min_cv_infeasible1"
+"Ca1-6,4,100",7,100,Ca,neither feasible,1,0,,,"Ca1-6,4,100|s7|orig|min_cv_infeasible1",,,"Ca1-6,4,100|s7|prop|min_cv_infeasible1"
+"Ca1-6,4,100",8,100,Ca,neither feasible,1,0,,,"Ca1-6,4,100|s8|orig|min_cv_infeasible1",,,"Ca1-6,4,100|s8|prop|min_cv_infeasible1"
+"Ca1-6,4,100",9,100,Ca,neither feasible,1,0,,,"Ca1-6,4,100|s9|orig|min_cv_infeasible1",,,"Ca1-6,4,100|s9|prop|min_cv_infeasible1"
+"Ca1-6,4,15",7,15,Ca,only Original feasible,1,0,"Ca1-6,4,15|s7|orig|pareto1","Ca1-6,4,15|s7|orig|pareto1",,,,"Ca1-6,4,15|s7|prop|min_cv_infeasible1"
+"Ca1-6,4,15",8,15,Ca,neither feasible,1,0,,,"Ca1-6,4,15|s8|orig|min_cv_infeasible1",,,"Ca1-6,4,15|s8|prop|min_cv_infeasible1"
+"Ca1-6,4,15",9,15,Ca,only Original feasible,1,0,"Ca1-6,4,15|s9|orig|pareto1","Ca1-6,4,15|s9|orig|pareto2",,,,"Ca1-6,4,15|s9|prop|min_cv_infeasible1"
+"Ca1-6,4,30",7,30,Ca,both feasible,1,0,"Ca1-6,4,30|s7|orig|pareto1","Ca1-6,4,30|s7|orig|pareto2",,"Ca1-6,4,30|s7|prop|pareto1","Ca1-6,4,30|s7|prop|pareto3",
+"Ca1-6,4,30",8,30,Ca,both feasible,1,0,"Ca1-6,4,30|s8|orig|pareto1","Ca1-6,4,30|s8|orig|pareto1",,"Ca1-6,4,30|s8|prop|pareto1","Ca1-6,4,30|s8|prop|pareto3",
+"Ca1-6,4,30",9,30,Ca,only Original feasible,1,0,"Ca1-6,4,30|s9|orig|pareto1","Ca1-6,4,30|s9|orig|pareto2",,,,"Ca1-6,4,30|s9|prop|min_cv_infeasible1"
+"Ca1-6,4,50",7,50,Ca,neither feasible,1,0,,,"Ca1-6,4,50|s7|orig|min_cv_infeasible1",,,"Ca1-6,4,50|s7|prop|min_cv_infeasible1"
+"Ca1-6,4,50",8,50,Ca,neither feasible,1,0,,,"Ca1-6,4,50|s8|orig|min_cv_infeasible1",,,"Ca1-6,4,50|s8|prop|min_cv_infeasible1"
+"Ca1-6,4,50",9,50,Ca,neither feasible,1,0,,,"Ca1-6,4,50|s9|orig|min_cv_infeasible1",,,"Ca1-6,4,50|s9|prop|min_cv_infeasible1"
+"Ca2-2,3,100",7,100,Ca,neither feasible,1,0,,,"Ca2-2,3,100|s7|orig|min_cv_infeasible1",,,"Ca2-2,3,100|s7|prop|min_cv_infeasible1"
+"Ca2-2,3,100",8,100,Ca,neither feasible,1,0,,,"Ca2-2,3,100|s8|orig|min_cv_infeasible1",,,"Ca2-2,3,100|s8|prop|min_cv_infeasible1"
+"Ca2-2,3,100",9,100,Ca,neither feasible,1,0,,,"Ca2-2,3,100|s9|orig|min_cv_infeasible1",,,"Ca2-2,3,100|s9|prop|min_cv_infeasible1"
+"Ca2-2,3,15",7,15,Ca,neither feasible,1,0,,,"Ca2-2,3,15|s7|orig|min_cv_infeasible1",,,"Ca2-2,3,15|s7|prop|min_cv_infeasible1"
+"Ca2-2,3,15",8,15,Ca,neither feasible,1,0,,,"Ca2-2,3,15|s8|orig|min_cv_infeasible1",,,"Ca2-2,3,15|s8|prop|min_cv_infeasible1"
+"Ca2-2,3,15",9,15,Ca,neither feasible,1,0,,,"Ca2-2,3,15|s9|orig|min_cv_infeasible1",,,"Ca2-2,3,15|s9|prop|min_cv_infeasible1"
+"Ca2-2,3,30",7,30,Ca,both feasible,1,0,"Ca2-2,3,30|s7|orig|pareto1","Ca2-2,3,30|s7|orig|pareto2",,"Ca2-2,3,30|s7|prop|pareto1","Ca2-2,3,30|s7|prop|pareto3",
+"Ca2-2,3,30",8,30,Ca,only Proposed feasible,1,0,,,"Ca2-2,3,30|s8|orig|min_cv_infeasible1","Ca2-2,3,30|s8|prop|pareto1","Ca2-2,3,30|s8|prop|pareto3",
+"Ca2-2,3,30",9,30,Ca,both feasible,1,0,"Ca2-2,3,30|s9|orig|pareto1","Ca2-2,3,30|s9|orig|pareto2",,"Ca2-2,3,30|s9|prop|pareto1","Ca2-2,3,30|s9|prop|pareto4",
+"Ca2-2,3,50",7,50,Ca,both feasible,1,0,"Ca2-2,3,50|s7|orig|pareto1","Ca2-2,3,50|s7|orig|pareto3",,"Ca2-2,3,50|s7|prop|pareto1","Ca2-2,3,50|s7|prop|pareto3",
+"Ca2-2,3,50",8,50,Ca,both feasible,1,0,"Ca2-2,3,50|s8|orig|pareto1","Ca2-2,3,50|s8|orig|pareto1",,"Ca2-2,3,50|s8|prop|pareto1","Ca2-2,3,50|s8|prop|pareto4",
+"Ca2-2,3,50",9,50,Ca,both feasible,1,0,"Ca2-2,3,50|s9|orig|pareto1","Ca2-2,3,50|s9|orig|pareto2",,"Ca2-2,3,50|s9|prop|pareto1","Ca2-2,3,50|s9|prop|pareto3",
+"Ca2-3,5,100",7,100,Ca,neither feasible,1,0,,,"Ca2-3,5,100|s7|orig|min_cv_infeasible1",,,"Ca2-3,5,100|s7|prop|min_cv_infeasible1"
+"Ca2-3,5,100",8,100,Ca,neither feasible,1,0,,,"Ca2-3,5,100|s8|orig|min_cv_infeasible1",,,"Ca2-3,5,100|s8|prop|min_cv_infeasible1"
+"Ca2-3,5,100",9,100,Ca,neither feasible,1,0,,,"Ca2-3,5,100|s9|orig|min_cv_infeasible1",,,"Ca2-3,5,100|s9|prop|min_cv_infeasible1"
+"Ca2-3,5,15",7,15,Ca,both feasible,1,0,"Ca2-3,5,15|s7|orig|pareto1","Ca2-3,5,15|s7|orig|pareto1",,"Ca2-3,5,15|s7|prop|pareto1","Ca2-3,5,15|s7|prop|pareto3",
+"Ca2-3,5,15",8,15,Ca,both feasible,1,0,"Ca2-3,5,15|s8|orig|pareto1","Ca2-3,5,15|s8|orig|pareto1",,"Ca2-3,5,15|s8|prop|pareto1","Ca2-3,5,15|s8|prop|pareto3",
+"Ca2-3,5,15",9,15,Ca,both feasible,1,0,"Ca2-3,5,15|s9|orig|pareto1","Ca2-3,5,15|s9|orig|pareto1",,"Ca2-3,5,15|s9|prop|pareto1","Ca2-3,5,15|s9|prop|pareto3",
+"Ca2-3,5,30",7,30,Ca,both feasible,1,0,"Ca2-3,5,30|s7|orig|pareto1","Ca2-3,5,30|s7|orig|pareto2",,"Ca2-3,5,30|s7|prop|pareto1","Ca2-3,5,30|s7|prop|pareto2",
+"Ca2-3,5,30",8,30,Ca,both feasible,1,0,"Ca2-3,5,30|s8|orig|pareto1","Ca2-3,5,30|s8|orig|pareto1",,"Ca2-3,5,30|s8|prop|pareto1","Ca2-3,5,30|s8|prop|pareto1",
+"Ca2-3,5,30",9,30,Ca,both feasible,1,0,"Ca2-3,5,30|s9|orig|pareto1","Ca2-3,5,30|s9|orig|pareto3",,"Ca2-3,5,30|s9|prop|pareto1","Ca2-3,5,30|s9|prop|pareto3",
+"Ca2-3,5,50",7,50,Ca,neither feasible,1,0,,,"Ca2-3,5,50|s7|orig|min_cv_infeasible1",,,"Ca2-3,5,50|s7|prop|min_cv_infeasible1"
+"Ca2-3,5,50",8,50,Ca,neither feasible,1,0,,,"Ca2-3,5,50|s8|orig|min_cv_infeasible1",,,"Ca2-3,5,50|s8|prop|min_cv_infeasible1"
+"Ca2-3,5,50",9,50,Ca,neither feasible,1,0,,,"Ca2-3,5,50|s9|orig|min_cv_infeasible1",,,"Ca2-3,5,50|s9|prop|min_cv_infeasible1"
+"Ca2-6,4,100",7,100,Ca,neither feasible,1,0,,,"Ca2-6,4,100|s7|orig|min_cv_infeasible1",,,"Ca2-6,4,100|s7|prop|min_cv_infeasible1"
+"Ca2-6,4,100",8,100,Ca,neither feasible,1,0,,,"Ca2-6,4,100|s8|orig|min_cv_infeasible1",,,"Ca2-6,4,100|s8|prop|min_cv_infeasible1"
+"Ca2-6,4,100",9,100,Ca,neither feasible,1,0,,,"Ca2-6,4,100|s9|orig|min_cv_infeasible1",,,"Ca2-6,4,100|s9|prop|min_cv_infeasible1"
+"Ca2-6,4,15",7,15,Ca,neither feasible,1,0,,,"Ca2-6,4,15|s7|orig|min_cv_infeasible1",,,"Ca2-6,4,15|s7|prop|min_cv_infeasible1"
+"Ca2-6,4,15",8,15,Ca,both feasible,1,0,"Ca2-6,4,15|s8|orig|pareto1","Ca2-6,4,15|s8|orig|pareto2",,"Ca2-6,4,15|s8|prop|pareto1","Ca2-6,4,15|s8|prop|pareto3",
+"Ca2-6,4,15",9,15,Ca,only Original feasible,1,0,"Ca2-6,4,15|s9|orig|pareto1","Ca2-6,4,15|s9|orig|pareto2",,,,"Ca2-6,4,15|s9|prop|min_cv_infeasible1"
+"Ca2-6,4,30",7,30,Ca,neither feasible,1,0,,,"Ca2-6,4,30|s7|orig|min_cv_infeasible1",,,"Ca2-6,4,30|s7|prop|min_cv_infeasible1"
+"Ca2-6,4,30",8,30,Ca,only Proposed feasible,1,0,,,"Ca2-6,4,30|s8|orig|min_cv_infeasible1","Ca2-6,4,30|s8|prop|pareto1","Ca2-6,4,30|s8|prop|pareto2",
+"Ca2-6,4,30",9,30,Ca,only Proposed feasible,1,0,,,"Ca2-6,4,30|s9|orig|min_cv_infeasible1","Ca2-6,4,30|s9|prop|pareto1","Ca2-6,4,30|s9|prop|pareto3",
+"Ca2-6,4,50",7,50,Ca,neither feasible,1,0,,,"Ca2-6,4,50|s7|orig|min_cv_infeasible1",,,"Ca2-6,4,50|s7|prop|min_cv_infeasible1"
+"Ca2-6,4,50",8,50,Ca,only Proposed feasible,1,0,,,"Ca2-6,4,50|s8|orig|min_cv_infeasible1","Ca2-6,4,50|s8|prop|pareto1","Ca2-6,4,50|s8|prop|pareto3",
+"Ca2-6,4,50",9,50,Ca,only Proposed feasible,1,0,,,"Ca2-6,4,50|s9|orig|min_cv_infeasible1","Ca2-6,4,50|s9|prop|pareto1","Ca2-6,4,50|s9|prop|pareto2",
+"Ca3-2,3,100",7,100,Ca,neither feasible,1,0,,,"Ca3-2,3,100|s7|orig|min_cv_infeasible1",,,"Ca3-2,3,100|s7|prop|min_cv_infeasible1"
+"Ca3-2,3,100",8,100,Ca,neither feasible,1,0,,,"Ca3-2,3,100|s8|orig|min_cv_infeasible1",,,"Ca3-2,3,100|s8|prop|min_cv_infeasible1"
+"Ca3-2,3,100",9,100,Ca,neither feasible,1,0,,,"Ca3-2,3,100|s9|orig|min_cv_infeasible1",,,"Ca3-2,3,100|s9|prop|min_cv_infeasible1"
+"Ca3-2,3,15",7,15,Ca,only Proposed feasible,1,0,,,"Ca3-2,3,15|s7|orig|min_cv_infeasible1","Ca3-2,3,15|s7|prop|pareto1","Ca3-2,3,15|s7|prop|pareto2",
+"Ca3-2,3,15",8,15,Ca,both feasible,1,0,"Ca3-2,3,15|s8|orig|pareto1","Ca3-2,3,15|s8|orig|pareto1",,"Ca3-2,3,15|s8|prop|pareto1","Ca3-2,3,15|s8|prop|pareto2",
+"Ca3-2,3,15",9,15,Ca,both feasible,1,0,"Ca3-2,3,15|s9|orig|pareto1","Ca3-2,3,15|s9|orig|pareto1",,"Ca3-2,3,15|s9|prop|pareto1","Ca3-2,3,15|s9|prop|pareto2",
+"Ca3-2,3,30",7,30,Ca,both feasible,1,0,"Ca3-2,3,30|s7|orig|pareto1","Ca3-2,3,30|s7|orig|pareto3",,"Ca3-2,3,30|s7|prop|pareto1","Ca3-2,3,30|s7|prop|pareto2",
+"Ca3-2,3,30",8,30,Ca,both feasible,1,0,"Ca3-2,3,30|s8|orig|pareto1","Ca3-2,3,30|s8|orig|pareto1",,"Ca3-2,3,30|s8|prop|pareto1","Ca3-2,3,30|s8|prop|pareto1",
+"Ca3-2,3,30",9,30,Ca,both feasible,1,0,"Ca3-2,3,30|s9|orig|pareto1","Ca3-2,3,30|s9|orig|pareto3",,"Ca3-2,3,30|s9|prop|pareto1","Ca3-2,3,30|s9|prop|pareto3",
+"Ca3-2,3,50",7,50,Ca,both feasible,1,0,"Ca3-2,3,50|s7|orig|pareto1","Ca3-2,3,50|s7|orig|pareto3",,"Ca3-2,3,50|s7|prop|pareto1","Ca3-2,3,50|s7|prop|pareto3",
+"Ca3-2,3,50",8,50,Ca,both feasible,1,0,"Ca3-2,3,50|s8|orig|pareto1","Ca3-2,3,50|s8|orig|pareto3",,"Ca3-2,3,50|s8|prop|pareto1","Ca3-2,3,50|s8|prop|pareto3",
+"Ca3-2,3,50",9,50,Ca,both feasible,1,0,"Ca3-2,3,50|s9|orig|pareto1","Ca3-2,3,50|s9|orig|pareto4",,"Ca3-2,3,50|s9|prop|pareto1","Ca3-2,3,50|s9|prop|pareto4",
+"Ca3-3,5,100",7,100,Ca,neither feasible,1,0,,,"Ca3-3,5,100|s7|orig|min_cv_infeasible1",,,"Ca3-3,5,100|s7|prop|min_cv_infeasible1"
+"Ca3-3,5,100",8,100,Ca,neither feasible,1,0,,,"Ca3-3,5,100|s8|orig|min_cv_infeasible1",,,"Ca3-3,5,100|s8|prop|min_cv_infeasible1"
+"Ca3-3,5,100",9,100,Ca,neither feasible,1,0,,,"Ca3-3,5,100|s9|orig|min_cv_infeasible1",,,"Ca3-3,5,100|s9|prop|min_cv_infeasible1"
+"Ca3-3,5,15",7,15,Ca,only Proposed feasible,1,0,,,"Ca3-3,5,15|s7|orig|min_cv_infeasible1","Ca3-3,5,15|s7|prop|pareto1","Ca3-3,5,15|s7|prop|pareto2",
+"Ca3-3,5,15",8,15,Ca,neither feasible,1,0,,,"Ca3-3,5,15|s8|orig|min_cv_infeasible1",,,"Ca3-3,5,15|s8|prop|min_cv_infeasible1"
+"Ca3-3,5,15",9,15,Ca,neither feasible,1,0,,,"Ca3-3,5,15|s9|orig|min_cv_infeasible1",,,"Ca3-3,5,15|s9|prop|min_cv_infeasible1"
+"Ca3-3,5,30",7,30,Ca,both feasible,1,0,"Ca3-3,5,30|s7|orig|pareto1","Ca3-3,5,30|s7|orig|pareto1",,"Ca3-3,5,30|s7|prop|pareto1","Ca3-3,5,30|s7|prop|pareto2",
+"Ca3-3,5,30",8,30,Ca,both feasible,1,0,"Ca3-3,5,30|s8|orig|pareto1","Ca3-3,5,30|s8|orig|pareto2",,"Ca3-3,5,30|s8|prop|pareto1","Ca3-3,5,30|s8|prop|pareto1",
+"Ca3-3,5,30",9,30,Ca,only Proposed feasible,1,0,,,"Ca3-3,5,30|s9|orig|min_cv_infeasible1","Ca3-3,5,30|s9|prop|pareto1","Ca3-3,5,30|s9|prop|pareto1",
+"Ca3-3,5,50",7,50,Ca,only Original feasible,1,0,"Ca3-3,5,50|s7|orig|pareto1","Ca3-3,5,50|s7|orig|pareto3",,,,"Ca3-3,5,50|s7|prop|min_cv_infeasible1"
+"Ca3-3,5,50",8,50,Ca,both feasible,1,0,"Ca3-3,5,50|s8|orig|pareto1","Ca3-3,5,50|s8|orig|pareto2",,"Ca3-3,5,50|s8|prop|pareto1","Ca3-3,5,50|s8|prop|pareto5",
+"Ca3-3,5,50",9,50,Ca,both feasible,1,0,"Ca3-3,5,50|s9|orig|pareto1","Ca3-3,5,50|s9|orig|pareto3",,"Ca3-3,5,50|s9|prop|pareto1","Ca3-3,5,50|s9|prop|pareto4",
+"Ca3-6,4,100",7,100,Ca,neither feasible,1,0,,,"Ca3-6,4,100|s7|orig|min_cv_infeasible1",,,"Ca3-6,4,100|s7|prop|min_cv_infeasible1"
+"Ca3-6,4,100",8,100,Ca,neither feasible,1,0,,,"Ca3-6,4,100|s8|orig|min_cv_infeasible1",,,"Ca3-6,4,100|s8|prop|min_cv_infeasible1"
+"Ca3-6,4,100",9,100,Ca,neither feasible,1,0,,,"Ca3-6,4,100|s9|orig|min_cv_infeasible1",,,"Ca3-6,4,100|s9|prop|min_cv_infeasible1"
+"Ca3-6,4,15",7,15,Ca,both feasible,1,0,"Ca3-6,4,15|s7|orig|pareto1","Ca3-6,4,15|s7|orig|pareto2",,"Ca3-6,4,15|s7|prop|pareto1","Ca3-6,4,15|s7|prop|pareto3",
+"Ca3-6,4,15",8,15,Ca,both feasible,1,0,"Ca3-6,4,15|s8|orig|pareto1","Ca3-6,4,15|s8|orig|pareto2",,"Ca3-6,4,15|s8|prop|pareto1","Ca3-6,4,15|s8|prop|pareto3",
+"Ca3-6,4,15",9,15,Ca,both feasible,1,0,"Ca3-6,4,15|s9|orig|pareto1","Ca3-6,4,15|s9|orig|pareto2",,"Ca3-6,4,15|s9|prop|pareto1","Ca3-6,4,15|s9|prop|pareto3",
+"Ca3-6,4,30",7,30,Ca,neither feasible,1,0,,,"Ca3-6,4,30|s7|orig|min_cv_infeasible1",,,"Ca3-6,4,30|s7|prop|min_cv_infeasible1"
+"Ca3-6,4,30",8,30,Ca,neither feasible,1,0,,,"Ca3-6,4,30|s8|orig|min_cv_infeasible1",,,"Ca3-6,4,30|s8|prop|min_cv_infeasible1"
+"Ca3-6,4,30",9,30,Ca,only Proposed feasible,1,0,,,"Ca3-6,4,30|s9|orig|min_cv_infeasible1","Ca3-6,4,30|s9|prop|pareto1","Ca3-6,4,30|s9|prop|pareto4",
+"Ca3-6,4,50",7,50,Ca,only Proposed feasible,1,0,,,"Ca3-6,4,50|s7|orig|min_cv_infeasible1","Ca3-6,4,50|s7|prop|pareto1","Ca3-6,4,50|s7|prop|pareto4",
+"Ca3-6,4,50",8,50,Ca,both feasible,1,0,"Ca3-6,4,50|s8|orig|pareto1","Ca3-6,4,50|s8|orig|pareto1",,"Ca3-6,4,50|s8|prop|pareto1","Ca3-6,4,50|s8|prop|pareto3",
+"Ca3-6,4,50",9,50,Ca,both feasible,1,0,"Ca3-6,4,50|s9|orig|pareto1","Ca3-6,4,50|s9|orig|pareto3",,"Ca3-6,4,50|s9|prop|pareto1","Ca3-6,4,50|s9|prop|pareto4",
+"Ca4-2,3,100",7,100,Ca,neither feasible,1,0,,,"Ca4-2,3,100|s7|orig|min_cv_infeasible1",,,"Ca4-2,3,100|s7|prop|min_cv_infeasible1"
+"Ca4-2,3,100",8,100,Ca,neither feasible,1,0,,,"Ca4-2,3,100|s8|orig|min_cv_infeasible1",,,"Ca4-2,3,100|s8|prop|min_cv_infeasible1"
+"Ca4-2,3,100",9,100,Ca,neither feasible,1,0,,,"Ca4-2,3,100|s9|orig|min_cv_infeasible1",,,"Ca4-2,3,100|s9|prop|min_cv_infeasible1"
+"Ca4-2,3,15",7,15,Ca,only Original feasible,1,0,"Ca4-2,3,15|s7|orig|pareto1","Ca4-2,3,15|s7|orig|pareto1",,,,"Ca4-2,3,15|s7|prop|min_cv_infeasible1"
+"Ca4-2,3,15",8,15,Ca,only Original feasible,1,0,"Ca4-2,3,15|s8|orig|pareto1","Ca4-2,3,15|s8|orig|pareto1",,,,"Ca4-2,3,15|s8|prop|min_cv_infeasible1"
+"Ca4-2,3,15",9,15,Ca,both feasible,1,0,"Ca4-2,3,15|s9|orig|pareto1","Ca4-2,3,15|s9|orig|pareto1",,"Ca4-2,3,15|s9|prop|pareto1","Ca4-2,3,15|s9|prop|pareto2",
+"Ca4-2,3,30",7,30,Ca,only Proposed feasible,1,0,,,"Ca4-2,3,30|s7|orig|min_cv_infeasible1","Ca4-2,3,30|s7|prop|pareto1","Ca4-2,3,30|s7|prop|pareto1",
+"Ca4-2,3,30",8,30,Ca,neither feasible,1,0,,,"Ca4-2,3,30|s8|orig|min_cv_infeasible1",,,"Ca4-2,3,30|s8|prop|min_cv_infeasible1"
+"Ca4-2,3,30",9,30,Ca,only Proposed feasible,1,0,,,"Ca4-2,3,30|s9|orig|min_cv_infeasible1","Ca4-2,3,30|s9|prop|pareto1","Ca4-2,3,30|s9|prop|pareto2",
+"Ca4-2,3,50",7,50,Ca,both feasible,1,0,"Ca4-2,3,50|s7|orig|pareto1","Ca4-2,3,50|s7|orig|pareto2",,"Ca4-2,3,50|s7|prop|pareto1","Ca4-2,3,50|s7|prop|pareto3",
+"Ca4-2,3,50",8,50,Ca,both feasible,1,0,"Ca4-2,3,50|s8|orig|pareto1","Ca4-2,3,50|s8|orig|pareto3",,"Ca4-2,3,50|s8|prop|pareto1","Ca4-2,3,50|s8|prop|pareto2",
+"Ca4-2,3,50",9,50,Ca,both feasible,1,0,"Ca4-2,3,50|s9|orig|pareto1","Ca4-2,3,50|s9|orig|pareto2",,"Ca4-2,3,50|s9|prop|pareto1","Ca4-2,3,50|s9|prop|pareto3",
+"Ca4-3,5,100",7,100,Ca,neither feasible,1,0,,,"Ca4-3,5,100|s7|orig|min_cv_infeasible1",,,"Ca4-3,5,100|s7|prop|min_cv_infeasible1"
+"Ca4-3,5,100",8,100,Ca,neither feasible,1,0,,,"Ca4-3,5,100|s8|orig|min_cv_infeasible1",,,"Ca4-3,5,100|s8|prop|min_cv_infeasible1"
+"Ca4-3,5,100",9,100,Ca,neither feasible,1,0,,,"Ca4-3,5,100|s9|orig|min_cv_infeasible1",,,"Ca4-3,5,100|s9|prop|min_cv_infeasible1"
+"Ca4-3,5,15",7,15,Ca,both feasible,1,0,"Ca4-3,5,15|s7|orig|pareto1","Ca4-3,5,15|s7|orig|pareto2",,"Ca4-3,5,15|s7|prop|pareto1","Ca4-3,5,15|s7|prop|pareto2",
+"Ca4-3,5,15",8,15,Ca,both feasible,1,0,"Ca4-3,5,15|s8|orig|pareto1","Ca4-3,5,15|s8|orig|pareto1",,"Ca4-3,5,15|s8|prop|pareto1","Ca4-3,5,15|s8|prop|pareto2",
+"Ca4-3,5,15",9,15,Ca,both feasible,1,0,"Ca4-3,5,15|s9|orig|pareto1","Ca4-3,5,15|s9|orig|pareto2",,"Ca4-3,5,15|s9|prop|pareto1","Ca4-3,5,15|s9|prop|pareto3",
+"Ca4-3,5,30",7,30,Ca,both feasible,1,0,"Ca4-3,5,30|s7|orig|pareto1","Ca4-3,5,30|s7|orig|pareto4",,"Ca4-3,5,30|s7|prop|pareto1","Ca4-3,5,30|s7|prop|pareto4",
+"Ca4-3,5,30",8,30,Ca,only Original feasible,1,0,"Ca4-3,5,30|s8|orig|pareto1","Ca4-3,5,30|s8|orig|pareto1",,,,"Ca4-3,5,30|s8|prop|min_cv_infeasible1"
+"Ca4-3,5,30",9,30,Ca,only Original feasible,1,0,"Ca4-3,5,30|s9|orig|pareto1","Ca4-3,5,30|s9|orig|pareto3",,,,"Ca4-3,5,30|s9|prop|min_cv_infeasible1"
+"Ca4-3,5,50",7,50,Ca,both feasible,1,0,"Ca4-3,5,50|s7|orig|pareto1","Ca4-3,5,50|s7|orig|pareto1",,"Ca4-3,5,50|s7|prop|pareto1","Ca4-3,5,50|s7|prop|pareto3",
+"Ca4-3,5,50",8,50,Ca,both feasible,1,0,"Ca4-3,5,50|s8|orig|pareto1","Ca4-3,5,50|s8|orig|pareto1",,"Ca4-3,5,50|s8|prop|pareto1","Ca4-3,5,50|s8|prop|pareto3",
+"Ca4-3,5,50",9,50,Ca,only Original feasible,1,0,"Ca4-3,5,50|s9|orig|pareto1","Ca4-3,5,50|s9|orig|pareto1",,,,"Ca4-3,5,50|s9|prop|min_cv_infeasible1"
+"Ca4-6,4,100",7,100,Ca,neither feasible,1,0,,,"Ca4-6,4,100|s7|orig|min_cv_infeasible1",,,"Ca4-6,4,100|s7|prop|min_cv_infeasible1"
+"Ca4-6,4,100",8,100,Ca,neither feasible,1,0,,,"Ca4-6,4,100|s8|orig|min_cv_infeasible1",,,"Ca4-6,4,100|s8|prop|min_cv_infeasible1"
+"Ca4-6,4,100",9,100,Ca,neither feasible,1,0,,,"Ca4-6,4,100|s9|orig|min_cv_infeasible1",,,"Ca4-6,4,100|s9|prop|min_cv_infeasible1"
+"Ca4-6,4,15",7,15,Ca,both feasible,1,0,"Ca4-6,4,15|s7|orig|pareto1","Ca4-6,4,15|s7|orig|pareto1",,"Ca4-6,4,15|s7|prop|pareto1","Ca4-6,4,15|s7|prop|pareto3",
+"Ca4-6,4,15",8,15,Ca,both feasible,1,0,"Ca4-6,4,15|s8|orig|pareto1","Ca4-6,4,15|s8|orig|pareto2",,"Ca4-6,4,15|s8|prop|pareto1","Ca4-6,4,15|s8|prop|pareto2",
+"Ca4-6,4,15",9,15,Ca,both feasible,1,0,"Ca4-6,4,15|s9|orig|pareto1","Ca4-6,4,15|s9|orig|pareto1",,"Ca4-6,4,15|s9|prop|pareto1","Ca4-6,4,15|s9|prop|pareto3",
+"Ca4-6,4,30",7,30,Ca,both feasible,1,0,"Ca4-6,4,30|s7|orig|pareto1","Ca4-6,4,30|s7|orig|pareto3",,"Ca4-6,4,30|s7|prop|pareto1","Ca4-6,4,30|s7|prop|pareto3",
+"Ca4-6,4,30",8,30,Ca,both feasible,1,0,"Ca4-6,4,30|s8|orig|pareto1","Ca4-6,4,30|s8|orig|pareto3",,"Ca4-6,4,30|s8|prop|pareto1","Ca4-6,4,30|s8|prop|pareto4",
+"Ca4-6,4,30",9,30,Ca,both feasible,1,0,"Ca4-6,4,30|s9|orig|pareto1","Ca4-6,4,30|s9|orig|pareto2",,"Ca4-6,4,30|s9|prop|pareto1","Ca4-6,4,30|s9|prop|pareto3",
+"Ca4-6,4,50",7,50,Ca,neither feasible,1,0,,,"Ca4-6,4,50|s7|orig|min_cv_infeasible1",,,"Ca4-6,4,50|s7|prop|min_cv_infeasible1"
+"Ca4-6,4,50",8,50,Ca,neither feasible,1,0,,,"Ca4-6,4,50|s8|orig|min_cv_infeasible1",,,"Ca4-6,4,50|s8|prop|min_cv_infeasible1"
+"Ca4-6,4,50",9,50,Ca,neither feasible,1,0,,,"Ca4-6,4,50|s9|orig|min_cv_infeasible1",,,"Ca4-6,4,50|s9|prop|min_cv_infeasible1"
+"Ca5-2,3,100",7,100,Ca,neither feasible,1,0,,,"Ca5-2,3,100|s7|orig|min_cv_infeasible1",,,"Ca5-2,3,100|s7|prop|min_cv_infeasible1"
+"Ca5-2,3,100",8,100,Ca,neither feasible,1,0,,,"Ca5-2,3,100|s8|orig|min_cv_infeasible1",,,"Ca5-2,3,100|s8|prop|min_cv_infeasible1"
+"Ca5-2,3,100",9,100,Ca,neither feasible,1,0,,,"Ca5-2,3,100|s9|orig|min_cv_infeasible1",,,"Ca5-2,3,100|s9|prop|min_cv_infeasible1"
+"Ca5-2,3,15",7,15,Ca,both feasible,1,0,"Ca5-2,3,15|s7|orig|pareto1","Ca5-2,3,15|s7|orig|pareto1",,"Ca5-2,3,15|s7|prop|pareto1","Ca5-2,3,15|s7|prop|pareto2",
+"Ca5-2,3,15",8,15,Ca,neither feasible,1,0,,,"Ca5-2,3,15|s8|orig|min_cv_infeasible1",,,"Ca5-2,3,15|s8|prop|min_cv_infeasible1"
+"Ca5-2,3,15",9,15,Ca,both feasible,1,0,"Ca5-2,3,15|s9|orig|pareto1","Ca5-2,3,15|s9|orig|pareto1",,"Ca5-2,3,15|s9|prop|pareto1","Ca5-2,3,15|s9|prop|pareto2",
+"Ca5-2,3,30",7,30,Ca,only Proposed feasible,1,0,,,"Ca5-2,3,30|s7|orig|min_cv_infeasible1","Ca5-2,3,30|s7|prop|pareto1","Ca5-2,3,30|s7|prop|pareto2",
+"Ca5-2,3,30",8,30,Ca,neither feasible,1,0,,,"Ca5-2,3,30|s8|orig|min_cv_infeasible1",,,"Ca5-2,3,30|s8|prop|min_cv_infeasible1"
+"Ca5-2,3,30",9,30,Ca,neither feasible,1,0,,,"Ca5-2,3,30|s9|orig|min_cv_infeasible1",,,"Ca5-2,3,30|s9|prop|min_cv_infeasible1"
+"Ca5-2,3,50",7,50,Ca,neither feasible,1,0,,,"Ca5-2,3,50|s7|orig|min_cv_infeasible1",,,"Ca5-2,3,50|s7|prop|min_cv_infeasible1"
+"Ca5-2,3,50",8,50,Ca,neither feasible,1,0,,,"Ca5-2,3,50|s8|orig|min_cv_infeasible1",,,"Ca5-2,3,50|s8|prop|min_cv_infeasible1"
+"Ca5-2,3,50",9,50,Ca,neither feasible,1,0,,,"Ca5-2,3,50|s9|orig|min_cv_infeasible1",,,"Ca5-2,3,50|s9|prop|min_cv_infeasible1"
+"Ca5-3,5,100",7,100,Ca,neither feasible,1,0,,,"Ca5-3,5,100|s7|orig|min_cv_infeasible1",,,"Ca5-3,5,100|s7|prop|min_cv_infeasible1"
+"Ca5-3,5,100",8,100,Ca,neither feasible,1,0,,,"Ca5-3,5,100|s8|orig|min_cv_infeasible1",,,"Ca5-3,5,100|s8|prop|min_cv_infeasible1"
+"Ca5-3,5,100",9,100,Ca,neither feasible,1,0,,,"Ca5-3,5,100|s9|orig|min_cv_infeasible1",,,"Ca5-3,5,100|s9|prop|min_cv_infeasible1"
+"Ca5-3,5,15",7,15,Ca,only Original feasible,1,0,"Ca5-3,5,15|s7|orig|pareto1","Ca5-3,5,15|s7|orig|pareto1",,,,"Ca5-3,5,15|s7|prop|min_cv_infeasible1"
+"Ca5-3,5,15",8,15,Ca,both feasible,1,0,"Ca5-3,5,15|s8|orig|pareto1","Ca5-3,5,15|s8|orig|pareto2",,"Ca5-3,5,15|s8|prop|pareto1","Ca5-3,5,15|s8|prop|pareto3",
+"Ca5-3,5,15",9,15,Ca,only Proposed feasible,1,0,,,"Ca5-3,5,15|s9|orig|min_cv_infeasible1","Ca5-3,5,15|s9|prop|pareto1","Ca5-3,5,15|s9|prop|pareto3",
+"Ca5-3,5,30",7,30,Ca,both feasible,1,0,"Ca5-3,5,30|s7|orig|pareto1","Ca5-3,5,30|s7|orig|pareto2",,"Ca5-3,5,30|s7|prop|pareto1","Ca5-3,5,30|s7|prop|pareto4",
+"Ca5-3,5,30",8,30,Ca,both feasible,1,0,"Ca5-3,5,30|s8|orig|pareto1","Ca5-3,5,30|s8|orig|pareto4",,"Ca5-3,5,30|s8|prop|pareto1","Ca5-3,5,30|s8|prop|pareto2",
+"Ca5-3,5,30",9,30,Ca,both feasible,1,0,"Ca5-3,5,30|s9|orig|pareto1","Ca5-3,5,30|s9|orig|pareto2",,"Ca5-3,5,30|s9|prop|pareto1","Ca5-3,5,30|s9|prop|pareto3",
+"Ca5-3,5,50",7,50,Ca,both feasible,1,0,"Ca5-3,5,50|s7|orig|pareto1","Ca5-3,5,50|s7|orig|pareto3",,"Ca5-3,5,50|s7|prop|pareto1","Ca5-3,5,50|s7|prop|pareto3",
+"Ca5-3,5,50",8,50,Ca,both feasible,1,0,"Ca5-3,5,50|s8|orig|pareto1","Ca5-3,5,50|s8|orig|pareto7",,"Ca5-3,5,50|s8|prop|pareto1","Ca5-3,5,50|s8|prop|pareto4",
+"Ca5-3,5,50",9,50,Ca,both feasible,1,0,"Ca5-3,5,50|s9|orig|pareto1","Ca5-3,5,50|s9|orig|pareto3",,"Ca5-3,5,50|s9|prop|pareto1","Ca5-3,5,50|s9|prop|pareto3",
+"Ca5-6,4,100",7,100,Ca,only Proposed feasible,1,0,,,"Ca5-6,4,100|s7|orig|min_cv_infeasible1","Ca5-6,4,100|s7|prop|pareto1","Ca5-6,4,100|s7|prop|pareto3",
+"Ca5-6,4,100",8,100,Ca,neither feasible,1,0,,,"Ca5-6,4,100|s8|orig|min_cv_infeasible1",,,"Ca5-6,4,100|s8|prop|min_cv_infeasible1"
+"Ca5-6,4,100",9,100,Ca,neither feasible,1,0,,,"Ca5-6,4,100|s9|orig|min_cv_infeasible1",,,"Ca5-6,4,100|s9|prop|min_cv_infeasible1"
+"Ca5-6,4,15",7,15,Ca,only Original feasible,1,0,"Ca5-6,4,15|s7|orig|pareto1","Ca5-6,4,15|s7|orig|pareto1",,,,"Ca5-6,4,15|s7|prop|min_cv_infeasible1"
+"Ca5-6,4,15",8,15,Ca,only Proposed feasible,1,0,,,"Ca5-6,4,15|s8|orig|min_cv_infeasible1","Ca5-6,4,15|s8|prop|pareto1","Ca5-6,4,15|s8|prop|pareto2",
+"Ca5-6,4,15",9,15,Ca,neither feasible,1,0,,,"Ca5-6,4,15|s9|orig|min_cv_infeasible1",,,"Ca5-6,4,15|s9|prop|min_cv_infeasible1"
+"Ca5-6,4,30",7,30,Ca,neither feasible,1,0,,,"Ca5-6,4,30|s7|orig|min_cv_infeasible1",,,"Ca5-6,4,30|s7|prop|min_cv_infeasible1"
+"Ca5-6,4,30",8,30,Ca,neither feasible,1,0,,,"Ca5-6,4,30|s8|orig|min_cv_infeasible1",,,"Ca5-6,4,30|s8|prop|min_cv_infeasible1"
+"Ca5-6,4,30",9,30,Ca,only Proposed feasible,1,0,,,"Ca5-6,4,30|s9|orig|min_cv_infeasible1","Ca5-6,4,30|s9|prop|pareto1","Ca5-6,4,30|s9|prop|pareto2",
+"Ca5-6,4,50",7,50,Ca,both feasible,1,0,"Ca5-6,4,50|s7|orig|pareto1","Ca5-6,4,50|s7|orig|pareto1",,"Ca5-6,4,50|s7|prop|pareto1","Ca5-6,4,50|s7|prop|pareto2",
+"Ca5-6,4,50",8,50,Ca,both feasible,1,0,"Ca5-6,4,50|s8|orig|pareto1","Ca5-6,4,50|s8|orig|pareto1",,"Ca5-6,4,50|s8|prop|pareto1","Ca5-6,4,50|s8|prop|pareto4",
+"Ca5-6,4,50",9,50,Ca,both feasible,1,0,"Ca5-6,4,50|s9|orig|pareto1","Ca5-6,4,50|s9|orig|pareto3",,"Ca5-6,4,50|s9|prop|pareto1","Ca5-6,4,50|s9|prop|pareto2",
+"Cb1-2,3,100",7,100,Cb,neither feasible,1,0,,,"Cb1-2,3,100|s7|orig|min_cv_infeasible1",,,"Cb1-2,3,100|s7|prop|min_cv_infeasible1"
+"Cb1-2,3,100",8,100,Cb,neither feasible,1,0,,,"Cb1-2,3,100|s8|orig|min_cv_infeasible1",,,"Cb1-2,3,100|s8|prop|min_cv_infeasible1"
+"Cb1-2,3,100",9,100,Cb,neither feasible,1,0,,,"Cb1-2,3,100|s9|orig|min_cv_infeasible1",,,"Cb1-2,3,100|s9|prop|min_cv_infeasible1"
+"Cb1-2,3,15",7,15,Cb,both feasible,1,0,"Cb1-2,3,15|s7|orig|pareto1","Cb1-2,3,15|s7|orig|pareto2",,"Cb1-2,3,15|s7|prop|pareto1","Cb1-2,3,15|s7|prop|pareto3",
+"Cb1-2,3,15",8,15,Cb,both feasible,1,0,"Cb1-2,3,15|s8|orig|pareto1","Cb1-2,3,15|s8|orig|pareto2",,"Cb1-2,3,15|s8|prop|pareto1","Cb1-2,3,15|s8|prop|pareto3",
+"Cb1-2,3,15",9,15,Cb,both feasible,1,0,"Cb1-2,3,15|s9|orig|pareto1","Cb1-2,3,15|s9|orig|pareto2",,"Cb1-2,3,15|s9|prop|pareto1","Cb1-2,3,15|s9|prop|pareto3",
+"Cb1-2,3,30",7,30,Cb,both feasible,1,0,"Cb1-2,3,30|s7|orig|pareto1","Cb1-2,3,30|s7|orig|pareto1",,"Cb1-2,3,30|s7|prop|pareto1","Cb1-2,3,30|s7|prop|pareto3",
+"Cb1-2,3,30",8,30,Cb,only Original feasible,1,0,"Cb1-2,3,30|s8|orig|pareto1","Cb1-2,3,30|s8|orig|pareto2",,,,"Cb1-2,3,30|s8|prop|min_cv_infeasible1"
+"Cb1-2,3,30",9,30,Cb,only Proposed feasible,1,0,,,"Cb1-2,3,30|s9|orig|min_cv_infeasible1","Cb1-2,3,30|s9|prop|pareto1","Cb1-2,3,30|s9|prop|pareto3",
+"Cb1-2,3,50",7,50,Cb,neither feasible,1,0,,,"Cb1-2,3,50|s7|orig|min_cv_infeasible1",,,"Cb1-2,3,50|s7|prop|min_cv_infeasible1"
+"Cb1-2,3,50",8,50,Cb,both feasible,1,0,"Cb1-2,3,50|s8|orig|pareto1","Cb1-2,3,50|s8|orig|pareto1",,"Cb1-2,3,50|s8|prop|pareto1","Cb1-2,3,50|s8|prop|pareto3",
+"Cb1-2,3,50",9,50,Cb,both feasible,1,0,"Cb1-2,3,50|s9|orig|pareto1","Cb1-2,3,50|s9|orig|pareto1",,"Cb1-2,3,50|s9|prop|pareto1","Cb1-2,3,50|s9|prop|pareto3",
+"Cb1-3,5,100",7,100,Cb,neither feasible,1,0,,,"Cb1-3,5,100|s7|orig|min_cv_infeasible1",,,"Cb1-3,5,100|s7|prop|min_cv_infeasible1"
+"Cb1-3,5,100",8,100,Cb,neither feasible,1,0,,,"Cb1-3,5,100|s8|orig|min_cv_infeasible1",,,"Cb1-3,5,100|s8|prop|min_cv_infeasible1"
+"Cb1-3,5,100",9,100,Cb,neither feasible,1,0,,,"Cb1-3,5,100|s9|orig|min_cv_infeasible1",,,"Cb1-3,5,100|s9|prop|min_cv_infeasible1"
+"Cb1-3,5,15",7,15,Cb,both feasible,1,0,"Cb1-3,5,15|s7|orig|pareto1","Cb1-3,5,15|s7|orig|pareto2",,"Cb1-3,5,15|s7|prop|pareto1","Cb1-3,5,15|s7|prop|pareto3",
+"Cb1-3,5,15",8,15,Cb,both feasible,1,0,"Cb1-3,5,15|s8|orig|pareto1","Cb1-3,5,15|s8|orig|pareto1",,"Cb1-3,5,15|s8|prop|pareto1","Cb1-3,5,15|s8|prop|pareto3",
+"Cb1-3,5,15",9,15,Cb,both feasible,1,0,"Cb1-3,5,15|s9|orig|pareto1","Cb1-3,5,15|s9|orig|pareto2",,"Cb1-3,5,15|s9|prop|pareto1","Cb1-3,5,15|s9|prop|pareto2",
+"Cb1-3,5,30",7,30,Cb,neither feasible,1,0,,,"Cb1-3,5,30|s7|orig|min_cv_infeasible1",,,"Cb1-3,5,30|s7|prop|min_cv_infeasible1"
+"Cb1-3,5,30",8,30,Cb,neither feasible,1,0,,,"Cb1-3,5,30|s8|orig|min_cv_infeasible1",,,"Cb1-3,5,30|s8|prop|min_cv_infeasible1"
+"Cb1-3,5,30",9,30,Cb,neither feasible,1,0,,,"Cb1-3,5,30|s9|orig|min_cv_infeasible1",,,"Cb1-3,5,30|s9|prop|min_cv_infeasible1"
+"Cb1-3,5,50",7,50,Cb,neither feasible,1,0,,,"Cb1-3,5,50|s7|orig|min_cv_infeasible1",,,"Cb1-3,5,50|s7|prop|min_cv_infeasible1"
+"Cb1-3,5,50",8,50,Cb,neither feasible,1,0,,,"Cb1-3,5,50|s8|orig|min_cv_infeasible1",,,"Cb1-3,5,50|s8|prop|min_cv_infeasible1"
+"Cb1-3,5,50",9,50,Cb,neither feasible,1,0,,,"Cb1-3,5,50|s9|orig|min_cv_infeasible1",,,"Cb1-3,5,50|s9|prop|min_cv_infeasible1"
+"Cb1-6,4,100",7,100,Cb,neither feasible,1,0,,,"Cb1-6,4,100|s7|orig|min_cv_infeasible1",,,"Cb1-6,4,100|s7|prop|min_cv_infeasible1"
+"Cb1-6,4,100",8,100,Cb,neither feasible,1,0,,,"Cb1-6,4,100|s8|orig|min_cv_infeasible1",,,"Cb1-6,4,100|s8|prop|min_cv_infeasible1"
+"Cb1-6,4,100",9,100,Cb,neither feasible,1,0,,,"Cb1-6,4,100|s9|orig|min_cv_infeasible1",,,"Cb1-6,4,100|s9|prop|min_cv_infeasible1"
+"Cb1-6,4,15",7,15,Cb,neither feasible,1,0,,,"Cb1-6,4,15|s7|orig|min_cv_infeasible1",,,"Cb1-6,4,15|s7|prop|min_cv_infeasible1"
+"Cb1-6,4,15",8,15,Cb,only Original feasible,1,0,"Cb1-6,4,15|s8|orig|pareto1","Cb1-6,4,15|s8|orig|pareto1",,,,"Cb1-6,4,15|s8|prop|min_cv_infeasible1"
+"Cb1-6,4,15",9,15,Cb,both feasible,1,0,"Cb1-6,4,15|s9|orig|pareto1","Cb1-6,4,15|s9|orig|pareto1",,"Cb1-6,4,15|s9|prop|pareto1","Cb1-6,4,15|s9|prop|pareto2",
+"Cb1-6,4,30",7,30,Cb,only Proposed feasible,1,0,,,"Cb1-6,4,30|s7|orig|min_cv_infeasible1","Cb1-6,4,30|s7|prop|pareto1","Cb1-6,4,30|s7|prop|pareto2",
+"Cb1-6,4,30",8,30,Cb,neither feasible,1,0,,,"Cb1-6,4,30|s8|orig|min_cv_infeasible1",,,"Cb1-6,4,30|s8|prop|min_cv_infeasible1"
+"Cb1-6,4,30",9,30,Cb,only Proposed feasible,1,0,,,"Cb1-6,4,30|s9|orig|min_cv_infeasible1","Cb1-6,4,30|s9|prop|pareto1","Cb1-6,4,30|s9|prop|pareto2",
+"Cb1-6,4,50",7,50,Cb,neither feasible,1,0,,,"Cb1-6,4,50|s7|orig|min_cv_infeasible1",,,"Cb1-6,4,50|s7|prop|min_cv_infeasible1"
+"Cb1-6,4,50",8,50,Cb,neither feasible,1,0,,,"Cb1-6,4,50|s8|orig|min_cv_infeasible1",,,"Cb1-6,4,50|s8|prop|min_cv_infeasible1"
+"Cb1-6,4,50",9,50,Cb,neither feasible,1,0,,,"Cb1-6,4,50|s9|orig|min_cv_infeasible1",,,"Cb1-6,4,50|s9|prop|min_cv_infeasible1"
+"Cb2-2,3,100",7,100,Cb,neither feasible,1,0,,,"Cb2-2,3,100|s7|orig|min_cv_infeasible1",,,"Cb2-2,3,100|s7|prop|min_cv_infeasible1"
+"Cb2-2,3,100",8,100,Cb,neither feasible,1,0,,,"Cb2-2,3,100|s8|orig|min_cv_infeasible1",,,"Cb2-2,3,100|s8|prop|min_cv_infeasible1"
+"Cb2-2,3,100",9,100,Cb,neither feasible,1,0,,,"Cb2-2,3,100|s9|orig|min_cv_infeasible1",,,"Cb2-2,3,100|s9|prop|min_cv_infeasible1"
+"Cb2-2,3,15",7,15,Cb,both feasible,1,0,"Cb2-2,3,15|s7|orig|pareto1","Cb2-2,3,15|s7|orig|pareto1",,"Cb2-2,3,15|s7|prop|pareto1","Cb2-2,3,15|s7|prop|pareto2",
+"Cb2-2,3,15",8,15,Cb,both feasible,1,0,"Cb2-2,3,15|s8|orig|pareto1","Cb2-2,3,15|s8|orig|pareto1",,"Cb2-2,3,15|s8|prop|pareto1","Cb2-2,3,15|s8|prop|pareto1",
+"Cb2-2,3,15",9,15,Cb,only Proposed feasible,1,0,,,"Cb2-2,3,15|s9|orig|min_cv_infeasible1","Cb2-2,3,15|s9|prop|pareto1","Cb2-2,3,15|s9|prop|pareto3",
+"Cb2-2,3,30",7,30,Cb,both feasible,1,0,"Cb2-2,3,30|s7|orig|pareto1","Cb2-2,3,30|s7|orig|pareto1",,"Cb2-2,3,30|s7|prop|pareto1","Cb2-2,3,30|s7|prop|pareto2",
+"Cb2-2,3,30",8,30,Cb,both feasible,1,0,"Cb2-2,3,30|s8|orig|pareto1","Cb2-2,3,30|s8|orig|pareto2",,"Cb2-2,3,30|s8|prop|pareto1","Cb2-2,3,30|s8|prop|pareto2",
+"Cb2-2,3,30",9,30,Cb,both feasible,1,0,"Cb2-2,3,30|s9|orig|pareto1","Cb2-2,3,30|s9|orig|pareto3",,"Cb2-2,3,30|s9|prop|pareto1","Cb2-2,3,30|s9|prop|pareto3",
+"Cb2-2,3,50",7,50,Cb,neither feasible,1,0,,,"Cb2-2,3,50|s7|orig|min_cv_infeasible1",,,"Cb2-2,3,50|s7|prop|min_cv_infeasible1"
+"Cb2-2,3,50",8,50,Cb,neither feasible,1,0,,,"Cb2-2,3,50|s8|orig|min_cv_infeasible1",,,"Cb2-2,3,50|s8|prop|min_cv_infeasible1"
+"Cb2-2,3,50",9,50,Cb,neither feasible,1,0,,,"Cb2-2,3,50|s9|orig|min_cv_infeasible1",,,"Cb2-2,3,50|s9|prop|min_cv_infeasible1"
+"Cb2-3,5,100",7,100,Cb,neither feasible,1,0,,,"Cb2-3,5,100|s7|orig|min_cv_infeasible1",,,"Cb2-3,5,100|s7|prop|min_cv_infeasible1"
+"Cb2-3,5,100",8,100,Cb,neither feasible,1,0,,,"Cb2-3,5,100|s8|orig|min_cv_infeasible1",,,"Cb2-3,5,100|s8|prop|min_cv_infeasible1"
+"Cb2-3,5,100",9,100,Cb,neither feasible,1,0,,,"Cb2-3,5,100|s9|orig|min_cv_infeasible1",,,"Cb2-3,5,100|s9|prop|min_cv_infeasible1"
+"Cb2-3,5,15",7,15,Cb,only Original feasible,1,0,"Cb2-3,5,15|s7|orig|pareto1","Cb2-3,5,15|s7|orig|pareto1",,,,"Cb2-3,5,15|s7|prop|min_cv_infeasible1"
+"Cb2-3,5,15",8,15,Cb,neither feasible,1,0,,,"Cb2-3,5,15|s8|orig|min_cv_infeasible1",,,"Cb2-3,5,15|s8|prop|min_cv_infeasible1"
+"Cb2-3,5,15",9,15,Cb,neither feasible,1,0,,,"Cb2-3,5,15|s9|orig|min_cv_infeasible1",,,"Cb2-3,5,15|s9|prop|min_cv_infeasible1"
+"Cb2-3,5,30",7,30,Cb,both feasible,1,0,"Cb2-3,5,30|s7|orig|pareto1","Cb2-3,5,30|s7|orig|pareto1",,"Cb2-3,5,30|s7|prop|pareto1","Cb2-3,5,30|s7|prop|pareto4",
+"Cb2-3,5,30",8,30,Cb,only Proposed feasible,1,0,,,"Cb2-3,5,30|s8|orig|min_cv_infeasible1","Cb2-3,5,30|s8|prop|pareto1","Cb2-3,5,30|s8|prop|pareto2",
+"Cb2-3,5,30",9,30,Cb,both feasible,1,0,"Cb2-3,5,30|s9|orig|pareto1","Cb2-3,5,30|s9|orig|pareto1",,"Cb2-3,5,30|s9|prop|pareto1","Cb2-3,5,30|s9|prop|pareto3",
+"Cb2-3,5,50",7,50,Cb,neither feasible,1,0,,,"Cb2-3,5,50|s7|orig|min_cv_infeasible1",,,"Cb2-3,5,50|s7|prop|min_cv_infeasible1"
+"Cb2-3,5,50",8,50,Cb,neither feasible,1,0,,,"Cb2-3,5,50|s8|orig|min_cv_infeasible1",,,"Cb2-3,5,50|s8|prop|min_cv_infeasible1"
+"Cb2-3,5,50",9,50,Cb,neither feasible,1,0,,,"Cb2-3,5,50|s9|orig|min_cv_infeasible1",,,"Cb2-3,5,50|s9|prop|min_cv_infeasible1"
+"Cb2-6,4,100",7,100,Cb,neither feasible,1,0,,,"Cb2-6,4,100|s7|orig|min_cv_infeasible1",,,"Cb2-6,4,100|s7|prop|min_cv_infeasible1"
+"Cb2-6,4,100",8,100,Cb,neither feasible,1,0,,,"Cb2-6,4,100|s8|orig|min_cv_infeasible1",,,"Cb2-6,4,100|s8|prop|min_cv_infeasible1"
+"Cb2-6,4,100",9,100,Cb,neither feasible,1,0,,,"Cb2-6,4,100|s9|orig|min_cv_infeasible1",,,"Cb2-6,4,100|s9|prop|min_cv_infeasible1"
+"Cb2-6,4,15",7,15,Cb,both feasible,1,0,"Cb2-6,4,15|s7|orig|pareto1","Cb2-6,4,15|s7|orig|pareto1",,"Cb2-6,4,15|s7|prop|pareto1","Cb2-6,4,15|s7|prop|pareto1",
+"Cb2-6,4,15",8,15,Cb,both feasible,1,0,"Cb2-6,4,15|s8|orig|pareto1","Cb2-6,4,15|s8|orig|pareto1",,"Cb2-6,4,15|s8|prop|pareto1","Cb2-6,4,15|s8|prop|pareto2",
+"Cb2-6,4,15",9,15,Cb,both feasible,1,0,"Cb2-6,4,15|s9|orig|pareto1","Cb2-6,4,15|s9|orig|pareto1",,"Cb2-6,4,15|s9|prop|pareto1","Cb2-6,4,15|s9|prop|pareto2",
+"Cb2-6,4,30",7,30,Cb,both feasible,1,0,"Cb2-6,4,30|s7|orig|pareto1","Cb2-6,4,30|s7|orig|pareto1",,"Cb2-6,4,30|s7|prop|pareto1","Cb2-6,4,30|s7|prop|pareto2",
+"Cb2-6,4,30",8,30,Cb,only Proposed feasible,1,0,,,"Cb2-6,4,30|s8|orig|min_cv_infeasible1","Cb2-6,4,30|s8|prop|pareto1","Cb2-6,4,30|s8|prop|pareto2",
+"Cb2-6,4,30",9,30,Cb,both feasible,1,0,"Cb2-6,4,30|s9|orig|pareto1","Cb2-6,4,30|s9|orig|pareto2",,"Cb2-6,4,30|s9|prop|pareto1","Cb2-6,4,30|s9|prop|pareto2",
+"Cb2-6,4,50",7,50,Cb,both feasible,1,0,"Cb2-6,4,50|s7|orig|pareto1","Cb2-6,4,50|s7|orig|pareto3",,"Cb2-6,4,50|s7|prop|pareto1","Cb2-6,4,50|s7|prop|pareto4",
+"Cb2-6,4,50",8,50,Cb,both feasible,1,0,"Cb2-6,4,50|s8|orig|pareto1","Cb2-6,4,50|s8|orig|pareto2",,"Cb2-6,4,50|s8|prop|pareto1","Cb2-6,4,50|s8|prop|pareto4",
+"Cb2-6,4,50",9,50,Cb,both feasible,1,0,"Cb2-6,4,50|s9|orig|pareto1","Cb2-6,4,50|s9|orig|pareto2",,"Cb2-6,4,50|s9|prop|pareto1","Cb2-6,4,50|s9|prop|pareto3",
+"Cb3-2,3,100",7,100,Cb,neither feasible,1,0,,,"Cb3-2,3,100|s7|orig|min_cv_infeasible1",,,"Cb3-2,3,100|s7|prop|min_cv_infeasible1"
+"Cb3-2,3,100",8,100,Cb,neither feasible,1,0,,,"Cb3-2,3,100|s8|orig|min_cv_infeasible1",,,"Cb3-2,3,100|s8|prop|min_cv_infeasible1"
+"Cb3-2,3,100",9,100,Cb,neither feasible,1,0,,,"Cb3-2,3,100|s9|orig|min_cv_infeasible1",,,"Cb3-2,3,100|s9|prop|min_cv_infeasible1"
+"Cb3-2,3,15",7,15,Cb,both feasible,1,0,"Cb3-2,3,15|s7|orig|pareto1","Cb3-2,3,15|s7|orig|pareto2",,"Cb3-2,3,15|s7|prop|pareto1","Cb3-2,3,15|s7|prop|pareto2",
+"Cb3-2,3,15",8,15,Cb,both feasible,1,0,"Cb3-2,3,15|s8|orig|pareto1","Cb3-2,3,15|s8|orig|pareto1",,"Cb3-2,3,15|s8|prop|pareto1","Cb3-2,3,15|s8|prop|pareto2",
+"Cb3-2,3,15",9,15,Cb,both feasible,1,0,"Cb3-2,3,15|s9|orig|pareto1","Cb3-2,3,15|s9|orig|pareto1",,"Cb3-2,3,15|s9|prop|pareto1","Cb3-2,3,15|s9|prop|pareto2",
+"Cb3-2,3,30",7,30,Cb,both feasible,1,0,"Cb3-2,3,30|s7|orig|pareto1","Cb3-2,3,30|s7|orig|pareto1",,"Cb3-2,3,30|s7|prop|pareto1","Cb3-2,3,30|s7|prop|pareto2",
+"Cb3-2,3,30",8,30,Cb,both feasible,1,0,"Cb3-2,3,30|s8|orig|pareto1","Cb3-2,3,30|s8|orig|pareto1",,"Cb3-2,3,30|s8|prop|pareto1","Cb3-2,3,30|s8|prop|pareto2",
+"Cb3-2,3,30",9,30,Cb,both feasible,1,0,"Cb3-2,3,30|s9|orig|pareto1","Cb3-2,3,30|s9|orig|pareto3",,"Cb3-2,3,30|s9|prop|pareto1","Cb3-2,3,30|s9|prop|pareto3",
+"Cb3-2,3,50",7,50,Cb,neither feasible,1,0,,,"Cb3-2,3,50|s7|orig|min_cv_infeasible1",,,"Cb3-2,3,50|s7|prop|min_cv_infeasible1"
+"Cb3-2,3,50",8,50,Cb,both feasible,1,0,"Cb3-2,3,50|s8|orig|pareto1","Cb3-2,3,50|s8|orig|pareto2",,"Cb3-2,3,50|s8|prop|pareto1","Cb3-2,3,50|s8|prop|pareto3",
+"Cb3-2,3,50",9,50,Cb,both feasible,1,0,"Cb3-2,3,50|s9|orig|pareto1","Cb3-2,3,50|s9|orig|pareto1",,"Cb3-2,3,50|s9|prop|pareto1","Cb3-2,3,50|s9|prop|pareto2",
+"Cb3-3,5,100",7,100,Cb,neither feasible,1,0,,,"Cb3-3,5,100|s7|orig|min_cv_infeasible1",,,"Cb3-3,5,100|s7|prop|min_cv_infeasible1"
+"Cb3-3,5,100",8,100,Cb,neither feasible,1,0,,,"Cb3-3,5,100|s8|orig|min_cv_infeasible1",,,"Cb3-3,5,100|s8|prop|min_cv_infeasible1"
+"Cb3-3,5,100",9,100,Cb,neither feasible,1,0,,,"Cb3-3,5,100|s9|orig|min_cv_infeasible1",,,"Cb3-3,5,100|s9|prop|min_cv_infeasible1"
+"Cb3-3,5,15",7,15,Cb,only Original feasible,1,0,"Cb3-3,5,15|s7|orig|pareto1","Cb3-3,5,15|s7|orig|pareto2",,,,"Cb3-3,5,15|s7|prop|min_cv_infeasible1"
+"Cb3-3,5,15",8,15,Cb,both feasible,1,0,"Cb3-3,5,15|s8|orig|pareto1","Cb3-3,5,15|s8|orig|pareto2",,"Cb3-3,5,15|s8|prop|pareto1","Cb3-3,5,15|s8|prop|pareto2",
+"Cb3-3,5,15",9,15,Cb,only Original feasible,1,0,"Cb3-3,5,15|s9|orig|pareto1","Cb3-3,5,15|s9|orig|pareto1",,,,"Cb3-3,5,15|s9|prop|min_cv_infeasible1"
+"Cb3-3,5,30",7,30,Cb,both feasible,1,0,"Cb3-3,5,30|s7|orig|pareto1","Cb3-3,5,30|s7|orig|pareto1",,"Cb3-3,5,30|s7|prop|pareto1","Cb3-3,5,30|s7|prop|pareto2",
+"Cb3-3,5,30",8,30,Cb,only Proposed feasible,1,0,,,"Cb3-3,5,30|s8|orig|min_cv_infeasible1","Cb3-3,5,30|s8|prop|pareto1","Cb3-3,5,30|s8|prop|pareto1",
+"Cb3-3,5,30",9,30,Cb,both feasible,1,0,"Cb3-3,5,30|s9|orig|pareto1","Cb3-3,5,30|s9|orig|pareto1",,"Cb3-3,5,30|s9|prop|pareto1","Cb3-3,5,30|s9|prop|pareto2",
+"Cb3-3,5,50",7,50,Cb,only Proposed feasible,1,0,,,"Cb3-3,5,50|s7|orig|min_cv_infeasible1","Cb3-3,5,50|s7|prop|pareto1","Cb3-3,5,50|s7|prop|pareto2",
+"Cb3-3,5,50",8,50,Cb,only Proposed feasible,1,0,,,"Cb3-3,5,50|s8|orig|min_cv_infeasible1","Cb3-3,5,50|s8|prop|pareto1","Cb3-3,5,50|s8|prop|pareto2",
+"Cb3-3,5,50",9,50,Cb,neither feasible,1,0,,,"Cb3-3,5,50|s9|orig|min_cv_infeasible1",,,"Cb3-3,5,50|s9|prop|min_cv_infeasible1"
+"Cb3-6,4,100",7,100,Cb,neither feasible,1,0,,,"Cb3-6,4,100|s7|orig|min_cv_infeasible1",,,"Cb3-6,4,100|s7|prop|min_cv_infeasible1"
+"Cb3-6,4,100",8,100,Cb,neither feasible,1,0,,,"Cb3-6,4,100|s8|orig|min_cv_infeasible1",,,"Cb3-6,4,100|s8|prop|min_cv_infeasible1"
+"Cb3-6,4,100",9,100,Cb,neither feasible,1,0,,,"Cb3-6,4,100|s9|orig|min_cv_infeasible1",,,"Cb3-6,4,100|s9|prop|min_cv_infeasible1"
+"Cb3-6,4,15",7,15,Cb,neither feasible,1,0,,,"Cb3-6,4,15|s7|orig|min_cv_infeasible1",,,"Cb3-6,4,15|s7|prop|min_cv_infeasible1"
+"Cb3-6,4,15",8,15,Cb,neither feasible,1,0,,,"Cb3-6,4,15|s8|orig|min_cv_infeasible1",,,"Cb3-6,4,15|s8|prop|min_cv_infeasible1"
+"Cb3-6,4,15",9,15,Cb,neither feasible,1,0,,,"Cb3-6,4,15|s9|orig|min_cv_infeasible1",,,"Cb3-6,4,15|s9|prop|min_cv_infeasible1"
+"Cb3-6,4,30",7,30,Cb,both feasible,1,0,"Cb3-6,4,30|s7|orig|pareto1","Cb3-6,4,30|s7|orig|pareto1",,"Cb3-6,4,30|s7|prop|pareto1","Cb3-6,4,30|s7|prop|pareto3",
+"Cb3-6,4,30",8,30,Cb,both feasible,1,0,"Cb3-6,4,30|s8|orig|pareto1","Cb3-6,4,30|s8|orig|pareto2",,"Cb3-6,4,30|s8|prop|pareto1","Cb3-6,4,30|s8|prop|pareto4",
+"Cb3-6,4,30",9,30,Cb,both feasible,1,0,"Cb3-6,4,30|s9|orig|pareto1","Cb3-6,4,30|s9|orig|pareto2",,"Cb3-6,4,30|s9|prop|pareto1","Cb3-6,4,30|s9|prop|pareto3",
+"Cb3-6,4,50",7,50,Cb,neither feasible,1,0,,,"Cb3-6,4,50|s7|orig|min_cv_infeasible1",,,"Cb3-6,4,50|s7|prop|min_cv_infeasible1"
+"Cb3-6,4,50",8,50,Cb,neither feasible,1,0,,,"Cb3-6,4,50|s8|orig|min_cv_infeasible1",,,"Cb3-6,4,50|s8|prop|min_cv_infeasible1"
+"Cb3-6,4,50",9,50,Cb,neither feasible,1,0,,,"Cb3-6,4,50|s9|orig|min_cv_infeasible1",,,"Cb3-6,4,50|s9|prop|min_cv_infeasible1"
+"Cb4-2,3,100",7,100,Cb,neither feasible,1,0,,,"Cb4-2,3,100|s7|orig|min_cv_infeasible1",,,"Cb4-2,3,100|s7|prop|min_cv_infeasible1"
+"Cb4-2,3,100",8,100,Cb,neither feasible,1,0,,,"Cb4-2,3,100|s8|orig|min_cv_infeasible1",,,"Cb4-2,3,100|s8|prop|min_cv_infeasible1"
+"Cb4-2,3,100",9,100,Cb,neither feasible,1,0,,,"Cb4-2,3,100|s9|orig|min_cv_infeasible1",,,"Cb4-2,3,100|s9|prop|min_cv_infeasible1"
+"Cb4-2,3,15",7,15,Cb,both feasible,1,0,"Cb4-2,3,15|s7|orig|pareto1","Cb4-2,3,15|s7|orig|pareto2",,"Cb4-2,3,15|s7|prop|pareto1","Cb4-2,3,15|s7|prop|pareto3",
+"Cb4-2,3,15",8,15,Cb,both feasible,1,0,"Cb4-2,3,15|s8|orig|pareto1","Cb4-2,3,15|s8|orig|pareto2",,"Cb4-2,3,15|s8|prop|pareto1","Cb4-2,3,15|s8|prop|pareto3",
+"Cb4-2,3,15",9,15,Cb,both feasible,1,0,"Cb4-2,3,15|s9|orig|pareto1","Cb4-2,3,15|s9|orig|pareto2",,"Cb4-2,3,15|s9|prop|pareto1","Cb4-2,3,15|s9|prop|pareto3",
+"Cb4-2,3,30",7,30,Cb,both feasible,1,0,"Cb4-2,3,30|s7|orig|pareto1","Cb4-2,3,30|s7|orig|pareto1",,"Cb4-2,3,30|s7|prop|pareto1","Cb4-2,3,30|s7|prop|pareto2",
+"Cb4-2,3,30",8,30,Cb,neither feasible,1,0,,,"Cb4-2,3,30|s8|orig|min_cv_infeasible1",,,"Cb4-2,3,30|s8|prop|min_cv_infeasible1"
+"Cb4-2,3,30",9,30,Cb,only Original feasible,1,0,"Cb4-2,3,30|s9|orig|pareto1","Cb4-2,3,30|s9|orig|pareto1",,,,"Cb4-2,3,30|s9|prop|min_cv_infeasible1"
+"Cb4-2,3,50",7,50,Cb,both feasible,1,0,"Cb4-2,3,50|s7|orig|pareto1","Cb4-2,3,50|s7|orig|pareto2",,"Cb4-2,3,50|s7|prop|pareto1","Cb4-2,3,50|s7|prop|pareto2",
+"Cb4-2,3,50",8,50,Cb,both feasible,1,0,"Cb4-2,3,50|s8|orig|pareto1","Cb4-2,3,50|s8|orig|pareto1",,"Cb4-2,3,50|s8|prop|pareto1","Cb4-2,3,50|s8|prop|pareto4",
+"Cb4-2,3,50",9,50,Cb,both feasible,1,0,"Cb4-2,3,50|s9|orig|pareto1","Cb4-2,3,50|s9|orig|pareto2",,"Cb4-2,3,50|s9|prop|pareto1","Cb4-2,3,50|s9|prop|pareto1",
+"Cb4-3,5,100",7,100,Cb,neither feasible,1,0,,,"Cb4-3,5,100|s7|orig|min_cv_infeasible1",,,"Cb4-3,5,100|s7|prop|min_cv_infeasible1"
+"Cb4-3,5,100",8,100,Cb,neither feasible,1,0,,,"Cb4-3,5,100|s8|orig|min_cv_infeasible1",,,"Cb4-3,5,100|s8|prop|min_cv_infeasible1"
+"Cb4-3,5,100",9,100,Cb,neither feasible,1,0,,,"Cb4-3,5,100|s9|orig|min_cv_infeasible1",,,"Cb4-3,5,100|s9|prop|min_cv_infeasible1"
+"Cb4-3,5,15",7,15,Cb,neither feasible,1,0,,,"Cb4-3,5,15|s7|orig|min_cv_infeasible1",,,"Cb4-3,5,15|s7|prop|min_cv_infeasible1"
+"Cb4-3,5,15",8,15,Cb,both feasible,1,0,"Cb4-3,5,15|s8|orig|pareto1","Cb4-3,5,15|s8|orig|pareto2",,"Cb4-3,5,15|s8|prop|pareto1","Cb4-3,5,15|s8|prop|pareto4",
+"Cb4-3,5,15",9,15,Cb,only Original feasible,1,0,"Cb4-3,5,15|s9|orig|pareto1","Cb4-3,5,15|s9|orig|pareto1",,,,"Cb4-3,5,15|s9|prop|min_cv_infeasible1"
+"Cb4-3,5,30",7,30,Cb,both feasible,1,0,"Cb4-3,5,30|s7|orig|pareto1","Cb4-3,5,30|s7|orig|pareto1",,"Cb4-3,5,30|s7|prop|pareto1","Cb4-3,5,30|s7|prop|pareto2",
+"Cb4-3,5,30",8,30,Cb,both feasible,1,0,"Cb4-3,5,30|s8|orig|pareto1","Cb4-3,5,30|s8|orig|pareto2",,"Cb4-3,5,30|s8|prop|pareto1","Cb4-3,5,30|s8|prop|pareto3",
+"Cb4-3,5,30",9,30,Cb,both feasible,1,0,"Cb4-3,5,30|s9|orig|pareto1","Cb4-3,5,30|s9|orig|pareto2",,"Cb4-3,5,30|s9|prop|pareto1","Cb4-3,5,30|s9|prop|pareto3",
+"Cb4-3,5,50",7,50,Cb,only Proposed feasible,1,0,,,"Cb4-3,5,50|s7|orig|min_cv_infeasible1","Cb4-3,5,50|s7|prop|pareto1","Cb4-3,5,50|s7|prop|pareto3",
+"Cb4-3,5,50",8,50,Cb,neither feasible,1,0,,,"Cb4-3,5,50|s8|orig|min_cv_infeasible1",,,"Cb4-3,5,50|s8|prop|min_cv_infeasible1"
+"Cb4-3,5,50",9,50,Cb,neither feasible,1,0,,,"Cb4-3,5,50|s9|orig|min_cv_infeasible1",,,"Cb4-3,5,50|s9|prop|min_cv_infeasible1"
+"Cb4-6,4,100",7,100,Cb,neither feasible,1,0,,,"Cb4-6,4,100|s7|orig|min_cv_infeasible1",,,"Cb4-6,4,100|s7|prop|min_cv_infeasible1"
+"Cb4-6,4,100",8,100,Cb,neither feasible,1,0,,,"Cb4-6,4,100|s8|orig|min_cv_infeasible1",,,"Cb4-6,4,100|s8|prop|min_cv_infeasible1"
+"Cb4-6,4,100",9,100,Cb,neither feasible,1,0,,,"Cb4-6,4,100|s9|orig|min_cv_infeasible1",,,"Cb4-6,4,100|s9|prop|min_cv_infeasible1"
+"Cb4-6,4,15",7,15,Cb,both feasible,1,0,"Cb4-6,4,15|s7|orig|pareto1","Cb4-6,4,15|s7|orig|pareto1",,"Cb4-6,4,15|s7|prop|pareto1","Cb4-6,4,15|s7|prop|pareto3",
+"Cb4-6,4,15",8,15,Cb,only Original feasible,1,0,"Cb4-6,4,15|s8|orig|pareto1","Cb4-6,4,15|s8|orig|pareto1",,,,"Cb4-6,4,15|s8|prop|min_cv_infeasible1"
+"Cb4-6,4,15",9,15,Cb,both feasible,1,0,"Cb4-6,4,15|s9|orig|pareto1","Cb4-6,4,15|s9|orig|pareto1",,"Cb4-6,4,15|s9|prop|pareto1","Cb4-6,4,15|s9|prop|pareto3",
+"Cb4-6,4,30",7,30,Cb,neither feasible,1,0,,,"Cb4-6,4,30|s7|orig|min_cv_infeasible1",,,"Cb4-6,4,30|s7|prop|min_cv_infeasible1"
+"Cb4-6,4,30",8,30,Cb,neither feasible,1,0,,,"Cb4-6,4,30|s8|orig|min_cv_infeasible1",,,"Cb4-6,4,30|s8|prop|min_cv_infeasible1"
+"Cb4-6,4,30",9,30,Cb,both feasible,1,0,"Cb4-6,4,30|s9|orig|pareto1","Cb4-6,4,30|s9|orig|pareto1",,"Cb4-6,4,30|s9|prop|pareto1","Cb4-6,4,30|s9|prop|pareto2",
+"Cb4-6,4,50",7,50,Cb,neither feasible,1,0,,,"Cb4-6,4,50|s7|orig|min_cv_infeasible1",,,"Cb4-6,4,50|s7|prop|min_cv_infeasible1"
+"Cb4-6,4,50",8,50,Cb,neither feasible,1,0,,,"Cb4-6,4,50|s8|orig|min_cv_infeasible1",,,"Cb4-6,4,50|s8|prop|min_cv_infeasible1"
+"Cb4-6,4,50",9,50,Cb,neither feasible,1,0,,,"Cb4-6,4,50|s9|orig|min_cv_infeasible1",,,"Cb4-6,4,50|s9|prop|min_cv_infeasible1"
+"Cb5-2,3,100",7,100,Cb,neither feasible,1,0,,,"Cb5-2,3,100|s7|orig|min_cv_infeasible1",,,"Cb5-2,3,100|s7|prop|min_cv_infeasible1"
+"Cb5-2,3,100",8,100,Cb,neither feasible,1,0,,,"Cb5-2,3,100|s8|orig|min_cv_infeasible1",,,"Cb5-2,3,100|s8|prop|min_cv_infeasible1"
+"Cb5-2,3,100",9,100,Cb,neither feasible,1,0,,,"Cb5-2,3,100|s9|orig|min_cv_infeasible1",,,"Cb5-2,3,100|s9|prop|min_cv_infeasible1"
+"Cb5-2,3,15",7,15,Cb,neither feasible,1,0,,,"Cb5-2,3,15|s7|orig|min_cv_infeasible1",,,"Cb5-2,3,15|s7|prop|min_cv_infeasible1"
+"Cb5-2,3,15",8,15,Cb,only Original feasible,1,0,"Cb5-2,3,15|s8|orig|pareto1","Cb5-2,3,15|s8|orig|pareto2",,,,"Cb5-2,3,15|s8|prop|min_cv_infeasible1"
+"Cb5-2,3,15",9,15,Cb,only Original feasible,1,0,"Cb5-2,3,15|s9|orig|pareto1","Cb5-2,3,15|s9|orig|pareto3",,,,"Cb5-2,3,15|s9|prop|min_cv_infeasible1"
+"Cb5-2,3,30",7,30,Cb,both feasible,1,0,"Cb5-2,3,30|s7|orig|pareto1","Cb5-2,3,30|s7|orig|pareto2",,"Cb5-2,3,30|s7|prop|pareto1","Cb5-2,3,30|s7|prop|pareto3",
+"Cb5-2,3,30",8,30,Cb,both feasible,1,0,"Cb5-2,3,30|s8|orig|pareto1","Cb5-2,3,30|s8|orig|pareto1",,"Cb5-2,3,30|s8|prop|pareto1","Cb5-2,3,30|s8|prop|pareto3",
+"Cb5-2,3,30",9,30,Cb,both feasible,1,0,"Cb5-2,3,30|s9|orig|pareto1","Cb5-2,3,30|s9|orig|pareto3",,"Cb5-2,3,30|s9|prop|pareto1","Cb5-2,3,30|s9|prop|pareto3",
+"Cb5-2,3,50",7,50,Cb,only Original feasible,1,0,"Cb5-2,3,50|s7|orig|pareto1","Cb5-2,3,50|s7|orig|pareto1",,,,"Cb5-2,3,50|s7|prop|min_cv_infeasible1"
+"Cb5-2,3,50",8,50,Cb,both feasible,1,0,"Cb5-2,3,50|s8|orig|pareto1","Cb5-2,3,50|s8|orig|pareto3",,"Cb5-2,3,50|s8|prop|pareto1","Cb5-2,3,50|s8|prop|pareto2",
+"Cb5-2,3,50",9,50,Cb,both feasible,1,0,"Cb5-2,3,50|s9|orig|pareto1","Cb5-2,3,50|s9|orig|pareto1",,"Cb5-2,3,50|s9|prop|pareto1","Cb5-2,3,50|s9|prop|pareto3",
+"Cb5-3,5,100",7,100,Cb,neither feasible,1,0,,,"Cb5-3,5,100|s7|orig|min_cv_infeasible1",,,"Cb5-3,5,100|s7|prop|min_cv_infeasible1"
+"Cb5-3,5,100",8,100,Cb,neither feasible,1,0,,,"Cb5-3,5,100|s8|orig|min_cv_infeasible1",,,"Cb5-3,5,100|s8|prop|min_cv_infeasible1"
+"Cb5-3,5,100",9,100,Cb,neither feasible,1,0,,,"Cb5-3,5,100|s9|orig|min_cv_infeasible1",,,"Cb5-3,5,100|s9|prop|min_cv_infeasible1"
+"Cb5-3,5,15",7,15,Cb,both feasible,1,0,"Cb5-3,5,15|s7|orig|pareto1","Cb5-3,5,15|s7|orig|pareto1",,"Cb5-3,5,15|s7|prop|pareto1","Cb5-3,5,15|s7|prop|pareto3",
+"Cb5-3,5,15",8,15,Cb,both feasible,1,0,"Cb5-3,5,15|s8|orig|pareto1","Cb5-3,5,15|s8|orig|pareto2",,"Cb5-3,5,15|s8|prop|pareto1","Cb5-3,5,15|s8|prop|pareto3",
+"Cb5-3,5,15",9,15,Cb,neither feasible,1,0,,,"Cb5-3,5,15|s9|orig|min_cv_infeasible1",,,"Cb5-3,5,15|s9|prop|min_cv_infeasible1"
+"Cb5-3,5,30",7,30,Cb,neither feasible,1,0,,,"Cb5-3,5,30|s7|orig|min_cv_infeasible1",,,"Cb5-3,5,30|s7|prop|min_cv_infeasible1"
+"Cb5-3,5,30",8,30,Cb,neither feasible,1,0,,,"Cb5-3,5,30|s8|orig|min_cv_infeasible1",,,"Cb5-3,5,30|s8|prop|min_cv_infeasible1"
+"Cb5-3,5,30",9,30,Cb,neither feasible,1,0,,,"Cb5-3,5,30|s9|orig|min_cv_infeasible1",,,"Cb5-3,5,30|s9|prop|min_cv_infeasible1"
+"Cb5-3,5,50",7,50,Cb,both feasible,1,0,"Cb5-3,5,50|s7|orig|pareto1","Cb5-3,5,50|s7|orig|pareto2",,"Cb5-3,5,50|s7|prop|pareto1","Cb5-3,5,50|s7|prop|pareto4",
+"Cb5-3,5,50",8,50,Cb,both feasible,1,0,"Cb5-3,5,50|s8|orig|pareto1","Cb5-3,5,50|s8|orig|pareto5",,"Cb5-3,5,50|s8|prop|pareto1","Cb5-3,5,50|s8|prop|pareto5",
+"Cb5-3,5,50",9,50,Cb,both feasible,1,0,"Cb5-3,5,50|s9|orig|pareto1","Cb5-3,5,50|s9|orig|pareto3",,"Cb5-3,5,50|s9|prop|pareto1","Cb5-3,5,50|s9|prop|pareto3",
+"Cb5-6,4,100",7,100,Cb,neither feasible,1,0,,,"Cb5-6,4,100|s7|orig|min_cv_infeasible1",,,"Cb5-6,4,100|s7|prop|min_cv_infeasible1"
+"Cb5-6,4,100",8,100,Cb,neither feasible,1,0,,,"Cb5-6,4,100|s8|orig|min_cv_infeasible1",,,"Cb5-6,4,100|s8|prop|min_cv_infeasible1"
+"Cb5-6,4,100",9,100,Cb,neither feasible,1,0,,,"Cb5-6,4,100|s9|orig|min_cv_infeasible1",,,"Cb5-6,4,100|s9|prop|min_cv_infeasible1"
+"Cb5-6,4,15",7,15,Cb,neither feasible,1,0,,,"Cb5-6,4,15|s7|orig|min_cv_infeasible1",,,"Cb5-6,4,15|s7|prop|min_cv_infeasible1"
+"Cb5-6,4,15",8,15,Cb,neither feasible,1,0,,,"Cb5-6,4,15|s8|orig|min_cv_infeasible1",,,"Cb5-6,4,15|s8|prop|min_cv_infeasible1"
+"Cb5-6,4,15",9,15,Cb,neither feasible,1,0,,,"Cb5-6,4,15|s9|orig|min_cv_infeasible1",,,"Cb5-6,4,15|s9|prop|min_cv_infeasible1"
+"Cb5-6,4,30",7,30,Cb,both feasible,1,0,"Cb5-6,4,30|s7|orig|pareto1","Cb5-6,4,30|s7|orig|pareto2",,"Cb5-6,4,30|s7|prop|pareto1","Cb5-6,4,30|s7|prop|pareto3",
+"Cb5-6,4,30",8,30,Cb,both feasible,1,0,"Cb5-6,4,30|s8|orig|pareto1","Cb5-6,4,30|s8|orig|pareto1",,"Cb5-6,4,30|s8|prop|pareto1","Cb5-6,4,30|s8|prop|pareto3",
+"Cb5-6,4,30",9,30,Cb,both feasible,1,0,"Cb5-6,4,30|s9|orig|pareto1","Cb5-6,4,30|s9|orig|pareto2",,"Cb5-6,4,30|s9|prop|pareto1","Cb5-6,4,30|s9|prop|pareto3",
+"Cb5-6,4,50",7,50,Cb,neither feasible,1,0,,,"Cb5-6,4,50|s7|orig|min_cv_infeasible1",,,"Cb5-6,4,50|s7|prop|min_cv_infeasible1"
+"Cb5-6,4,50",8,50,Cb,neither feasible,1,0,,,"Cb5-6,4,50|s8|orig|min_cv_infeasible1",,,"Cb5-6,4,50|s8|prop|min_cv_infeasible1"
+"Cb5-6,4,50",9,50,Cb,neither feasible,1,0,,,"Cb5-6,4,50|s9|orig|min_cv_infeasible1",,,"Cb5-6,4,50|s9|prop|min_cv_infeasible1"
+"Cc1-2,3,100",7,100,Cc,both feasible,1,0,"Cc1-2,3,100|s7|orig|pareto1","Cc1-2,3,100|s7|orig|pareto1",,"Cc1-2,3,100|s7|prop|pareto1","Cc1-2,3,100|s7|prop|pareto2",
+"Cc1-2,3,100",8,100,Cc,both feasible,1,0,"Cc1-2,3,100|s8|orig|pareto1","Cc1-2,3,100|s8|orig|pareto2",,"Cc1-2,3,100|s8|prop|pareto1","Cc1-2,3,100|s8|prop|pareto3",
+"Cc1-2,3,100",9,100,Cc,only Original feasible,1,0,"Cc1-2,3,100|s9|orig|pareto1","Cc1-2,3,100|s9|orig|pareto2",,,,"Cc1-2,3,100|s9|prop|min_cv_infeasible1"
+"Cc1-2,3,15",7,15,Cc,neither feasible,1,0,,,"Cc1-2,3,15|s7|orig|min_cv_infeasible1",,,"Cc1-2,3,15|s7|prop|min_cv_infeasible1"
+"Cc1-2,3,15",8,15,Cc,neither feasible,1,0,,,"Cc1-2,3,15|s8|orig|min_cv_infeasible1",,,"Cc1-2,3,15|s8|prop|min_cv_infeasible1"
+"Cc1-2,3,15",9,15,Cc,only Original feasible,1,0,"Cc1-2,3,15|s9|orig|pareto1","Cc1-2,3,15|s9|orig|pareto1",,,,"Cc1-2,3,15|s9|prop|min_cv_infeasible1"
+"Cc1-2,3,30",7,30,Cc,neither feasible,1,0,,,"Cc1-2,3,30|s7|orig|min_cv_infeasible1",,,"Cc1-2,3,30|s7|prop|min_cv_infeasible1"
+"Cc1-2,3,30",8,30,Cc,neither feasible,1,0,,,"Cc1-2,3,30|s8|orig|min_cv_infeasible1",,,"Cc1-2,3,30|s8|prop|min_cv_infeasible1"
+"Cc1-2,3,30",9,30,Cc,neither feasible,1,0,,,"Cc1-2,3,30|s9|orig|min_cv_infeasible1",,,"Cc1-2,3,30|s9|prop|min_cv_infeasible1"
+"Cc1-2,3,50",7,50,Cc,neither feasible,1,0,,,"Cc1-2,3,50|s7|orig|min_cv_infeasible1",,,"Cc1-2,3,50|s7|prop|min_cv_infeasible1"
+"Cc1-2,3,50",8,50,Cc,neither feasible,1,0,,,"Cc1-2,3,50|s8|orig|min_cv_infeasible1",,,"Cc1-2,3,50|s8|prop|min_cv_infeasible1"
+"Cc1-2,3,50",9,50,Cc,neither feasible,1,0,,,"Cc1-2,3,50|s9|orig|min_cv_infeasible1",,,"Cc1-2,3,50|s9|prop|min_cv_infeasible1"
+"Cc1-3,5,100",7,100,Cc,only Original feasible,1,0,"Cc1-3,5,100|s7|orig|pareto1","Cc1-3,5,100|s7|orig|pareto1",,,,"Cc1-3,5,100|s7|prop|min_cv_infeasible1"
+"Cc1-3,5,100",8,100,Cc,only Proposed feasible,1,0,,,"Cc1-3,5,100|s8|orig|min_cv_infeasible1","Cc1-3,5,100|s8|prop|pareto1","Cc1-3,5,100|s8|prop|pareto3",
+"Cc1-3,5,100",9,100,Cc,both feasible,1,0,"Cc1-3,5,100|s9|orig|pareto1","Cc1-3,5,100|s9|orig|pareto1",,"Cc1-3,5,100|s9|prop|pareto1","Cc1-3,5,100|s9|prop|pareto1",
+"Cc1-3,5,15",7,15,Cc,only Proposed feasible,1,0,,,"Cc1-3,5,15|s7|orig|min_cv_infeasible1","Cc1-3,5,15|s7|prop|pareto1","Cc1-3,5,15|s7|prop|pareto2",
+"Cc1-3,5,15",8,15,Cc,neither feasible,1,0,,,"Cc1-3,5,15|s8|orig|min_cv_infeasible1",,,"Cc1-3,5,15|s8|prop|min_cv_infeasible1"
+"Cc1-3,5,15",9,15,Cc,only Proposed feasible,1,0,,,"Cc1-3,5,15|s9|orig|min_cv_infeasible1","Cc1-3,5,15|s9|prop|pareto1","Cc1-3,5,15|s9|prop|pareto1",
+"Cc1-3,5,30",7,30,Cc,neither feasible,1,0,,,"Cc1-3,5,30|s7|orig|min_cv_infeasible1",,,"Cc1-3,5,30|s7|prop|min_cv_infeasible1"
+"Cc1-3,5,30",8,30,Cc,neither feasible,1,0,,,"Cc1-3,5,30|s8|orig|min_cv_infeasible1",,,"Cc1-3,5,30|s8|prop|min_cv_infeasible1"
+"Cc1-3,5,30",9,30,Cc,neither feasible,1,0,,,"Cc1-3,5,30|s9|orig|min_cv_infeasible1",,,"Cc1-3,5,30|s9|prop|min_cv_infeasible1"
+"Cc1-3,5,50",7,50,Cc,neither feasible,1,0,,,"Cc1-3,5,50|s7|orig|min_cv_infeasible1",,,"Cc1-3,5,50|s7|prop|min_cv_infeasible1"
+"Cc1-3,5,50",8,50,Cc,neither feasible,1,0,,,"Cc1-3,5,50|s8|orig|min_cv_infeasible1",,,"Cc1-3,5,50|s8|prop|min_cv_infeasible1"
+"Cc1-3,5,50",9,50,Cc,neither feasible,1,0,,,"Cc1-3,5,50|s9|orig|min_cv_infeasible1",,,"Cc1-3,5,50|s9|prop|min_cv_infeasible1"
+"Cc1-6,4,100",7,100,Cc,neither feasible,1,0,,,"Cc1-6,4,100|s7|orig|min_cv_infeasible1",,,"Cc1-6,4,100|s7|prop|min_cv_infeasible1"
+"Cc1-6,4,100",8,100,Cc,neither feasible,1,0,,,"Cc1-6,4,100|s8|orig|min_cv_infeasible1",,,"Cc1-6,4,100|s8|prop|min_cv_infeasible1"
+"Cc1-6,4,100",9,100,Cc,only Proposed feasible,1,0,,,"Cc1-6,4,100|s9|orig|min_cv_infeasible1","Cc1-6,4,100|s9|prop|pareto2","Cc1-6,4,100|s9|prop|pareto2",
+"Cc1-6,4,15",7,15,Cc,only Original feasible,1,0,"Cc1-6,4,15|s7|orig|pareto1","Cc1-6,4,15|s7|orig|pareto2",,,,"Cc1-6,4,15|s7|prop|min_cv_infeasible1"
+"Cc1-6,4,15",8,15,Cc,both feasible,1,0,"Cc1-6,4,15|s8|orig|pareto1","Cc1-6,4,15|s8|orig|pareto1",,"Cc1-6,4,15|s8|prop|pareto1","Cc1-6,4,15|s8|prop|pareto2",
+"Cc1-6,4,15",9,15,Cc,both feasible,1,0,"Cc1-6,4,15|s9|orig|pareto1","Cc1-6,4,15|s9|orig|pareto1",,"Cc1-6,4,15|s9|prop|pareto1","Cc1-6,4,15|s9|prop|pareto3",
+"Cc1-6,4,30",7,30,Cc,both feasible,1,0,"Cc1-6,4,30|s7|orig|pareto1","Cc1-6,4,30|s7|orig|pareto1",,"Cc1-6,4,30|s7|prop|pareto1","Cc1-6,4,30|s7|prop|pareto2",
+"Cc1-6,4,30",8,30,Cc,neither feasible,1,0,,,"Cc1-6,4,30|s8|orig|min_cv_infeasible1",,,"Cc1-6,4,30|s8|prop|min_cv_infeasible1"
+"Cc1-6,4,30",9,30,Cc,only Original feasible,1,0,"Cc1-6,4,30|s9|orig|pareto1","Cc1-6,4,30|s9|orig|pareto1",,,,"Cc1-6,4,30|s9|prop|min_cv_infeasible1"
+"Cc1-6,4,50",7,50,Cc,neither feasible,1,0,,,"Cc1-6,4,50|s7|orig|min_cv_infeasible1",,,"Cc1-6,4,50|s7|prop|min_cv_infeasible1"
+"Cc1-6,4,50",8,50,Cc,neither feasible,1,0,,,"Cc1-6,4,50|s8|orig|min_cv_infeasible1",,,"Cc1-6,4,50|s8|prop|min_cv_infeasible1"
+"Cc1-6,4,50",9,50,Cc,neither feasible,1,0,,,"Cc1-6,4,50|s9|orig|min_cv_infeasible1",,,"Cc1-6,4,50|s9|prop|min_cv_infeasible1"
+"Cc2-2,3,100",7,100,Cc,only Proposed feasible,1,0,,,"Cc2-2,3,100|s7|orig|min_cv_infeasible1","Cc2-2,3,100|s7|prop|pareto1","Cc2-2,3,100|s7|prop|pareto2",
+"Cc2-2,3,100",8,100,Cc,both feasible,1,0,"Cc2-2,3,100|s8|orig|pareto1","Cc2-2,3,100|s8|orig|pareto1",,"Cc2-2,3,100|s8|prop|pareto1","Cc2-2,3,100|s8|prop|pareto1",
+"Cc2-2,3,100",9,100,Cc,both feasible,1,0,"Cc2-2,3,100|s9|orig|pareto1","Cc2-2,3,100|s9|orig|pareto1",,"Cc2-2,3,100|s9|prop|pareto1","Cc2-2,3,100|s9|prop|pareto2",
+"Cc2-2,3,15",7,15,Cc,both feasible,1,0,"Cc2-2,3,15|s7|orig|pareto1","Cc2-2,3,15|s7|orig|pareto1",,"Cc2-2,3,15|s7|prop|pareto1","Cc2-2,3,15|s7|prop|pareto3",
+"Cc2-2,3,15",8,15,Cc,neither feasible,1,0,,,"Cc2-2,3,15|s8|orig|min_cv_infeasible1",,,"Cc2-2,3,15|s8|prop|min_cv_infeasible1"
+"Cc2-2,3,15",9,15,Cc,neither feasible,1,0,,,"Cc2-2,3,15|s9|orig|min_cv_infeasible1",,,"Cc2-2,3,15|s9|prop|min_cv_infeasible1"
+"Cc2-2,3,30",7,30,Cc,neither feasible,1,0,,,"Cc2-2,3,30|s7|orig|min_cv_infeasible1",,,"Cc2-2,3,30|s7|prop|min_cv_infeasible1"
+"Cc2-2,3,30",8,30,Cc,neither feasible,1,0,,,"Cc2-2,3,30|s8|orig|min_cv_infeasible1",,,"Cc2-2,3,30|s8|prop|min_cv_infeasible1"
+"Cc2-2,3,30",9,30,Cc,neither feasible,1,0,,,"Cc2-2,3,30|s9|orig|min_cv_infeasible1",,,"Cc2-2,3,30|s9|prop|min_cv_infeasible1"
+"Cc2-2,3,50",7,50,Cc,neither feasible,1,0,,,"Cc2-2,3,50|s7|orig|min_cv_infeasible1",,,"Cc2-2,3,50|s7|prop|min_cv_infeasible1"
+"Cc2-2,3,50",8,50,Cc,neither feasible,1,0,,,"Cc2-2,3,50|s8|orig|min_cv_infeasible1",,,"Cc2-2,3,50|s8|prop|min_cv_infeasible1"
+"Cc2-2,3,50",9,50,Cc,neither feasible,1,0,,,"Cc2-2,3,50|s9|orig|min_cv_infeasible1",,,"Cc2-2,3,50|s9|prop|min_cv_infeasible1"
+"Cc2-3,5,100",7,100,Cc,only Original feasible,1,0,"Cc2-3,5,100|s7|orig|pareto1","Cc2-3,5,100|s7|orig|pareto1",,,,"Cc2-3,5,100|s7|prop|min_cv_infeasible1"
+"Cc2-3,5,100",8,100,Cc,both feasible,1,0,"Cc2-3,5,100|s8|orig|pareto1","Cc2-3,5,100|s8|orig|pareto1",,"Cc2-3,5,100|s8|prop|pareto1","Cc2-3,5,100|s8|prop|pareto1",
+"Cc2-3,5,100",9,100,Cc,neither feasible,1,0,,,"Cc2-3,5,100|s9|orig|min_cv_infeasible1",,,"Cc2-3,5,100|s9|prop|min_cv_infeasible1"
+"Cc2-3,5,15",7,15,Cc,both feasible,1,0,"Cc2-3,5,15|s7|orig|pareto1","Cc2-3,5,15|s7|orig|pareto1",,"Cc2-3,5,15|s7|prop|pareto1","Cc2-3,5,15|s7|prop|pareto1",
+"Cc2-3,5,15",8,15,Cc,neither feasible,1,0,,,"Cc2-3,5,15|s8|orig|min_cv_infeasible1",,,"Cc2-3,5,15|s8|prop|min_cv_infeasible1"
+"Cc2-3,5,15",9,15,Cc,only Original feasible,1,0,"Cc2-3,5,15|s9|orig|pareto1","Cc2-3,5,15|s9|orig|pareto1",,,,"Cc2-3,5,15|s9|prop|min_cv_infeasible1"
+"Cc2-3,5,30",7,30,Cc,neither feasible,1,0,,,"Cc2-3,5,30|s7|orig|min_cv_infeasible1",,,"Cc2-3,5,30|s7|prop|min_cv_infeasible1"
+"Cc2-3,5,30",8,30,Cc,neither feasible,1,0,,,"Cc2-3,5,30|s8|orig|min_cv_infeasible1",,,"Cc2-3,5,30|s8|prop|min_cv_infeasible1"
+"Cc2-3,5,30",9,30,Cc,neither feasible,1,0,,,"Cc2-3,5,30|s9|orig|min_cv_infeasible1",,,"Cc2-3,5,30|s9|prop|min_cv_infeasible1"
+"Cc2-3,5,50",7,50,Cc,neither feasible,1,0,,,"Cc2-3,5,50|s7|orig|min_cv_infeasible1",,,"Cc2-3,5,50|s7|prop|min_cv_infeasible1"
+"Cc2-3,5,50",8,50,Cc,neither feasible,1,0,,,"Cc2-3,5,50|s8|orig|min_cv_infeasible1",,,"Cc2-3,5,50|s8|prop|min_cv_infeasible1"
+"Cc2-3,5,50",9,50,Cc,neither feasible,1,0,,,"Cc2-3,5,50|s9|orig|min_cv_infeasible1",,,"Cc2-3,5,50|s9|prop|min_cv_infeasible1"
+"Cc2-6,4,100",7,100,Cc,both feasible,1,0,"Cc2-6,4,100|s7|orig|pareto1","Cc2-6,4,100|s7|orig|pareto1",,"Cc2-6,4,100|s7|prop|pareto1","Cc2-6,4,100|s7|prop|pareto2",
+"Cc2-6,4,100",8,100,Cc,only Proposed feasible,1,0,,,"Cc2-6,4,100|s8|orig|min_cv_infeasible1","Cc2-6,4,100|s8|prop|pareto1","Cc2-6,4,100|s8|prop|pareto2",
+"Cc2-6,4,100",9,100,Cc,both feasible,1,0,"Cc2-6,4,100|s9|orig|pareto1","Cc2-6,4,100|s9|orig|pareto1",,"Cc2-6,4,100|s9|prop|pareto1","Cc2-6,4,100|s9|prop|pareto2",
+"Cc2-6,4,15",7,15,Cc,neither feasible,1,0,,,"Cc2-6,4,15|s7|orig|min_cv_infeasible1",,,"Cc2-6,4,15|s7|prop|min_cv_infeasible1"
+"Cc2-6,4,15",8,15,Cc,neither feasible,1,0,,,"Cc2-6,4,15|s8|orig|min_cv_infeasible1",,,"Cc2-6,4,15|s8|prop|min_cv_infeasible1"
+"Cc2-6,4,15",9,15,Cc,neither feasible,1,0,,,"Cc2-6,4,15|s9|orig|min_cv_infeasible1",,,"Cc2-6,4,15|s9|prop|min_cv_infeasible1"
+"Cc2-6,4,30",7,30,Cc,only Proposed feasible,1,0,,,"Cc2-6,4,30|s7|orig|min_cv_infeasible1","Cc2-6,4,30|s7|prop|pareto1","Cc2-6,4,30|s7|prop|pareto2",
+"Cc2-6,4,30",8,30,Cc,only Proposed feasible,1,0,,,"Cc2-6,4,30|s8|orig|min_cv_infeasible1","Cc2-6,4,30|s8|prop|pareto1","Cc2-6,4,30|s8|prop|pareto2",
+"Cc2-6,4,30",9,30,Cc,only Original feasible,1,0,"Cc2-6,4,30|s9|orig|pareto1","Cc2-6,4,30|s9|orig|pareto1",,,,"Cc2-6,4,30|s9|prop|min_cv_infeasible1"
+"Cc2-6,4,50",7,50,Cc,neither feasible,1,0,,,"Cc2-6,4,50|s7|orig|min_cv_infeasible1",,,"Cc2-6,4,50|s7|prop|min_cv_infeasible1"
+"Cc2-6,4,50",8,50,Cc,neither feasible,1,0,,,"Cc2-6,4,50|s8|orig|min_cv_infeasible1",,,"Cc2-6,4,50|s8|prop|min_cv_infeasible1"
+"Cc2-6,4,50",9,50,Cc,neither feasible,1,0,,,"Cc2-6,4,50|s9|orig|min_cv_infeasible1",,,"Cc2-6,4,50|s9|prop|min_cv_infeasible1"
+"Cc3-2,3,100",7,100,Cc,only Proposed feasible,1,0,,,"Cc3-2,3,100|s7|orig|min_cv_infeasible1","Cc3-2,3,100|s7|prop|pareto1","Cc3-2,3,100|s7|prop|pareto2",
+"Cc3-2,3,100",8,100,Cc,both feasible,1,0,"Cc3-2,3,100|s8|orig|pareto1","Cc3-2,3,100|s8|orig|pareto1",,"Cc3-2,3,100|s8|prop|pareto1","Cc3-2,3,100|s8|prop|pareto1",
+"Cc3-2,3,100",9,100,Cc,only Proposed feasible,1,0,,,"Cc3-2,3,100|s9|orig|min_cv_infeasible1","Cc3-2,3,100|s9|prop|pareto1","Cc3-2,3,100|s9|prop|pareto2",
+"Cc3-2,3,15",7,15,Cc,both feasible,1,0,"Cc3-2,3,15|s7|orig|pareto1","Cc3-2,3,15|s7|orig|pareto1",,"Cc3-2,3,15|s7|prop|pareto1","Cc3-2,3,15|s7|prop|pareto2",
+"Cc3-2,3,15",8,15,Cc,both feasible,1,0,"Cc3-2,3,15|s8|orig|pareto1","Cc3-2,3,15|s8|orig|pareto1",,"Cc3-2,3,15|s8|prop|pareto1","Cc3-2,3,15|s8|prop|pareto2",
+"Cc3-2,3,15",9,15,Cc,both feasible,1,0,"Cc3-2,3,15|s9|orig|pareto1","Cc3-2,3,15|s9|orig|pareto1",,"Cc3-2,3,15|s9|prop|pareto1","Cc3-2,3,15|s9|prop|pareto1",
+"Cc3-2,3,30",7,30,Cc,neither feasible,1,0,,,"Cc3-2,3,30|s7|orig|min_cv_infeasible1",,,"Cc3-2,3,30|s7|prop|min_cv_infeasible1"
+"Cc3-2,3,30",8,30,Cc,neither feasible,1,0,,,"Cc3-2,3,30|s8|orig|min_cv_infeasible1",,,"Cc3-2,3,30|s8|prop|min_cv_infeasible1"
+"Cc3-2,3,30",9,30,Cc,neither feasible,1,0,,,"Cc3-2,3,30|s9|orig|min_cv_infeasible1",,,"Cc3-2,3,30|s9|prop|min_cv_infeasible1"
+"Cc3-2,3,50",7,50,Cc,neither feasible,1,0,,,"Cc3-2,3,50|s7|orig|min_cv_infeasible1",,,"Cc3-2,3,50|s7|prop|min_cv_infeasible1"
+"Cc3-2,3,50",8,50,Cc,neither feasible,1,0,,,"Cc3-2,3,50|s8|orig|min_cv_infeasible1",,,"Cc3-2,3,50|s8|prop|min_cv_infeasible1"
+"Cc3-2,3,50",9,50,Cc,neither feasible,1,0,,,"Cc3-2,3,50|s9|orig|min_cv_infeasible1",,,"Cc3-2,3,50|s9|prop|min_cv_infeasible1"
+"Cc3-3,5,100",7,100,Cc,neither feasible,1,0,,,"Cc3-3,5,100|s7|orig|min_cv_infeasible1",,,"Cc3-3,5,100|s7|prop|min_cv_infeasible1"
+"Cc3-3,5,100",8,100,Cc,both feasible,1,0,"Cc3-3,5,100|s8|orig|pareto1","Cc3-3,5,100|s8|orig|pareto1",,"Cc3-3,5,100|s8|prop|pareto1","Cc3-3,5,100|s8|prop|pareto2",
+"Cc3-3,5,100",9,100,Cc,only Original feasible,1,0,"Cc3-3,5,100|s9|orig|pareto1","Cc3-3,5,100|s9|orig|pareto2",,,,"Cc3-3,5,100|s9|prop|min_cv_infeasible1"
+"Cc3-3,5,15",7,15,Cc,neither feasible,1,0,,,"Cc3-3,5,15|s7|orig|min_cv_infeasible1",,,"Cc3-3,5,15|s7|prop|min_cv_infeasible1"
+"Cc3-3,5,15",8,15,Cc,neither feasible,1,0,,,"Cc3-3,5,15|s8|orig|min_cv_infeasible1",,,"Cc3-3,5,15|s8|prop|min_cv_infeasible1"
+"Cc3-3,5,15",9,15,Cc,neither feasible,1,0,,,"Cc3-3,5,15|s9|orig|min_cv_infeasible1",,,"Cc3-3,5,15|s9|prop|min_cv_infeasible1"
+"Cc3-3,5,30",7,30,Cc,neither feasible,1,0,,,"Cc3-3,5,30|s7|orig|min_cv_infeasible1",,,"Cc3-3,5,30|s7|prop|min_cv_infeasible1"
+"Cc3-3,5,30",8,30,Cc,neither feasible,1,0,,,"Cc3-3,5,30|s8|orig|min_cv_infeasible1",,,"Cc3-3,5,30|s8|prop|min_cv_infeasible1"
+"Cc3-3,5,30",9,30,Cc,neither feasible,1,0,,,"Cc3-3,5,30|s9|orig|min_cv_infeasible1",,,"Cc3-3,5,30|s9|prop|min_cv_infeasible1"
+"Cc3-3,5,50",7,50,Cc,neither feasible,1,0,,,"Cc3-3,5,50|s7|orig|min_cv_infeasible1",,,"Cc3-3,5,50|s7|prop|min_cv_infeasible1"
+"Cc3-3,5,50",8,50,Cc,neither feasible,1,0,,,"Cc3-3,5,50|s8|orig|min_cv_infeasible1",,,"Cc3-3,5,50|s8|prop|min_cv_infeasible1"
+"Cc3-3,5,50",9,50,Cc,only Original feasible,1,0,"Cc3-3,5,50|s9|orig|pareto1","Cc3-3,5,50|s9|orig|pareto1",,,,"Cc3-3,5,50|s9|prop|min_cv_infeasible1"
+"Cc3-6,4,100",7,100,Cc,only Proposed feasible,1,0,,,"Cc3-6,4,100|s7|orig|min_cv_infeasible1","Cc3-6,4,100|s7|prop|pareto1","Cc3-6,4,100|s7|prop|pareto2",
+"Cc3-6,4,100",8,100,Cc,only Proposed feasible,1,0,,,"Cc3-6,4,100|s8|orig|min_cv_infeasible1","Cc3-6,4,100|s8|prop|pareto1","Cc3-6,4,100|s8|prop|pareto2",
+"Cc3-6,4,100",9,100,Cc,only Original feasible,1,0,"Cc3-6,4,100|s9|orig|pareto1","Cc3-6,4,100|s9|orig|pareto1",,,,"Cc3-6,4,100|s9|prop|min_cv_infeasible1"
+"Cc3-6,4,15",7,15,Cc,neither feasible,1,0,,,"Cc3-6,4,15|s7|orig|min_cv_infeasible1",,,"Cc3-6,4,15|s7|prop|min_cv_infeasible1"
+"Cc3-6,4,15",8,15,Cc,neither feasible,1,0,,,"Cc3-6,4,15|s8|orig|min_cv_infeasible1",,,"Cc3-6,4,15|s8|prop|min_cv_infeasible1"
+"Cc3-6,4,15",9,15,Cc,neither feasible,1,0,,,"Cc3-6,4,15|s9|orig|min_cv_infeasible1",,,"Cc3-6,4,15|s9|prop|min_cv_infeasible1"
+"Cc3-6,4,30",7,30,Cc,neither feasible,1,0,,,"Cc3-6,4,30|s7|orig|min_cv_infeasible1",,,"Cc3-6,4,30|s7|prop|min_cv_infeasible1"
+"Cc3-6,4,30",8,30,Cc,neither feasible,1,0,,,"Cc3-6,4,30|s8|orig|min_cv_infeasible1",,,"Cc3-6,4,30|s8|prop|min_cv_infeasible1"
+"Cc3-6,4,30",9,30,Cc,neither feasible,1,0,,,"Cc3-6,4,30|s9|orig|min_cv_infeasible1",,,"Cc3-6,4,30|s9|prop|min_cv_infeasible1"
+"Cc3-6,4,50",7,50,Cc,neither feasible,1,0,,,"Cc3-6,4,50|s7|orig|min_cv_infeasible1",,,"Cc3-6,4,50|s7|prop|min_cv_infeasible1"
+"Cc3-6,4,50",8,50,Cc,neither feasible,1,0,,,"Cc3-6,4,50|s8|orig|min_cv_infeasible1",,,"Cc3-6,4,50|s8|prop|min_cv_infeasible1"
+"Cc3-6,4,50",9,50,Cc,neither feasible,1,0,,,"Cc3-6,4,50|s9|orig|min_cv_infeasible1",,,"Cc3-6,4,50|s9|prop|min_cv_infeasible1"
+"Cc4-2,3,100",7,100,Cc,neither feasible,1,0,,,"Cc4-2,3,100|s7|orig|min_cv_infeasible1",,,"Cc4-2,3,100|s7|prop|min_cv_infeasible1"
+"Cc4-2,3,100",8,100,Cc,neither feasible,1,0,,,"Cc4-2,3,100|s8|orig|min_cv_infeasible1",,,"Cc4-2,3,100|s8|prop|min_cv_infeasible1"
+"Cc4-2,3,100",9,100,Cc,only Proposed feasible,1,0,,,"Cc4-2,3,100|s9|orig|min_cv_infeasible1","Cc4-2,3,100|s9|prop|pareto1","Cc4-2,3,100|s9|prop|pareto2",
+"Cc4-2,3,15",7,15,Cc,both feasible,1,0,"Cc4-2,3,15|s7|orig|pareto1","Cc4-2,3,15|s7|orig|pareto1",,"Cc4-2,3,15|s7|prop|pareto1","Cc4-2,3,15|s7|prop|pareto2",
+"Cc4-2,3,15",8,15,Cc,only Original feasible,1,0,"Cc4-2,3,15|s8|orig|pareto1","Cc4-2,3,15|s8|orig|pareto2",,,,"Cc4-2,3,15|s8|prop|min_cv_infeasible1"
+"Cc4-2,3,15",9,15,Cc,neither feasible,1,0,,,"Cc4-2,3,15|s9|orig|min_cv_infeasible1",,,"Cc4-2,3,15|s9|prop|min_cv_infeasible1"
+"Cc4-2,3,30",7,30,Cc,only Original feasible,1,0,"Cc4-2,3,30|s7|orig|pareto1","Cc4-2,3,30|s7|orig|pareto1",,,,"Cc4-2,3,30|s7|prop|min_cv_infeasible1"
+"Cc4-2,3,30",8,30,Cc,neither feasible,1,0,,,"Cc4-2,3,30|s8|orig|min_cv_infeasible1",,,"Cc4-2,3,30|s8|prop|min_cv_infeasible1"
+"Cc4-2,3,30",9,30,Cc,only Original feasible,1,0,"Cc4-2,3,30|s9|orig|pareto1","Cc4-2,3,30|s9|orig|pareto1",,,,"Cc4-2,3,30|s9|prop|min_cv_infeasible1"
+"Cc4-2,3,50",7,50,Cc,neither feasible,1,0,,,"Cc4-2,3,50|s7|orig|min_cv_infeasible1",,,"Cc4-2,3,50|s7|prop|min_cv_infeasible1"
+"Cc4-2,3,50",8,50,Cc,neither feasible,1,0,,,"Cc4-2,3,50|s8|orig|min_cv_infeasible1",,,"Cc4-2,3,50|s8|prop|min_cv_infeasible1"
+"Cc4-2,3,50",9,50,Cc,neither feasible,1,0,,,"Cc4-2,3,50|s9|orig|min_cv_infeasible1",,,"Cc4-2,3,50|s9|prop|min_cv_infeasible1"
+"Cc4-3,5,100",7,100,Cc,only Proposed feasible,1,0,,,"Cc4-3,5,100|s7|orig|min_cv_infeasible1","Cc4-3,5,100|s7|prop|pareto1","Cc4-3,5,100|s7|prop|pareto2",
+"Cc4-3,5,100",8,100,Cc,neither feasible,1,0,,,"Cc4-3,5,100|s8|orig|min_cv_infeasible1",,,"Cc4-3,5,100|s8|prop|min_cv_infeasible1"
+"Cc4-3,5,100",9,100,Cc,only Original feasible,1,0,"Cc4-3,5,100|s9|orig|pareto1","Cc4-3,5,100|s9|orig|pareto1",,,,"Cc4-3,5,100|s9|prop|min_cv_infeasible1"
+"Cc4-3,5,15",7,15,Cc,both feasible,1,0,"Cc4-3,5,15|s7|orig|pareto1","Cc4-3,5,15|s7|orig|pareto1",,"Cc4-3,5,15|s7|prop|pareto1","Cc4-3,5,15|s7|prop|pareto2",
+"Cc4-3,5,15",8,15,Cc,neither feasible,1,0,,,"Cc4-3,5,15|s8|orig|min_cv_infeasible1",,,"Cc4-3,5,15|s8|prop|min_cv_infeasible1"
+"Cc4-3,5,15",9,15,Cc,both feasible,1,0,"Cc4-3,5,15|s9|orig|pareto1","Cc4-3,5,15|s9|orig|pareto1",,"Cc4-3,5,15|s9|prop|pareto1","Cc4-3,5,15|s9|prop|pareto1",
+"Cc4-3,5,30",7,30,Cc,neither feasible,1,0,,,"Cc4-3,5,30|s7|orig|min_cv_infeasible1",,,"Cc4-3,5,30|s7|prop|min_cv_infeasible1"
+"Cc4-3,5,30",8,30,Cc,neither feasible,1,0,,,"Cc4-3,5,30|s8|orig|min_cv_infeasible1",,,"Cc4-3,5,30|s8|prop|min_cv_infeasible1"
+"Cc4-3,5,30",9,30,Cc,neither feasible,1,0,,,"Cc4-3,5,30|s9|orig|min_cv_infeasible1",,,"Cc4-3,5,30|s9|prop|min_cv_infeasible1"
+"Cc4-3,5,50",7,50,Cc,neither feasible,1,0,,,"Cc4-3,5,50|s7|orig|min_cv_infeasible1",,,"Cc4-3,5,50|s7|prop|min_cv_infeasible1"
+"Cc4-3,5,50",8,50,Cc,neither feasible,1,0,,,"Cc4-3,5,50|s8|orig|min_cv_infeasible1",,,"Cc4-3,5,50|s8|prop|min_cv_infeasible1"
+"Cc4-3,5,50",9,50,Cc,neither feasible,1,0,,,"Cc4-3,5,50|s9|orig|min_cv_infeasible1",,,"Cc4-3,5,50|s9|prop|min_cv_infeasible1"
+"Cc4-6,4,100",7,100,Cc,only Proposed feasible,1,0,,,"Cc4-6,4,100|s7|orig|min_cv_infeasible1","Cc4-6,4,100|s7|prop|pareto1","Cc4-6,4,100|s7|prop|pareto2",
+"Cc4-6,4,100",8,100,Cc,only Original feasible,1,0,"Cc4-6,4,100|s8|orig|pareto1","Cc4-6,4,100|s8|orig|pareto2",,,,"Cc4-6,4,100|s8|prop|min_cv_infeasible1"
+"Cc4-6,4,100",9,100,Cc,only Original feasible,1,0,"Cc4-6,4,100|s9|orig|pareto1","Cc4-6,4,100|s9|orig|pareto1",,,,"Cc4-6,4,100|s9|prop|min_cv_infeasible1"
+"Cc4-6,4,15",7,15,Cc,both feasible,1,0,"Cc4-6,4,15|s7|orig|pareto1","Cc4-6,4,15|s7|orig|pareto2",,"Cc4-6,4,15|s7|prop|pareto1","Cc4-6,4,15|s7|prop|pareto2",
+"Cc4-6,4,15",8,15,Cc,both feasible,1,0,"Cc4-6,4,15|s8|orig|pareto1","Cc4-6,4,15|s8|orig|pareto1",,"Cc4-6,4,15|s8|prop|pareto1","Cc4-6,4,15|s8|prop|pareto2",
+"Cc4-6,4,15",9,15,Cc,both feasible,1,0,"Cc4-6,4,15|s9|orig|pareto1","Cc4-6,4,15|s9|orig|pareto2",,"Cc4-6,4,15|s9|prop|pareto1","Cc4-6,4,15|s9|prop|pareto2",
+"Cc4-6,4,30",7,30,Cc,neither feasible,1,0,,,"Cc4-6,4,30|s7|orig|min_cv_infeasible1",,,"Cc4-6,4,30|s7|prop|min_cv_infeasible1"
+"Cc4-6,4,30",8,30,Cc,neither feasible,1,0,,,"Cc4-6,4,30|s8|orig|min_cv_infeasible1",,,"Cc4-6,4,30|s8|prop|min_cv_infeasible1"
+"Cc4-6,4,30",9,30,Cc,neither feasible,1,0,,,"Cc4-6,4,30|s9|orig|min_cv_infeasible1",,,"Cc4-6,4,30|s9|prop|min_cv_infeasible1"
+"Cc4-6,4,50",7,50,Cc,neither feasible,1,0,,,"Cc4-6,4,50|s7|orig|min_cv_infeasible1",,,"Cc4-6,4,50|s7|prop|min_cv_infeasible1"
+"Cc4-6,4,50",8,50,Cc,neither feasible,1,0,,,"Cc4-6,4,50|s8|orig|min_cv_infeasible1",,,"Cc4-6,4,50|s8|prop|min_cv_infeasible1"
+"Cc4-6,4,50",9,50,Cc,neither feasible,1,0,,,"Cc4-6,4,50|s9|orig|min_cv_infeasible1",,,"Cc4-6,4,50|s9|prop|min_cv_infeasible1"
+"Cc5-2,3,100",7,100,Cc,neither feasible,1,0,,,"Cc5-2,3,100|s7|orig|min_cv_infeasible1",,,"Cc5-2,3,100|s7|prop|min_cv_infeasible1"
+"Cc5-2,3,100",8,100,Cc,only Proposed feasible,1,0,,,"Cc5-2,3,100|s8|orig|min_cv_infeasible1","Cc5-2,3,100|s8|prop|pareto1","Cc5-2,3,100|s8|prop|pareto2",
+"Cc5-2,3,100",9,100,Cc,both feasible,1,0,"Cc5-2,3,100|s9|orig|pareto1","Cc5-2,3,100|s9|orig|pareto1",,"Cc5-2,3,100|s9|prop|pareto1","Cc5-2,3,100|s9|prop|pareto2",
+"Cc5-2,3,15",7,15,Cc,both feasible,1,0,"Cc5-2,3,15|s7|orig|pareto1","Cc5-2,3,15|s7|orig|pareto1",,"Cc5-2,3,15|s7|prop|pareto1","Cc5-2,3,15|s7|prop|pareto2",
+"Cc5-2,3,15",8,15,Cc,neither feasible,1,0,,,"Cc5-2,3,15|s8|orig|min_cv_infeasible1",,,"Cc5-2,3,15|s8|prop|min_cv_infeasible1"
+"Cc5-2,3,15",9,15,Cc,both feasible,1,0,"Cc5-2,3,15|s9|orig|pareto1","Cc5-2,3,15|s9|orig|pareto1",,"Cc5-2,3,15|s9|prop|pareto1","Cc5-2,3,15|s9|prop|pareto2",
+"Cc5-2,3,30",7,30,Cc,neither feasible,1,0,,,"Cc5-2,3,30|s7|orig|min_cv_infeasible1",,,"Cc5-2,3,30|s7|prop|min_cv_infeasible1"
+"Cc5-2,3,30",8,30,Cc,neither feasible,1,0,,,"Cc5-2,3,30|s8|orig|min_cv_infeasible1",,,"Cc5-2,3,30|s8|prop|min_cv_infeasible1"
+"Cc5-2,3,30",9,30,Cc,neither feasible,1,0,,,"Cc5-2,3,30|s9|orig|min_cv_infeasible1",,,"Cc5-2,3,30|s9|prop|min_cv_infeasible1"
+"Cc5-2,3,50",7,50,Cc,neither feasible,1,0,,,"Cc5-2,3,50|s7|orig|min_cv_infeasible1",,,"Cc5-2,3,50|s7|prop|min_cv_infeasible1"
+"Cc5-2,3,50",8,50,Cc,neither feasible,1,0,,,"Cc5-2,3,50|s8|orig|min_cv_infeasible1",,,"Cc5-2,3,50|s8|prop|min_cv_infeasible1"
+"Cc5-2,3,50",9,50,Cc,neither feasible,1,0,,,"Cc5-2,3,50|s9|orig|min_cv_infeasible1",,,"Cc5-2,3,50|s9|prop|min_cv_infeasible1"
+"Cc5-3,5,100",7,100,Cc,both feasible,1,0,"Cc5-3,5,100|s7|orig|pareto1","Cc5-3,5,100|s7|orig|pareto2",,"Cc5-3,5,100|s7|prop|pareto1","Cc5-3,5,100|s7|prop|pareto2",
+"Cc5-3,5,100",8,100,Cc,only Proposed feasible,1,0,,,"Cc5-3,5,100|s8|orig|min_cv_infeasible1","Cc5-3,5,100|s8|prop|pareto1","Cc5-3,5,100|s8|prop|pareto1",
+"Cc5-3,5,100",9,100,Cc,both feasible,1,0,"Cc5-3,5,100|s9|orig|pareto1","Cc5-3,5,100|s9|orig|pareto2",,"Cc5-3,5,100|s9|prop|pareto1","Cc5-3,5,100|s9|prop|pareto2",
+"Cc5-3,5,15",7,15,Cc,both feasible,1,0,"Cc5-3,5,15|s7|orig|pareto1","Cc5-3,5,15|s7|orig|pareto1",,"Cc5-3,5,15|s7|prop|pareto1","Cc5-3,5,15|s7|prop|pareto2",
+"Cc5-3,5,15",8,15,Cc,both feasible,1,0,"Cc5-3,5,15|s8|orig|pareto1","Cc5-3,5,15|s8|orig|pareto1",,"Cc5-3,5,15|s8|prop|pareto1","Cc5-3,5,15|s8|prop|pareto2",
+"Cc5-3,5,15",9,15,Cc,only Proposed feasible,1,0,,,"Cc5-3,5,15|s9|orig|min_cv_infeasible1","Cc5-3,5,15|s9|prop|pareto1","Cc5-3,5,15|s9|prop|pareto2",
+"Cc5-3,5,30",7,30,Cc,neither feasible,1,0,,,"Cc5-3,5,30|s7|orig|min_cv_infeasible1",,,"Cc5-3,5,30|s7|prop|min_cv_infeasible1"
+"Cc5-3,5,30",8,30,Cc,neither feasible,1,0,,,"Cc5-3,5,30|s8|orig|min_cv_infeasible1",,,"Cc5-3,5,30|s8|prop|min_cv_infeasible1"
+"Cc5-3,5,30",9,30,Cc,only Original feasible,1,0,"Cc5-3,5,30|s9|orig|pareto1","Cc5-3,5,30|s9|orig|pareto1",,,,"Cc5-3,5,30|s9|prop|min_cv_infeasible1"
+"Cc5-3,5,50",7,50,Cc,neither feasible,1,0,,,"Cc5-3,5,50|s7|orig|min_cv_infeasible1",,,"Cc5-3,5,50|s7|prop|min_cv_infeasible1"
+"Cc5-3,5,50",8,50,Cc,neither feasible,1,0,,,"Cc5-3,5,50|s8|orig|min_cv_infeasible1",,,"Cc5-3,5,50|s8|prop|min_cv_infeasible1"
+"Cc5-3,5,50",9,50,Cc,neither feasible,1,0,,,"Cc5-3,5,50|s9|orig|min_cv_infeasible1",,,"Cc5-3,5,50|s9|prop|min_cv_infeasible1"
+"Cc5-6,4,100",7,100,Cc,only Proposed feasible,1,0,,,"Cc5-6,4,100|s7|orig|min_cv_infeasible1","Cc5-6,4,100|s7|prop|pareto1","Cc5-6,4,100|s7|prop|pareto2",
+"Cc5-6,4,100",8,100,Cc,both feasible,1,0,"Cc5-6,4,100|s8|orig|pareto1","Cc5-6,4,100|s8|orig|pareto1",,"Cc5-6,4,100|s8|prop|pareto1","Cc5-6,4,100|s8|prop|pareto2",
+"Cc5-6,4,100",9,100,Cc,neither feasible,1,0,,,"Cc5-6,4,100|s9|orig|min_cv_infeasible1",,,"Cc5-6,4,100|s9|prop|min_cv_infeasible1"
+"Cc5-6,4,15",7,15,Cc,both feasible,1,0,"Cc5-6,4,15|s7|orig|pareto1","Cc5-6,4,15|s7|orig|pareto1",,"Cc5-6,4,15|s7|prop|pareto1","Cc5-6,4,15|s7|prop|pareto3",
+"Cc5-6,4,15",8,15,Cc,both feasible,1,0,"Cc5-6,4,15|s8|orig|pareto1","Cc5-6,4,15|s8|orig|pareto1",,"Cc5-6,4,15|s8|prop|pareto1","Cc5-6,4,15|s8|prop|pareto3",
+"Cc5-6,4,15",9,15,Cc,both feasible,1,0,"Cc5-6,4,15|s9|orig|pareto1","Cc5-6,4,15|s9|orig|pareto1",,"Cc5-6,4,15|s9|prop|pareto1","Cc5-6,4,15|s9|prop|pareto3",
+"Cc5-6,4,30",7,30,Cc,neither feasible,1,0,,,"Cc5-6,4,30|s7|orig|min_cv_infeasible1",,,"Cc5-6,4,30|s7|prop|min_cv_infeasible1"
+"Cc5-6,4,30",8,30,Cc,neither feasible,1,0,,,"Cc5-6,4,30|s8|orig|min_cv_infeasible1",,,"Cc5-6,4,30|s8|prop|min_cv_infeasible1"
+"Cc5-6,4,30",9,30,Cc,neither feasible,1,0,,,"Cc5-6,4,30|s9|orig|min_cv_infeasible1",,,"Cc5-6,4,30|s9|prop|min_cv_infeasible1"
+"Cc5-6,4,50",7,50,Cc,neither feasible,1,0,,,"Cc5-6,4,50|s7|orig|min_cv_infeasible1",,,"Cc5-6,4,50|s7|prop|min_cv_infeasible1"
+"Cc5-6,4,50",8,50,Cc,neither feasible,1,0,,,"Cc5-6,4,50|s8|orig|min_cv_infeasible1",,,"Cc5-6,4,50|s8|prop|min_cv_infeasible1"
+"Cc5-6,4,50",9,50,Cc,neither feasible,1,0,,,"Cc5-6,4,50|s9|orig|min_cv_infeasible1",,,"Cc5-6,4,50|s9|prop|min_cv_infeasible1"
+"Cd1-2,3,100",7,100,Cd,both feasible,1,0,"Cd1-2,3,100|s7|orig|pareto1","Cd1-2,3,100|s7|orig|pareto2",,"Cd1-2,3,100|s7|prop|pareto1","Cd1-2,3,100|s7|prop|pareto4",
+"Cd1-2,3,100",8,100,Cd,both feasible,1,0,"Cd1-2,3,100|s8|orig|pareto1","Cd1-2,3,100|s8|orig|pareto4",,"Cd1-2,3,100|s8|prop|pareto1","Cd1-2,3,100|s8|prop|pareto4",
+"Cd1-2,3,100",9,100,Cd,both feasible,1,0,"Cd1-2,3,100|s9|orig|pareto1","Cd1-2,3,100|s9|orig|pareto2",,"Cd1-2,3,100|s9|prop|pareto1","Cd1-2,3,100|s9|prop|pareto4",
+"Cd1-2,3,15",7,15,Cd,neither feasible,1,0,,,"Cd1-2,3,15|s7|orig|min_cv_infeasible1",,,"Cd1-2,3,15|s7|prop|min_cv_infeasible1"
+"Cd1-2,3,15",8,15,Cd,neither feasible,1,0,,,"Cd1-2,3,15|s8|orig|min_cv_infeasible1",,,"Cd1-2,3,15|s8|prop|min_cv_infeasible1"
+"Cd1-2,3,15",9,15,Cd,neither feasible,1,0,,,"Cd1-2,3,15|s9|orig|min_cv_infeasible1",,,"Cd1-2,3,15|s9|prop|min_cv_infeasible1"
+"Cd1-2,3,30",7,30,Cd,neither feasible,1,0,,,"Cd1-2,3,30|s7|orig|min_cv_infeasible1",,,"Cd1-2,3,30|s7|prop|min_cv_infeasible1"
+"Cd1-2,3,30",8,30,Cd,neither feasible,1,0,,,"Cd1-2,3,30|s8|orig|min_cv_infeasible1",,,"Cd1-2,3,30|s8|prop|min_cv_infeasible1"
+"Cd1-2,3,30",9,30,Cd,neither feasible,1,0,,,"Cd1-2,3,30|s9|orig|min_cv_infeasible1",,,"Cd1-2,3,30|s9|prop|min_cv_infeasible1"
+"Cd1-2,3,50",7,50,Cd,neither feasible,1,0,,,"Cd1-2,3,50|s7|orig|min_cv_infeasible1",,,"Cd1-2,3,50|s7|prop|min_cv_infeasible1"
+"Cd1-2,3,50",8,50,Cd,only Proposed feasible,1,0,,,"Cd1-2,3,50|s8|orig|min_cv_infeasible1","Cd1-2,3,50|s8|prop|pareto1","Cd1-2,3,50|s8|prop|pareto4",
+"Cd1-2,3,50",9,50,Cd,both feasible,1,0,"Cd1-2,3,50|s9|orig|pareto1","Cd1-2,3,50|s9|orig|pareto1",,"Cd1-2,3,50|s9|prop|pareto1","Cd1-2,3,50|s9|prop|pareto3",
+"Cd1-3,5,100",7,100,Cd,neither feasible,1,0,,,"Cd1-3,5,100|s7|orig|min_cv_infeasible1",,,"Cd1-3,5,100|s7|prop|min_cv_infeasible1"
+"Cd1-3,5,100",8,100,Cd,only Original feasible,1,0,"Cd1-3,5,100|s8|orig|pareto1","Cd1-3,5,100|s8|orig|pareto1",,,,"Cd1-3,5,100|s8|prop|min_cv_infeasible1"
+"Cd1-3,5,100",9,100,Cd,only Proposed feasible,1,0,,,"Cd1-3,5,100|s9|orig|min_cv_infeasible1","Cd1-3,5,100|s9|prop|pareto1","Cd1-3,5,100|s9|prop|pareto3",
+"Cd1-3,5,15",7,15,Cd,only Original feasible,1,0,"Cd1-3,5,15|s7|orig|pareto1","Cd1-3,5,15|s7|orig|pareto2",,,,"Cd1-3,5,15|s7|prop|min_cv_infeasible1"
+"Cd1-3,5,15",8,15,Cd,neither feasible,1,0,,,"Cd1-3,5,15|s8|orig|min_cv_infeasible1",,,"Cd1-3,5,15|s8|prop|min_cv_infeasible1"
+"Cd1-3,5,15",9,15,Cd,neither feasible,1,0,,,"Cd1-3,5,15|s9|orig|min_cv_infeasible1",,,"Cd1-3,5,15|s9|prop|min_cv_infeasible1"
+"Cd1-3,5,30",7,30,Cd,neither feasible,1,0,,,"Cd1-3,5,30|s7|orig|min_cv_infeasible1",,,"Cd1-3,5,30|s7|prop|min_cv_infeasible1"
+"Cd1-3,5,30",8,30,Cd,neither feasible,1,0,,,"Cd1-3,5,30|s8|orig|min_cv_infeasible1",,,"Cd1-3,5,30|s8|prop|min_cv_infeasible1"
+"Cd1-3,5,30",9,30,Cd,neither feasible,1,0,,,"Cd1-3,5,30|s9|orig|min_cv_infeasible1",,,"Cd1-3,5,30|s9|prop|min_cv_infeasible1"
+"Cd1-3,5,50",7,50,Cd,neither feasible,1,0,,,"Cd1-3,5,50|s7|orig|min_cv_infeasible1",,,"Cd1-3,5,50|s7|prop|min_cv_infeasible1"
+"Cd1-3,5,50",8,50,Cd,neither feasible,1,0,,,"Cd1-3,5,50|s8|orig|min_cv_infeasible1",,,"Cd1-3,5,50|s8|prop|min_cv_infeasible1"
+"Cd1-3,5,50",9,50,Cd,neither feasible,1,0,,,"Cd1-3,5,50|s9|orig|min_cv_infeasible1",,,"Cd1-3,5,50|s9|prop|min_cv_infeasible1"
+"Cd1-6,4,100",7,100,Cd,both feasible,1,0,"Cd1-6,4,100|s7|orig|pareto1","Cd1-6,4,100|s7|orig|pareto5",,"Cd1-6,4,100|s7|prop|pareto1","Cd1-6,4,100|s7|prop|pareto3",
+"Cd1-6,4,100",8,100,Cd,both feasible,1,0,"Cd1-6,4,100|s8|orig|pareto1","Cd1-6,4,100|s8|orig|pareto4",,"Cd1-6,4,100|s8|prop|pareto1","Cd1-6,4,100|s8|prop|pareto4",
+"Cd1-6,4,100",9,100,Cd,both feasible,1,0,"Cd1-6,4,100|s9|orig|pareto1","Cd1-6,4,100|s9|orig|pareto3",,"Cd1-6,4,100|s9|prop|pareto1","Cd1-6,4,100|s9|prop|pareto4",
+"Cd1-6,4,15",7,15,Cd,neither feasible,1,0,,,"Cd1-6,4,15|s7|orig|min_cv_infeasible1",,,"Cd1-6,4,15|s7|prop|min_cv_infeasible1"
+"Cd1-6,4,15",8,15,Cd,both feasible,1,0,"Cd1-6,4,15|s8|orig|pareto1","Cd1-6,4,15|s8|orig|pareto1",,"Cd1-6,4,15|s8|prop|pareto1","Cd1-6,4,15|s8|prop|pareto1",
+"Cd1-6,4,15",9,15,Cd,neither feasible,1,0,,,"Cd1-6,4,15|s9|orig|min_cv_infeasible1",,,"Cd1-6,4,15|s9|prop|min_cv_infeasible1"
+"Cd1-6,4,30",7,30,Cd,neither feasible,1,0,,,"Cd1-6,4,30|s7|orig|min_cv_infeasible1",,,"Cd1-6,4,30|s7|prop|min_cv_infeasible1"
+"Cd1-6,4,30",8,30,Cd,neither feasible,1,0,,,"Cd1-6,4,30|s8|orig|min_cv_infeasible1",,,"Cd1-6,4,30|s8|prop|min_cv_infeasible1"
+"Cd1-6,4,30",9,30,Cd,neither feasible,1,0,,,"Cd1-6,4,30|s9|orig|min_cv_infeasible1",,,"Cd1-6,4,30|s9|prop|min_cv_infeasible1"
+"Cd1-6,4,50",7,50,Cd,only Proposed feasible,1,0,,,"Cd1-6,4,50|s7|orig|min_cv_infeasible1","Cd1-6,4,50|s7|prop|pareto1","Cd1-6,4,50|s7|prop|pareto2",
+"Cd1-6,4,50",8,50,Cd,neither feasible,1,0,,,"Cd1-6,4,50|s8|orig|min_cv_infeasible1",,,"Cd1-6,4,50|s8|prop|min_cv_infeasible1"
+"Cd1-6,4,50",9,50,Cd,neither feasible,1,0,,,"Cd1-6,4,50|s9|orig|min_cv_infeasible1",,,"Cd1-6,4,50|s9|prop|min_cv_infeasible1"
+"Cd2-2,3,100",7,100,Cd,both feasible,1,0,"Cd2-2,3,100|s7|orig|pareto1","Cd2-2,3,100|s7|orig|pareto2",,"Cd2-2,3,100|s7|prop|pareto1","Cd2-2,3,100|s7|prop|pareto5",
+"Cd2-2,3,100",8,100,Cd,both feasible,1,0,"Cd2-2,3,100|s8|orig|pareto1","Cd2-2,3,100|s8|orig|pareto2",,"Cd2-2,3,100|s8|prop|pareto1","Cd2-2,3,100|s8|prop|pareto5",
+"Cd2-2,3,100",9,100,Cd,both feasible,1,0,"Cd2-2,3,100|s9|orig|pareto1","Cd2-2,3,100|s9|orig|pareto3",,"Cd2-2,3,100|s9|prop|pareto1","Cd2-2,3,100|s9|prop|pareto2",
+"Cd2-2,3,15",7,15,Cd,only Original feasible,1,0,"Cd2-2,3,15|s7|orig|pareto1","Cd2-2,3,15|s7|orig|pareto1",,,,"Cd2-2,3,15|s7|prop|min_cv_infeasible1"
+"Cd2-2,3,15",8,15,Cd,only Original feasible,1,0,"Cd2-2,3,15|s8|orig|pareto1","Cd2-2,3,15|s8|orig|pareto1",,,,"Cd2-2,3,15|s8|prop|min_cv_infeasible1"
+"Cd2-2,3,15",9,15,Cd,only Original feasible,1,0,"Cd2-2,3,15|s9|orig|pareto1","Cd2-2,3,15|s9|orig|pareto1",,,,"Cd2-2,3,15|s9|prop|min_cv_infeasible1"
+"Cd2-2,3,30",7,30,Cd,neither feasible,1,0,,,"Cd2-2,3,30|s7|orig|min_cv_infeasible1",,,"Cd2-2,3,30|s7|prop|min_cv_infeasible1"
+"Cd2-2,3,30",8,30,Cd,neither feasible,1,0,,,"Cd2-2,3,30|s8|orig|min_cv_infeasible1",,,"Cd2-2,3,30|s8|prop|min_cv_infeasible1"
+"Cd2-2,3,30",9,30,Cd,neither feasible,1,0,,,"Cd2-2,3,30|s9|orig|min_cv_infeasible1",,,"Cd2-2,3,30|s9|prop|min_cv_infeasible1"
+"Cd2-2,3,50",7,50,Cd,neither feasible,1,0,,,"Cd2-2,3,50|s7|orig|min_cv_infeasible1",,,"Cd2-2,3,50|s7|prop|min_cv_infeasible1"
+"Cd2-2,3,50",8,50,Cd,neither feasible,1,0,,,"Cd2-2,3,50|s8|orig|min_cv_infeasible1",,,"Cd2-2,3,50|s8|prop|min_cv_infeasible1"
+"Cd2-2,3,50",9,50,Cd,neither feasible,1,0,,,"Cd2-2,3,50|s9|orig|min_cv_infeasible1",,,"Cd2-2,3,50|s9|prop|min_cv_infeasible1"
+"Cd2-3,5,100",7,100,Cd,both feasible,1,0,"Cd2-3,5,100|s7|orig|pareto1","Cd2-3,5,100|s7|orig|pareto3",,"Cd2-3,5,100|s7|prop|pareto1","Cd2-3,5,100|s7|prop|pareto5",
+"Cd2-3,5,100",8,100,Cd,both feasible,1,0,"Cd2-3,5,100|s8|orig|pareto1","Cd2-3,5,100|s8|orig|pareto5",,"Cd2-3,5,100|s8|prop|pareto1","Cd2-3,5,100|s8|prop|pareto5",
+"Cd2-3,5,100",9,100,Cd,both feasible,1,0,"Cd2-3,5,100|s9|orig|pareto1","Cd2-3,5,100|s9|orig|pareto4",,"Cd2-3,5,100|s9|prop|pareto1","Cd2-3,5,100|s9|prop|pareto4",
+"Cd2-3,5,15",7,15,Cd,neither feasible,1,0,,,"Cd2-3,5,15|s7|orig|min_cv_infeasible1",,,"Cd2-3,5,15|s7|prop|min_cv_infeasible1"
+"Cd2-3,5,15",8,15,Cd,only Original feasible,1,0,"Cd2-3,5,15|s8|orig|pareto1","Cd2-3,5,15|s8|orig|pareto2",,,,"Cd2-3,5,15|s8|prop|min_cv_infeasible1"
+"Cd2-3,5,15",9,15,Cd,neither feasible,1,0,,,"Cd2-3,5,15|s9|orig|min_cv_infeasible1",,,"Cd2-3,5,15|s9|prop|min_cv_infeasible1"
+"Cd2-3,5,30",7,30,Cd,neither feasible,1,0,,,"Cd2-3,5,30|s7|orig|min_cv_infeasible1",,,"Cd2-3,5,30|s7|prop|min_cv_infeasible1"
+"Cd2-3,5,30",8,30,Cd,neither feasible,1,0,,,"Cd2-3,5,30|s8|orig|min_cv_infeasible1",,,"Cd2-3,5,30|s8|prop|min_cv_infeasible1"
+"Cd2-3,5,30",9,30,Cd,neither feasible,1,0,,,"Cd2-3,5,30|s9|orig|min_cv_infeasible1",,,"Cd2-3,5,30|s9|prop|min_cv_infeasible1"
+"Cd2-3,5,50",7,50,Cd,neither feasible,1,0,,,"Cd2-3,5,50|s7|orig|min_cv_infeasible1",,,"Cd2-3,5,50|s7|prop|min_cv_infeasible1"
+"Cd2-3,5,50",8,50,Cd,neither feasible,1,0,,,"Cd2-3,5,50|s8|orig|min_cv_infeasible1",,,"Cd2-3,5,50|s8|prop|min_cv_infeasible1"
+"Cd2-3,5,50",9,50,Cd,neither feasible,1,0,,,"Cd2-3,5,50|s9|orig|min_cv_infeasible1",,,"Cd2-3,5,50|s9|prop|min_cv_infeasible1"
+"Cd2-6,4,100",7,100,Cd,both feasible,1,0,"Cd2-6,4,100|s7|orig|pareto1","Cd2-6,4,100|s7|orig|pareto4",,"Cd2-6,4,100|s7|prop|pareto1","Cd2-6,4,100|s7|prop|pareto4",
+"Cd2-6,4,100",8,100,Cd,both feasible,1,0,"Cd2-6,4,100|s8|orig|pareto1","Cd2-6,4,100|s8|orig|pareto4",,"Cd2-6,4,100|s8|prop|pareto1","Cd2-6,4,100|s8|prop|pareto2",
+"Cd2-6,4,100",9,100,Cd,both feasible,1,0,"Cd2-6,4,100|s9|orig|pareto1","Cd2-6,4,100|s9|orig|pareto2",,"Cd2-6,4,100|s9|prop|pareto1","Cd2-6,4,100|s9|prop|pareto3",
+"Cd2-6,4,15",7,15,Cd,only Proposed feasible,1,0,,,"Cd2-6,4,15|s7|orig|min_cv_infeasible1","Cd2-6,4,15|s7|prop|pareto1","Cd2-6,4,15|s7|prop|pareto4",
+"Cd2-6,4,15",8,15,Cd,neither feasible,1,0,,,"Cd2-6,4,15|s8|orig|min_cv_infeasible1",,,"Cd2-6,4,15|s8|prop|min_cv_infeasible1"
+"Cd2-6,4,15",9,15,Cd,neither feasible,1,0,,,"Cd2-6,4,15|s9|orig|min_cv_infeasible1",,,"Cd2-6,4,15|s9|prop|min_cv_infeasible1"
+"Cd2-6,4,30",7,30,Cd,neither feasible,1,0,,,"Cd2-6,4,30|s7|orig|min_cv_infeasible1",,,"Cd2-6,4,30|s7|prop|min_cv_infeasible1"
+"Cd2-6,4,30",8,30,Cd,neither feasible,1,0,,,"Cd2-6,4,30|s8|orig|min_cv_infeasible1",,,"Cd2-6,4,30|s8|prop|min_cv_infeasible1"
+"Cd2-6,4,30",9,30,Cd,neither feasible,1,0,,,"Cd2-6,4,30|s9|orig|min_cv_infeasible1",,,"Cd2-6,4,30|s9|prop|min_cv_infeasible1"
+"Cd2-6,4,50",7,50,Cd,neither feasible,1,0,,,"Cd2-6,4,50|s7|orig|min_cv_infeasible1",,,"Cd2-6,4,50|s7|prop|min_cv_infeasible1"
+"Cd2-6,4,50",8,50,Cd,only Original feasible,1,0,"Cd2-6,4,50|s8|orig|pareto1","Cd2-6,4,50|s8|orig|pareto1",,,,"Cd2-6,4,50|s8|prop|min_cv_infeasible1"
+"Cd2-6,4,50",9,50,Cd,neither feasible,1,0,,,"Cd2-6,4,50|s9|orig|min_cv_infeasible1",,,"Cd2-6,4,50|s9|prop|min_cv_infeasible1"
+"Cd3-2,3,100",7,100,Cd,only Proposed feasible,1,0,,,"Cd3-2,3,100|s7|orig|min_cv_infeasible1","Cd3-2,3,100|s7|prop|pareto1","Cd3-2,3,100|s7|prop|pareto2",
+"Cd3-2,3,100",8,100,Cd,only Original feasible,1,0,"Cd3-2,3,100|s8|orig|pareto1","Cd3-2,3,100|s8|orig|pareto2",,,,"Cd3-2,3,100|s8|prop|min_cv_infeasible1"
+"Cd3-2,3,100",9,100,Cd,neither feasible,1,0,,,"Cd3-2,3,100|s9|orig|min_cv_infeasible1",,,"Cd3-2,3,100|s9|prop|min_cv_infeasible1"
+"Cd3-2,3,15",7,15,Cd,neither feasible,1,0,,,"Cd3-2,3,15|s7|orig|min_cv_infeasible1",,,"Cd3-2,3,15|s7|prop|min_cv_infeasible1"
+"Cd3-2,3,15",8,15,Cd,only Original feasible,1,0,"Cd3-2,3,15|s8|orig|pareto1","Cd3-2,3,15|s8|orig|pareto2",,,,"Cd3-2,3,15|s8|prop|min_cv_infeasible1"
+"Cd3-2,3,15",9,15,Cd,only Original feasible,1,0,"Cd3-2,3,15|s9|orig|pareto1","Cd3-2,3,15|s9|orig|pareto1",,,,"Cd3-2,3,15|s9|prop|min_cv_infeasible1"
+"Cd3-2,3,30",7,30,Cd,neither feasible,1,0,,,"Cd3-2,3,30|s7|orig|min_cv_infeasible1",,,"Cd3-2,3,30|s7|prop|min_cv_infeasible1"
+"Cd3-2,3,30",8,30,Cd,neither feasible,1,0,,,"Cd3-2,3,30|s8|orig|min_cv_infeasible1",,,"Cd3-2,3,30|s8|prop|min_cv_infeasible1"
+"Cd3-2,3,30",9,30,Cd,neither feasible,1,0,,,"Cd3-2,3,30|s9|orig|min_cv_infeasible1",,,"Cd3-2,3,30|s9|prop|min_cv_infeasible1"
+"Cd3-2,3,50",7,50,Cd,neither feasible,1,0,,,"Cd3-2,3,50|s7|orig|min_cv_infeasible1",,,"Cd3-2,3,50|s7|prop|min_cv_infeasible1"
+"Cd3-2,3,50",8,50,Cd,only Proposed feasible,1,0,,,"Cd3-2,3,50|s8|orig|min_cv_infeasible1","Cd3-2,3,50|s8|prop|pareto1","Cd3-2,3,50|s8|prop|pareto2",
+"Cd3-2,3,50",9,50,Cd,neither feasible,1,0,,,"Cd3-2,3,50|s9|orig|min_cv_infeasible1",,,"Cd3-2,3,50|s9|prop|min_cv_infeasible1"
+"Cd3-3,5,100",7,100,Cd,both feasible,1,0,"Cd3-3,5,100|s7|orig|pareto1","Cd3-3,5,100|s7|orig|pareto3",,"Cd3-3,5,100|s7|prop|pareto1","Cd3-3,5,100|s7|prop|pareto4",
+"Cd3-3,5,100",8,100,Cd,both feasible,1,0,"Cd3-3,5,100|s8|orig|pareto1","Cd3-3,5,100|s8|orig|pareto5",,"Cd3-3,5,100|s8|prop|pareto1","Cd3-3,5,100|s8|prop|pareto4",
+"Cd3-3,5,100",9,100,Cd,both feasible,1,0,"Cd3-3,5,100|s9|orig|pareto1","Cd3-3,5,100|s9|orig|pareto5",,"Cd3-3,5,100|s9|prop|pareto1","Cd3-3,5,100|s9|prop|pareto7",
+"Cd3-3,5,15",7,15,Cd,neither feasible,1,0,,,"Cd3-3,5,15|s7|orig|min_cv_infeasible1",,,"Cd3-3,5,15|s7|prop|min_cv_infeasible1"
+"Cd3-3,5,15",8,15,Cd,neither feasible,1,0,,,"Cd3-3,5,15|s8|orig|min_cv_infeasible1",,,"Cd3-3,5,15|s8|prop|min_cv_infeasible1"
+"Cd3-3,5,15",9,15,Cd,neither feasible,1,0,,,"Cd3-3,5,15|s9|orig|min_cv_infeasible1",,,"Cd3-3,5,15|s9|prop|min_cv_infeasible1"
+"Cd3-3,5,30",7,30,Cd,neither feasible,1,0,,,"Cd3-3,5,30|s7|orig|min_cv_infeasible1",,,"Cd3-3,5,30|s7|prop|min_cv_infeasible1"
+"Cd3-3,5,30",8,30,Cd,only Original feasible,1,0,"Cd3-3,5,30|s8|orig|pareto1","Cd3-3,5,30|s8|orig|pareto1",,,,"Cd3-3,5,30|s8|prop|min_cv_infeasible1"
+"Cd3-3,5,30",9,30,Cd,neither feasible,1,0,,,"Cd3-3,5,30|s9|orig|min_cv_infeasible1",,,"Cd3-3,5,30|s9|prop|min_cv_infeasible1"
+"Cd3-3,5,50",7,50,Cd,neither feasible,1,0,,,"Cd3-3,5,50|s7|orig|min_cv_infeasible1",,,"Cd3-3,5,50|s7|prop|min_cv_infeasible1"
+"Cd3-3,5,50",8,50,Cd,neither feasible,1,0,,,"Cd3-3,5,50|s8|orig|min_cv_infeasible1",,,"Cd3-3,5,50|s8|prop|min_cv_infeasible1"
+"Cd3-3,5,50",9,50,Cd,neither feasible,1,0,,,"Cd3-3,5,50|s9|orig|min_cv_infeasible1",,,"Cd3-3,5,50|s9|prop|min_cv_infeasible1"
+"Cd3-6,4,100",7,100,Cd,both feasible,1,0,"Cd3-6,4,100|s7|orig|pareto1","Cd3-6,4,100|s7|orig|pareto3",,"Cd3-6,4,100|s7|prop|pareto1","Cd3-6,4,100|s7|prop|pareto5",
+"Cd3-6,4,100",8,100,Cd,both feasible,1,0,"Cd3-6,4,100|s8|orig|pareto1","Cd3-6,4,100|s8|orig|pareto5",,"Cd3-6,4,100|s8|prop|pareto1","Cd3-6,4,100|s8|prop|pareto3",
+"Cd3-6,4,100",9,100,Cd,both feasible,1,0,"Cd3-6,4,100|s9|orig|pareto1","Cd3-6,4,100|s9|orig|pareto4",,"Cd3-6,4,100|s9|prop|pareto1","Cd3-6,4,100|s9|prop|pareto6",
+"Cd3-6,4,15",7,15,Cd,neither feasible,1,0,,,"Cd3-6,4,15|s7|orig|min_cv_infeasible1",,,"Cd3-6,4,15|s7|prop|min_cv_infeasible1"
+"Cd3-6,4,15",8,15,Cd,neither feasible,1,0,,,"Cd3-6,4,15|s8|orig|min_cv_infeasible1",,,"Cd3-6,4,15|s8|prop|min_cv_infeasible1"
+"Cd3-6,4,15",9,15,Cd,neither feasible,1,0,,,"Cd3-6,4,15|s9|orig|min_cv_infeasible1",,,"Cd3-6,4,15|s9|prop|min_cv_infeasible1"
+"Cd3-6,4,30",7,30,Cd,neither feasible,1,0,,,"Cd3-6,4,30|s7|orig|min_cv_infeasible1",,,"Cd3-6,4,30|s7|prop|min_cv_infeasible1"
+"Cd3-6,4,30",8,30,Cd,neither feasible,1,0,,,"Cd3-6,4,30|s8|orig|min_cv_infeasible1",,,"Cd3-6,4,30|s8|prop|min_cv_infeasible1"
+"Cd3-6,4,30",9,30,Cd,neither feasible,1,0,,,"Cd3-6,4,30|s9|orig|min_cv_infeasible1",,,"Cd3-6,4,30|s9|prop|min_cv_infeasible1"
+"Cd3-6,4,50",7,50,Cd,neither feasible,1,0,,,"Cd3-6,4,50|s7|orig|min_cv_infeasible1",,,"Cd3-6,4,50|s7|prop|min_cv_infeasible1"
+"Cd3-6,4,50",8,50,Cd,only Proposed feasible,1,0,,,"Cd3-6,4,50|s8|orig|min_cv_infeasible1","Cd3-6,4,50|s8|prop|pareto1","Cd3-6,4,50|s8|prop|pareto2",
+"Cd3-6,4,50",9,50,Cd,only Original feasible,1,0,"Cd3-6,4,50|s9|orig|pareto1","Cd3-6,4,50|s9|orig|pareto1",,,,"Cd3-6,4,50|s9|prop|min_cv_infeasible1"
+"Cd4-2,3,100",7,100,Cd,both feasible,1,0,"Cd4-2,3,100|s7|orig|pareto1","Cd4-2,3,100|s7|orig|pareto1",,"Cd4-2,3,100|s7|prop|pareto1","Cd4-2,3,100|s7|prop|pareto3",
+"Cd4-2,3,100",8,100,Cd,both feasible,1,0,"Cd4-2,3,100|s8|orig|pareto1","Cd4-2,3,100|s8|orig|pareto2",,"Cd4-2,3,100|s8|prop|pareto1","Cd4-2,3,100|s8|prop|pareto5",
+"Cd4-2,3,100",9,100,Cd,both feasible,1,0,"Cd4-2,3,100|s9|orig|pareto1","Cd4-2,3,100|s9|orig|pareto3",,"Cd4-2,3,100|s9|prop|pareto1","Cd4-2,3,100|s9|prop|pareto2",
+"Cd4-2,3,15",7,15,Cd,only Original feasible,1,0,"Cd4-2,3,15|s7|orig|pareto1","Cd4-2,3,15|s7|orig|pareto1",,,,"Cd4-2,3,15|s7|prop|min_cv_infeasible1"
+"Cd4-2,3,15",8,15,Cd,only Original feasible,1,0,"Cd4-2,3,15|s8|orig|pareto1","Cd4-2,3,15|s8|orig|pareto1",,,,"Cd4-2,3,15|s8|prop|min_cv_infeasible1"
+"Cd4-2,3,15",9,15,Cd,only Original feasible,1,0,"Cd4-2,3,15|s9|orig|pareto1","Cd4-2,3,15|s9|orig|pareto1",,,,"Cd4-2,3,15|s9|prop|min_cv_infeasible1"
+"Cd4-2,3,30",7,30,Cd,neither feasible,1,0,,,"Cd4-2,3,30|s7|orig|min_cv_infeasible1",,,"Cd4-2,3,30|s7|prop|min_cv_infeasible1"
+"Cd4-2,3,30",8,30,Cd,neither feasible,1,0,,,"Cd4-2,3,30|s8|orig|min_cv_infeasible1",,,"Cd4-2,3,30|s8|prop|min_cv_infeasible1"
+"Cd4-2,3,30",9,30,Cd,neither feasible,1,0,,,"Cd4-2,3,30|s9|orig|min_cv_infeasible1",,,"Cd4-2,3,30|s9|prop|min_cv_infeasible1"
+"Cd4-2,3,50",7,50,Cd,neither feasible,1,0,,,"Cd4-2,3,50|s7|orig|min_cv_infeasible1",,,"Cd4-2,3,50|s7|prop|min_cv_infeasible1"
+"Cd4-2,3,50",8,50,Cd,neither feasible,1,0,,,"Cd4-2,3,50|s8|orig|min_cv_infeasible1",,,"Cd4-2,3,50|s8|prop|min_cv_infeasible1"
+"Cd4-2,3,50",9,50,Cd,neither feasible,1,0,,,"Cd4-2,3,50|s9|orig|min_cv_infeasible1",,,"Cd4-2,3,50|s9|prop|min_cv_infeasible1"
+"Cd4-3,5,100",7,100,Cd,both feasible,1,0,"Cd4-3,5,100|s7|orig|pareto1","Cd4-3,5,100|s7|orig|pareto3",,"Cd4-3,5,100|s7|prop|pareto1","Cd4-3,5,100|s7|prop|pareto2",
+"Cd4-3,5,100",8,100,Cd,both feasible,1,0,"Cd4-3,5,100|s8|orig|pareto1","Cd4-3,5,100|s8|orig|pareto2",,"Cd4-3,5,100|s8|prop|pareto1","Cd4-3,5,100|s8|prop|pareto3",
+"Cd4-3,5,100",9,100,Cd,both feasible,1,0,"Cd4-3,5,100|s9|orig|pareto1","Cd4-3,5,100|s9|orig|pareto4",,"Cd4-3,5,100|s9|prop|pareto1","Cd4-3,5,100|s9|prop|pareto3",
+"Cd4-3,5,15",7,15,Cd,neither feasible,1,0,,,"Cd4-3,5,15|s7|orig|min_cv_infeasible1",,,"Cd4-3,5,15|s7|prop|min_cv_infeasible1"
+"Cd4-3,5,15",8,15,Cd,neither feasible,1,0,,,"Cd4-3,5,15|s8|orig|min_cv_infeasible1",,,"Cd4-3,5,15|s8|prop|min_cv_infeasible1"
+"Cd4-3,5,15",9,15,Cd,neither feasible,1,0,,,"Cd4-3,5,15|s9|orig|min_cv_infeasible1",,,"Cd4-3,5,15|s9|prop|min_cv_infeasible1"
+"Cd4-3,5,30",7,30,Cd,neither feasible,1,0,,,"Cd4-3,5,30|s7|orig|min_cv_infeasible1",,,"Cd4-3,5,30|s7|prop|min_cv_infeasible1"
+"Cd4-3,5,30",8,30,Cd,neither feasible,1,0,,,"Cd4-3,5,30|s8|orig|min_cv_infeasible1",,,"Cd4-3,5,30|s8|prop|min_cv_infeasible1"
+"Cd4-3,5,30",9,30,Cd,neither feasible,1,0,,,"Cd4-3,5,30|s9|orig|min_cv_infeasible1",,,"Cd4-3,5,30|s9|prop|min_cv_infeasible1"
+"Cd4-3,5,50",7,50,Cd,neither feasible,1,0,,,"Cd4-3,5,50|s7|orig|min_cv_infeasible1",,,"Cd4-3,5,50|s7|prop|min_cv_infeasible1"
+"Cd4-3,5,50",8,50,Cd,neither feasible,1,0,,,"Cd4-3,5,50|s8|orig|min_cv_infeasible1",,,"Cd4-3,5,50|s8|prop|min_cv_infeasible1"
+"Cd4-3,5,50",9,50,Cd,only Proposed feasible,1,0,,,"Cd4-3,5,50|s9|orig|min_cv_infeasible1","Cd4-3,5,50|s9|prop|pareto1","Cd4-3,5,50|s9|prop|pareto2",
+"Cd4-6,4,100",7,100,Cd,both feasible,1,0,"Cd4-6,4,100|s7|orig|pareto1","Cd4-6,4,100|s7|orig|pareto1",,"Cd4-6,4,100|s7|prop|pareto1","Cd4-6,4,100|s7|prop|pareto4",
+"Cd4-6,4,100",8,100,Cd,both feasible,1,0,"Cd4-6,4,100|s8|orig|pareto1","Cd4-6,4,100|s8|orig|pareto6",,"Cd4-6,4,100|s8|prop|pareto1","Cd4-6,4,100|s8|prop|pareto4",
+"Cd4-6,4,100",9,100,Cd,both feasible,1,0,"Cd4-6,4,100|s9|orig|pareto1","Cd4-6,4,100|s9|orig|pareto5",,"Cd4-6,4,100|s9|prop|pareto1","Cd4-6,4,100|s9|prop|pareto5",
+"Cd4-6,4,15",7,15,Cd,only Original feasible,1,0,"Cd4-6,4,15|s7|orig|pareto1","Cd4-6,4,15|s7|orig|pareto2",,,,"Cd4-6,4,15|s7|prop|min_cv_infeasible1"
+"Cd4-6,4,15",8,15,Cd,only Original feasible,1,0,"Cd4-6,4,15|s8|orig|pareto1","Cd4-6,4,15|s8|orig|pareto1",,,,"Cd4-6,4,15|s8|prop|min_cv_infeasible1"
+"Cd4-6,4,15",9,15,Cd,both feasible,1,0,"Cd4-6,4,15|s9|orig|pareto1","Cd4-6,4,15|s9|orig|pareto1",,"Cd4-6,4,15|s9|prop|pareto1","Cd4-6,4,15|s9|prop|pareto2",
+"Cd4-6,4,30",7,30,Cd,neither feasible,1,0,,,"Cd4-6,4,30|s7|orig|min_cv_infeasible1",,,"Cd4-6,4,30|s7|prop|min_cv_infeasible1"
+"Cd4-6,4,30",8,30,Cd,neither feasible,1,0,,,"Cd4-6,4,30|s8|orig|min_cv_infeasible1",,,"Cd4-6,4,30|s8|prop|min_cv_infeasible1"
+"Cd4-6,4,30",9,30,Cd,neither feasible,1,0,,,"Cd4-6,4,30|s9|orig|min_cv_infeasible1",,,"Cd4-6,4,30|s9|prop|min_cv_infeasible1"
+"Cd4-6,4,50",7,50,Cd,neither feasible,1,0,,,"Cd4-6,4,50|s7|orig|min_cv_infeasible1",,,"Cd4-6,4,50|s7|prop|min_cv_infeasible1"
+"Cd4-6,4,50",8,50,Cd,neither feasible,1,0,,,"Cd4-6,4,50|s8|orig|min_cv_infeasible1",,,"Cd4-6,4,50|s8|prop|min_cv_infeasible1"
+"Cd4-6,4,50",9,50,Cd,neither feasible,1,0,,,"Cd4-6,4,50|s9|orig|min_cv_infeasible1",,,"Cd4-6,4,50|s9|prop|min_cv_infeasible1"
+"Cd5-2,3,100",7,100,Cd,both feasible,1,0,"Cd5-2,3,100|s7|orig|pareto1","Cd5-2,3,100|s7|orig|pareto2",,"Cd5-2,3,100|s7|prop|pareto1","Cd5-2,3,100|s7|prop|pareto3",
+"Cd5-2,3,100",8,100,Cd,both feasible,1,0,"Cd5-2,3,100|s8|orig|pareto1","Cd5-2,3,100|s8|orig|pareto1",,"Cd5-2,3,100|s8|prop|pareto1","Cd5-2,3,100|s8|prop|pareto3",
+"Cd5-2,3,100",9,100,Cd,only Original feasible,1,0,"Cd5-2,3,100|s9|orig|pareto1","Cd5-2,3,100|s9|orig|pareto3",,,,"Cd5-2,3,100|s9|prop|min_cv_infeasible1"
+"Cd5-2,3,15",7,15,Cd,neither feasible,1,0,,,"Cd5-2,3,15|s7|orig|min_cv_infeasible1",,,"Cd5-2,3,15|s7|prop|min_cv_infeasible1"
+"Cd5-2,3,15",8,15,Cd,neither feasible,1,0,,,"Cd5-2,3,15|s8|orig|min_cv_infeasible1",,,"Cd5-2,3,15|s8|prop|min_cv_infeasible1"
+"Cd5-2,3,15",9,15,Cd,neither feasible,1,0,,,"Cd5-2,3,15|s9|orig|min_cv_infeasible1",,,"Cd5-2,3,15|s9|prop|min_cv_infeasible1"
+"Cd5-2,3,30",7,30,Cd,neither feasible,1,0,,,"Cd5-2,3,30|s7|orig|min_cv_infeasible1",,,"Cd5-2,3,30|s7|prop|min_cv_infeasible1"
+"Cd5-2,3,30",8,30,Cd,neither feasible,1,0,,,"Cd5-2,3,30|s8|orig|min_cv_infeasible1",,,"Cd5-2,3,30|s8|prop|min_cv_infeasible1"
+"Cd5-2,3,30",9,30,Cd,neither feasible,1,0,,,"Cd5-2,3,30|s9|orig|min_cv_infeasible1",,,"Cd5-2,3,30|s9|prop|min_cv_infeasible1"
+"Cd5-2,3,50",7,50,Cd,both feasible,1,0,"Cd5-2,3,50|s7|orig|pareto1","Cd5-2,3,50|s7|orig|pareto1",,"Cd5-2,3,50|s7|prop|pareto1","Cd5-2,3,50|s7|prop|pareto3",
+"Cd5-2,3,50",8,50,Cd,both feasible,1,0,"Cd5-2,3,50|s8|orig|pareto1","Cd5-2,3,50|s8|orig|pareto2",,"Cd5-2,3,50|s8|prop|pareto1","Cd5-2,3,50|s8|prop|pareto2",
+"Cd5-2,3,50",9,50,Cd,only Proposed feasible,1,0,,,"Cd5-2,3,50|s9|orig|min_cv_infeasible1","Cd5-2,3,50|s9|prop|pareto1","Cd5-2,3,50|s9|prop|pareto3",
+"Cd5-3,5,100",7,100,Cd,both feasible,1,0,"Cd5-3,5,100|s7|orig|pareto1","Cd5-3,5,100|s7|orig|pareto4",,"Cd5-3,5,100|s7|prop|pareto1","Cd5-3,5,100|s7|prop|pareto5",
+"Cd5-3,5,100",8,100,Cd,both feasible,1,0,"Cd5-3,5,100|s8|orig|pareto1","Cd5-3,5,100|s8|orig|pareto4",,"Cd5-3,5,100|s8|prop|pareto1","Cd5-3,5,100|s8|prop|pareto5",
+"Cd5-3,5,100",9,100,Cd,both feasible,1,0,"Cd5-3,5,100|s9|orig|pareto1","Cd5-3,5,100|s9|orig|pareto3",,"Cd5-3,5,100|s9|prop|pareto1","Cd5-3,5,100|s9|prop|pareto2",
+"Cd5-3,5,15",7,15,Cd,only Original feasible,1,0,"Cd5-3,5,15|s7|orig|pareto1","Cd5-3,5,15|s7|orig|pareto2",,,,"Cd5-3,5,15|s7|prop|min_cv_infeasible1"
+"Cd5-3,5,15",8,15,Cd,only Original feasible,1,0,"Cd5-3,5,15|s8|orig|pareto1","Cd5-3,5,15|s8|orig|pareto1",,,,"Cd5-3,5,15|s8|prop|min_cv_infeasible1"
+"Cd5-3,5,15",9,15,Cd,neither feasible,1,0,,,"Cd5-3,5,15|s9|orig|min_cv_infeasible1",,,"Cd5-3,5,15|s9|prop|min_cv_infeasible1"
+"Cd5-3,5,30",7,30,Cd,neither feasible,1,0,,,"Cd5-3,5,30|s7|orig|min_cv_infeasible1",,,"Cd5-3,5,30|s7|prop|min_cv_infeasible1"
+"Cd5-3,5,30",8,30,Cd,neither feasible,1,0,,,"Cd5-3,5,30|s8|orig|min_cv_infeasible1",,,"Cd5-3,5,30|s8|prop|min_cv_infeasible1"
+"Cd5-3,5,30",9,30,Cd,neither feasible,1,0,,,"Cd5-3,5,30|s9|orig|min_cv_infeasible1",,,"Cd5-3,5,30|s9|prop|min_cv_infeasible1"
+"Cd5-3,5,50",7,50,Cd,only Proposed feasible,1,0,,,"Cd5-3,5,50|s7|orig|min_cv_infeasible1","Cd5-3,5,50|s7|prop|pareto1","Cd5-3,5,50|s7|prop|pareto4",
+"Cd5-3,5,50",8,50,Cd,neither feasible,1,0,,,"Cd5-3,5,50|s8|orig|min_cv_infeasible1",,,"Cd5-3,5,50|s8|prop|min_cv_infeasible1"
+"Cd5-3,5,50",9,50,Cd,both feasible,1,0,"Cd5-3,5,50|s9|orig|pareto1","Cd5-3,5,50|s9|orig|pareto1",,"Cd5-3,5,50|s9|prop|pareto1","Cd5-3,5,50|s9|prop|pareto2",
+"Cd5-6,4,15",7,15,Cd,only Original feasible,1,0,"Cd5-6,4,15|s7|orig|pareto1","Cd5-6,4,15|s7|orig|pareto1",,,,"Cd5-6,4,15|s7|prop|min_cv_infeasible1"
+"Cd5-6,4,15",8,15,Cd,only Original feasible,1,0,"Cd5-6,4,15|s8|orig|pareto1","Cd5-6,4,15|s8|orig|pareto1",,,,"Cd5-6,4,15|s8|prop|min_cv_infeasible1"
+"Cd5-6,4,15",9,15,Cd,both feasible,1,0,"Cd5-6,4,15|s9|orig|pareto1","Cd5-6,4,15|s9|orig|pareto2",,"Cd5-6,4,15|s9|prop|pareto1","Cd5-6,4,15|s9|prop|pareto3",
+"Cd5-6,4,30",7,30,Cd,only Proposed feasible,1,0,,,"Cd5-6,4,30|s7|orig|min_cv_infeasible1","Cd5-6,4,30|s7|prop|pareto1","Cd5-6,4,30|s7|prop|pareto2",
+"Cd5-6,4,30",8,30,Cd,neither feasible,1,0,,,"Cd5-6,4,30|s8|orig|min_cv_infeasible1",,,"Cd5-6,4,30|s8|prop|min_cv_infeasible1"
+"Cd5-6,4,30",9,30,Cd,neither feasible,1,0,,,"Cd5-6,4,30|s9|orig|min_cv_infeasible1",,,"Cd5-6,4,30|s9|prop|min_cv_infeasible1"
+"Cd5-6,4,50",7,50,Cd,neither feasible,1,0,,,"Cd5-6,4,50|s7|orig|min_cv_infeasible1",,,"Cd5-6,4,50|s7|prop|min_cv_infeasible1"
+"Cd5-6,4,50",8,50,Cd,neither feasible,1,0,,,"Cd5-6,4,50|s8|orig|min_cv_infeasible1",,,"Cd5-6,4,50|s8|prop|min_cv_infeasible1"
+"Cd5-6,4,50",9,50,Cd,neither feasible,1,0,,,"Cd5-6,4,50|s9|orig|min_cv_infeasible1",,,"Cd5-6,4,50|s9|prop|min_cv_infeasible1"

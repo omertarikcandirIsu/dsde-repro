@@ -1,0 +1,16 @@
+check,status,detail
+"Inventory = D7 (runs, solutions, feasible, diagnostics)",PASS,"1482 unique runs (16 shared counted once in D7 run_index); 1310 feasible + 907 diagnostic = 2217 stored solutions, same ids and order as D7"
+Feasible set = D5-verified ids (1247 D2) + 63 Stage D5; K2 solution excluded,PASS,"1247 verified D2 ids; Cc1-6,4,100|s9|prop|pareto1 only in diagnostics; pareto2 (EGECS) kept"
+"Per-solution technical checks, verified feasible (all)",PASS,20 checks x 1310 solutions; failures 0
+"Per-solution consistency checks, diagnostics (violations reported, not repaired)",PASS,"consistency failures 0; constraint violations of diagnostics (expected): {'battery_feasible_all': 332, 'tv_windows_all': 905, 'k2_all': 9}"
+Truck / satellite structure = records (1 truck in 2217; 105 two-satellite trucks: 8 feasible + 97 diagnostic),PASS,"trucks per solution: {1: 2217}; two-satellite truck routes: feasible 8, diagnostic 97; definition: distinct satellites in trucks[].satellites"
+"Multi-satellite feasible truck routes: drops, K1, readiness, row-5 sensitivity",PASS,row-5 shift of the 2nd arrival 1.26-5.54 min; c4 with the satellite row = 0 for all 8 (sensitivity; classification unchanged); diagnostics: 2 of 97 with lower c4
+"Battery: per-route full charge, cumulative energy, remaining battery, feasibility",PASS,15529 routes <= 550 Wh; max use 0.9997; min margin 0.15 Wh
+F2 decomposition = recorded F2 (source coefficients),PASS,max |truck + flight + hover cost - F2| = 3.55e-15 (tolerance 1e-9) over 2217 solutions
+Three timing views kept apart; counts = D7,PASS,15529 routes; time_violate vs msecond departures differ in 1061 (max 17.37 min); Eq. 25 vs time_violate in 621; separate columns ms_/tv_/eq25_; differences not classified as violations
+Derived moves labelled (drone flight to the return satellite in the time_violate view),PASS,15529 return legs derived = 1; customer legs 0; truck return derived in D7 events
+Technical data ids = D7 solution and vehicle ids,PASS,every row carries the D7 solution_id and drone id (D1..); D7 geometry/demands/routes not copied
+Earlier D8 (seeds 1-6) technical metrics reproduced,PASS,"24 rows / 20 distinct earlier D8 solutions (D5-n ids via the D7 alias); max abs diff 4.8e-09 (flight, hover, total energy, truck km, F2; tolerance 1e-6)"
+A1 technical rows (12 verifiable operations),PASS,"12 of 12 match their attempt records; trade-offs (F1 down, F2 or energy up): 9"
+Figures: PNG 300 dpi with data; vector copies only with --vector,PASS,18 PNG at 300 dpi; 0 vector copies; 18 figure data files
+"Protected work untouched (D1-D7, earlier D8, algorithms, theta0 branch, tags)",PASS,tracked changes: 0; theta0 branch 7f945be; tag ens001-final-v1 224571c; D7 final and earlier D8 unchanged
