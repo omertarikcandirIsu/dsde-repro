@@ -209,3 +209,15 @@ D5F = `stage_d/D5_constraint_validation/final_d2`, D9 = `stage_d/D9_research_clo
 - Performance Lab › Group A: the note now names the 12 historical seed 1–6 figures of D9 (development report, not a D3
   verified comparison) and links to Results 5.2.
 - Original DSDE and Performance Lab links that pointed to "UI-3" now open Technical Validation / Simulation Lab.
+
+## UI-4 — audit changes
+| Element | Source |
+|---|---|
+| Eq. (1)–(44) with quantifiers, section and page | `Article_2.pdf` pp. 8–11; audit record `docs/UI-4_audit.md` |
+| F1 / F2 labels (Comparison, Pareto selector) | Eq. (1)–(2); h(1) = 12.5, h(2) = 3.36 (Table 2 = code) |
+| SoC % and battery-use % | D8 `drone_legs.battery_left_ratio`, `drone_routes.battery_used_ratio` × 100 |
+| Group A descriptive table | D6 `data/verified_run_metrics.csv`, dataset B, session "seeds 1-6 (serial, earlier session)" (48 runs); HV / IGD+ as stored (8-seed B reference) |
+| Proposed-only mechanisms table | labelled Group C (D3 `table10_mechanism_performance.csv`) for every group selection |
+| Convergence seed focus | D6 `figure_data/convergence_*.csv` (seeds 1–6); Original DSDE final value only |
+| References | paper title page, reference list and Data availability statement; DOIs confirmed in Crossref; Holm via JSTOR 4615733 |
+| Team | Team 5 (`/api/meta`) |

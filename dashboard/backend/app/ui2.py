@@ -132,12 +132,62 @@ def performance() -> dict:
         "technical": tech,
         "wtl": read_csv(D6F / "win_tie_loss.csv"),
         "a1": read_csv(D3F / "table10_mechanism_performance.csv"),
+        "A": group_a_descriptive(),
         "k2_note": K2_NOTE,
         "sources": [src(paths.D9_TABLES / "master_results.csv", f"rows with version = {VERIFIED}"),
                     src(D6V / "verified_d3_comparisons.csv"), src(D6V / "verified_d4_tests.csv"),
                     src(D6F / "win_tie_loss.csv"), src(D3F / "table10_mechanism_performance.csv"),
                     src(K2 / "summary.md")],
     }
+
+
+def _num(v):
+    try:
+        f = float(v)
+        return None if f != f else f
+    except (TypeError, ValueError):
+        return None
+
+
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+@functools.lru_cache(maxsize=1)
+def group_a_descriptive() -> dict:
+    """Descriptive summary of the 48 Group A runs (seeds 1-6) from the verified run table. No test, no new metric:
+    means and counts only. HV / IGD+ are the stored values of the 8-seed common reference of data set B."""
+    runs = [r for r in read_csv(D6V / "verified_run_metrics.csv")
+            if r["dataset"] == "B" and str(r["session"]).startswith("seeds 1-6")]
+    out = []
+    for lvl in ["15", "30", "50", "100", "TOTAL"]:
+        sub = [r for r in runs if lvl == "TOTAL" or str(int(float(r["customers"]))) == lvl]
+        pairs = {}
+        for r in sub:
+            pairs.setdefault((r["instance"], r["seed"]), {})[r["method"]] = r
+        both = sum(1 for v in pairs.values() if len(v) == 2 and all(_num(x["feasible"]) == 1 for x in v.values()))
+        for m in ("Original DSDE", "Proposed Method"):
+            rs = [r for r in sub if r["method"] == m]
+            fe = [r for r in rs if _num(r["feasible"]) == 1]
+            col = lambda k, rr=fe: _mean([_num(r[k]) for r in rr])
+            es = {}
+            for r in rs:
+                es[r["es_stop_reason"]] = es.get(r["es_stop_reason"], 0) + 1
+            out.append({"subset": lvl, "method": m, "runs": len(rs), "feasible_runs": len(fe), "both_feasible_pairs": both,
+                        "f1_mean_feasible": col("f1"), "f2_mean_feasible": col("f2"), "hv_mean_feasible": col("hv"),
+                        "igd_plus_mean_feasible": col("igd_plus"), "n_pareto_mean_feasible": col("n_pareto"),
+                        "cv_mean_all": col("cv", rs), "total_fe_mean": col("total_fe", rs), "runtime_s_mean": col("runtime_s", rs),
+                        "a1_successes": sum(int(_num(r["a1_successful_eliminations"]) or 0) for r in rs) if m == "Proposed Method" else None,
+                        "es_pareto_target": es.get("pareto_target", 0) if m == "Proposed Method" else None,
+                        "es_fe_budget": es.get("fe_budget", 0) if m == "Proposed Method" else None})
+    return {"rows": out, "n_runs": len(runs),
+            "note": ("Descriptive only: means over the Group A runs of each method (quality metrics over feasible runs, CV / FE / runtime "
+                     "over all runs). No statistical test is run. HV and IGD+ are the stored values of the B data set (common reference "
+                     "of seeds 1-8). Runtimes come from the earlier serial session and are not comparable with D2 runtimes. "
+                     "Group A is the development set: not independent evidence."),
+            "sources": [src(D6V / "verified_run_metrics.csv", "dataset B, session 'seeds 1-6' (48 runs)"),
+                        src(D3F.parent / "final_d2" / "data_sources_and_aggregation.md", "HV / IGD+ reference of data set B")]}
 
 
 RUN_KEEP = ("dataset", "run_id", "instance", "family", "layout", "customers", "seed", "method", "group", "session",

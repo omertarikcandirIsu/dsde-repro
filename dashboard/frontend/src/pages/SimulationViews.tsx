@@ -28,18 +28,18 @@ export function EnergyTab({ row }: { row: IndexRow }) {
       {d.set === "diagnostic" && <Note kind="warn" title="Diagnostic solution">Limits may be exceeded here; values are shown for diagnosis.</Note>}
       <Grid cols={4} className="mb-6">
         <Fact value={`${fmt(t.max_load_kg, 1)} kg`} label="largest drone payload" scope={`K2 = ${K2} kg; min margin ${fmt(t.min_k2_margin_kg, 1)} kg`} tone="sage" />
-        <Fact value={fmt(t.max_battery_used_ratio, 3)} label="largest battery use of one route" scope={`of ${BATT} Wh; min margin ${fmt(t.min_battery_margin_Wh, 1)} Wh`} tone="blue" />
+        <Fact value={`${fmt(100 * t.max_battery_used_ratio, 1)} %`} label="largest battery use of one route" scope={`of ${BATT} Wh; min margin ${fmt(t.min_battery_margin_Wh, 1)} Wh`} tone="blue" />
         <Fact value={`${fmt(t.drone_Wh, 0)} Wh`} label="drone energy, all routes (msecond)" scope={`flight ${fmt(t.flight_Wh, 0)} + hover ${fmt(t.hover_Wh, 0)} Wh`} />
         <Fact value={`${fmt(t.truck_delivery_kg, 1)} kg`} label="truck delivery load" scope={`K1 = ${K1} kg; truck ${fmt(t.truck_km, 2)} km`} tone="rose" />
       </Grid>
       <Section title="Drone routes" sources={d.sources.slice(1, 3)}>
-        <DataTable rows={d.drone_routes} dense exportName={`drone_routes_${row.solution_id}`} rowClass={(r) => (r.drone === dr ? "sel" : undefined)} onRowClick={(r) => setDrone(r.drone)}
+        <DataTable rows={d.drone_routes.map((r: any) => ({ ...r, battery_used_pct: r.battery_used_ratio == null ? null : 100 * r.battery_used_ratio }))} dense exportName={`drone_routes_${row.solution_id}`} rowClass={(r) => (r.drone === dr ? "sel" : undefined)} onRowClick={(r) => setDrone(r.drone)}
           caption="Click a route for its legs. Energy uses the msecond.m timeline (the one in F2). No charging or battery swap exists in the model: each route starts with a full 550 Wh battery."
           cols={[{ key: "drone", label: "Route" }, { key: "start", label: "Start sat.", num: true }, { key: "end", label: "End sat.", num: true },
             { key: "deliveries", label: "Deliv.", num: true }, { key: "pickups", label: "Pick.", num: true }, { key: "initial_load_kg", label: "Initial load kg", num: true, digits: 1 },
             { key: "max_load_kg", label: "Max payload kg", num: true, digits: 1 }, { key: "k2_margin_kg", label: "K2 margin kg", num: true, digits: 1 },
             { key: "distance_km", label: "km", num: true, digits: 2 }, { key: "flight_Wh", label: "Flight Wh", num: true, digits: 1 }, { key: "hover_Wh", label: "Hover Wh", num: true, digits: 1 },
-            { key: "energy_Wh", label: "Energy Wh", num: true, digits: 1 }, { key: "battery_used_ratio", label: "Battery used", num: true, digits: 3 },
+            { key: "energy_Wh", label: "Energy Wh", num: true, digits: 1 }, { key: "battery_used_pct", label: "Battery used %", num: true, digits: 1 },
             { key: "battery_margin_Wh", label: "Margin Wh", num: true, digits: 1 }]} />
       </Section>
       {route && (
@@ -66,16 +66,16 @@ export function EnergyTab({ row }: { row: IndexRow }) {
                 markLine: { symbol: "none", lineStyle: { color: "#9b2c2c", type: "dashed" }, label: { formatter: "battery 550 Wh", color: "#9b2c2c", position: "insideEndTop" }, data: [{ yAxis: BATT }] } }],
             }} /></div>
           </Grid>
-          <DataTable rows={legs} dense exportName={`drone_legs_${row.solution_id}_${dr}`} cols={[
+          <DataTable caption="Payload = parcels on the leg (5 kg self-weight excluded). Cum. Wh = energy used since take-off (msecond.m); Left Wh = 550 − Cum. Wh; SoC % = 100 × Left Wh / 550." rows={legs.map((l: any) => ({ ...l, soc_pct: l.battery_left_ratio == null ? null : 100 * l.battery_left_ratio }))} dense exportName={`drone_legs_${row.solution_id}_${dr}`} cols={[
             { key: "leg", label: "Leg", num: true }, { key: "from", label: "From" }, { key: "to", label: "To" }, { key: "to_type", label: "Type" },
-            { key: "demand_kg", label: "Demand kg", num: true, digits: 1 }, { key: "load_on_leg_kg", label: "Payload on leg kg", num: true, digits: 1 },
-            { key: "load_after_customer_kg", label: "After customer kg", num: true, digits: 1 }, { key: "distance_km", label: "km", num: true, digits: 3 },
+            { key: "demand_kg", label: "Demand", num: true, digits: 1 }, { key: "load_on_leg_kg", label: "Payload kg", num: true, digits: 1 },
+            { key: "load_after_customer_kg", label: "After kg", num: true, digits: 1 }, { key: "distance_km", label: "km", num: true, digits: 3 },
             { key: "power_W", label: "Power W", num: true, digits: 1 }, { key: "ms_flight_Wh", label: "Flight Wh", num: true, digits: 2 }, { key: "ms_hover_Wh", label: "Hover Wh", num: true, digits: 2 },
-            { key: "ms_cum_Wh", label: "Cumulative Wh", num: true, digits: 1 }, { key: "battery_left_Wh", label: "Battery left Wh", num: true, digits: 1 },
-            { key: "battery_left_ratio", label: "SoC", num: true, digits: 3 }]} />
+            { key: "ms_cum_Wh", label: "Cum. Wh", num: true, digits: 1 }, { key: "battery_left_Wh", label: "Left Wh", num: true, digits: 1 },
+            { key: "soc_pct", label: "SoC %", num: true, digits: 1 }]} />
           <Disclosure title="Power and energy formulas" summary="Eq. 37 with the drone self-weight W = 5 kg added to the payload; msecond.m">
             <Eq t={"P^u_{ij} = (W + y^u_{ij})^{3/2}\\sqrt{\\frac{g^3}{2\\rho\\zeta n}},\\qquad W = 5\\ \\text{kg (self-weight, not payload)}"} n="37" />
-            <Eq t={"E_{\\text{route}} = \\sum_{\\text{legs}} P\\,\\frac{d}{f_u} + \\sum_{\\text{customers}} P_{\\text{hover}}\\,\\delta_{\\text{hover}},\\qquad \\text{SoC} = 1 - E_{\\text{cum}}/550\\ \\text{Wh}"} />
+            <Eq t={"E_{\\text{route}} = \\sum_{\\text{legs}} P\\,\\frac{d}{f_u} + \\sum_{\\text{customers}} P_{\\text{hover}}\\,\\delta_{\\text{hover}},\\qquad \\text{SoC} = 100\\,\\% \\times \\big(1 - E_{\\text{cum}}/550\\ \\text{Wh}\\big)"} />
             <p className="text-[12.5px] text-ink-2">Values are read from D8 <code>drone_legs.csv.gz</code> (msecond.m energy, drone speed 10 km/h). The payload limit K2 = 10 kg applies to the parcels only; the 5 kg self-weight enters the power term. The return leg to the recovery satellite is included.</p>
           </Disclosure>
         </Section>
@@ -122,7 +122,7 @@ export function TimingTab({ row }: { row: IndexRow }) {
       </Section>
       <Section title="Take-off times in the three views">
         <p className="text-[12.5px] text-ink-2 mb-2">{diff.length} of {d.drone_routes.length} routes of this solution have different take-off times between the views. Over all feasible solutions: time_violate vs msecond differ in 1061 routes (max 17.37 min), Eq. 25 vs time_violate in 621.</p>
-        <DataTable rows={d.drone_routes} dense exportName={`timing_${row.solution_id}`} cols={[{ key: "drone", label: "Route" }, { key: "start", label: "Sat.", num: true },
+        <DataTable rows={d.drone_routes.map((r: any) => ({ ...r, battery_used_pct: r.battery_used_ratio == null ? null : 100 * r.battery_used_ratio }))} dense exportName={`timing_${row.solution_id}`} cols={[{ key: "drone", label: "Route" }, { key: "start", label: "Sat.", num: true },
           { key: "tv_loaded_min", label: "Loaded (tv)", num: true, digits: 2 }, { key: "tv_depart_min", label: "Take-off tv", num: true, digits: 2 },
           { key: "ms_depart_min", label: "Take-off msecond", num: true, digits: 2 }, { key: "eq25_depart_min", label: "Take-off Eq. 25", num: true, digits: 2 },
           { key: "tv_minus_ms_depart_min", label: "tv − ms", num: true, digits: 2 }, { key: "eq25_minus_tv_depart_min", label: "Eq.25 − tv", num: true, digits: 2 },
@@ -203,10 +203,11 @@ export function CompareTab({ idx, row, select }: { idx: SimIndex; row: IndexRow;
     return v.find((r) => (role === "min-F1" ? r.is_min_f1 : r.is_min_f2)) ?? null;
   };
   const o = pickRole(OM), p = pickRole(PM);
-  const metrics: [string, string, number][] = [["F1 (customers × time)", "f1", 2], ["F2 (cost)", "f2", 4], ["Drone routes (sorties)", "drone_routes", 0], ["Trucks", "trucks", 0],
+  const metrics: [string, string, number][] = [["F1 fixed activation cost (Eq. 1)", "f1", 2], ["F2 operational cost (Eq. 2, code scale)", "f2", 4], ["Drone routes (sorties)", "drone_routes", 0], ["Trucks", "trucks", 0],
     ["Truck satellites", "truck_sats", 0], ["Truck km", "truck_km", 3], ["Drone km", "drone_km", 2], ["Drone energy Wh", "drone_energy_Wh_msecond", 1],
-    ["Flight Wh", "flight_Wh", 1], ["Hover Wh", "hover_Wh", 1], ["Max battery use", "max_battery_used_ratio", 3], ["Max payload kg", "max_load_kg", 1]];
-  const table = metrics.map(([label, k, dg]) => ({ metric: label, original: o?.[k], proposed: p?.[k], diff: o && p && o.set === "verified" && p.set === "verified" ? p[k] - o[k] : null, dg }));
+    ["Flight Wh", "flight_Wh", 1], ["Hover Wh", "hover_Wh", 1], ["Max battery use %", "max_battery_used_pct", 1], ["Max payload kg", "max_load_kg", 1]];
+  const val = (r: IndexRow | null, k: string) => (r == null ? null : k === "max_battery_used_pct" ? (r.max_battery_used_ratio == null ? null : 100 * r.max_battery_used_ratio) : r[k]);
+  const table = metrics.map(([label, k, dg]) => ({ metric: label, original: val(o, k), proposed: val(p, k), diff: o && p && o.set === "verified" && p.set === "verified" ? (val(p, k) as number) - (val(o, k) as number) : null, dg }));
   const od = useDetail(o?.solution_id), pd = useDetail(p?.solution_id);
   return (
     <div>
@@ -319,7 +320,7 @@ export function DiagnosticsTab({ select }: { select: (id: string, t?: string) =>
           caption={<>{rows.length} rows. Click to open on the map (diagnostic banner shown). {q.data.evaluator_note}</>} cols={[
             { key: "solution_id", label: "Solution id", render: (r) => <code className="text-[11.5px]">{r.solution_id}</code> }, { key: "status", label: "Status", render: (r) => (String(r.status).startsWith("excluded") ? <Tag tone="warn">K2-excluded</Tag> : <Tag tone="bad">min-CV infeasible</Tag>) },
             { key: "cv", label: "Min CV", num: true, digits: 2 }, { key: "c2_battery_Wh", label: "c2 battery Wh", num: true, digits: 2 }, { key: "c4_lateness_min", label: "c4 lateness min", num: true, digits: 2 },
-            { key: "max_battery_used_ratio", label: "Max battery use", num: true, digits: 3 }, { key: "max_load_kg", label: "Max payload kg", num: true, digits: 1 },
+            { key: "max_battery_used_ratio", label: "Max battery use (ratio of 550 Wh)", num: true, digits: 3 }, { key: "max_load_kg", label: "Max payload kg", num: true, digits: 1 },
             { key: "min_tv_window_margin_min", label: "Min window margin", num: true, digits: 2 }, { key: "checks_failed", label: "Failed checks" }]} />
       </Section>
     </div>

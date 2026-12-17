@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Single-command start of the 2E-VRPLDTW dashboard (UI-1).
+# Single-command start of the 2E-VRPLDTW dashboard.
 #   dashboard/run.sh            install if needed, build the frontend, serve on http://127.0.0.1:8765
 #   PORT=9000 dashboard/run.sh  other port
 # Everything it creates stays in dashboard/ (.venv, frontend/node_modules, frontend/dist, .cache).

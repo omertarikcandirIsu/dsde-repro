@@ -84,7 +84,32 @@ const UI3 = [
   { file: "23_conclusion.png", hash: "#/conclusion" },
   { file: "24_references.png", hash: "#/references" },
 ];
-const LIST = process.env.SET === "ui3" ? UI3 : process.env.SET === "ui2" ? UI2 : SHOTS;
+const sel = (label, v) => `(() => { const l = [...document.querySelectorAll('#main label')].filter(x => x.textContent.startsWith(${JSON.stringify(label)})).pop(); const s = l.querySelector('select');
+  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, ${JSON.stringify(v)}); s.dispatchEvent(new Event('change', { bubbles: true })); })()`;
+const openSummary = (re) => `[...document.querySelectorAll('#main details')].filter(d => ${re}.test(d.querySelector('summary').textContent)).forEach(d => d.open = true)`;
+// UI-4 final set: every section once, plus the views changed in the audit
+const UI4 = [
+  { file: "01_overview.png", hash: "#/overview" },
+  { file: "02_problem_model.png", hash: "#/problem/model" },
+  { file: "03_problem_constraints_eq26_31.png", hash: "#/problem/constraints", heading: "Time Windows", open: openSummary("/Eq\\. 26/") },
+  { file: "04_problem_equation_audit.png", hash: "#/problem/constraints", heading: "Model assumptions", open: openSummary("/Transcription check/") },
+  { file: "05_original_dsde.png", hash: "#/dsde" },
+  { file: "06_proposed_method.png", hash: "#/proposed" },
+  { file: "07_ablation.png", hash: "#/ablation" },
+  { file: "08_experimental_design.png", hash: "#/design/groups" },
+  { file: "09_performance_overview_C.png", hash: "#/performance/overview" },
+  { file: "10_performance_group_A.png", hash: "#/performance/overview", open: clickText("A seeds 1–6"), heading: "Original DSDE vs Proposed Method" },
+  { file: "11_performance_convergence_seed.png", hash: "#/performance/pareto", open: sel("Seed", "3"), heading: "Recorded convergence" },
+  { file: "12_statistics.png", hash: "#/statistics/overview" },
+  { file: "13_simulation_compare_f1.png", hash: "#/simulation/compare" },
+  { file: "14_simulation_energy_soc.png", hash: "#/simulation/energy", heading: "Route D1", scrollBy: 300 },
+  { file: "15_simulation_replay.png", hash: "#/simulation/replay", open: clickText("Play") },
+  { file: "16_validation_parity.png", hash: "#/validation/parity" },
+  { file: "17_results.png", hash: "#/results/main" },
+  { file: "18_conclusion.png", hash: "#/conclusion" },
+  { file: "19_references_literature.png", hash: "#/references/literature", heading: "Literature" },
+];
+const LIST = process.env.SET === "ui4" ? UI4 : process.env.SET === "ui3" ? UI3 : process.env.SET === "ui2" ? UI2 : SHOTS;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = mkdtempSync(join(tmpdir(), "dash-shot-"));

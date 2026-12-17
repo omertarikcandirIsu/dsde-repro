@@ -131,3 +131,23 @@ describe("UI-2 table tools", () => {
     expect(screen.getByText("All")).toBeTruthy();
   });
 });
+
+/* ---------------------------------------------------------------- UI-4 audit */
+import { EQ_AUDIT } from "../content/model";
+
+describe("equation transcription (UI-4)", () => {
+  const all = () => [...OBJECTIVES, ...CONSTRAINTS.flatMap((c) => c.eqs)];
+  it("lists every constraint equation on its own (no merged ranges) and records the audit", () => {
+    for (const c of CONSTRAINTS) for (const e of c.eqs) expect(e.n).not.toContain("–");
+    expect(EQ_AUDIT.checked).toBe(44);
+    expect(CONSTRAINTS.every((c) => /p\. \d/.test(c.sec))).toBe(true);
+  });
+  it("keeps the paper's notation", () => {
+    const tex = (n: string) => all().find((e) => e.n === n)!.t;
+    expect(tex("8")).toContain("i\\ne j");
+    expect(tex("25")).toContain("Z^d");
+    expect(tex("28")).not.toContain("max");
+    expect(tex("44")).toContain("\\mathbf{x}\\in\\Omega");
+    expect(all().map((e) => e.t).join(" ")).not.toMatch(/M_T|M_B/);
+  });
+});

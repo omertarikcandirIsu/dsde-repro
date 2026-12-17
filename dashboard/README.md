@@ -1,4 +1,4 @@
-# 2E-VRPLDTW dashboard — UI-1 (Foundation & Methodology), UI-2 (Experimental & Performance Analysis) and UI-3 (Simulation, Technical Validation & Research Outcomes)
+# 2E-VRPLDTW dashboard (ENS001, Team 5)
 
 Read-only engineering workbench for the ENS001 reproduction of DSDE (Fan Yu et al., TRE 2027) and the Proposed
 Method (DSDE + EGECS + A1 + A2 + V1 + Pareto-ES). UI-1 contains four sections: **Project Overview**, **Problem
@@ -6,7 +6,8 @@ Definition**, **Original DSDE** and **Proposed Method**. UI-2 adds **Ablation An
 **Performance Lab** (six subtabs) and **Statistical Analysis**. UI-3 adds **Simulation Lab** (eight subtabs: Solution
 Explorer, Route Map, Animation, Payload & Energy, Time Windows, Comparison & A1, Diagnostics, Multi-Echelon),
 **Technical Validation** (parity, constraint validation, paper vs code, verified results & reproducibility),
-**Results & Discussion** (5.1–5.5), **Conclusion** and **References & Data Sources**.
+**Results & Discussion** (5.1–5.5), **Conclusion** and **References & Data Sources**. UI-4 audited all sections (equations,
+labels, group scopes, numbers, simulation records, references); its record is `docs/UI-4_audit.md`.
 
 The dashboard never writes to research files. All of its code, dependencies, build output and cache live in
 `dashboard/`.
@@ -87,6 +88,7 @@ dashboard/
 | `GET /api/ui3/{a1,diagnostics,structure}` | 12 A1 before/after operations, 907 diagnostics with the K2 case, multi-echelon facts |
 | `GET /api/ui3/a1/{A1-n}` | stored before/after sorties of one A1 operation (no search is run) |
 | `GET /api/ui3/{validation,outcomes,references}` | parity, D5 matrix, discrepancy register, K2 addendum, D9 checks; master results, ablation, runtime attribution, limitations; recorded references |
+| `GET /api/ui2/performance` → `A` | (UI-4) descriptive summary of the 48 Group A runs (means and counts, no test) |
 | `GET /api/index/status` | D2 index state |
 
 ## Data sources
@@ -168,6 +170,11 @@ The backend tests check:
   equal the records; the K2 case exceeds 10 kg; one truck in 2217 solutions, 8 + 97 two-satellite trucks, 123
   pickup-only take-offs, 11808 start ≠ end routes; 12 A1 operations; 9 / 10 RNG cases equal, route parity at 15/30/50/100;
   F2 1.88 % / 2.47 %; recorded DOI only;
+- (UI-4, `test_ui4.py`, files read with the csv module, independent of the dashboard readers) F1 = 12.5 · trucks + 3.36 · drone
+  routes on all 2217 solutions; 1310 / 907 / 2217 id sets equal the D7 index; on every verified drone leg payload ≤ 10 kg,
+  cumulative energy ≤ 550 Wh, battery left = 550 − cumulative, SoC = left / 550 and Eq. (37) power ∝ (5 kg + payload)^1.5;
+  truck load ≤ 100 kg; headline values (F2 1.88 / 2.47 %, runtime 49.07 / 47.44 %, Pareto 42.14 %, W/T/L 154/1/58), 391 D4
+  tests and HL / r; Group A summary (48 runs, 13/24 Proposed feasible = D9 historical row); equation notation;
 - (refinement, `test_mechanisms.py`) the A1 replay reproduces all 12 stored after-solutions, the A2 and V1 orders equal the
   code's sort keys, places over K2 are never evaluated, the Pareto-ES replay follows the stopper rules, and parameters
   carry their group and purpose.
@@ -176,6 +183,8 @@ The frontend tests check:
 - N/A formatting;
 - the fixed navigation order;
 - that the UI-1, UI-2 and UI-3 sections are built (footer included);
+- (UI-4) every constraint equation listed on its own with section and page, the paper's notation (i ≠ j, Z^d, M^T / M^B,
+  Eq. 28 without max, x ∈ Ω);
 - (UI-3, `sim.test.ts`) event order and Derived flags, drone payload from stored leg loads (delivery drop, pickup
   collection, none after landing), truck load after the recorded drop, interpolated positions, id round-trip in the URL;
 - (UI-2) table paging, CSV export (missing values empty, never 0; commas quoted) and the `Select` "All" option;
@@ -191,7 +200,30 @@ Real-resolution screenshots (1440 × 900, headless Chrome over the DevTools prot
 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/refinement
 SET=ui2 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/ui2
 SET=ui3 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/ui3
+SET=ui4 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/ui4   # final set, one view per section
 ```
+
+Replay rendering (UI-4, 100-customer solution, 1134 SVG nodes): 6.6 ms median / 7.9 ms p95 per frame update, inside a
+60 fps frame budget; about 18 MB JS heap.
 
 UI-3 endpoint timings (local, first request / cached): `sim-index` 123 / 36 ms (156 KB gzip), `solution/{id}` 240–410 ms
 for the first solution (D8 leg files grouped once) then 3–7 ms, `validation` 117 / 18 ms, other UI-3 blocks ≤ 15 ms.
+
+## Clean clone
+
+The dashboard needs only tracked files: the research artifacts it reads are committed, and θ = 0 is read from the
+fixed commit 7f945be of `experiment/theta0-transition`. A plain `git clone` fetches all branches and tags, so nothing
+else is required:
+
+```bash
+git clone https://github.com/omertarikcandirIsu/dsde-repro.git && cd dsde-repro
+git checkout feature/dashboard
+dashboard/run.sh
+```
+
+If the clone was made with `--single-branch`, fetch the θ = 0 branch and the tags first
+(`git fetch origin experiment/theta0-transition:experiment/theta0-transition --tags`); without them the θ = 0 view and
+the reference table report the missing refs instead of failing. Requirements: Python 3 with `venv`, Node.js with npm.
+`run.sh` is a bash script; it was run on macOS. Other platforms were not tested; on Windows use WSL or run the same
+steps by hand (create `dashboard/.venv`, `pip install -r dashboard/backend/requirements.txt`, `npm install` and
+`npm run build` in `dashboard/frontend`, then start uvicorn as in the last line of `run.sh`).

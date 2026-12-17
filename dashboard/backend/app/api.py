@@ -66,7 +66,7 @@ def _meta() -> dict:
     from .sources import git
     branch = git("rev-parse", "--abbrev-ref", "HEAD").strip()
     return {"title": "2E-VRPLDTW", "subtitle": "Vehicle–Drone Routing Optimization",
-            "project": {"code": "ENS001", "team": "Team 3"},
+            "project": {"code": "ENS001", "team": "Team 5"},
             "branch": branch, "refs": refs, "theta0_commit": paths.THETA0_COMMIT,
             "theta0_ok": refs[paths.THETA0_BRANCH] == paths.THETA0_COMMIT}
 

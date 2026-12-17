@@ -370,30 +370,68 @@ def outcomes() -> dict:
 
 
 def references() -> dict:
+    """Bibliography. Every entry was checked in UI-4: the paper's own text (Article_2.pdf, reference list and data
+    availability statement) and, for DOIs, the Crossref record of the DOI. Entries without a confirmed DOI carry none."""
+    paper_ref = "Article_2.pdf reference list"
     return {
         "paper": {"title": "Multi-objective two-echelon vehicle-drone routing with load-dependent drone under pickup "
                            "delivery time windows",
-                  "authors": "Fan Yu et al.", "journal": "Transportation Research Part E", "volume": "217",
+                  "authors": "Fan Yu, Chao Li, Qun Chen, Yange Li, Yanzhan Chen, Xu Yang",
+                  "journal": "Transportation Research Part E: Logistics and Transportation Review", "volume": "217",
                   "year": "2027", "article": "105195", "doi": "10.1016/j.tre.2026.105195",
-                  "source": src(paths.PAPER, "title, journal, volume, article number and DOI from the PDF document "
-                                             "metadata; author list as recorded in the project (first author only)")},
+                  "source": src(paths.PAPER, "title page (authors, journal, volume, article number, DOI); DOI confirmed in Crossref")},
         "upstream": {"path": "DSDE-2EVRPLDTW-main/PlatEMO-2EVRPLDTW/Algorithms/2E-VRPLDTW",
-                     "note": "Local copy of the authors' published MATLAB implementation (DSDE on the PlatEMO platform). "
-                             "The repository URL is not recorded in the project; it is not given here."},
-        "platform": {"citation": "Ye Tian, Ran Cheng, Xingyi Zhang, and Yaochu Jin, PlatEMO: A MATLAB platform for evolutionary "
-                                 "multi-objective optimization [educational forum], IEEE Computational Intelligence Magazine, "
-                                 "2017, 12(4): 73-87",
-                     "source": src(paths.UPSTREAM / "PlatEMO-2EVRPLDTW" / "platemo.m", "citation requested in the file header (lines 67-72)")},
+                     "url": "https://github.com/Yu970623/DSDE-2EVRPLDTW",
+                     "note": "The authors' published MATLAB source (DSDE on PlatEMO), as given in the paper's Data availability "
+                             "statement. The local folder DSDE-2EVRPLDTW-main is a copy of it; the project's own repository is a "
+                             "separate reproduction and is not the authors' source."},
+        "platform": {"citation": "Tian, Y., Cheng, R., Zhang, X., Jin, Y. (2017). PlatEMO: A MATLAB platform for evolutionary "
+                                 "multi-objective optimization [educational forum]. IEEE Computational Intelligence Magazine, "
+                                 "12(4), 73-87.", "doi": "10.1109/MCI.2017.2742868",
+                     "source": src(paths.UPSTREAM / "PlatEMO-2EVRPLDTW" / "platemo.m", "citation requested in the file header (lines 67-72); also in the paper's reference list")},
+        "literature": [
+            {"group": "Model and metrics (cited by the paper)", "use": "general CMOP form, Eq. (42)",
+             "citation": "Deb, K., Pratap, A., Agarwal, S., Meyarivan, T. (2002). A fast and elitist multiobjective genetic algorithm: "
+                         "NSGA-II. IEEE Transactions on Evolutionary Computation, 6(2), 182-197.", "doi": None, "checked": paper_ref},
+            {"group": "Model and metrics (cited by the paper)", "use": "load-dependent drone power, Eq. (37)",
+             "citation": "Dorling, K., Heinrichs, J., Messier, G.G., Magierowski, S. (2016). Vehicle routing problems for drone "
+                         "delivery. IEEE Transactions on Systems, Man, and Cybernetics: Systems, 47(1), 70-85.",
+             "doi": None, "checked": paper_ref + " (as printed there)"},
+            {"group": "Model and metrics (cited by the paper)", "use": "hypervolume (HV)",
+             "citation": "Zitzler, E., Thiele, L. (1999). Multiobjective evolutionary algorithms: a comparative case study and the "
+                         "strength Pareto approach. IEEE Transactions on Evolutionary Computation, 3(4), 257-271.",
+             "doi": "10.1109/4235.797969", "checked": paper_ref + "; DOI in Crossref"},
+            {"group": "Proposed Method (established concepts)", "use": "IGD+ (benchmark.py names 'Ishibuchi et al.')",
+             "citation": "Ishibuchi, H., Masuda, H., Tanigaki, Y., Nojima, Y. (2015). Modified distance calculation in generational "
+                         "distance and inverted generational distance. In: Evolutionary Multi-Criterion Optimization (EMO 2015), "
+                         "LNCS 9019, Springer, 110-125.", "doi": "10.1007/978-3-319-15892-1_8", "checked": "Crossref"},
+            {"group": "Proposed Method (established concepts)", "use": "granular candidate lists (EGECS neighbourhood)",
+             "citation": "Toth, P., Vigo, D. (2003). The granular tabu search and its application to the vehicle-routing problem. "
+                         "INFORMS Journal on Computing, 15(4), 333-346.", "doi": "10.1287/ijoc.15.4.333.24890", "checked": "Crossref"},
+            {"group": "Proposed Method (established concepts)", "use": "ejection chains (EGECS moves)",
+             "citation": "Glover, F. (1996). Ejection chains, reference structures and alternating path methods for traveling "
+                         "salesman problems. Discrete Applied Mathematics, 65(1-3), 223-253.", "doi": "10.1016/0166-218X(94)00037-E",
+             "checked": "Crossref"},
+            {"group": "Statistical methods (D4)", "use": "Wilcoxon signed-rank test",
+             "citation": "Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80-83.",
+             "doi": "10.2307/3001968", "checked": "Crossref"},
+            {"group": "Statistical methods (D4)", "use": "Holm correction",
+             "citation": "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of "
+                         "Statistics, 6(2), 65-70.", "doi": None, "url": "https://www.jstor.org/stable/4615733",
+             "checked": "JSTOR 4615733 (no Crossref DOI found)"},
+            {"group": "Statistical methods (D4)", "use": "Hodges-Lehmann estimate and interval",
+             "citation": "Hodges, J.L., Lehmann, E.L. (1963). Estimates of location based on rank tests. The Annals of "
+                         "Mathematical Statistics, 34(2), 598-611.", "doi": "10.1214/aoms/1177704172", "checked": "Crossref"},
+            {"group": "Statistical methods (D4)", "use": "rank-biserial correlation (simple difference formula)",
+             "citation": "Kerby, D.S. (2014). The simple difference formula: an approach to teaching nonparametric correlation. "
+                         "Comprehensive Psychology, 3, 11.IT.3.1.", "doi": "10.2466/11.IT.3.1", "checked": "Crossref"},
+        ],
         "recorded_names": [
-            {"item": "IGD+", "recorded": "Ishibuchi et al.", "where": "proposed_method/benchmark.py (IGD+ docstring)",
-             "status": "name only; the full reference is not recorded in the project"},
-            {"item": "Granular candidate lists, ejection chains", "recorded": "none",
-             "where": "proposed_method/granular_search.py, ejection_chain.py",
-             "status": "general literature concepts; no reference is recorded in the project, so none is given here"},
-            {"item": "Pareto-based early stopping (Pareto-ES), EGECS", "recorded": "none",
-             "where": "proposed_method/pareto_es.py, egecs.py",
-             "status": "the team's own adaptations: EGECS = Extended Granular Ejection Chain Search (granular neighbourhood + ejection "
-                       "chains as one local search); Pareto-ES = stop the local candidate stream at 3 feasible non-dominated solutions"},
+            {"item": "EGECS (Extended Granular Ejection Chain Search)", "status": "the team's adaptation: one local search that applies "
+             "granular candidate lists (Toth & Vigo) and ejection chains (Glover) to 2E-VRPLDTW drone routes; not taken from one paper"},
+            {"item": "A1 route elimination, A2 load-aware and V1 global candidate ordering", "status": "the team's own mechanisms; no literature source"},
+            {"item": "Pareto-based early stopping (Pareto-ES)", "status": "the team's own rule: stop the local candidate stream after 3 "
+             "feasible non-dominated solutions; no literature source"},
         ],
         "artifacts": read_csv(paths.D9_TABLES / "artifact_index.csv"),
         "final_configuration": read_csv(paths.D9_TABLES / "final_configuration.csv"),

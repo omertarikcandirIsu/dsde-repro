@@ -163,9 +163,11 @@ function EGECS({ d }: { d: PData }) {
       </Section>
       <Disclosure title="References for the underlying concepts" summary="verified bibliographic data: Toth & Vigo (2003), Glover (1996)">
         <ul className="text-[12.5px] m-0 pl-5">
-          <li>Toth, P., Vigo, D. (2003). The granular tabu search and its application to the vehicle-routing problem. <i>INFORMS Journal on Computing</i> 15(4), 333–346.</li>
-          <li>Glover, F. (1996). Ejection chains, reference structures and alternating path methods for traveling salesman problems. <i>Discrete Applied Mathematics</i> 65, 223–253.</li>
+          <li>Toth, P., Vigo, D. (2003). The granular tabu search and its application to the vehicle-routing problem. <i>INFORMS Journal on Computing</i> 15(4), 333–346. doi:10.1287/ijoc.15.4.333.24890</li>
+          <li>Glover, F. (1996). Ejection chains, reference structures and alternating path methods for traveling salesman problems. <i>Discrete Applied Mathematics</i> 65(1–3), 223–253. doi:10.1016/0166-218X(94)00037-E</li>
         </ul>
+        <p className="text-[12px] text-ink-2 mt-1">EGECS applies both concepts as one local search; it is the team's adaptation. Full bibliography:{" "}
+          <a href="#/references/literature" onClick={(e) => { e.preventDefault(); go("references", "literature"); }}>References &amp; Data Sources</a>.</p>
       </Disclosure>
     </div>
   );
@@ -246,7 +248,7 @@ function Mechanisms({ d, sub }: { d: PData; sub?: string }) {
       {sel !== "A1" && <Section title="Evidence available">
         <Note kind="limit">There are no per-operation records and no controlled experiment for {sel}: the final runs use A1, A2 and V1 together,
           and the effect of the ordering on individual operations is not stored (DR26). The example above is an Illustrative Example computed
-          on request, not an ablation. The development comparisons are summarised in Ablation Analysis (UI-2). No individual gain is attributed to {sel} here.</Note>
+          on request, not an ablation. The development comparisons are summarised in Ablation Analysis. No individual gain is attributed to {sel} here.</Note>
       </Section>}
       {sel === "A1" && <A1Examples d={d} />}
     </div>

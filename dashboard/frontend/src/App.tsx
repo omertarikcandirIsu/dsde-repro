@@ -1,8 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Shell } from "./components/Shell";
-import { findItem } from "./lib/nav";
 import { useRoute } from "./lib/router";
-import { Planned } from "./pages/Planned";
 import { Loading, PageHeader } from "./components/ui";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 
@@ -23,7 +21,6 @@ const References = lazy(() => import("./pages/References").then((m) => ({ defaul
 
 export default function App() {
   const r = useRoute();
-  const item = findItem(r.page);
   useEffect(() => { document.getElementById("main")?.scrollTo(0, 0); }, [r.page, r.tab]);
   let body;
   switch (r.page) {
@@ -40,7 +37,7 @@ export default function App() {
     case "results": body = <Results tab={r.tab} />; break;
     case "conclusion": body = <Conclusion />; break;
     case "references": body = <References tab={r.tab} />; break;
-    default: body = item ? <Planned item={item} /> : <PageHeader title="Page not found" />;
+    default: body = <PageHeader title="Page not found" />;
   }
   return <Shell page={r.page}><ErrorBoundary resetKey={`${r.page}/${r.tab ?? ""}`}><Suspense fallback={<Loading what="page" />}>{body}</Suspense></ErrorBoundary></Shell>;
 }

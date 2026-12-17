@@ -6,7 +6,7 @@ import { DataTable, Disclosure, ErrorBox, Grid, KV, Loading, Note, PageHeader, S
 import { Eq, M } from "../components/Math";
 import { SolutionMap, Sol, Inst, SystemSchematic } from "../components/SolutionMap";
 import { Chart, COLORS, axis } from "../components/Chart";
-import { CATEGORIES, CATEGORY_MEANING, CONSTRAINTS, EVALUATOR_TERMS, NODE_PARAMS, OBJECTIVES, PAPER, SETS, VARIABLES } from "../content/model";
+import { CATEGORIES, CATEGORY_MEANING, CONSTRAINTS, EQ_AUDIT, EVALUATOR_TERMS, NODE_PARAMS, OBJECTIVES, PAPER, SETS, VARIABLES } from "../content/model";
 
 type ProblemData = {
   parameters: Row[]; constants: { Cc: number; W: number; E: number; K2: number; drone_speed_kmh: number; truck_speed_kmh: number; c_u: number; c_v: number; source: string };
@@ -190,6 +190,7 @@ function Constraints({ d }: { d: ProblemData }) {
                       {diff && <> <Tag tone="warn">evaluator differs</Tag></>}</>}>
                     <div className="bg-white border border-line px-3 py-1 mb-2">{c.eqs.map((e) => <Eq key={e.n} t={e.t} n={e.n} />)}</div>
                     <KV items={[
+                      ["Paper", <span>Article_2.pdf {c.sec}</span>] as [string, any],
                       ...(c.params ? [["Notation", <M t={c.params} />] as [string, any]] : []),
                       ...(m ? [["Source evaluator", <>{m.evaluator_decoder_control}{diff && <> — <span className="text-ink-2">{m.known_difference}</span></>}</>] as [string, any],
                         ["Source code", <span className="mono text-[11.5px] break-all">{m.matlab_source}</span>] as [string, any]] : []),
@@ -212,6 +213,12 @@ function Constraints({ d }: { d: ProblemData }) {
       <Section title="Model assumptions (§3.1)" sources={[{ path: "artifacts/stage_d/D5_constraint_validation/mathematical_constraint_inventory.csv" }]}>
         <Disclosure title={`${assumptions.length} model assumptions`} summary="no backhaul of pickups, full battery at launch, nearest-satellite recovery, …">
           <DataTable rows={assumptions} cols={[{ key: "id", label: "No.", width: "70px" }, { key: "expression", label: "Assumption" }, { key: "independent_checks", label: "Checked by (D5)" }]} />
+        </Disclosure>
+        <Disclosure title="Transcription check of Eq. (1)–(44)" summary={`${EQ_AUDIT.checked} equations compared with the paper; ${EQ_AUDIT.corrected.length} notation corrections`}>
+          <p className="text-[13px] mb-2">Each equation was compared with Article_2.pdf (pp. 8–11): expression, indices, sums, signs and
+            quantifiers. Corrections changed the transcription only; no equation was adapted to the source code (code differences stay in
+            the discrepancy register). {EQ_AUDIT.unchanged}</p>
+          <DataTable dense rows={EQ_AUDIT.corrected.map(([n, w]) => ({ n, w }))} cols={[{ key: "n", label: "Eq.", width: "110px" }, { key: "w", label: "Correction" }]} />
         </Disclosure>
         <Disclosure title="Documented model–code differences relevant to the constraints" summary={`${d.discrepancies.length} entries of the D9 discrepancy register`} tone="rose">
           <DataTable dense rows={d.discrepancies} cols={[{ key: "id", label: "ID" }, { key: "topic", label: "Topic" }, { key: "paper_ref", label: "Paper" },

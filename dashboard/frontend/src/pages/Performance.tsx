@@ -45,7 +45,7 @@ const GROUPS: [string, string[]][] = [
   ["Operations at the min-F1 solution", ["trucks_min_f1", "drones_min_f1", "truck_km_min_f1", "drone_km_min_f1", "drone_energy_min_f1"]],
   ["Operations at the min-F2 solution", ["trucks_min_f2", "drones_min_f2", "truck_km_min_f2", "drone_km_min_f2", "drone_energy_min_f2", "flight_min_f2", "hover_min_f2"]],
 ];
-type Perf = { C: Row[]; B: Row[]; technical: Row[]; wtl: Row[]; a1: Row[]; k2_note: string; sources: Src[] };
+type Perf = { C: Row[]; B: Row[]; technical: Row[]; wtl: Row[]; a1: Row[]; A: { rows: Row[]; note: string; n_runs: number; sources: Src[] }; k2_note: string; sources: Src[] };
 type View = "change" | "values" | "wtl" | "n";
 
 function cell(r: Row | undefined, view: View) {
@@ -91,7 +91,7 @@ function Overview() {
           <Segmented label="Group" value={grp} onChange={setGrp} options={[{ value: "C", label: "C (239)" }, { value: "I", label: "Independent 235" }, { value: "B", label: "B seeds 1–8" }, { value: "A", label: "A seeds 1–6" }]} />
           <Segmented label="Show" value={view} onChange={setView} options={[{ value: "change", label: "Change" }, { value: "values", label: "Original → Proposed" }, { value: "wtl", label: "W/T/L" }, { value: "n", label: "Pairs" }]} />
         </div>}>
-        {grp === "A" ? <GroupA rows={d.data.B} /> : <>
+        {grp === "A" ? <GroupA rows={d.data.B} a={d.data.A} /> : <>
         <p className="text-[12.5px] text-ink-2 mb-2">
           {view === "change" && <>Change = % difference of the instance means (positive = Proposed better; for costs a decrease). Feasibility in percentage points. * = Holm-significant (D4).</>}
           {view === "values" && <>Means over eligible seed pairs (quality metrics: both-feasible pairs only; feasibility, CV, FE and runtime: all pairs). Original in rose, Proposed in green.</>}
@@ -128,28 +128,41 @@ function Overview() {
           { key: "p_holm", label: "p (Holm)", num: true }, { key: "na_reason", label: "N/A reason" }]} />
         <p className="text-[12px] text-ink-2 mt-1">{detail.find((r) => r.aggregation)?.aggregation}</p>
       </Section>}
-      <Section title="Proposed-only mechanisms in the benchmark" tone="graphite">
+      <Section title="Proposed-only mechanisms — Group C (D2 Proposed runs, seeds 7–9)" tone="graphite">
+        {grp !== "C" && <p className="text-[12.5px] text-ink-2 mb-2">This table always shows Group C (D3 table 10), whatever group is selected above.{grp === "A" ? " Group A mechanism counts are in the Group A table above." : ""}</p>}
         <DataTable rows={a1.filter((r) => r.breakdown !== "family")} exportName="proposed_mechanism_counts" cols={[
           { key: "subset", label: "Subset" }, { key: "proposed_runs", label: "Runs", num: true },
           { key: "a1_successful_feasible_eliminations", label: "A1 successful eliminations", num: true },
           { key: "a1_runs_with_success", label: "Runs with A1 success", num: true },
           { key: "es_trigger_count_pareto_target", label: "ES target reached", num: true },
-          { key: "es_stop_fe_budget", label: "Local budget used up", num: true },
+          { key: "es_stop_fe_budget", label: "Budget out", num: true },
           { key: "local_fe_unused_mean", label: "Unused local FE (mean)", num: true, digits: 1 }]} />
         <Note kind="info">{d.data.k2_note}</Note>
       </Section>
     </>
   );
 }
-function GroupA({ rows }: { rows: Row[] }) {
+function GroupA({ rows, a }: { rows: Row[]; a: { rows: Row[]; note: string; n_runs: number; sources: Src[] } }) {
   const sess = rows.filter((r) => r.breakdown === "session");
   return (
     <>
+      <h4 className="text-[13px] font-semibold text-graphite mb-1">Group A runs — descriptive summary ({a.n_runs} runs, seeds 1–6)</h4>
+      <p className="text-[12.5px] text-ink-2 mb-2">{a.note} Totals average different sets of feasible runs; compare by customer level. A1 = successful eliminations; ES = Pareto target reached; Budget out = local FE budget used up (Proposed only). Runtime: serial session.</p>
+      <DataTable rows={a.rows} dense exportName="group_A_descriptive" cols={[
+        { key: "subset", label: "Customers" }, { key: "method", label: "Method", render: (r) => <span style={{ color: r.method === "Original DSDE" ? COLORS.original : COLORS.proposed }} className="font-semibold">{r.method === "Original DSDE" ? "Original" : "Proposed"}</span> },
+        { key: "runs", label: "Runs", num: true }, { key: "feasible_runs", label: "Feasible", num: true }, { key: "both_feasible_pairs", label: "Both feas.", num: true },
+        { key: "f1_mean_feasible", label: "F1 mean", num: true, digits: 2 }, { key: "f2_mean_feasible", label: "F2 mean", num: true, digits: 3 },
+        { key: "hv_mean_feasible", label: "HV mean", num: true, digits: 3 }, { key: "igd_plus_mean_feasible", label: "IGD+ mean", num: true, digits: 3 },
+        { key: "n_pareto_mean_feasible", label: "Pareto", num: true, digits: 2 }, { key: "cv_mean_all", label: "CV (all)", num: true, digits: 1 },
+        { key: "total_fe_mean", label: "FE mean", num: true, digits: 0 }, { key: "runtime_s_mean", label: "Runtime s", num: true, digits: 1 },
+        { key: "a1_successes", label: "A1", num: true }, { key: "es_pareto_target", label: "ES", num: true }, { key: "es_fe_budget", label: "Budget out", num: true }]} />
+      <div className="h-3" />
       <Note kind="limit" title="Group A (4 Ca1-2,3 problems, seeds 1–6, 48 runs)">The verified D3 / D9 tables report Group A only inside Group B
         (seeds 1–8) and, for runtime, as its own session (B3: seeds 1–6 ran serially in an earlier session, seeds 7–8 in D2 with 6 parallel
         workers, so runtimes of the two sessions are not compared with each other). D9 also lists 12 historical development figures for
         seeds 1–6 (per-seed mean %, from the development reports); they are not a D3 verified comparison and are shown in
         Results &amp; Discussion, 5.2. Its 48 run records are in the Benchmark &amp; Seed Explorer.</Note>
+      <h4 className="text-[13px] font-semibold text-graphite mb-1 mt-2">Runtime by session (D9, Group B tables)</h4>
       <DataTable rows={sess} dense exportName="group_B_sessions" cols={[
         { key: "subset", label: "Session" }, { key: "metric", label: "Metric", render: (r) => METRIC_LABEL[r.metric] ?? r.metric },
         { key: "n_pairs_eligible", label: "Pairs", num: true },
@@ -389,26 +402,39 @@ function ParetoDiversity({ d }: { d: PIdx }) {
 function Convergence() {
   const k = useApi<{ keys: string[]; scope: string; sources: Src[] }>("/api/ui2/convergence");
   const [key, setKey] = useState("50_hv");
+  const [seed, setSeed] = useState<string>("");
   const d = useApi<{ rows: Row[] }>(k.data ? `/api/ui2/convergence/${key}` : null);
+  const seeds = useMemo(() => (d.data ? [...new Set(d.data.rows.map((r) => String(r.seed)))].sort((a, b) => +a - +b) : []), [d.data]);
   const opt = useMemo(() => {
     if (!d.data) return null;
     const val = Object.keys(d.data.rows[0] ?? {}).find((c) => !["seed", "method", "fe_position", "a1_success", "note"].includes(c))!;
     const series = [...new Set(d.data.rows.map((r) => `${r.method}|${r.seed}`))].map((s) => {
-      const [m, seed] = s.split("|");
-      return { name: m === "orig" ? "Original DSDE" : "Proposed Method", type: m === "orig" ? "scatter" : "line", showSymbol: false, step: "end", symbol: m === "orig" ? "diamond" : undefined, symbolSize: 10,
-        lineStyle: { width: 1.3, color: m === "orig" ? O : P, opacity: 0.8 }, itemStyle: { color: m === "orig" ? O : P },
-        data: d.data!.rows.filter((r) => r.method === m && String(r.seed) === seed).map((r) => [r.fe_position, r[val]]) };
+      const [m, sd] = s.split("|");
+      const on = seed === "" || seed === sd;
+      const mname = m === "orig" ? "Original DSDE" : "Proposed Method";
+      return { name: `${mname} · seed ${sd}`, type: m === "orig" ? "scatter" : "line", showSymbol: false, step: "end", symbol: m === "orig" ? "diamond" : undefined, symbolSize: 10,
+        z: on ? 3 : 1, lineStyle: { width: on && seed !== "" ? 2.4 : 1.3, color: m === "orig" ? O : P, opacity: on ? 0.9 : 0.12 },
+        itemStyle: { color: m === "orig" ? O : P, opacity: on ? 1 : 0.15 },
+        endLabel: m !== "orig" && on && seed !== "" ? { show: true, formatter: `seed ${sd}`, fontSize: 11, color: "#4a4f4a" } : undefined,
+        data: d.data!.rows.filter((r) => r.method === m && String(r.seed) === sd).map((r) => [r.fe_position, r[val]]) };
     });
-    return { legend: { top: 0, right: 0, data: ["Original DSDE", "Proposed Method"] }, grid: { left: 64, right: 16, top: 30, bottom: 44 },
-      tooltip: { trigger: "axis" }, xAxis: { ...axis("function evaluations"), type: "value" },
+    return { legend: { show: false }, grid: { left: 64, right: 60, top: 16, bottom: 44 },
+      tooltip: { trigger: "item", formatter: (p: any) => `${p.seriesName}<br/>FE ${p.value[0]}: <b>${fmt(p.value[1], 4)}</b>` },
+      xAxis: { ...axis("function evaluations"), type: "value" },
       yAxis: { ...axis(val.replace("_", " "), { nameGap: 46 }), type: val.includes("cv") ? "log" : "value", scale: true }, series };
-  }, [d.data]);
+  }, [d.data, seed]);
   if (!k.data) return null;
   return (
     <Section title="Recorded convergence (development runs only)" tone="blue" sources={k.data.sources}
-      aside={<Select label="Problem · metric" value={key} all={null} onChange={setKey} options={k.data.keys.map((x) => ({ value: x, label: `Ca1-2,3,${x.replace("_", " · ").replace("_", " ")}` }))} />}>
-      <p className="text-[12.5px] text-ink-2 mb-1">{k.data.scope} Original DSDE stored only its final value at 2000 FE (diamonds).</p>
-      {opt ? <Chart option={opt} height={280} label={`Convergence ${key}`} /> : <Loading />}
+      aside={<div className="flex flex-wrap gap-4 items-center">
+        <Select label="Problem · metric" value={key} all={null} onChange={setKey} options={k.data.keys.map((x) => ({ value: x, label: `Ca1-2,3,${x.replace("_", " · ").replace("_", " ")}` }))} />
+        <Select label="Seed" value={seed} all="All seeds" onChange={setSeed} options={seeds.map((v) => ({ value: v, label: `seed ${v}` }))} />
+      </div>}>
+      <p className="text-[12.5px] text-ink-2 mb-1">{k.data.scope} Original DSDE stored only its final value at 2000 FE (diamonds); no
+        curve is drawn for it. Hover a line or diamond for its method and seed; pick a seed to bring its two traces forward.</p>
+      <div className="flex gap-4 text-[12px] mb-1"><span><span style={{ color: P }}>━</span> Proposed Method (recorded trace)</span>
+        <span><span style={{ color: O }}>◆</span> Original DSDE (final value only)</span></div>
+      {opt ? <Chart option={opt} height={290} label={`Convergence ${key}`} /> : <Loading />}
     </Section>
   );
 }
@@ -603,7 +629,7 @@ function Operational() {
   return (
     <>
       <Section title="Selected solution of each run" sources={d.data.sources} aside={<Segmented label="Solution" value={sol} onChange={setSol}
-        options={[{ value: "min_f1", label: "min-F1 (fewest vehicles)" }, { value: "min_f2", label: "min-F2 (lowest operating cost)" }]} />}>
+        options={[{ value: "min_f1", label: "min-F1 (lowest fixed activation cost)" }, { value: "min_f2", label: "min-F2 (lowest operating cost)" }]} />}>
         <p className="text-[13px] text-ink-2">Both-feasible pairs of Group C only. min-F1 and min-F2 are different solutions of the same front, so their operational results are shown separately.
           % = change of the instance means, positive = Proposed better (fewer vehicles, shorter distance, less energy).</p>
         <DataTable rows={fleet} exportName={`fleet_${sol}`} caption="Fleet and distance" cols={[{ key: "quantity", label: "Quantity", render: (r) => ({ trucks: "Trucks", drones: "Drone trips", truck_km: "Truck km", drone_km: "Drone km" } as Row)[r.quantity] },

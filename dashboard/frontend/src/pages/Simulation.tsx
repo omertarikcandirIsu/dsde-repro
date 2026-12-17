@@ -162,7 +162,7 @@ function Explorer({ idx, sel, select }: { idx: SimIndex; sel: IndexRow; select: 
             { key: "role", label: "Role" }, { key: "f1", label: "F1", num: true, digits: 2 }, { key: "f2", label: "F2", num: true, digits: 4 },
             { key: "cv", label: "CV", num: true, digits: 2 }, { key: "drone_routes", label: "Drone routes", num: true },
             { key: "truck_sats", label: "Truck satellites", num: true }, { key: "routes_end_ne_start", label: "Start ≠ end", num: true },
-            { key: "max_load_kg", label: "Max payload kg", num: true, digits: 1 }, { key: "max_battery_used_ratio", label: "Max battery use", num: true, digits: 3 },
+            { key: "max_load_kg", label: "Max payload kg", num: true, digits: 1 }, { key: "max_battery_used_ratio", label: "Max battery use (ratio of 550 Wh)", num: true, digits: 3 },
           ]} />
       </Section>
     </div>
@@ -296,7 +296,7 @@ function PickPanel({ d, pick, onFocus }: { d: Detail; pick: Pick; onFocus: (id: 
     return <PanelBox title={`Drone route ${pick.id}`}>
       <KV items={[["Launch → recovery", `S${dr.start} → S${dr.end}${dr.start !== dr.end ? " (another satellite)" : ""}`], ["Visit order", dr.customers.map((c) => `C${c}${geo.customers.type[c - 1] === "D" ? "ᴰ" : "ᴾ"}`).join(" → ")],
         ["Initial load kg", fmt(dr.initial_load_kg, 1)], ["Max payload kg (K2 = 10)", fmt(dr.max_load_kg, 1)], ["Pickups to recovery satellite kg", fmt(dr.pickup_recovered_kg, 1)],
-        ["Distance km", fmt(r?.distance_km, 3)], ["Energy Wh (msecond)", fmt(r?.energy_Wh, 1)], ["Battery used of 550 Wh", fmt(r?.battery_used_ratio, 3)],
+        ["Distance km", fmt(r?.distance_km, 3)], ["Energy Wh (msecond)", fmt(r?.energy_Wh, 1)], ["Battery used of 550 Wh", r?.battery_used_ratio == null ? "N/A" : `${fmt(100 * r.battery_used_ratio, 1)} %`],
         ["Take-off (time_violate) min", fmt(dr.depart_time_violate, 2)]]} />
       <button className="btn mt-2" onClick={() => onFocus(dr.id)}>Focus this route</button>
     </PanelBox>;
@@ -365,8 +365,10 @@ function Replay({ d, color }: { d: Detail; color: string }) {
   const next = shown.find((e) => e.t > t + 1e-9);
   const step = (dir: 1 | -1) => {
     setPlaying(false);
-    if (dir === 1) { if (next) setT(next.t); }
-    else { const prev = [...shown].reverse().find((e) => e.t < t - 1e-9); setT(prev ? prev.t : 0); }
+    setT((cur) => {
+      if (dir === 1) { const n = shown.find((e) => e.t > cur + 1e-9); return n ? n.t : cur; }
+      const prev = [...shown].reverse().find((e) => e.t < cur - 1e-9); return prev ? prev.t : 0;
+    });
   };
   const recent = shown.slice(Math.max(0, doneN - 9), doneN);
   return (
@@ -383,6 +385,9 @@ function Replay({ d, color }: { d: Detail; color: string }) {
         <Select label="Focus" value={focus} onChange={setFocus} all="All vehicles" options={d.solution.drones.map((x) => ({ value: x.id, label: `${x.id}: S${x.start} → S${x.end}` }))} />
         <LayerToggles layers={layers} setLayers={setLayers} />
       </div>
+      <p className="text-[12.5px] mb-2"><Tag tone="blue">Timeline: time_violate.m</Tag> <span className="text-ink-2">The replay uses only the
+        source time_violate events (per-satellite loading queue, θ = 5 min). msecond and Eq. 25 times are shown side by side in Time Windows, not animated:
+        their stored data cover drone legs only, not the truck and satellite events, so no complete replay can be built from them. Moves marked <b>Derived</b> have no stored time and are computed from speed.</span></p>
       <div className="flex items-center gap-3 mb-3 text-[13px]">
         <span className="tabular-nums font-semibold w-[118px]">t = {t.toFixed(2)} min</span>
         <input aria-label="Replay time" className="scrub" type="range" min={0} max={tMax} step={0.01} value={t} onChange={(e) => { setPlaying(false); setT(Number(e.target.value)); }} />

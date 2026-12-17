@@ -131,4 +131,11 @@ def test_outcomes_main_f2_values():
 def test_references_record_only_documented_sources():
     r = get("/api/ui3/references")
     assert r["paper"]["doi"] == "10.1016/j.tre.2026.105195"
-    assert "github" not in str(r["upstream"]).lower()
+    # the authors' repository exactly as printed in the paper's Data availability statement (UI-4)
+    assert r["upstream"]["url"] == "https://github.com/Yu970623/DSDE-2EVRPLDTW"
+    urls = [u for u in str(r).split() if "github.com" in u]
+    assert all("Yu970623/DSDE-2EVRPLDTW" in u for u in urls)          # no other repository presented as the source
+    lit = {x["use"]: x for x in r["literature"]}
+    assert lit["granular candidate lists (EGECS neighbourhood)"]["doi"] == "10.1287/ijoc.15.4.333.24890"
+    assert lit["ejection chains (EGECS moves)"]["doi"] == "10.1016/0166-218X(94)00037-E"
+    assert lit["Holm correction"]["doi"] is None                       # no confirmed DOI -> none given
