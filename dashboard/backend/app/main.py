@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import api, decode_demo, index, mechanisms, paths, ui2
+from . import api, decode_demo, index, mechanisms, paths, ui2, ui3
 from .sources import clean_json
 
 app = FastAPI(title="2E-VRPLDTW Engineering Workbench API", version="0.1.0")
@@ -155,6 +155,34 @@ def ui2_page(page: str):
     if page not in UI2_PAGES:
         raise HTTPException(404, f"unknown UI-2 block {page}")
     return ok(UI2_PAGES[page]())
+
+
+UI3_PAGES = {"sim-index": ui3.sim_index, "a1": ui3.a1_examples, "diagnostics": ui3.diagnostics,
+             "structure": ui3.structure, "validation": ui3.validation, "outcomes": ui3.outcomes,
+             "references": ui3.references}
+
+
+@app.get("/api/ui3/solution/{sid:path}")
+def ui3_solution(sid: str):
+    try:
+        return ok(ui3.sim_solution(sid))
+    except KeyError:
+        raise HTTPException(404, f"unknown solution {sid}")
+
+
+@app.get("/api/ui3/a1/{aid}")
+def ui3_a1(aid: str):
+    try:
+        return ok(ui3.a1_example(aid))
+    except KeyError:
+        raise HTTPException(404, f"unknown A1 operation {aid}")
+
+
+@app.get("/api/ui3/{page}")
+def ui3_page(page: str):
+    if page not in UI3_PAGES:
+        raise HTTPException(404, f"unknown UI-3 block {page}")
+    return ok(UI3_PAGES[page]())
 
 
 @app.get("/api/index/status")

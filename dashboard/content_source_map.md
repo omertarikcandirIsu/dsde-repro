@@ -166,3 +166,46 @@ solution of the Proposed run Cc1-6,4,100 seed 9 is excluded, the EGECS solution 
 - Group access: Performance overview offers C, independent 235, B and A; the Explorer opens on a group from the URL
   (`#/performance/explorer/{C,I,B,A}`); Statistical Analysis covers C (total, levels, families, independent 235) and B
   (total, instance, session).
+
+## UI-3 — Simulation, Technical Validation & Research Outcomes
+
+All UI-3 data come from committed D5–D9 artifacts; nothing is re-optimised or re-evaluated. Abbreviations:
+D7 = `stage_d/D7_route_simulation/final_extended`, D8 = `stage_d/D8_technical_visualizations/final_extended`,
+D5F = `stage_d/D5_constraint_validation/final_d2`, D9 = `stage_d/D9_research_closure`.
+
+### Simulation Lab (`#/simulation/<tab>/<solution id, URL-encoded>`)
+| Tab | Source |
+|---|---|
+| explorer | D7 `simulation_data/solution_index.csv` (2217 rows: 1310 verified, 907 diagnostic) + D8 `technical_data/solutions_technical{,_diagnostic}.csv` (truck satellites, start ≠ end, pickup-only, max payload, battery); group tags A/B/C/I from instance and seed (A seeds 1–6; B the 4 Ca1-2,3 problems seeds 1–8; C seeds 7–9; I = C minus the 4 development problems). Default pair = D7 `solution_selection.csv` compare_02 (Ca5-3,5,30 seed 7, min-F2). N/A = no run for that instance/seed |
+| map | D7 `solutions.json.gz` / `diagnostics.json.gz` (routes) + `instances.json.gz` (coordinates in km = benchmark / 10); details from D8 `drone_legs`, `drone_routes`, `truck_visits` |
+| animation | D7 events (source `time_violate.m` timeline; `derived = 1` = truck return to depot at 30 km/h and drone flight to the recovery satellite at 10 km/h); positions between events and the payload after each event are display values from the stored leg loads / drops |
+| payload & energy | D8 `technical_data/drone_legs.csv.gz` (payload, power, msecond flight/hover Wh, cumulative Wh, battery left, SoC), `drone_routes.csv.gz`, `truck_visits.csv`, `solutions_technical.csv` (F2 components) |
+| time windows | D8 `drone_legs` (tv / ms / Eq. 25 arrivals and hover), `drone_routes` (three take-off times and differences), `truck_visits` (row-5 shift); D8 stats for the 1061 / 621 counts |
+| comparison & A1 | `solution_index` rows of the same instance and seed (min-F1, min-F2 kept apart); A1: D8 `technical_data/a1_technical.csv`, D7 `validation/a1_operations_seed1_6.csv`, sorties from the stored A1 records (`mechanisms.A1_RECORDS`) |
+| diagnostics | D8 `technical_data/solutions_technical_diagnostic.csv`, `figure_data/diagnostic_violations.csv`, D5F `discrepancies.csv`; K2 case from the D5 K2 addendum |
+| multi-echelon | D8 `validation/d8_final_stats.json`, D9 `validation/{truck_satellite_verification,pickup_only_unvisited}.csv`, D8 `technical_data/row5_sensitivity.csv` |
+
+### Technical Validation (`#/validation/{parity,constraints,papercode,verified}`)
+| Tab | Source |
+|---|---|
+| parity | `artifacts/matlab_parity/SUMMARY.md` (287/287), `artifacts/gen_rng_parity/{summary.md,summary.json}` (9 equal, 1 explained mismatch), `stage_d/D5_constraint_validation/closure/{parity_summary,matlab_route_parity}.csv` (by customers), D9 `test_validation_summary.md` (46 MATLAB tests skipped in D9, reported as not run), `closure/test_results.txt` |
+| constraints | D5F `constraint_validation_matrix.csv`, `paper_constraint_inventory_d2.csv`, `not_verifiable.csv`, `closing_checks.csv`, `summary.md`; Stage D5 `summary.md` (seeds 1–6); D7 / D8 `validation/consistency_checks.csv` |
+| paper vs code | D9 `tables/discrepancy_register.csv` (DR01–DR28), `model_code_mapping.csv`, `documentation_corrections.csv` |
+| verified | D5 `addendum_k2_exclusion/{stats.json,checks.csv,before_after_summary.csv,run_before_after.csv}`, D9 `validation/{d9_checks.csv,d9_stats.json}`, `tables/data_manifest.csv` (row count), `reproducibility_guide.md`; git refs from `/api/meta` |
+
+### Results & Discussion (`#/results/{main,scale,tradeoffs,mechanisms,limitations}`), Conclusion, References
+| Element | Source |
+|---|---|
+| 5.1 main findings | D9 `master_results.csv` (C total: % of instance means, paired median %, W/T/L, Holm p) + D6 `data/verified_d4_tests.csv` (HL estimate, 95 % CI, rank-biserial r) |
+| 5.2 scale, family, seeds | D9 `master_results.csv` (C customers / family / independent_235; B total); group A historical rows (development report figures, labelled as such) |
+| 5.3 trade-offs | D9 `master_results.csv` (C total); A1 trade-off from D8 `a1_technical.csv` (Simulation Lab) |
+| 5.4 mechanisms | D9 `master_results.csv` ablation rows (seeds 1–6), D3 `final_d2/table09b_runtime_attribution.csv` (ES share = estimate) |
+| 5.5 limitations | D9 `tables/limitations_register.csv`; feasibility counts from D6 `figure_data/feasibility_rates.csv` |
+| Conclusion | summary of the rows above; θ = 0 named only as the separate branch `experiment/theta0-transition` |
+| References | paper title, journal, volume, article and DOI from the `Article_2.pdf` metadata; PlatEMO citation from the upstream `platemo.m` header; IGD+ name from `proposed_method/benchmark.py`; D9 `tables/{artifact_index,final_configuration}.csv`. No other citation is added |
+
+### UI-3 changes to earlier pages
+- Performance Lab › Solution Quality & Pareto: the selected solution now opens in the Simulation Lab (map or replay).
+- Performance Lab › Group A: the note now names the 12 historical seed 1–6 figures of D9 (development report, not a D3
+  verified comparison) and links to Results 5.2.
+- Original DSDE and Performance Lab links that pointed to "UI-3" now open Technical Validation / Simulation Lab.

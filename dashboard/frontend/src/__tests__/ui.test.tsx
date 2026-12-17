@@ -28,10 +28,11 @@ describe("navigation", () => {
       "Results & Discussion", "Conclusion"]);
     expect(FOOTER_NAV.label).toBe("References & Data Sources");
   });
-  it("builds exactly the UI-1 and UI-2 sections", () => {
+  it("builds the UI-1, UI-2 and UI-3 sections, footer included", () => {
     const built = NAV.flatMap((g) => g.items).filter((i) => i.stage <= BUILT_STAGE).map((i) => i.id);
-    expect(built).toEqual(["overview", "problem", "dsde", "proposed", "ablation", "design", "performance", "statistics"]);
-    expect(FOOTER_NAV.stage).toBeGreaterThan(BUILT_STAGE);
+    expect(built).toEqual(["overview", "problem", "dsde", "proposed", "ablation", "design", "performance", "statistics",
+      "simulation", "validation", "results", "conclusion"]);
+    expect(FOOTER_NAV.stage).toBeLessThanOrEqual(BUILT_STAGE);
   });
 });
 

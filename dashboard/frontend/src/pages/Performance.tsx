@@ -147,15 +147,17 @@ function GroupA({ rows }: { rows: Row[] }) {
     <>
       <Note kind="limit" title="Group A (4 Ca1-2,3 problems, seeds 1–6, 48 runs)">The verified D3 / D9 tables report Group A only inside Group B
         (seeds 1–8) and, for runtime, as its own session (B3: seeds 1–6 ran serially in an earlier session, seeds 7–8 in D2 with 6 parallel
-        workers, so runtimes of the two sessions are not compared with each other). No separate A aggregate is computed here.
-        Its 48 run records are in the Benchmark &amp; Seed Explorer.</Note>
+        workers, so runtimes of the two sessions are not compared with each other). D9 also lists 12 historical development figures for
+        seeds 1–6 (per-seed mean %, from the development reports); they are not a D3 verified comparison and are shown in
+        Results &amp; Discussion, 5.2. Its 48 run records are in the Benchmark &amp; Seed Explorer.</Note>
       <DataTable rows={sess} dense exportName="group_B_sessions" cols={[
         { key: "subset", label: "Session" }, { key: "metric", label: "Metric", render: (r) => METRIC_LABEL[r.metric] ?? r.metric },
         { key: "n_pairs_eligible", label: "Pairs", num: true },
         { key: "orig_mean_pairs", label: "Original (s)", num: true, digits: 2 }, { key: "prop_mean_pairs", label: "Proposed (s)", num: true, digits: 2 },
         { key: "pct_of_instance_means", label: "% of instance means", render: (r) => <Delta v={r.pct_of_instance_means} better="higher" /> },
         { key: "p_holm", label: "p (Holm)", num: true }]} />
-      <button className="mt-2 text-[13px] text-sage-dark font-semibold cursor-pointer" onClick={() => go("performance", "explorer", "A")}>Open the 48 Group A runs in the Explorer →</button>
+      <div className="flex gap-5"><button className="mt-2 text-[13px] text-sage-dark font-semibold cursor-pointer" onClick={() => go("performance", "explorer", "A")}>Open the 48 Group A runs in the Explorer →</button>
+        <button className="mt-2 text-[13px] text-sage-dark font-semibold cursor-pointer" onClick={() => go("results", "scale")}>Historical seed 1–6 figures →</button></div>
     </>
   );
 }
@@ -340,11 +342,13 @@ function Front({ instance, seed, isDefault }: { instance: string; seed: number; 
         </div>
       </Grid>
       <DataTable rows={d.data.solutions} dense exportName={`pareto_${instance}_s${seed}`} onRowClick={(r) => setPick(r.solution_id)}
-        rowClass={(r) => (r.solution_id === pick ? "sel" : undefined)} caption="Verified solutions (D5). Click to select; the selection is kept as the hand-over id for the UI-3 Simulation Lab." cols={[
+        rowClass={(r) => (r.solution_id === pick ? "sel" : undefined)} caption="Verified solutions (D5). Click to select, then open the selection in the Simulation Lab." cols={[
         { key: "method", label: "Method" }, { key: "origin", label: "Origin" }, { key: "f1", label: "F1", num: true, digits: 2 }, { key: "f2", label: "F2", num: true, digits: 4 },
         { key: "trucks", label: "Trucks", num: true }, { key: "drones", label: "Drone trips", num: true }, { key: "drone_Wh", label: "Drone Wh", num: true, digits: 0 },
         { key: "flags", label: "Role", render: (r) => [r.is_min_f1 ? "min-F1" : "", r.is_min_f2 ? "min-F2" : ""].filter(Boolean).join(" · ") }]} />
-      {pick && <p className="text-[12.5px] mt-1">Selected solution id: <code>{pick}</code> <span className="text-ink-2">(simulation hand-over reference; the Simulation Lab is part of UI-3)</span></p>}
+      {pick && <p className="text-[12.5px] mt-1 flex items-center gap-3">Selected solution id: <code>{pick}</code>
+        <button className="btn" onClick={() => go("simulation", "map", encodeURIComponent(pick))}>Open in the Simulation Lab</button>
+        <button className="btn" onClick={() => go("simulation", "replay", encodeURIComponent(pick))}>Replay</button></p>}
     </>
   );
 }
@@ -625,7 +629,7 @@ function Operational() {
           .flatMap(([p, l]) => (["orig", "prop"] as const).map((m) => { const q = bat(p, m); return { panel: l, method: m === "orig" ? "Original DSDE" : "Proposed Method", min: q[0], q1: q[1], med: q[2], q3: q[3], max: q[4] }; }))}
           dense exportName="battery_use_quantiles" cols={[{ key: "panel", label: "" }, { key: "method", label: "Method" }, { key: "min", label: "min", num: true, digits: 3 },
             { key: "q1", label: "25 %", num: true, digits: 3 }, { key: "med", label: "median", num: true, digits: 3 }, { key: "q3", label: "75 %", num: true, digits: 3 }, { key: "max", label: "max", num: true, digits: 3 }]} />
-        <p className="text-[12px] text-ink-2 mt-1">Share of the battery capacity E used (1 = full). Battery timelines, vehicle animations and route simulations belong to the UI-3 Simulation Lab.</p>
+        <p className="text-[12px] text-ink-2 mt-1">Share of the battery capacity E used (1 = full). Per-leg battery timelines and vehicle replays: <button className="underline" onClick={() => go("simulation", "energy")}>Simulation Lab</button>.</p>
       </Section>
       <Disclosure title="A1 trade-offs in stored eliminations" summary="F1 falls by one drone trip; energy and F2 rise in most records">
         <button className="text-[13px] text-sage-dark font-semibold cursor-pointer" onClick={() => go("ablation", "a1a2v1")}>A1 counters and records in Ablation Analysis →</button>

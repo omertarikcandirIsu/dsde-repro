@@ -80,3 +80,12 @@ details.disc > summary { overflow-x: auto; }
 /* Tailwind preflight removes list markers; restore them for content lists (lists with list-none keep none). */
 #main ol:not(.list-none) { list-style: decimal; }
 #main ul:not(.list-none) { list-style: disc; }
+
+/* UI-3 Simulation Lab controls */
+.btn-mini { background: #fbfaf6; border: 1px solid var(--color-line); color: var(--color-graphite); padding: 1px 8px; line-height: 20px; min-width: 24px; }
+.btn-mini:hover { background: var(--color-nav); }
+.btn { background: var(--color-panel); border: 1px solid var(--color-sage); color: var(--color-sage-dark); padding: 3px 11px; font-size: 13px; font-weight: 550; }
+.btn:hover { background: var(--color-sage-bg); }
+.btn.on { background: var(--color-sage); color: #fff; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+input[type="range"].scrub { accent-color: var(--color-sage); width: 100%; }

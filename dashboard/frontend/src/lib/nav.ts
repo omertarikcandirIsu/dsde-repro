@@ -22,7 +22,7 @@ export const NAV: NavGroup[] = [
     { id: "conclusion", label: "Conclusion", stage: 3 } ] },
 ];
 export const FOOTER_NAV: NavItem = { id: "references", label: "References & Data Sources", stage: 3 };
-export const BUILT_STAGE = 2;
+export const BUILT_STAGE = 3;
 
 export function findItem(id: string): NavItem | undefined {
   return [...NAV.flatMap((g) => g.items), FOOTER_NAV].find((i) => i.id === id);

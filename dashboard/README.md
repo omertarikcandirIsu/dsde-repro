@@ -1,10 +1,12 @@
-# 2E-VRPLDTW dashboard — UI-1 (Foundation & Methodology) and UI-2 (Experimental & Performance Analysis)
+# 2E-VRPLDTW dashboard — UI-1 (Foundation & Methodology), UI-2 (Experimental & Performance Analysis) and UI-3 (Simulation, Technical Validation & Research Outcomes)
 
 Read-only engineering workbench for the ENS001 reproduction of DSDE (Fan Yu et al., TRE 2027) and the Proposed
 Method (DSDE + EGECS + A1 + A2 + V1 + Pareto-ES). UI-1 contains four sections: **Project Overview**, **Problem
 Definition**, **Original DSDE** and **Proposed Method**. UI-2 adds **Ablation Analysis**, **Experimental Design**,
-**Performance Lab** (six subtabs) and **Statistical Analysis**. The remaining menu entries are marked UI-3 and show
-"Not built yet".
+**Performance Lab** (six subtabs) and **Statistical Analysis**. UI-3 adds **Simulation Lab** (eight subtabs: Solution
+Explorer, Route Map, Animation, Payload & Energy, Time Windows, Comparison & A1, Diagnostics, Multi-Echelon),
+**Technical Validation** (parity, constraint validation, paper vs code, verified results & reproducibility),
+**Results & Discussion** (5.1–5.5), **Conclusion** and **References & Data Sources**.
 
 The dashboard never writes to research files. All of its code, dependencies, build output and cache live in
 `dashboard/`.
@@ -43,6 +45,7 @@ dashboard/
     params.py                 paper vs code parameters (code values read live from baseline_py)
     decode_demo.py            illustrative single decode with baseline_py (POST /api/decode)
     api.py                    page payloads (overview, problem, dsde θ=5/θ=0, proposed)
+    ui2.py / ui3.py           UI-2 and UI-3 page payloads (read once, cached; per-solution detail on request)
     main.py                   FastAPI app, gzip, Server-Timing header, SPA serving
   backend/tests/test_api.py   API tests (numbers checked against the research tables)
   frontend/src/
@@ -50,7 +53,10 @@ dashboard/
     components/               Shell, ui (tables, notes, sources), Math (KaTeX), Flow (diagrams),
                               Chart (ECharts, tree-shaken), SolutionMap (route map), ErrorBoundary
     content/model.ts          paper notation, Eq. (1)–(44) in LaTeX
-    pages/                    Overview, Problem, OriginalDSDE, Proposed, Planned
+    lib/sim.ts                UI-3 replay helpers (event order, interpolated positions, stored payloads)
+    components/RouteMap.tsx   UI-3 interactive route map (zoom, pan, layers, focus, vehicle overlay)
+    pages/                    Overview, Problem, OriginalDSDE, Proposed (UI-1); Design, Ablation, Performance,
+                              Statistics (UI-2); Simulation(+Views), Validation, Results, Conclusion, References (UI-3)
     __tests__/ui.test.tsx     frontend tests (vitest)
   docs/screenshots/           browser screenshots of the UI-1 pages (refinement/: 1440 × 900 set)
   scripts/screenshots.mjs     dev-only screenshot script (headless Chrome)
@@ -76,6 +82,11 @@ dashboard/
 | `GET /api/ui2/pareto/{instance}/{seed}` | both methods' verified fronts for one instance and seed, plus solution ids for UI-3 |
 | `GET /api/ui2/convergence/{key}` | recorded convergence of one development problem/metric |
 | `GET /api/ui2/test-pairs?dataset&metric&breakdown&subset` | seed pairs behind one D4 test |
+| `GET /api/ui3/sim-index` | 2217 stored solutions (1310 verified + 907 diagnostic, never mixed) with group tags A/B/C/I, roles, structure flags and the default pair |
+| `GET /api/ui3/solution/{id}` | one solution: D7 routes and events + instance + D8 legs, drone routes, truck visits, row-5 row (lazy; D8 files grouped by id once) |
+| `GET /api/ui3/{a1,diagnostics,structure}` | 12 A1 before/after operations, 907 diagnostics with the K2 case, multi-echelon facts |
+| `GET /api/ui3/a1/{A1-n}` | stored before/after sorties of one A1 operation (no search is run) |
+| `GET /api/ui3/{validation,outcomes,references}` | parity, D5 matrix, discrepancy register, K2 addendum, D9 checks; master results, ablation, runtime attribution, limitations; recorded references |
 | `GET /api/index/status` | D2 index state |
 
 ## Data sources
@@ -90,6 +101,12 @@ The dashboard reads the verified D2–D9 artifacts only; it does not compute new
 - Missing values are `null` in the API and `N/A` in the UI, never 0.
 - Values computed in the browser or on request (energy calculator, schedule curves, decode demo) are labelled
   **Illustrative** and are not experiment records.
+- Simulation Lab replays stored records only: events are the source `time_violate.m` timeline (D7); the truck's
+  return to the depot and the drone's flight to the recovery satellite are labelled **Derived**; positions between
+  events are a display interpolation. All playback runs in the browser from data loaded once per solution (no request
+  during animation). Diagnostic solutions are always marked and never offered as operation plans.
+- References list only what the repository records (paper PDF metadata, PlatEMO citation in the upstream header,
+  names in code docstrings). No citation, DOI or URL is added that the project does not record.
 
 ## Index and cache
 
@@ -145,6 +162,12 @@ The backend tests check:
   15-customer feasibility loss and no K2 decision change; A1 successes (104) separate from `routes_removed` (6024);
   infeasible runs give `null` quality metrics; test pairs; convergence limited to seeds 1–6; no research CSV modified;
   177 runs per method at 100 customers (59 unique problems × 3 seeds); groups A, B, C and independent all reachable;
+- (UI-3, `test_ui3.py`) 1310 verified (1247 D2 = `verified_solution_ids.csv` + 63 Stage D5) and 907 diagnostic solutions,
+  disjoint, K2 only in diagnostics; group tags A 48 / B 64 / C 1434 / I 1410 runs, 16 shared; default pair both
+  feasible; leg payloads equal the D7 leg loads, route and solution energy sums equal the stored metrics, truck drops
+  equal the records; the K2 case exceeds 10 kg; one truck in 2217 solutions, 8 + 97 two-satellite trucks, 123
+  pickup-only take-offs, 11808 start ≠ end routes; 12 A1 operations; 9 / 10 RNG cases equal, route parity at 15/30/50/100;
+  F2 1.88 % / 2.47 %; recorded DOI only;
 - (refinement, `test_mechanisms.py`) the A1 replay reproduces all 12 stored after-solutions, the A2 and V1 orders equal the
   code's sort keys, places over K2 are never evaluated, the Pareto-ES replay follows the stopper rules, and parameters
   carry their group and purpose.
@@ -152,7 +175,9 @@ The backend tests check:
 The frontend tests check:
 - N/A formatting;
 - the fixed navigation order;
-- that exactly the UI-1 and UI-2 sections are built;
+- that the UI-1, UI-2 and UI-3 sections are built (footer included);
+- (UI-3, `sim.test.ts`) event order and Derived flags, drone payload from stored leg loads (delivery drop, pickup
+  collection, none after landing), truck load after the recorded drop, interpolated positions, id round-trip in the URL;
 - (UI-2) table paging, CSV export (missing values empty, never 0; commas quoted) and the `Select` "All" option;
 - that the table renders N/A cells;
 - that every constraint parses in KaTeX;
@@ -165,4 +190,8 @@ Real-resolution screenshots (1440 × 900, headless Chrome over the DevTools prot
 ```bash
 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/refinement
 SET=ui2 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/ui2
+SET=ui3 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/ui3
 ```
+
+UI-3 endpoint timings (local, first request / cached): `sim-index` 123 / 36 ms (156 KB gzip), `solution/{id}` 240–410 ms
+for the first solution (D8 leg files grouped once) then 3–7 ms, `validation` 117 / 18 ms, other UI-3 blocks ≤ 15 ms.

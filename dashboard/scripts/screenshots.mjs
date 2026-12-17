@@ -56,7 +56,35 @@ const UI2 = [
     open: `[...document.querySelectorAll('#main button')].find(b => b.textContent.trim() === 'A seeds 1–6').click()` },
   { file: "20_performance_feasibility_rates.png", hash: "#/performance/feasibility", heading: "Feasibility rate by level" },
 ];
-const LIST = process.env.SET === "ui2" ? UI2 : SHOTS;
+const enc = (id) => encodeURIComponent(id);
+const clickText = (t, n = 1) => `(() => { for (let i = 0; i < ${n}; i++) [...document.querySelectorAll('#main button')].find(b => b.textContent.trim() === ${JSON.stringify(t)})?.click(); })()`;
+const UI3 = [
+  { file: "01_simulation_explorer.png", hash: "#/simulation/explorer" },
+  { file: "02_simulation_map_default.png", hash: "#/simulation/map" },
+  { file: "03_simulation_map_side_by_side.png", hash: "#/simulation/map", open: clickText("Side by side (same scale)") },
+  { file: "04_simulation_replay.png", hash: "#/simulation/replay", open: clickText("Play"), scrollBy: 0 },
+  { file: "05_simulation_energy.png", hash: "#/simulation/energy", heading: "Route D1" },
+  { file: "06_simulation_timing.png", hash: "#/simulation/timing" },
+  { file: "07_simulation_compare.png", hash: "#/simulation/compare" },
+  { file: "08_simulation_a1.png", hash: "#/simulation/compare", heading: "A1 route elimination" },
+  { file: "09_simulation_diagnostics_k2.png", hash: "#/simulation/diagnostics" },
+  { file: "10_simulation_map_k2_diagnostic.png", hash: `#/simulation/map/${enc("Cc1-6,4,100|s9|prop|pareto1")}` },
+  { file: "11_simulation_structure.png", hash: "#/simulation/structure" },
+  { file: "12_simulation_map_two_satellites.png", hash: `#/simulation/map/${enc("Ca4-2,3,30|s7|prop|pareto1")}` },
+  { file: "13_simulation_map_100_customers.png", hash: `#/simulation/map/${enc("Cc1-2,3,100|s8|prop|pareto2")}` },
+  { file: "14_validation_parity.png", hash: "#/validation/parity" },
+  { file: "15_validation_constraints.png", hash: "#/validation/constraints" },
+  { file: "16_validation_papercode.png", hash: "#/validation/papercode" },
+  { file: "17_validation_verified.png", hash: "#/validation/verified" },
+  { file: "18_results_main.png", hash: "#/results/main" },
+  { file: "19_results_scale.png", hash: "#/results/scale" },
+  { file: "20_results_tradeoffs.png", hash: "#/results/tradeoffs" },
+  { file: "21_results_mechanisms.png", hash: "#/results/mechanisms" },
+  { file: "22_results_limitations.png", hash: "#/results/limitations" },
+  { file: "23_conclusion.png", hash: "#/conclusion" },
+  { file: "24_references.png", hash: "#/references" },
+];
+const LIST = process.env.SET === "ui3" ? UI3 : process.env.SET === "ui2" ? UI2 : SHOTS;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = mkdtempSync(join(tmpdir(), "dash-shot-"));

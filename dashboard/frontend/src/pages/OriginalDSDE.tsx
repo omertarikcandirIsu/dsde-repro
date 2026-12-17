@@ -455,7 +455,7 @@ function Theta() {
         {d.parity && <Section title="MATLAB → Python reproduction" sources={[{ path: "artifacts/stage_d/D9_research_closure/master_results.md", note: "MATLAB parity rows" }]}>
           <p className="text-[13px] text-ink-2 mb-2">The authors' code runs in MATLAB/PlatEMO. The study uses a line-by-line Python port so that the
             benchmark, the local search and the validation run in one environment; the port is checked against MATLAB on routes, objectives and
-            constraints, and on full generation sequences with a shared random stream. Detailed audit results are part of Technical Validation (UI-3).</p>
+            constraints, and on full generation sequences with a shared random stream. Detailed audit results: <a href="#/validation/parity">Technical Validation</a>.</p>
           <DataTable rows={d.parity} cols={[{ key: "breakdown", label: "Check" }, { key: "subset", label: "Scope" }, { key: "metric", label: "Measure" },
             { key: "prop_mean_pairs", label: "Result", render: (r) => String(r.prop_mean_pairs ?? r.orig_mean_pairs ?? "N/A") }, { key: "version", label: "Recorded" }]} />
         </Section>}

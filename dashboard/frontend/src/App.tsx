@@ -15,6 +15,11 @@ const Design = lazy(() => import("./pages/Design").then((m) => ({ default: m.Des
 const Ablation = lazy(() => import("./pages/Ablation").then((m) => ({ default: m.Ablation })));
 const Performance = lazy(() => import("./pages/Performance").then((m) => ({ default: m.Performance })));
 const Statistics = lazy(() => import("./pages/Statistics").then((m) => ({ default: m.Statistics })));
+const Simulation = lazy(() => import("./pages/Simulation").then((m) => ({ default: m.Simulation })));
+const Validation = lazy(() => import("./pages/Validation").then((m) => ({ default: m.Validation })));
+const Results = lazy(() => import("./pages/Results").then((m) => ({ default: m.Results })));
+const Conclusion = lazy(() => import("./pages/Conclusion").then((m) => ({ default: m.Conclusion })));
+const References = lazy(() => import("./pages/References").then((m) => ({ default: m.References })));
 
 export default function App() {
   const r = useRoute();
@@ -30,6 +35,11 @@ export default function App() {
     case "ablation": body = <Ablation tab={r.tab} />; break;
     case "performance": body = <Performance tab={r.tab} sub={r.sub} />; break;
     case "statistics": body = <Statistics tab={r.tab} />; break;
+    case "simulation": body = <Simulation tab={r.tab} sub={r.sub} />; break;
+    case "validation": body = <Validation tab={r.tab} />; break;
+    case "results": body = <Results tab={r.tab} />; break;
+    case "conclusion": body = <Conclusion />; break;
+    case "references": body = <References tab={r.tab} />; break;
     default: body = item ? <Planned item={item} /> : <PageHeader title="Page not found" />;
   }
   return <Shell page={r.page}><ErrorBoundary resetKey={`${r.page}/${r.tab ?? ""}`}><Suspense fallback={<Loading what="page" />}>{body}</Suspense></ErrorBoundary></Shell>;
