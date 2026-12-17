@@ -58,10 +58,13 @@ def meta() -> dict:
 
 
 def _meta() -> dict:
+    def branch_rev(name: str):
+        # a fresh clone has remote-tracking branches only (origin/<name>); use them when no local branch exists
+        return rev(name) or rev(f"origin/{name}")
     refs = {
-        "HEAD": rev("HEAD"), "main": rev("main"), "origin/main": rev("origin/main"),
+        "HEAD": rev("HEAD"), "main": branch_rev("main"), "origin/main": rev("origin/main"),
         "ens001-final-v1": rev("ens001-final-v1"), "ens001-pre-a1a2": rev("ens001-pre-a1a2"),
-        paths.THETA0_BRANCH: rev(paths.THETA0_BRANCH), "D9 closure": rev("e2c907b"),
+        paths.THETA0_BRANCH: branch_rev(paths.THETA0_BRANCH), "D9 closure": rev("e2c907b"),
     }
     from .sources import git
     branch = git("rev-parse", "--abbrev-ref", "HEAD").strip()

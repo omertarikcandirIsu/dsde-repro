@@ -143,7 +143,8 @@ load only with the pages that use them. DOMContentLoaded was 18 ms on localhost.
 ## Tests
 
 ```bash
-cd dashboard && PYTHONPATH=..:backend .venv/bin/python -m pytest backend/tests -q
+cd dashboard && .venv/bin/pip install -q -r backend/requirements-dev.txt   # once: pytest + httpx (TestClient)
+PYTHONPATH=..:backend .venv/bin/python -m pytest backend/tests -q
 ```
 
 ```bash
@@ -221,7 +222,9 @@ git checkout feature/dashboard
 dashboard/run.sh
 ```
 
-If the clone was made with `--single-branch`, fetch the θ = 0 branch and the tags first
+In a fresh clone, `main` and `experiment/theta0-transition` exist as `origin/…` only; the reference table uses those
+(checked on a clean clone: θ = 0 view, `theta0_ok = true`, 54 backend and 22 frontend tests pass). If the clone was made
+with `--single-branch`, fetch the θ = 0 branch and the tags first
 (`git fetch origin experiment/theta0-transition:experiment/theta0-transition --tags`); without them the θ = 0 view and
 the reference table report the missing refs instead of failing. Requirements: Python 3 with `venv`, Node.js with npm.
 `run.sh` is a bash script; it was run on macOS. Other platforms were not tested; on Windows use WSL or run the same
