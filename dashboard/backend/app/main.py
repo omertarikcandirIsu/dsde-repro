@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import api, decode_demo, index, mechanisms, paths
+from . import api, decode_demo, index, mechanisms, paths, ui2
 from .sources import clean_json
 
 app = FastAPI(title="2E-VRPLDTW Engineering Workbench API", version="0.1.0")
@@ -111,6 +111,50 @@ def mechanism(kind: str, rid: str, customer: int | None = None):
         return ok(fns[kind](rid))
     except KeyError as e:
         raise HTTPException(404, f"unknown base or customer: {e}")
+
+
+UI2_PAGES = {"design": ui2.design, "ablation": ui2.ablation, "performance": ui2.performance, "runs": ui2.runs,
+             "pareto": ui2.pareto_index, "convergence": ui2.convergence_keys, "feasibility": ui2.feasibility,
+             "efficiency": ui2.efficiency, "operational": ui2.operational, "statistics": ui2.statistics}
+
+
+@app.get("/api/ui2/run/{run_id:path}")
+def ui2_run(run_id: str):
+    try:
+        return ok(ui2.run_detail(run_id))
+    except KeyError:
+        raise HTTPException(404, f"unknown run {run_id}")
+
+
+@app.get("/api/ui2/pareto/{instance}/{seed}")
+def ui2_pareto(instance: str, seed: int):
+    try:
+        return ok(ui2.pareto(instance, seed))
+    except KeyError:
+        raise HTTPException(404, f"no runs for {instance} seed {seed}")
+
+
+@app.get("/api/ui2/convergence/{key}")
+def ui2_convergence(key: str):
+    try:
+        return ok(ui2.convergence(key))
+    except KeyError:
+        raise HTTPException(404, f"no convergence record {key}")
+
+
+@app.get("/api/ui2/test-pairs")
+def ui2_test_pairs(dataset: str, metric: str, breakdown: str, subset: str):
+    try:
+        return ok(ui2.test_pairs(dataset, metric, breakdown, subset))
+    except KeyError:
+        raise HTTPException(404, f"no pair values for metric {metric}")
+
+
+@app.get("/api/ui2/{page}")
+def ui2_page(page: str):
+    if page not in UI2_PAGES:
+        raise HTTPException(404, f"unknown UI-2 block {page}")
+    return ok(UI2_PAGES[page]())
 
 
 @app.get("/api/index/status")

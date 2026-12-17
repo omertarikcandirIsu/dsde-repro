@@ -1,8 +1,8 @@
 import { describe, expect, it, afterEach } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { fmt, frac, pct, NA } from "../lib/format";
 import { NAV, FOOTER_NAV, BUILT_STAGE } from "../lib/nav";
-import { DataTable } from "../components/ui";
+import { DataTable, Select, toCsv } from "../components/ui";
 import { CONSTRAINTS, CATEGORIES, OBJECTIVES } from "../content/model";
 import katex from "katex";
 
@@ -28,9 +28,9 @@ describe("navigation", () => {
       "Results & Discussion", "Conclusion"]);
     expect(FOOTER_NAV.label).toBe("References & Data Sources");
   });
-  it("builds exactly the four UI-1 sections", () => {
+  it("builds exactly the UI-1 and UI-2 sections", () => {
     const built = NAV.flatMap((g) => g.items).filter((i) => i.stage <= BUILT_STAGE).map((i) => i.id);
-    expect(built).toEqual(["overview", "problem", "dsde", "proposed"]);
+    expect(built).toEqual(["overview", "problem", "dsde", "proposed", "ablation", "design", "performance", "statistics"]);
     expect(FOOTER_NAV.stage).toBeGreaterThan(BUILT_STAGE);
   });
 });
@@ -61,7 +61,6 @@ describe("model content", () => {
 });
 
 /* ---------------------------------------------------------------- UI-1 refinement */
-import { fireEvent } from "@testing-library/react";
 import { Disclosure, Sources } from "../components/ui";
 import { feasSentence } from "../lib/format";
 import { parse } from "../lib/router";
@@ -107,5 +106,27 @@ describe("refinement content", () => {
     expect(CONSTRAINTS.every((c) => (CATEGORIES as readonly string[]).includes(c.cat))).toBe(true);
     const eqs = new Set(CONSTRAINTS.flatMap((c) => c.eqs.map((e) => e.n)));
     expect(eqs.size).toBeGreaterThanOrEqual(CONSTRAINTS.length);
+  });
+});
+
+describe("UI-2 table tools", () => {
+  it("pages long tables and keeps the row count", () => {
+    const rows = Array.from({ length: 23 }, (_, i) => ({ id: `r${i}` }));
+    render(<DataTable rows={rows} pageSize={10} cols={[{ key: "id", label: "ID" }]} />);
+    expect(screen.getByText("Rows 1–10 of 23")).toBeTruthy();
+    expect(screen.queryByText("r12")).toBeNull();
+    fireEvent.click(screen.getByText("Next ›"));
+    expect(screen.getByText("Rows 11–20 of 23")).toBeTruthy();
+    expect(screen.getByText("r12")).toBeTruthy();
+  });
+  it("exports missing values as empty CSV cells, never 0, and quotes commas", () => {
+    expect(toCsv([{ a: "Ca1-2,3,15", b: null }, { a: "x", b: 0, c: 1 }])).toBe('a,b,c\n"Ca1-2,3,15",,\nx,0,1');
+  });
+  it("Select offers an All option that maps to the empty filter", () => {
+    let v = "C";
+    render(<Select label="Group" value={v} onChange={(x) => (v = x)} options={[{ value: "C" }, { value: "B" }]} />);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "" } });
+    expect(v).toBe("");
+    expect(screen.getByText("All")).toBeTruthy();
   });
 });

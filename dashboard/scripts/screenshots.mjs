@@ -31,6 +31,30 @@ const SHOTS = [
   { file: "13_proposed_pareto_es_results.png", hash: "#/proposed/stopping", heading: "Pareto-ES — how one candidate", scrollBy: 880 },
 ];
 
+// UI-2 set: SET=ui2 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/ui2
+const UI2 = [
+  { file: "01_design_dataset.png", hash: "#/design/dataset" },
+  { file: "02_design_groups.png", hash: "#/design/groups" },
+  { file: "03_design_protocol.png", hash: "#/design/protocol" },
+  { file: "04_ablation_mechanisms.png", hash: "#/ablation/mechanisms" },
+  { file: "05_ablation_budget.png", hash: "#/ablation/budget" },
+  { file: "06_ablation_a1a2v1.png", hash: "#/ablation/a1a2v1" },
+  { file: "07_ablation_history.png", hash: "#/ablation/history" },
+  { file: "08_performance_overview.png", hash: "#/performance/overview", heading: "Original DSDE vs Proposed Method" },
+  { file: "09_performance_explorer.png", hash: "#/performance/explorer" },
+  { file: "10_performance_pareto.png", hash: "#/performance/pareto" },
+  { file: "11_performance_convergence.png", hash: "#/performance/pareto", heading: "Pareto diversity" },
+  { file: "12_performance_feasibility.png", hash: "#/performance/feasibility" },
+  { file: "13_performance_feasibility_addendum.png", hash: "#/performance/feasibility", heading: "Why pairs change class" },
+  { file: "14_performance_efficiency.png", hash: "#/performance/efficiency" },
+  { file: "15_performance_operational.png", hash: "#/performance/operational" },
+  { file: "16_statistics_overview.png", hash: "#/statistics/overview" },
+  { file: "17_statistics_interactive.png", hash: "#/statistics/interactive",
+    open: `[...document.querySelectorAll('#main table')].pop().querySelector('tbody tr').click()` },
+  { file: "18_statistics_robustness.png", hash: "#/statistics/robustness" },
+];
+const LIST = process.env.SET === "ui2" ? UI2 : SHOTS;
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = mkdtempSync(join(tmpdir(), "dash-shot-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
@@ -69,7 +93,7 @@ try {
   });
   await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false });
   mkdirSync(OUT, { recursive: true });
-  for (const s of SHOTS) {
+  for (const s of LIST) {
     await send("Page.navigate", { url: `${BASE}/${s.hash}` });
     await sleep(400);
     await evaluate(`location.hash = ${JSON.stringify(s.hash)}`);

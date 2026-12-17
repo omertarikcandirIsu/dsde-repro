@@ -1,4 +1,4 @@
-import { ReactNode, useMemo, useState } from "react";
+import { ReactNode, useEffect, useMemo, useState } from "react";
 import type { Src } from "../lib/api";
 import { fmt, NA } from "../lib/format";
 
@@ -139,12 +139,41 @@ export type Col<T> = {
 };
 
 /** Scientific table: aligned numbers, N/A for missing values, optional sorting and row limit. */
-export function DataTable<T extends Record<string, any>>({ rows, cols, limit, dense, caption, rowKey, tone, rowClass }:
+/** Download rows as CSV or JSON (client side; the rows the table holds, all pages). */
+/** CSV text of the rows: union of keys as header, missing values as empty cells (never 0). */
+export function toCsv(rows: Record<string, any>[]): string {
+  const set = new Set<string>();
+  rows.forEach((r) => Object.keys(r).forEach((k) => set.add(k)));
+  const keys = [...set];
+  const cell = (v: any) => { if (v === null || v === undefined) return ""; const t = typeof v === "object" ? JSON.stringify(v) : String(v);
+    return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  return [keys.join(","), ...rows.map((r) => keys.map((k) => cell(r[k])).join(","))].join("\n");
+}
+
+export function exportRows(rows: Record<string, any>[], name: string, kind: "csv" | "json") {
+  const text = kind === "json" ? JSON.stringify(rows, null, 1) : toCsv(rows);
+  const type = kind === "json" ? "application/json" : "text/csv";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = `${name}.${kind}`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+export function ExportButtons({ rows, name }: { rows: Record<string, any>[]; name: string }) {
+  return <span className="inline-flex gap-2 text-[12px]">
+    <span className="text-ink-3">Export</span>
+    <button className="text-sage-dark font-semibold cursor-pointer hover:underline" onClick={() => exportRows(rows, name, "csv")}>CSV</button>
+    <button className="text-sage-dark font-semibold cursor-pointer hover:underline" onClick={() => exportRows(rows, name, "json")}>JSON</button>
+  </span>;
+}
+
+export function DataTable<T extends Record<string, any>>({ rows, cols, limit, dense, caption, rowKey, tone, rowClass, pageSize, exportName, onRowClick }:
   { rows: T[]; cols: Col<T>[]; limit?: number; dense?: boolean; caption?: ReactNode; rowKey?: (r: T, i: number) => string;
-    tone?: "rose" | "blue"; rowClass?: (r: T) => string | undefined }) {
+    tone?: "rose" | "blue"; rowClass?: (r: T) => string | undefined; pageSize?: number; exportName?: string; onRowClick?: (r: T) => void }) {
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [asc, setAsc] = useState(true);
   const [all, setAll] = useState(false);
+  const [page, setPage] = useState(0);
+  useEffect(() => setPage(0), [rows]);
   const sorted = useMemo(() => {
     if (!sortKey) return rows;
     const c = cols.find((x) => x.key === sortKey)!;
@@ -157,10 +186,14 @@ export function DataTable<T extends Record<string, any>>({ rows, cols, limit, de
       return (va < vb ? -1 : 1) * (asc ? 1 : -1);
     });
   }, [rows, cols, sortKey, asc]);
-  const shown = limit && !all ? sorted.slice(0, limit) : sorted;
+  const pages = pageSize ? Math.max(1, Math.ceil(sorted.length / pageSize)) : 1;
+  const shown = pageSize ? sorted.slice(page * pageSize, (page + 1) * pageSize) : limit && !all ? sorted.slice(0, limit) : sorted;
   return (
     <div className="overflow-x-auto">
-      {caption && <div className="text-[12.5px] text-ink-2 mb-1">{caption}</div>}
+      {(caption || exportName) && <div className="flex items-baseline justify-between gap-4 mb-1">
+        <div className="text-[12.5px] text-ink-2">{caption}</div>
+        {exportName && <ExportButtons rows={sorted} name={exportName} />}
+      </div>}
       <table className={`sci ${tone ?? ""} ${dense ? "text-[12px]" : ""}`}>
         <thead>
           <tr>
@@ -177,7 +210,8 @@ export function DataTable<T extends Record<string, any>>({ rows, cols, limit, de
         </thead>
         <tbody>
           {shown.map((r, i) => (
-            <tr key={rowKey ? rowKey(r, i) : i} className={rowClass?.(r)}>
+            <tr key={rowKey ? rowKey(r, i) : i} className={`${rowClass?.(r) ?? ""} ${onRowClick ? "cursor-pointer hover:bg-sage-bg" : ""}`}
+              onClick={onRowClick ? () => onRowClick(r) : undefined}>
               {cols.map((c) => (
                 <td key={c.key} className={c.num ? "num" : ""}>
                   {c.render ? c.render(r) : c.num ? fmt(r[c.key], c.digits ?? 3) : (r[c.key] ?? NA)}
@@ -187,7 +221,14 @@ export function DataTable<T extends Record<string, any>>({ rows, cols, limit, de
           ))}
         </tbody>
       </table>
-      {limit && rows.length > limit && (
+      {pageSize && rows.length > pageSize && (
+        <div className="mt-1.5 flex items-center gap-3 text-[12.5px] text-ink-2">
+          <button disabled={page === 0} className="text-sage-dark font-semibold disabled:text-ink-3 cursor-pointer" onClick={() => setPage(page - 1)}>‹ Previous</button>
+          <span className="tabular-nums">Rows {page * pageSize + 1}–{Math.min(sorted.length, (page + 1) * pageSize)} of {sorted.length}</span>
+          <button disabled={page >= pages - 1} className="text-sage-dark font-semibold disabled:text-ink-3 cursor-pointer" onClick={() => setPage(page + 1)}>Next ›</button>
+        </div>
+      )}
+      {!pageSize && limit && rows.length > limit && (
         <button className="mt-1.5 text-[12.5px] text-sage-dark font-semibold cursor-pointer" onClick={() => setAll(!all)}>
           {all ? "Show fewer rows" : `Show all ${rows.length} rows`}
         </button>
@@ -247,4 +288,27 @@ export function Fact({ value, label, scope, tone = "graphite" }: { value: ReactN
       {scope && <div className="text-[12px] text-ink-2 leading-snug">{scope}</div>}
     </div>
   );
+}
+
+/** Compact select for filters; "" = all. */
+export function Select({ label, value, options, onChange, all = "All" }:
+  { label: string; value: string; options: { value: string; label?: string }[]; onChange: (v: string) => void; all?: string | null }) {
+  return (
+    <label className="inline-flex flex-col text-[12px] text-ink-2 gap-0.5">
+      <span className="font-medium">{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}
+        className="border border-[#cfd3cc] bg-panel text-ink text-[13px] px-2 py-1 min-w-[110px] cursor-pointer focus:outline-2 focus:outline-sage">
+        {all !== null && <option value="">{all}</option>}
+        {options.map((o) => <option key={o.value} value={o.value}>{o.label ?? o.value}</option>)}
+      </select>
+    </label>
+  );
+}
+
+/** Original / Proposed value cell pair with the direction of the change. */
+export function Delta({ v, better, digits = 2, unit = " %" }: { v: number | null | undefined; better?: "higher" | "lower" | string; digits?: number; unit?: string }) {
+  if (v === null || v === undefined || Number.isNaN(v)) return <span className="text-ink-3">{NA}</span>;
+  const good = better === "higher" ? v > 0 : better === "lower" ? v < 0 : null;
+  const cls = v === 0 || good === null ? "text-ink" : good ? "text-sage-dark" : "text-rose-dark";
+  return <span className={`${cls} tabular-nums`}>{v > 0 ? "+" : ""}{v.toFixed(digits)}{unit}</span>;
 }
