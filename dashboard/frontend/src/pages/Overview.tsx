@@ -1,7 +1,7 @@
 import { useApi, Row, Src } from "../lib/api";
 import { feasSentence, fmt, pct } from "../lib/format";
 import { go } from "../lib/router";
-import { DataTable, Disclosure, ErrorBox, Fact, Grid, KV, Loading, Note, PageHeader, Section, Sources, Tag } from "../components/ui";
+import { DataTable, Disclosure, ErrorBox, Fact, Grid, KV, Loading, PageHeader, Section, Sources, Tag } from "../components/ui";
 import { SystemSchematic } from "../components/SolutionMap";
 import { COLORS } from "../components/Chart";
 
@@ -50,7 +50,6 @@ export function Overview() {
             scope={`${fmt(up.orig_mean_pairs, 2)} → ${fmt(up.prop_mean_pairs, 2)} per run, Holm significant`} />}
           <Fact tone="rose" value="n.s." label="F1, HV and IGD+" scope="no significant difference (Holm)" />
         </div>
-        <Note kind="limit" title="Feasibility">{feasSentence(feas)}</Note>
       </Section>}
 
       <Grid cols={2}>
@@ -68,7 +67,9 @@ export function Overview() {
             ["Evaluation", <>Paired runs (same problem, same seed) of both methods. Feasibility uses the source evaluator with the
               original windows (protocol B); per-instance Wilcoxon tests with Holm correction.</>],
             ["Main findings", <>On 239 problems (seeds 7–9) the Proposed Method lowers F2 and runtime and finds more non-dominated
-              feasible solutions. F1, HV, IGD+ and the feasibility rate show no significant difference.</>],
+              feasible solutions. F1, HV and IGD+ show no significant difference.
+              {feas && <> {feasSentence(feas)} At 15 customers, however, the Proposed Method is feasible in significantly fewer
+              runs (Holm-adjusted).</>}</>],
           ]} />
         </Section>
         <Section title="Two-echelon system" tone="blue">
