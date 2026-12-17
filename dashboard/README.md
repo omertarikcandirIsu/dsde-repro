@@ -1,9 +1,10 @@
-# 2E-VRPLDTW dashboard — UI-1 (Foundation & Methodology)
+# 2E-VRPLDTW dashboard — UI-1 (Foundation & Methodology) and UI-2 (Experimental & Performance Analysis)
 
 Read-only engineering workbench for the ENS001 reproduction of DSDE (Fan Yu et al., TRE 2027) and the Proposed
 Method (DSDE + EGECS + A1 + A2 + V1 + Pareto-ES). UI-1 contains four sections: **Project Overview**, **Problem
-Definition**, **Original DSDE** and **Proposed Method**. Every other menu entry is marked with its planned phase
-(UI-2 / UI-3) and shows "Not built yet".
+Definition**, **Original DSDE** and **Proposed Method**. UI-2 adds **Ablation Analysis**, **Experimental Design**,
+**Performance Lab** (six subtabs) and **Statistical Analysis**. The remaining menu entries are marked UI-3 and show
+"Not built yet".
 
 The dashboard never writes to research files. All of its code, dependencies, build output and cache live in
 `dashboard/`.
@@ -70,6 +71,11 @@ dashboard/
 | `GET /api/decode/instances`, `POST /api/decode` | illustrative decode of a genotype (15-customer instances only) |
 | `GET /api/mechanisms/bases` | the 12 stored A1 before-solutions used as bases for the mechanism examples |
 | `GET /api/mechanisms/{a1,a2,v1,es}/{A1-n}` | Illustrative Example computed with the real `proposed_method` code (A1 replay, A2 order of one ejected customer `?customer=`, V1 order, Pareto-ES replay); ≈ 10–300 ms, cached |
+| `GET /api/ui2/{design,ablation,performance,runs,pareto,convergence,feasibility,efficiency,operational,statistics}` | UI-2 page data (verified post-K2 records; each response lists its sources) |
+| `GET /api/ui2/run/{run_id}` | one run with its partner run and verified solutions (loaded on click) |
+| `GET /api/ui2/pareto/{instance}/{seed}` | both methods' verified fronts for one instance and seed, plus solution ids for UI-3 |
+| `GET /api/ui2/convergence/{key}` | recorded convergence of one development problem/metric |
+| `GET /api/ui2/test-pairs?dataset&metric&breakdown&subset` | seed pairs behind one D4 test |
 | `GET /api/index/status` | D2 index state |
 
 ## Data sources
@@ -133,6 +139,11 @@ The backend tests check:
 - ES stop reasons add up to the number of runs;
 - θ = 0 is read from the branch;
 - decode demo inputs are validated;
+- (UI-2, `test_ui2.py`) 240 named / 239 unique benchmarks; groups 1434 / 64 / 48 / 16 shared / 1482 unique; the K2
+  solution absent and the EGECS solution of the same run present; overview values equal D9 `master_results`; the four
+  feasibility classes 213 / 58 / 67 / 379 (717) and 66 / 10 / 38 / 66 at 15 customers; 391 tests with the significant
+  15-customer feasibility loss and no K2 decision change; A1 successes (104) separate from `routes_removed` (6024);
+  infeasible runs give `null` quality metrics; test pairs; convergence limited to seeds 1–6; no research CSV modified;
 - (refinement, `test_mechanisms.py`) the A1 replay reproduces all 12 stored after-solutions, the A2 and V1 orders equal the
   code's sort keys, places over K2 are never evaluated, the Pareto-ES replay follows the stopper rules, and parameters
   carry their group and purpose.
@@ -140,7 +151,8 @@ The backend tests check:
 The frontend tests check:
 - N/A formatting;
 - the fixed navigation order;
-- that exactly the four UI-1 sections are built;
+- that exactly the UI-1 and UI-2 sections are built;
+- (UI-2) table paging, CSV export (missing values empty, never 0; commas quoted) and the `Select` "All" option;
 - that the table renders N/A cells;
 - that every constraint parses in KaTeX;
 - (refinement) disclosure panels: closed headers keep their summary, one click opens, several stay open, native
@@ -151,4 +163,5 @@ Real-resolution screenshots (1440 × 900, headless Chrome over the DevTools prot
 
 ```bash
 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/refinement
+SET=ui2 node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/ui2
 ```

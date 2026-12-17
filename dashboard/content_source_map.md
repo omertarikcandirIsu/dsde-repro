@@ -1,4 +1,4 @@
-# Content source map — UI-1 (with UI-1 Refinement)
+# Content source map — UI-1 (with UI-1 Refinement) and UI-2
 
 Which file backs which part of each page. Paths are repository-relative. Every page section also shows its sources
 in a collapsed "Source details" line under the section (UI-1 Refinement; the paths are unchanged).
@@ -112,3 +112,49 @@ Kinds of content:
   same nine groups and the same members as in UI-1. Eq. 42 (general CMOP form, §4) was missing in UI-1 and was
   added to the constraint-handling group after the closing audit, so Eq. 1–44 are now all shown.
 - Overview: key-result facts and the exact feasibility sentence; the same tables behind disclosures.
+
+## UI-2 — Experimental & Performance Analysis
+
+All UI-2 data comes from `backend/app/ui2.py` (read-only, `lru_cache`d by file mtime) through `/api/ui2/*`. Paths are
+relative to `artifacts/`. "Verified" = the D5 K2 addendum record set (55a31a2): the one K2-violating DSDE-phase
+solution of the Proposed run Cc1-6,4,100 seed 9 is excluded, the EGECS solution of the same run is kept.
+
+### Experimental Design (`#/design/{dataset,groups,protocol}`)
+| Element | Source |
+|---|---|
+| 240 named / 239 unique benchmarks, family × level counts, time-window and delivery/pickup features, full list | `stage_d/preparation/benchmark_manifest.csv` (canonical rows) |
+| D1 duplicate (Ca5-6,4,100 = Cd5-6,4,100) | `stage_d/preparation/duplicate_instance_audit.csv` |
+| Family-description limitation | D9 limitations L18 / DR27 |
+| Group scope diagram, coverage table (A 48, B 64, C 1434, independent 1410, 1482 unique) | D3 `final_d2/table01_coverage.csv`; diagram drawn from these counts |
+| Final configuration, protocol, metric dictionary, metric coverage | D9 `final_configuration`, D3 `metric_dictionary.csv`, D6 `data/metric_coverage.csv` |
+| θ = 0 scopes | `/api/dsde/theta/0` (θ=0 branch, read by `git show`) |
+
+### Ablation Analysis (`#/ablation/{mechanisms,budget,a1a2v1,history}`)
+| Element | Source |
+|---|---|
+| Step-by-step configuration table and FE bar (per level) | D3 `algorithm_evolution.csv` |
+| Mechanism comparisons, A1+A2 and V1 rows | D3 `final_d2/table10b_ablation_reference.csv` |
+| Ablation tests | D4 `final_d2/ablation_statistics.csv` (level = overall) |
+| Ablation forest | D6 `figure_data/ablation_forest.csv` |
+| FE split / ES target / combined experiments | `stage_B/controlled_budget_es_ablation/exp{1,2,3}_*/{statistics,paired_comparison}.csv` |
+| A1 counters (successes vs rejections vs `routes_removed`) | D3 `final_d2/table10_*` (unchanged by K2) |
+| A1 trade-off records | D8 `figure_data/a1_technical_tradeoffs.csv` |
+| Mechanism demos | links to the UI-1 Proposed Method views (not duplicated) |
+
+### Performance Lab (`#/performance/<tab>`)
+| Tab | Source |
+|---|---|
+| overview | D9 `tables/master_results.csv` verified rows (C: total / customers / family / independent_235; B: total / customers / session); A1/ES counters from table10 |
+| explorer | D6 `data/verified_run_metrics.csv` (1498 rows = 1434 C + 64 B; the 16 B seed 7–8 rows are the C runs, so "All" shows 1482); run detail `/api/ui2/run/{run_id}` with partner run and verified solutions |
+| pareto | D6 `data/verified_pareto_solutions.csv` + D8 `technical_data/solutions_technical.csv` (min-F1 / min-F2 flags), `verified_pair_metrics.csv`; convergence only from D6 `figure_data/convergence_*.csv` (development seeds 1–6; Original DSDE stores its 2000-FE value only) |
+| feasibility | D3 `final_d2/table07_*`, D6 `figure_data/feasibility_*.csv`, D3 `addendum_feasibility/{case_summary,pair_feasibility_diagnostics,instance_seed_pattern}.csv`, D6 `local_search_cv_recovery.csv` |
+| efficiency | D3 `final_d2/table09_computational_efficiency.csv`, `table09b_*` (runtime attribution; ES share labelled as an estimate), D6 `early_stopping.csv`, `efficiency_fe_runtime.csv` |
+| operational | D6 `fleet_and_distance.csv`, `drone_energy.csv`; D8 `figure_data/{f2_decomposition,paired_technical_differences,battery_use_distribution,satellite_usage,flight_hover_energy}.csv` |
+
+### Statistical Analysis (`#/statistics/{overview,interactive,robustness}`)
+| Element | Source |
+|---|---|
+| 391 tests, Holm families, HL estimates, decisions | D6 `data/verified_d4_tests.csv` (no p-value recomputed) |
+| Compared seed pairs of a test | `/api/ui2/test-pairs` filtering `verified_pair_metrics.csv` by the test's breakdown/subset |
+| Independent 235 vs 239 | D6 `figure_data/sensitivity_independent_235.csv` |
+| K2 effect on tests (0 decisions changed) | `stage_d/D5_constraint_validation/addendum_k2_exclusion/d4_test_changes.csv` |
