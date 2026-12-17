@@ -17,6 +17,12 @@ type OverviewData = {
   limitations: Row[]; sources: Src[];
 };
 
+const TEAM: [string, string][] = [
+  ["Zeynep Soyucak", "Industrial Engineering"],
+  ["Ümmü Eslem Çakır", "Industrial Engineering"],
+  ["Ömer Tarık Çandır", "Software Engineering"],
+];
+
 const KEY_LIMITS = ["L01", "L02", "L06", "L07", "L10", "L11", "L14"];
 
 function Better({ r }: { r: Row }) {
@@ -39,6 +45,13 @@ export function Overview() {
         lead={<>Multi-objective Two-Echelon Vehicle–Drone Routing with Load-Dependent Drones and Pickup/Delivery Time Windows
           (2E-VRPLDTW): reproduction of the published DSDE algorithm and a hybrid local-search extension.</>}
         scope="Main study: θ = 5, protocol B (original time windows)" />
+
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-4 text-[13.5px]">
+        <span className="font-medium">ENS001 · Team 5</span>
+        {TEAM.map(([name, dept]) => (
+          <span key={name}><span className="font-medium">{name}</span> <span className="text-ink-2">— {dept}</span></span>
+        ))}
+      </div>
 
       {feas && <Section title="Key results — group C (239 problems × seeds 7–9, verified)" tone="sage">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 mb-3">
