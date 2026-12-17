@@ -138,3 +138,26 @@ def test_ui2_reads_do_not_touch_stage_d():
     for p in ("performance", "feasibility", "statistics", "runs"):
         get(f"/api/ui2/{p}")
     assert before == {p: p.stat().st_mtime_ns for p in STAGE_D.rglob("*.csv")}
+
+
+def test_100_customer_level_has_177_runs_per_method():
+    # D1 duplicate Ca5-6,4,100 = Cd5-6,4,100 is counted once: 59 problems x 3 seeds
+    f = get("/api/ui2/feasibility")
+    t = [r for r in f["transition"] if r["dataset"] == "C" and r["breakdown"] == "customers"]
+    assert {str(r["subset"]): r["pairs"] for r in t} == {"15": 180, "30": 180, "50": 180, "100": 177}
+    l100 = [r for r in t if str(r["subset"]) == "100"][0]
+    assert l100["instances"] == 59 and (l100["feasible_runs_original"], l100["feasible_runs_proposed"]) == (60, 66)
+    runs = get("/api/ui2/runs")["runs"]
+    for m in ("Original DSDE", "Proposed Method"):
+        assert len([r for r in runs if r["dataset"] == "C" and r["customers"] == 100 and r["method"] == m]) == 177
+
+
+def test_every_group_is_reachable():
+    perf = get("/api/ui2/performance")
+    assert any(r["breakdown"] == "independent_235" for r in perf["C"])          # independent
+    assert any(r["breakdown"] == "total" for r in perf["C"])                    # C
+    assert any(r["breakdown"] == "total" for r in perf["B"])                    # B
+    a = [r for r in perf["B"] if r["breakdown"] == "session" and str(r["subset"]).startswith("seeds 1-6")]
+    assert {r["metric"] for r in a} == {"runtime_s", "dsde_time_s"}             # A (runtime session)
+    tests = get("/api/ui2/statistics")["tests"]
+    assert {(t["dataset"], t["breakdown"]) for t in tests} >= {("C", "total"), ("C", "independent_235"), ("B", "total"), ("B", "session")}

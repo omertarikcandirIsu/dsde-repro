@@ -27,7 +27,7 @@ export function Performance({ tab, sub }: { tab?: string; sub?: string }) {
         lead="Original DSDE (2000 FE) against the Proposed Method (1000 DSDE FE + at most 1000 local FE) on the same instances and seeds, θ = 5, protocol B." />
       <Tabs tabs={TABS} active={active} onChange={(id) => go("performance", id)} />
       {active === "overview" && <Overview />}
-      {active === "explorer" && <Explorer />}
+      {active === "explorer" && <Explorer sub={sub} />}
       {active === "pareto" && <Pareto sub={sub} />}
       {active === "feasibility" && <Feasibility />}
       {active === "efficiency" && <Efficiency />}
@@ -64,7 +64,7 @@ function cell(r: Row | undefined, view: View) {
 
 function Overview() {
   const d = useApi<Perf>("/api/ui2/performance");
-  const [grp, setGrp] = useState<"C" | "I" | "B">("C");
+  const [grp, setGrp] = useState<"C" | "I" | "B" | "A">("C");
   const [view, setView] = useState<View>("change");
   const [sel, setSel] = useState<string>("f2");
   if (!d.data) return d.error ? <ErrorBox error={d.error} /> : <Loading />;
@@ -88,9 +88,10 @@ function Overview() {
       </Section>
       <Section title="Original DSDE vs Proposed Method by customer level" tone="sage"
         aside={<div className="flex flex-wrap gap-4 items-center">
-          <Segmented label="Group" value={grp} onChange={setGrp} options={[{ value: "C", label: "C (239)" }, { value: "I", label: "Independent 235" }, { value: "B", label: "B seeds 1–8" }]} />
+          <Segmented label="Group" value={grp} onChange={setGrp} options={[{ value: "C", label: "C (239)" }, { value: "I", label: "Independent 235" }, { value: "B", label: "B seeds 1–8" }, { value: "A", label: "A seeds 1–6" }]} />
           <Segmented label="Show" value={view} onChange={setView} options={[{ value: "change", label: "Change" }, { value: "values", label: "Original → Proposed" }, { value: "wtl", label: "W/T/L" }, { value: "n", label: "Pairs" }]} />
         </div>}>
+        {grp === "A" ? <GroupA rows={d.data.B} /> : <>
         <p className="text-[12.5px] text-ink-2 mb-2">
           {view === "change" && <>Change = % difference of the instance means (positive = Proposed better; for costs a decrease). Feasibility in percentage points. * = Holm-significant (D4).</>}
           {view === "values" && <>Means over eligible seed pairs (quality metrics: both-feasible pairs only; feasibility, CV, FE and runtime: all pairs). Original in rose, Proposed in green.</>}
@@ -114,8 +115,9 @@ function Overview() {
             </tbody>
           </table>
         </div>
+        </>}
       </Section>
-      <Section title={`Detail: ${METRIC_LABEL[sel] ?? sel}`} tone="blue">
+      {grp !== "A" && <Section title={`Detail: ${METRIC_LABEL[sel] ?? sel} · ${grp === "B" ? "Group B" : grp === "I" ? "Independent 235" : "Group C"}`} tone="blue">
         <DataTable rows={detail} dense exportName={`performance_${grp}_${sel}`} cols={[
           { key: "subset", label: "Subset" }, { key: "n_pairs_eligible", label: "Pairs", num: true }, { key: "n_instances", label: "Instances", num: true },
           { key: "orig_mean_pairs", label: "Original (mean of pairs)", num: true, digits: 4 }, { key: "prop_mean_pairs", label: "Proposed (mean of pairs)", num: true, digits: 4 },
@@ -125,7 +127,7 @@ function Overview() {
           { key: "wtl", label: "W/T/L", render: (r) => r.wins === undefined ? NA : `${r.wins}/${r.ties}/${r.losses}` },
           { key: "p_holm", label: "p (Holm)", num: true }, { key: "na_reason", label: "N/A reason" }]} />
         <p className="text-[12px] text-ink-2 mt-1">{detail.find((r) => r.aggregation)?.aggregation}</p>
-      </Section>
+      </Section>}
       <Section title="Proposed-only mechanisms in the benchmark" tone="graphite">
         <DataTable rows={a1.filter((r) => r.breakdown !== "family")} exportName="proposed_mechanism_counts" cols={[
           { key: "subset", label: "Subset" }, { key: "proposed_runs", label: "Runs", num: true },
@@ -136,6 +138,24 @@ function Overview() {
           { key: "local_fe_unused_mean", label: "Unused local FE (mean)", num: true, digits: 1 }]} />
         <Note kind="info">{d.data.k2_note}</Note>
       </Section>
+    </>
+  );
+}
+function GroupA({ rows }: { rows: Row[] }) {
+  const sess = rows.filter((r) => r.breakdown === "session");
+  return (
+    <>
+      <Note kind="limit" title="Group A (4 Ca1-2,3 problems, seeds 1–6, 48 runs)">The verified D3 / D9 tables report Group A only inside Group B
+        (seeds 1–8) and, for runtime, as its own session (B3: seeds 1–6 ran serially in an earlier session, seeds 7–8 in D2 with 6 parallel
+        workers, so runtimes of the two sessions are not compared with each other). No separate A aggregate is computed here.
+        Its 48 run records are in the Benchmark &amp; Seed Explorer.</Note>
+      <DataTable rows={sess} dense exportName="group_B_sessions" cols={[
+        { key: "subset", label: "Session" }, { key: "metric", label: "Metric", render: (r) => METRIC_LABEL[r.metric] ?? r.metric },
+        { key: "n_pairs_eligible", label: "Pairs", num: true },
+        { key: "orig_mean_pairs", label: "Original (s)", num: true, digits: 2 }, { key: "prop_mean_pairs", label: "Proposed (s)", num: true, digits: 2 },
+        { key: "pct_of_instance_means", label: "% of instance means", render: (r) => <Delta v={r.pct_of_instance_means} better="higher" /> },
+        { key: "p_holm", label: "p (Holm)", num: true }]} />
+      <button className="mt-2 text-[13px] text-sage-dark font-semibold cursor-pointer" onClick={() => go("performance", "explorer", "A")}>Open the 48 Group A runs in the Explorer →</button>
     </>
   );
 }
@@ -159,9 +179,9 @@ function inGroup(r: RunRow, g: string) {
 }
 const DIST_METRICS = ["f1", "f2", "hv", "igd_plus", "cv", "unique_pareto", "total_fe", "runtime_s"];
 
-function Explorer() {
+function Explorer({ sub }: { sub?: string }) {
   const d = useApi<{ runs: RunRow[]; note: string; k2_note: string; sources: Src[] }>("/api/ui2/runs");
-  const [f, setF] = useState<Record<string, string>>({ group: "C", family: "", customers: "", layout: "", instance: "", seed: "", method: "", feasible: "" });
+  const [f, setF] = useState<Record<string, string>>({ group: GROUP_OPTS.some((o) => o.value === sub) ? sub! : "C", family: "", customers: "", layout: "", instance: "", seed: "", method: "", feasible: "" });
   const [metric, setMetric] = useState("f2");
   const [run, setRun] = useState<string | null>(null);
   const all = d.data?.runs ?? [];
@@ -425,6 +445,7 @@ function Feasibility() {
   const cs = (c: string) => d.data!.case_summary.find((r) => r.subset === "TOTAL" && r.feas_case === c)!;
   const loss = cs("only_original"), gain = cs("only_proposed");
   const lt = d.data.rates.filter((r) => r.panel === "level_test");
+  const t100 = d.data.transition.find((t) => t.dataset === "C" && t.breakdown === "customers" && String(t.subset) === "100");
   return (
     <>
       <Section title="Four feasibility classes (Group C, 717 seed pairs)" sources={d.data.sources}
@@ -443,8 +464,8 @@ function Feasibility() {
           { key: "rank_biserial", label: "r", num: true, digits: 2 }, { key: "p_holm", label: "p (Holm)", num: true },
           { key: "significant_holm", label: "Decision", render: (r) => r.significant_holm ? <Tag tone="bad">significant loss</Tag> : "not significant" }]} />
         <Note kind="warn" title="15 customers">The Proposed Method loses feasibility at 15 customers (38 Original-only against 10 Proposed-only pairs); this loss is Holm-significant.
-          At 100 customers both methods rarely reach feasibility (Original DSDE {d.data.transition.find((t) => t.breakdown === "customers" && String(t.subset) === "100")?.feasible_runs_original} and
-          Proposed {d.data.transition.find((t) => t.breakdown === "customers" && String(t.subset) === "100")?.feasible_runs_proposed} of 180 runs).</Note>
+          At 100 customers both methods rarely reach feasibility (Original DSDE {t100?.feasible_runs_original} and Proposed {t100?.feasible_runs_proposed} of {t100?.pairs} runs each;
+          {" "}{t100?.instances} unique problems × 3 seeds, because the D1 duplicate Ca5-6,4,100 = Cd5-6,4,100 is counted once).</Note>
       </Section>
       <Section title="Why pairs change class (D3 addendum)" tone="blue">
         <Grid>

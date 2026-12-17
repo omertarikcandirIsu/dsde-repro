@@ -144,6 +144,7 @@ The backend tests check:
   feasibility classes 213 / 58 / 67 / 379 (717) and 66 / 10 / 38 / 66 at 15 customers; 391 tests with the significant
   15-customer feasibility loss and no K2 decision change; A1 successes (104) separate from `routes_removed` (6024);
   infeasible runs give `null` quality metrics; test pairs; convergence limited to seeds 1–6; no research CSV modified;
+  177 runs per method at 100 customers (59 unique problems × 3 seeds); groups A, B, C and independent all reachable;
 - (refinement, `test_mechanisms.py`) the A1 replay reproduces all 12 stored after-solutions, the A2 and V1 orders equal the
   code's sort keys, places over K2 are never evaluated, the Pareto-ES replay follows the stopper rules, and parameters
   carry their group and purpose.

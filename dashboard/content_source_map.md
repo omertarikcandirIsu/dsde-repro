@@ -144,7 +144,7 @@ solution of the Proposed run Cc1-6,4,100 seed 9 is excluded, the EGECS solution 
 ### Performance Lab (`#/performance/<tab>`)
 | Tab | Source |
 |---|---|
-| overview | D9 `tables/master_results.csv` verified rows (C: total / customers / family / independent_235; B: total / customers / session); A1/ES counters from table10 |
+| overview | D9 `tables/master_results.csv` verified rows (C: total / customers / family / independent_235; B: total / customers / session); A1/ES counters from table10. Group A has no separate verified aggregate: its view shows the B3 session rows (runtime, DSDE time; seeds 1–6 vs seeds 7–8) and links to its 48 runs (`#/performance/explorer/A`) |
 | explorer | D6 `data/verified_run_metrics.csv` (1498 rows = 1434 C + 64 B; the 16 B seed 7–8 rows are the C runs, so "All" shows 1482); run detail `/api/ui2/run/{run_id}` with partner run and verified solutions |
 | pareto | D6 `data/verified_pareto_solutions.csv` + D8 `technical_data/solutions_technical.csv` (min-F1 / min-F2 flags), `verified_pair_metrics.csv`; convergence only from D6 `figure_data/convergence_*.csv` (development seeds 1–6; Original DSDE stores its 2000-FE value only) |
 | feasibility | D3 `final_d2/table07_*`, D6 `figure_data/feasibility_*.csv`, D3 `addendum_feasibility/{case_summary,pair_feasibility_diagnostics,instance_seed_pattern}.csv`, D6 `local_search_cv_recovery.csv` |
@@ -158,3 +158,11 @@ solution of the Proposed run Cc1-6,4,100 seed 9 is excluded, the EGECS solution 
 | Compared seed pairs of a test | `/api/ui2/test-pairs` filtering `verified_pair_metrics.csv` by the test's breakdown/subset |
 | Independent 235 vs 239 | D6 `figure_data/sensitivity_independent_235.csv` |
 | K2 effect on tests (0 decisions changed) | `stage_d/D5_constraint_validation/addendum_k2_exclusion/d4_test_changes.csv` |
+
+### UI-2 closing corrections
+- Feasibility & Violations: the 100-customer note took "180 runs" from a constant; it now reads the run count from D3
+  `table07` (177 per method: 59 unique problems × 3 seeds, the D1 duplicate counted once), as in the rate table.
+  The A1 chart in Ablation labels each level with its own Proposed run count (180 / 180 / 180 / 177).
+- Group access: Performance overview offers C, independent 235, B and A; the Explorer opens on a group from the URL
+  (`#/performance/explorer/{C,I,B,A}`); Statistical Analysis covers C (total, levels, families, independent 235) and B
+  (total, instance, session).

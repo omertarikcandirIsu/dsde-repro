@@ -187,8 +187,8 @@ function A1A2V1({ d }: { d: Abl }) {
   const funnel = useMemo(() => ({
     legend: { top: 0, right: 0 }, grid: { left: 56, right: 16, top: 30, bottom: 40 },
     tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-    xAxis: { ...axis("customers"), type: "category", data: lv.map((r) => r.subset) },
-    yAxis: { ...axis("candidates (sum over 180 runs)", { nameGap: 42 }), type: "value" },
+    xAxis: { ...axis("customers"), type: "category", data: lv.map((r) => `${r.subset} (${r.proposed_runs} runs)`) },
+    yAxis: { ...axis("candidates (sum over the level's runs)", { nameGap: 42 }), type: "value" },
     series: [
       { name: "evaluated, rejected", type: "bar", stack: "a", itemStyle: { color: COLORS.original }, data: lv.map((r) => r.a1_evaluated_candidates - r.a1_successful_feasible_eliminations) },
       { name: "successful elimination", type: "bar", stack: "a", itemStyle: { color: COLORS.proposed }, data: lv.map((r) => r.a1_successful_feasible_eliminations) },

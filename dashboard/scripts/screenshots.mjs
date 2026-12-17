@@ -52,6 +52,9 @@ const UI2 = [
   { file: "17_statistics_interactive.png", hash: "#/statistics/interactive",
     open: `[...document.querySelectorAll('#main table')].pop().querySelector('tbody tr').click()` },
   { file: "18_statistics_robustness.png", hash: "#/statistics/robustness" },
+  { file: "19_performance_overview_group_a.png", hash: "#/performance/overview", heading: "Original DSDE vs Proposed Method",
+    open: `[...document.querySelectorAll('#main button')].find(b => b.textContent.trim() === 'A seeds 1–6').click()` },
+  { file: "20_performance_feasibility_rates.png", hash: "#/performance/feasibility", heading: "Feasibility rate by level" },
 ];
 const LIST = process.env.SET === "ui2" ? UI2 : SHOTS;
 
