@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { postJSON, useApi, Row, Src } from "../lib/api";
 import { fmt, frac } from "../lib/format";
 import { go } from "../lib/router";
-import { DataTable, Details, ErrorBox, Grid, H3, KV, Loading, Note, PageHeader, Section, Segmented, Sources, Tabs, Tag } from "../components/ui";
+import { DataTable, Disclosure, ErrorBox, Grid, H3, KV, Loading, Note, PageHeader, Section, Segmented, Sources, Swatch, Tabs, Tag } from "../components/ui";
 import { Eq, M } from "../components/Math";
 import { Flow, FNode, FEdge } from "../components/Flow";
 import { Chart, COLORS, axis } from "../components/Chart";
@@ -37,18 +37,18 @@ export function OriginalDSDE({ tab }: { tab?: string }) {
 
 /* ------------------------------------------------------------------ architecture */
 const FLOW_N: FNode[] = [
-  { id: "init", col: 0, row: 0, kind: "io", title: "Initialization", sub: "N = 20 genotypes x ∈ [0,1]^10, uniform" },
-  { id: "eval0", col: 0, row: 1, title: "Problem Evaluation", sub: "schedule, TWR windows, elite guidance, decode" },
-  { id: "arch0", col: 0, row: 2, title: "Archive update", sub: "feasible first front, ≤ N" },
+  { id: "init", col: 0, row: 0, kind: "io", title: "Initialization", sub: "N = 20 genotypes x ∈ [0,1]¹⁰, uniform" },
+  { id: "eval0", col: 0, row: 1, tone: "blue", title: "Problem Evaluation", sub: "schedule, TWR windows, elite guidance, decode" },
+  { id: "arch0", col: 0, row: 2, tone: "rose", title: "Archive update", sub: "feasible first front, ≤ N" },
   { id: "term", col: 0, row: 3, kind: "decision", title: "FE < maxFE", sub: "maxFE = 2000; N = 20 FE per generation" },
-  { id: "mate", col: 1, row: 3, title: "Tournament selection", sub: "binary, on CV (Σ max(0,c))" },
-  { id: "nb", col: 2, row: 3, title: "Neighbor_Sort", sub: "2 random cosine neighbours of 10" },
-  { id: "de", col: 2, row: 4, title: "OperatorDE", sub: "DE + polynomial mutation; CR, F, proM, disM ~ U(0,1)" },
-  { id: "eval", col: 2, row: 5, title: "Problem Evaluation", sub: "N offspring decoded and evaluated" },
-  { id: "r", col: 1, row: 5, title: "Niche radius R", sub: "R = D^{1/3}(1 − exp(−(g−μ)²/2σ²))" },
-  { id: "sel", col: 1, row: 6, kind: "decision", title: "Environmental selection", sub: "branch by FE and R (parents + offspring)" },
-  { id: "arch", col: 1, row: 7, title: "Archive update", sub: "archive + population + offspring" },
-  { id: "sig", col: 1, row: 8, title: "Convergence check → σ", sub: "PND > 0.9 and ROC < 1e-3 (once)" },
+  { id: "mate", col: 1, row: 3, tone: "rose", title: "Tournament selection", sub: "binary, on CV (Σ max(0,c))" },
+  { id: "nb", col: 2, row: 3, tone: "rose", title: "Neighbor_Sort", sub: "2 random cosine neighbours of 10" },
+  { id: "de", col: 2, row: 4, tone: "rose", title: "OperatorDE", sub: "DE + polynomial mutation; CR, F, proM, disM ~ U(0,1)" },
+  { id: "eval", col: 2, row: 5, tone: "blue", title: "Problem Evaluation", sub: "N offspring decoded and evaluated" },
+  { id: "r", col: 1, row: 5, tone: "rose", title: "Niche radius R", sub: "R = D^(1/3) · (1 − exp(−(g−μ)²/2σ²))" },
+  { id: "sel", col: 1, row: 6, tone: "rose", kind: "decision", title: "Environmental selection", sub: "branch by FE and R (parents + offspring)" },
+  { id: "arch", col: 1, row: 7, tone: "rose", title: "Archive update", sub: "archive + population + offspring" },
+  { id: "sig", col: 1, row: 8, tone: "rose", title: "Convergence check → σ", sub: "PND > 0.9 and ROC < 1e-3 (once)" },
   { id: "out", col: 0, row: 5, kind: "io", title: "Output: population", sub: "archive kept separately (DR07)" },
   { id: "pb", col: 0, row: 6, kind: "phase", title: "Protocol B (this study)", sub: "re-evaluate pool at original windows; feasible (F1,F2) ND set" },
 ];
@@ -97,10 +97,10 @@ function Architecture() {
             re-evaluated with the original windows (protocol B) before feasibility is decided (DR12).</Note>
         </Section>
       </Grid>
-      <Section title="Algorithm flow (DSDE.m, as executed)" sources={[{ path: SRC_DSDE, note: "main loop" }, { path: "baseline_py/dsde.py", note: "run_dsde" }]}>
-        <Flow nodes={FLOW_N} edges={FLOW_E} colW={250} nodeW={222} rowH={74} nodeH={54}
+      <Section title="Algorithm flow (DSDE.m, as executed)" tone="rose" sources={[{ path: SRC_DSDE, note: "main loop" }, { path: "baseline_py/dsde.py", note: "run_dsde" }]}>
+        <Flow nodes={FLOW_N} edges={FLOW_E} colW={262} nodeW={236} rowH={70} nodeH={54}
           caption="Each Problem Evaluation decodes N genotypes and spends N FE; the loop ends when FE = maxFE (100 generations at N = 20, maxFE = 2000)."
-          legend="▌ decision  ◯ input/output  ■ study protocol" />
+          legend={<><Swatch color={COLORS.original} label="DSDE operator" /><Swatch color="#5f8fae" label="decode + evaluation" /><Swatch color="#303634" label="study protocol" /></>} />
       </Section>
     </div>
   );
@@ -123,13 +123,13 @@ const FEATURES: [string, string][] = [
 ];
 const DEC_N: FNode[] = [
   { id: "x", col: 0, row: 0, kind: "io", title: "Genotype x", sub: "10 values in [0,1]" },
-  { id: "sc", col: 1, row: 0, title: "customer_scores", sub: "6 features, softmax weights, tie-break" },
-  { id: "con", col: 2, row: 0, title: "construct_routes", sub: "greedy insertion in score order" },
-  { id: "ins", col: 2, row: 1, title: "instert_cus", sub: "best feasible place or new sortie (K2, battery, window)" },
-  { id: "rem", col: 1, row: 1, title: "route elimination", sub: "empty small sorties, ≤ 3 removals" },
-  { id: "ls", col: 0, row: 1, title: "local_search", sub: "1-0 relocate inside each sortie" },
-  { id: "is", col: 0, row: 2, title: "insert_sat", sub: "truck trips and satellite delivery loads" },
-  { id: "ev", col: 1, row: 2, title: "msecond / mfirst / time_violate", sub: "energy & c2; truck cost & c3; lateness c4" },
+  { id: "sc", col: 1, row: 0, tone: "blue", title: "customer_scores", sub: "6 features, softmax weights, tie-break" },
+  { id: "con", col: 2, row: 0, tone: "blue", title: "construct_routes", sub: "greedy insertion in score order" },
+  { id: "ins", col: 2, row: 1, tone: "blue", title: "instert_cus", sub: "best feasible place or new sortie (K2, battery, window)" },
+  { id: "rem", col: 1, row: 1, tone: "blue", title: "route elimination", sub: "empty small sorties, ≤ 3 removals" },
+  { id: "ls", col: 0, row: 1, tone: "blue", title: "local_search", sub: "1-0 relocate inside each sortie" },
+  { id: "is", col: 0, row: 2, tone: "blue", title: "insert_sat", sub: "truck trips and satellite delivery loads" },
+  { id: "ev", col: 1, row: 2, tone: "blue", title: "msecond / mfirst / time_violate", sub: "energy & c2; truck cost & c3; lateness c4" },
   { id: "o", col: 2, row: 2, kind: "io", title: "F1, F2, c1..c5", sub: "+ route2, seq_sat, end_sat" },
 ];
 const DEC_E: FEdge[] = [{ from: "x", to: "sc" }, { from: "sc", to: "con" }, { from: "con", to: "ins" }, { from: "ins", to: "rem" }, { from: "rem", to: "ls" },
@@ -162,11 +162,11 @@ function Decoder() {
           </ol>
         </Section>
       </Grid>
-      <Section title="Decoder flow">
+      <Section title="Decoder flow" tone="blue">
         <Flow nodes={DEC_N} edges={DEC_E} colW={290} nodeW={250} rowH={76} nodeH={54} />
       </Section>
       <DecodeDemo />
-      <Section title="Stored decoded solution (experiment record)" sources={ex.data ? [ex.data.source] : []}>
+      <Section title="Stored decoded solution (experiment record)" tone="rose" sources={ex.data ? [ex.data.source] : []}>
         <p className="text-[13px] text-ink-2 mb-2">The raw records keep the decoded routes (route2, trucks, sorties) but not the genotype, so the
           genotype → route step of a stored run cannot be replayed from the records. The decoded result of a real run:</p>
         {ex.data && <>
@@ -192,7 +192,7 @@ function DecodeDemo() {
     return () => clearTimeout(h);
   }, [name, x, theta]);
   return (
-    <Section title="Interactive decode" aside={<Tag>illustrative</Tag>}>
+    <Section title="Interactive decode" tone="blue" aside={<Tag tone="blue">Illustrative Example</Tag>}>
       <Note kind="demo">Calls the source-faithful decoder once on the vector below (original windows, chosen θ). It does not run DSDE:
         no population, no elite guidance, no window relaxation. Not an experiment record. Limited to 15-customer instances. θ changes only the lateness term c4, not F1 or F2.</Note>
       <div className="grid grid-cols-1 xl:grid-cols-[360px_1fr] gap-6 mt-2">
@@ -205,7 +205,7 @@ function DecodeDemo() {
           {x.slice(0, 9).map((v, i) => (
             <label key={i} className="grid grid-cols-[34px_1fr_42px] items-center gap-2">
               <span className="mono text-ink-3">x{i + 1}</span>
-              <input type="range" min={0} max={1} step={0.01} value={v} className="accent-[#567b67]"
+              <input type="range" min={0} max={1} step={0.01} value={v} className="accent-[#3d7660]"
                 onChange={(e) => setX(x.map((y, j) => (j === i ? Number(e.target.value) : y)))} />
               <span className="tabular-nums text-right">{v.toFixed(2)}</span>
             </label>
@@ -235,50 +235,84 @@ function DecodeDemo() {
 }
 
 /* ------------------------------------------------------------------ evolution */
-const MECH: Row[] = [
-  { m: "Initialization", when: "once", how: "N = 20 genotypes uniform in [0,1]^10; evaluated like offspring", src: "PROBLEM.Initialization" },
-  { m: "Schedule (y, β, η)", when: "every Evaluation", how: "ratio = 1 + exp(−15 (FE/(0.8 maxFE) − 0.5)); y = 0.5 − 0.5/ratio; β = 1 − y; η = 1 − 1/ratio; y = 0 after 0.8 maxFE", src: "Ca*_TW.m Evaluation" },
-  { m: "Time-window relaxation (TWR)", when: "FE ≤ 0.8 maxFE", how: "windows [e (1 − y), l (1 + y)] for decoding and CV; original windows afterwards", src: "Ca*_TW.m Evaluation" },
-  { m: "Elite guidance", when: "every Evaluation", how: "round(N η) rows: x + η (r − 0.5)(elite − 0.5); others: x + β |elite − x|(elite − x); rows min–max normalised; elite = genotype with the smallest F1 + F2 of the last evaluation", src: "Ca*_TW.m Evaluation (DR13)" },
-  { m: "Mating selection", when: "each generation", how: "binary tournament on Σ max(0, c) of the population", src: "TournamentSelection.m" },
-  { m: "Neighbour pairing", when: "each generation", how: "for each parent, two random members of its 10 nearest neighbours by cosine in objective space", src: "DSDE.m Neighbor_Sort" },
-  { m: "Differential evolution", when: "each generation", how: "off = x + F (x_a − x_b) on sites with prob. CR, then polynomial mutation (proM, disM); CR, F, proM, disM ~ U(0,1) drawn once per generation", src: "DSDE.m:63; OperatorDE.m" },
-  { m: "Niche radius R", when: "each generation", how: "R = D^{1/3} (1 − exp(−(g − μ)² / 2σ²)), μ = maxgen/2; σ = 0 until convergence is detected (R = NaN → no distance limit)", src: "DSDE.m (Eq. 50)" },
-  { m: "Convergence detection", when: "once", how: "when PND > 0.9 and ROC of the mean objective < 1e-3: σ = floor(|μ − g| / 3)", src: "DSDE.m" },
-  { m: "Environmental selection", when: "each generation", how: "FE > 0.8 maxFE: constrained NDSort; else R > D^{1/3}/2: unconstrained NDSort; else c < ε set to 0 and niche NDSort within R. Then Move (first-front members with objective sum > 4 × min → front 2) and NSGA-III-style niche LastSelection on N reference points", src: "EnvironmentalSelection_M.m (DR15)" },
-  { m: "ε tolerance", when: "each generation", how: "ε = ε0 (1 − g/Tc)^cp only if maxFE ≤ Tc — always false in the source, so ε = 0", src: "DSDE.m:56 (DR06)" },
-  { m: "Archive", when: "each generation", how: "feasible first front of archive + population + offspring, truncated to N by a niche crowding rule", src: "ArchiveUpdate.m" },
-  { m: "Constraint violation", when: "every evaluation", how: "c1..c4 from the evaluator; c5 = c1 + c2 + c3 + c4 is a fifth column, so CDP counts CV twice", src: "aimFcn6.m:296-299 (DR04)" },
-  { m: "Final evaluation (study)", when: "after the run", how: "protocol B: population + archive routes re-evaluated with original windows and θ; feasible iff c1..c4 ≤ 0; (F1, F2) Pareto set", src: "proposed_method/hybrid.py; D3/D5" },
+type Mech = { m: string; when: string; key: string; how: string; src: string; diff?: string };
+/** Mechanisms of the executed MATLAB code (DSDE.m, Ca*_TW.m, operators), grouped by the step of one generation. */
+const STAGES: { id: string; title: string; text: string; items: Mech[] }[] = [
+  { id: "eval", title: "1 · Evaluate", text: "every Evaluation call: schedule, window relaxation, elite guidance, decode and CV", items: [
+    { m: "Initialization", when: "once", key: "\\mathbf{x}_i \\sim U[0,1]^{10},\\ i = 1..N,\\ N = 20", how: "N = 20 genotypes uniform in [0,1]^10; evaluated like offspring", src: "PROBLEM.Initialization" },
+    { m: "Schedule (y, β, η)", when: "every Evaluation", key: "r = 1 + e^{-15(FE/(0.8\\,maxFE) - 0.5)},\\ y = 0.5 - \\tfrac{0.5}{r},\\ \\beta = 1-y,\\ \\eta = 1-\\tfrac1r", how: "ratio = 1 + exp(−15 (FE/(0.8 maxFE) − 0.5)); y = 0.5 − 0.5/ratio; β = 1 − y; η = 1 − 1/ratio; y = 0 after 0.8 maxFE", src: "Ca*_TW.m Evaluation" },
+    { m: "Time-window relaxation (TWR)", when: "FE ≤ 0.8 maxFE", key: "[\\,e_z(1-y),\\ l_z(1+y)\\,]", how: "windows [e (1 − y), l (1 + y)] for decoding and CV; original windows afterwards", src: "Ca*_TW.m Evaluation",
+      diff: "DR12: the paper describes relaxation of non-mandatory constraints; the code widens the windows, so stored CV of earlier evaluations is stale." },
+    { m: "Elite guidance", when: "every Evaluation", key: "\\mathbf{x} + \\eta(\\mathbf{r}-0.5)(\\mathbf{e}-0.5)\\ \\text{or}\\ \\mathbf{x} + \\beta|\\mathbf{e}-\\mathbf{x}|(\\mathbf{e}-\\mathbf{x})", how: "round(N η) rows: x + η (r − 0.5)(elite − 0.5); others: x + β |elite − x|(elite − x); rows min–max normalised; elite = genotype with the smallest F1 + F2 of the last evaluation", src: "Ca*_TW.m Evaluation",
+      diff: "DR13: paper Eq. 52–54 (u ~ U(0, 0.5), F (x2 − x3)); the code uses the form above." },
+    { m: "Constraint violation", when: "every evaluation", key: "CV = \\textstyle\\sum_k \\max(0, c_k),\\ c_5 = c_1+c_2+c_3+c_4", how: "c1..c4 from the evaluator; c5 = c1 + c2 + c3 + c4 is a fifth column, so CDP counts CV twice", src: "aimFcn6.m:296-299",
+      diff: "DR04: paper Eq. 43; code c5 double-counts and c1 is never set." },
+  ] },
+  { id: "reproduce", title: "2 · Reproduce", text: "each generation: N offspring from tournament parents and neighbour pairs", items: [
+    { m: "Mating selection", when: "each generation", key: "\\text{binary tournament on } \\textstyle\\sum \\max(0, c)", how: "binary tournament on Σ max(0, c) of the population", src: "TournamentSelection.m" },
+    { m: "Neighbour pairing", when: "each generation", key: "a, b \\in \\text{2 random of the 10 nearest (cosine, objective space)}", how: "for each parent, two random members of its 10 nearest neighbours by cosine in objective space", src: "DSDE.m Neighbor_Sort" },
+    { m: "Differential evolution (crossover + mutation)", when: "each generation", key: "o_j = x_j + F(x_{a,j} - x_{b,j})\\ \\text{w.p. } CR", how: "off = x + F (x_a − x_b) on sites with prob. CR, then polynomial mutation (proM, disM); CR, F, proM, disM ~ U(0,1) drawn once per generation", src: "DSDE.m:63; OperatorDE.m",
+      diff: "Paper §5.2.2: CR = 1, F = 0.5; the code passes rand() for CR, F, proM and disM (the fixed values are unused)." },
+  ] },
+  { id: "select", title: "3 · Select", text: "each generation: niche radius, ε and the environmental selection of parents + offspring", items: [
+    { m: "Niche radius R", when: "each generation", key: "R = D^{1/3}\\big(1 - e^{-(g-\\mu)^2/2\\sigma^2}\\big),\\ \\mu = maxgen/2", how: "R = D^{1/3} (1 − exp(−(g − μ)² / 2σ²)), μ = maxgen/2; σ = 0 until convergence is detected (R = NaN → no distance limit)", src: "DSDE.m (Eq. 50)" },
+    { m: "Convergence detection", when: "once", key: "PND > 0.9 \\wedge ROC < 10^{-3} \\Rightarrow \\sigma = \\lfloor|\\mu - g|/3\\rfloor", how: "when PND > 0.9 and ROC of the mean objective < 1e-3: σ = floor(|μ − g| / 3)", src: "DSDE.m" },
+    { m: "ε tolerance", when: "each generation", key: "\\varepsilon = \\varepsilon_0 (1 - g/T_c)^{cp}\\ \\text{only if } maxFE \\le T_c \\ (\\text{never}) \\Rightarrow \\varepsilon = 0", how: "ε = ε0 (1 − g/Tc)^cp only if maxFE ≤ Tc — always false in the source, so ε = 0", src: "DSDE.m:56",
+      diff: "DR06: paper active for T < 0.8 Tmax; the code condition maxFE ≤ Tc is never true → ε = 0; the ε branch still zeroes c < 0." },
+    { m: "Environmental selection", when: "each generation", key: "\\text{3 branches by } FE \\text{ and } R", how: "FE > 0.8 maxFE: constrained NDSort; else R > D^{1/3}/2: unconstrained NDSort; else c < ε set to 0 and niche NDSort within R. Then Move (first-front members with objective sum > 4 × min → front 2) and NSGA-III-style niche LastSelection on N reference points", src: "EnvironmentalSelection_M.m",
+      diff: "DR15: paper DSDN-CDP + Truncate; code three branches by FE and R, Move and NSGA-III LastSelection." },
+  ] },
+  { id: "archive", title: "4 · Archive and output", text: "archive update each generation; the study re-evaluates the final pool", items: [
+    { m: "Archive", when: "each generation", key: "A \\leftarrow \\text{feasible first front of } A \\cup P \\cup O,\\ |A| \\le N", how: "feasible first front of archive + population + offspring, truncated to N by a niche crowding rule", src: "ArchiveUpdate.m",
+      diff: "DR07: the source returns the population; the archive is kept separately." },
+    { m: "Final evaluation (study)", when: "after the run", key: "\\text{feasible} \\iff c_1..c_4 \\le 0\\ \\text{(original windows, } \\theta = 5)", how: "protocol B: population + archive routes re-evaluated with original windows and θ; feasible iff c1..c4 ≤ 0; (F1, F2) Pareto set", src: "proposed_method/hybrid.py; D3/D5" },
+  ] },
 ];
 
 function Evolution() {
   const sched = useMemo(() => {
     const maxFE = 2000, xs = Array.from({ length: 101 }, (_, i) => i * 20);
     const s = xs.map((fe) => { const ratio = 1 + Math.exp(-15 * (fe / (0.8 * maxFE) - 0.5)); let y = 0.5 - 0.5 / ratio; const beta = 1 - y, eta = 1 - 1 / ratio; if (fe > 0.8 * maxFE) y = 0; return { fe, y, beta, eta }; });
-    const line = (name: string, k: "y" | "beta" | "eta", dash?: string) => ({ name, type: "line", showSymbol: false, step: false,
-      lineStyle: { width: 2, color: COLORS.graphite, type: dash ?? "solid" }, itemStyle: { color: COLORS.graphite }, data: s.map((r) => [r.fe, r[k]]) });
+    const line = (name: string, k: "y" | "beta" | "eta", color: string, dash?: string) => ({ name, type: "line", showSymbol: false, step: false,
+      lineStyle: { width: 2.5, color, type: dash ?? "solid" }, itemStyle: { color }, data: s.map((r) => [r.fe, r[k]]) });
     return {
       xAxis: { type: "value", min: 0, max: 2000, ...axis("Function evaluations (FE)") },
       yAxis: { type: "value", min: 0, max: 1, ...axis("Value", { nameGap: 34 }) },
       grid: { left: 56, right: 20, top: 16, bottom: 74 },
       legend: { bottom: 0, left: 50 }, tooltip: { trigger: "axis", valueFormatter: (v: number) => v.toFixed(3) },
-      series: [line("y (window relaxation)", "y"), line("η (elite-guided share)", "eta", "dashed"), line("β (attraction)", "beta", "dotted"),
-        { type: "line", data: [], markLine: { silent: true, symbol: "none", lineStyle: { color: "#9aa09c", type: "dashed" }, label: { formatter: "0.8 maxFE", color: COLORS.ink2 }, data: [{ xAxis: 1600 }] } }],
+      series: [line("y (window relaxation)", "y", COLORS.blueDark), line("η (elite-guided share)", "eta", COLORS.original, "dashed"), line("β (attraction)", "beta", COLORS.graphite, "dotted"),
+        { type: "line", data: [], markLine: { silent: true, symbol: "none", lineStyle: { color: COLORS.graphite, type: "dashed" }, label: { formatter: "0.8 maxFE", color: COLORS.graphite }, data: [{ xAxis: 1600 }] } }],
     };
   }, []);
   return (
     <div>
-      <Section title="Mechanisms in the executed code" sources={[{ path: SRC_DSDE }, { path: "baseline_py/dsde.py" }, { path: "baseline_py/problem.py" }, { path: "baseline_py/selection.py" }]}>
-        <DataTable rows={MECH} cols={[{ key: "m", label: "Mechanism", width: "180px" }, { key: "when", label: "Active", width: "120px" },
-          { key: "how", label: "How it works" }, { key: "src", label: "Source", width: "200px", render: (r) => <span className="mono text-[11px] text-ink-3">{r.src}</span> }]} />
+      <Section title="One generation of the executed code" tone="rose" sources={[{ path: SRC_DSDE }, { path: "baseline_py/dsde.py" }, { path: "baseline_py/problem.py" }, { path: "baseline_py/selection.py" }]}>
+        <p className="text-[13px] text-ink-2 mb-2">The behaviour shown is that of the authors' code (and its Python port), not a generic DE textbook
+          scheme. Each mechanism shows its key formula in its header; open it for when it is active, the full rule, the paper–code
+          difference and the source.</p>
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-x-8">
+          {STAGES.map((st) => (
+            <div key={st.id} className="mb-4">
+              <div className="flex items-baseline gap-3 border-b-2 border-rose pb-1 mb-1.5">
+                <h3 className="text-[15px] whitespace-nowrap shrink-0">{st.title}</h3><span className="text-[12.5px] text-ink-2">{st.text}</span>
+              </div>
+              {st.items.map((it) => (
+                <Disclosure key={it.m} tone="rose" title={it.m}
+                  summary={<><M t={it.key} />{it.diff && <> <Tag tone="warn">paper ≠ code</Tag></>}</>}>
+                  <KV items={[["Active", it.when], ["Rule in the code", it.how], ...(it.diff ? [["Paper vs code", it.diff] as [string, string]] : []),
+                    ["Source", <span className="mono text-[11.5px]">{it.src}</span>]]} />
+                </Disclosure>
+              ))}
+            </div>
+          ))}
+        </div>
       </Section>
       <Grid cols={2}>
-        <Section title="Dynamic schedule over the run">
+        <Section title="Dynamic schedule over the run" tone="blue">
           <Chart option={sched} height={260} label="Schedule of y, eta and beta over FE" />
-          <p className="text-[12px] text-ink-3">Formula curves from Ca*_TW.m Evaluation at maxFE = 2000 (no experiment data).</p>
+          <p className="text-[12.5px] text-ink-2">Formula curves from Ca*_TW.m Evaluation at maxFE = 2000 (no experiment data).</p>
         </Section>
-        <Section title="Paper and code — selection and constraints" sources={[{ path: "artifacts/stage_d/D9_research_closure/tables/discrepancy_register.csv" }]}>
+        <Section title="Paper and code — selection and constraints" tone="rose" sources={[{ path: "artifacts/stage_d/D9_research_closure/tables/discrepancy_register.csv" }]}>
           <Eq t="\mathbf{x}_1 \prec_{DSDN} \mathbf{x}_2 \iff \mathbf{x}_1 \prec_{CDP} \mathbf{x}_2 \ \wedge\ dis(\mathbf{x}_1,\mathbf{x}_2) < N_R" n="49" />
           <Eq t="\varepsilon = \varepsilon_0\,(1 - T/T_{max})^2 \ \text{if } T < \lambda_\varepsilon T_{max},\ \text{else } 0" n="51" />
           <KV items={[
@@ -297,6 +331,14 @@ function Evolution() {
 }
 
 /* ------------------------------------------------------------------ parameters */
+const PGROUPS: [string, string[]][] = [
+  ["Population & budget", ["N", "maxFE", "g, maxgen", "D", "M"]],
+  ["DE operators", ["CR, F", "proM, disM", "K"]],
+  ["Constraint handling (ε)", ["Tc", "cp", "ε0"]],
+  ["Niche & environmental selection", ["μ", "σ", "R"]],
+  ["Schedule & time-window relaxation", ["y, β, η", "0.8 maxFE"]],
+  ["Decoder", ["20 / 3", "3 / 5 / 10"]],
+];
 const PARAMS: Row[] = [
   { sym: "N", name: "Population size", value: "20", rule: "fixed; uniform_point(N, M) may adjust N to the reference-point count (= 20 for M = 2)", src: "baseline_py/config.py; DSDE.m" },
   { sym: "maxFE", name: "Function-evaluation budget", value: "2000", rule: "one FE = one decoded genotype", src: "baseline_py/config.py" },
@@ -322,12 +364,20 @@ function Parameters() {
   const q = useApi<{ config: Row[]; config_source: Src }>("/api/dsde/theta/5");
   return (
     <div>
-      <Section title="Algorithm parameters (source code)" sources={[{ path: "baseline_py/config.py" }, { path: SRC_DSDE }]}>
+      <Section title="Algorithm parameters (source code)" tone="rose" sources={[{ path: "baseline_py/config.py" }, { path: SRC_DSDE }]}>
         <Note>Iterations and FE are different units: one generation evaluates N = 20 offspring, so 2000 FE = 100 generations. Every
           FE is a full decode + evaluation of one genotype.</Note>
-        <DataTable rows={PARAMS} cols={[{ key: "sym", label: "Symbol", width: "90px" }, { key: "name", label: "Parameter", width: "210px" },
-          { key: "value", label: "Value", width: "220px" }, { key: "rule", label: "Rule / note" },
-          { key: "src", label: "Source", width: "190px", render: (r) => <span className="mono text-[11px] text-ink-3">{r.src}</span> }]} />
+        {PGROUPS.map(([g, syms]) => {
+          const rows = PARAMS.filter((r) => syms.includes(r.sym));
+          return (
+            <Disclosure key={g} tone="rose" title={g} summary={rows.slice(0, 4).map((r) => <span key={r.sym} className="mr-3 whitespace-nowrap">
+              <b className="font-semibold">{r.sym}</b> = {String(r.value).length > 28 ? String(r.value).slice(0, 26) + "…" : r.value}</span>)}>
+              <DataTable rows={rows} cols={[{ key: "sym", label: "Symbol", width: "90px" }, { key: "name", label: "Parameter", width: "210px" },
+                { key: "value", label: "Value", width: "220px" }, { key: "rule", label: "Rule / note" },
+                { key: "src", label: "Source", width: "190px", render: (r) => <span className="mono text-[11px] text-ink-2">{r.src}</span> }]} />
+            </Disclosure>
+          );
+        })}
       </Section>
       <Section title="Effective configuration of the study (D9 final configuration)" sources={q.data ? [q.data.config_source] : []}>
         {q.loading ? <Loading /> : q.data ? <DataTable rows={q.data.config} cols={[{ key: "group", label: "Group", width: "110px" }, { key: "parameter", label: "Parameter" },
@@ -369,11 +419,11 @@ function Theta() {
           </Section>
           <Section title="Experiment scope">
             <DataTable rows={d.scopes} cols={[{ key: "id", label: "ID", width: "40px" }, { key: "label", label: "Scope" }, { key: "runs", label: "Original DSDE runs", num: true }]} />
-            {d.final_alternative && <Details summary="θ = 0 final alternative configuration (Proposed Method)">
+            {d.final_alternative && <Disclosure title="θ = 0 final alternative configuration (Proposed Method)" summary="fixed settings and what was evaluated">
               <KV items={Object.entries(d.final_alternative.fixed).map(([k, v]) => [k, String(v)])} />
               <p className="mt-1 text-[12.5px]"><b>Evaluated:</b> {d.final_alternative.evaluated}</p>
               <Sources items={[d.final_alternative.source]} />
-            </Details>}
+            </Disclosure>}
           </Section>
         </Grid>
         {d.scopes.map((s) => (

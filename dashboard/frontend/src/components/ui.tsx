@@ -4,12 +4,12 @@ import { fmt, NA } from "../lib/format";
 
 export function PageHeader({ title, lead, scope }: { title: string; lead?: ReactNode; scope?: ReactNode }) {
   return (
-    <div className="border-b border-line pb-3 mb-4">
+    <div className="border-b-2 border-graphite pb-3 mb-4">
       <div className="flex items-baseline justify-between gap-6">
-        <h1 className="text-[22px] tracking-tight">{title}</h1>
-        {scope && <div className="text-xs text-ink-3 text-right">{scope}</div>}
+        <h1 className="text-[26px] tracking-tight leading-tight">{title}</h1>
+        {scope && <div className="text-[12.5px] text-ink-2 text-right">{scope}</div>}
       </div>
-      {lead && <p className="mt-1.5 text-ink-2 max-w-[980px]">{lead}</p>}
+      {lead && <p className="mt-2 text-[14.5px] text-ink-2 max-w-[1000px]">{lead}</p>}
     </div>
   );
 }
@@ -17,11 +17,11 @@ export function PageHeader({ title, lead, scope }: { title: string; lead?: React
 export type TabDef = { id: string; label: string };
 export function Tabs({ tabs, active, onChange }: { tabs: TabDef[]; active: string; onChange: (id: string) => void }) {
   return (
-    <div role="tablist" className="flex gap-0 border-b border-line mb-5 -mt-1 overflow-x-auto">
+    <div role="tablist" className="flex gap-1 border-b-2 border-sage mb-6 -mt-1 overflow-x-auto">
       {tabs.map((t) => (
         <button key={t.id} role="tab" aria-selected={t.id === active} onClick={() => onChange(t.id)}
-          className={`px-3.5 py-2 text-[13px] whitespace-nowrap border-b-2 -mb-px cursor-pointer ${
-            t.id === active ? "border-sage text-graphite font-semibold" : "border-transparent text-ink-2 hover:text-graphite"}`}>
+          className={`px-3 py-2 text-[13px] whitespace-nowrap cursor-pointer ${
+            t.id === active ? "bg-sage text-white font-semibold" : "bg-nav text-graphite hover:bg-nav-2"}`}>
           {t.label}
         </button>
       ))}
@@ -29,12 +29,15 @@ export function Tabs({ tabs, active, onChange }: { tabs: TabDef[]; active: strin
   );
 }
 
-export function Section({ title, id, children, aside, sources }:
-  { title: string; id?: string; children: ReactNode; aside?: ReactNode; sources?: Src[] }) {
+export type Hue = "graphite" | "sage" | "rose" | "blue";
+const BAR: Record<Hue, string> = { graphite: "border-graphite", sage: "border-sage", rose: "border-rose", blue: "border-blue" };
+
+export function Section({ title, id, children, aside, sources, tone = "graphite" }:
+  { title: string; id?: string; children: ReactNode; aside?: ReactNode; sources?: Src[]; tone?: Hue }) {
   return (
-    <section id={id} className="mb-7">
-      <div className="flex items-baseline justify-between gap-4 border-b border-line pb-1 mb-3">
-        <h2 className="text-[15px] uppercase tracking-[0.04em]">{title}</h2>
+    <section id={id} className="mb-8">
+      <div className={`flex items-baseline justify-between gap-4 border-l-4 ${BAR[tone]} pl-2.5 mb-3`}>
+        <h2 className="text-[17px] tracking-tight">{title}</h2>
         {aside}
       </div>
       {children}
@@ -43,43 +46,66 @@ export function Section({ title, id, children, aside, sources }:
   );
 }
 
-export function H3({ children }: { children: ReactNode }) {
-  return <h3 className="text-[13.5px] mt-4 mb-1.5">{children}</h3>;
+export function H3({ children, tone }: { children: ReactNode; tone?: Hue }) {
+  return <h3 className={`text-[14.5px] mt-5 mb-2 ${tone ? `border-l-[3px] ${BAR[tone]} pl-2` : ""}`}>{children}</h3>;
 }
 
-export function Details({ summary, children, open = false }: { summary: ReactNode; children: ReactNode; open?: boolean }) {
+const HEAD: Record<Hue, string> = {
+  graphite: "bg-[#e8e9e4] border-graphite", sage: "bg-sage-bg border-sage", rose: "bg-rose-bg border-rose", blue: "bg-blue-bg border-blue",
+};
+
+/**
+ * Progressive disclosure panel (native <details>: one click or Enter/Space toggles it, several can be open,
+ * the header and its summary stay visible when closed).
+ */
+export function Disclosure({ title, summary, children, open = false, tone = "blue", id }:
+  { title: ReactNode; summary?: ReactNode; children: ReactNode; open?: boolean; tone?: Hue; id?: string }) {
   return (
-    <details className="tech border border-line bg-panel my-2" open={open}>
-      <summary className="px-3 py-1.5 text-[13px] text-ink-2 hover:text-graphite select-none">
-        <span className="chev mr-1.5 text-ink-3">▸</span>{summary}
+    <details className={`disc border border-line bg-panel my-2`} open={open} id={id}>
+      <summary className={`flex items-baseline gap-3 px-3 py-2 border-l-4 ${HEAD[tone]} select-none`}>
+        <span className="chev text-ink-2 text-[12px] w-3 shrink-0">▶</span>
+        <span className="font-semibold text-graphite text-[13.5px] shrink-0">{title}</span>
+        {summary && <span className="text-[12.5px] text-ink-2 min-w-0">{summary}</span>}
       </summary>
-      <div className="px-3 pb-3 pt-1 border-t border-line">{children}</div>
+      <div className="px-3 pb-3 pt-2 overflow-x-auto">{children}</div>
     </details>
   );
 }
 
+/** Older name kept for the UI-1 call sites. */
+export function Details({ summary, children, open = false, tone = "blue" }: { summary: ReactNode; children: ReactNode; open?: boolean; tone?: Hue }) {
+  return <Disclosure title={summary} open={open} tone={tone}>{children}</Disclosure>;
+}
+
 export function SourceRef({ s }: { s: Src }) {
   return (
-    <span className="mono text-[11.5px] text-ink-3">
+    <span className="mono text-[11.5px] text-ink-2 break-all">
       {s.path}{s.ref ? ` @ ${s.ref}` : ""}{s.note ? <span className="font-sans"> — {s.note}</span> : null}
     </span>
   );
 }
 
+/** Source paths behind one expandable "Source details" line. */
 export function Sources({ items }: { items: Src[] }) {
   if (!items.length) return null;
   return (
-    <div className="mt-2 text-[11.5px] text-ink-3 flex flex-wrap gap-x-4 gap-y-0.5">
-      <span className="uppercase tracking-wide">Source</span>
-      {items.map((s, i) => <SourceRef key={i} s={s} />)}
-    </div>
+    <details className="disc mt-2 text-[12px]">
+      <summary className="inline-flex items-baseline gap-1.5 text-ink-2 hover:text-graphite select-none">
+        <span className="chev text-[10px]">▶</span>
+        <span className="font-semibold uppercase tracking-wide text-[11px]">Source details</span>
+        <span className="text-ink-3">({items.length})</span>
+      </summary>
+      <ul className="list-none m-0 mt-1 pl-4 border-l-2 border-blue space-y-0.5">
+        {items.map((s, i) => <li key={i}><SourceRef s={s} /></li>)}
+      </ul>
+    </details>
   );
 }
 
-type Tone = "neutral" | "ok" | "warn" | "bad" | "sage" | "rose";
+type Tone = "neutral" | "ok" | "warn" | "bad" | "sage" | "rose" | "blue";
 const TONES: Record<Tone, string> = {
   neutral: "bg-info-bg text-ink-2", ok: "bg-ok-bg text-ok", warn: "bg-warn-bg text-warn", bad: "bg-bad-bg text-bad",
-  sage: "bg-sage text-white", rose: "bg-rose text-white",
+  sage: "bg-sage text-white", rose: "bg-rose-dark text-white", blue: "bg-blue text-graphite",
 };
 export function Tag({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
   return <span className={`inline-block px-1.5 py-px text-[11px] font-medium leading-4 whitespace-nowrap ${TONES[tone]}`}>{children}</span>;
@@ -87,10 +113,10 @@ export function Tag({ tone = "neutral", children }: { tone?: Tone; children: Rea
 
 /** Note with a written label (state is never conveyed by colour alone). */
 export function Note({ kind = "info", title, children }: { kind?: "info" | "warn" | "limit" | "demo"; title?: string; children: ReactNode }) {
-  const label = { info: "Note", warn: "Caution", limit: "Limitation", demo: "Illustrative" }[kind];
-  const bar = { info: "border-ink-3", warn: "border-warn", limit: "border-bad", demo: "border-sage" }[kind];
+  const label = { info: "Note", warn: "Caution", limit: "Limitation", demo: "Illustrative Example" }[kind];
+  const bar = { info: "border-blue bg-blue-bg", warn: "border-warn bg-warn-bg", limit: "border-bad bg-bad-bg", demo: "border-blue-dark bg-blue-bg" }[kind];
   return (
-    <div className={`border-l-[3px] ${bar} bg-panel px-3 py-2 my-2 text-[13px]`}>
+    <div className={`border-l-4 ${bar} px-3 py-2 my-2 text-[13.5px]`}>
       <span className="font-semibold text-graphite mr-1.5">{title ?? label}.</span>
       <span className="text-ink-2">{children}</span>
     </div>
@@ -113,8 +139,9 @@ export type Col<T> = {
 };
 
 /** Scientific table: aligned numbers, N/A for missing values, optional sorting and row limit. */
-export function DataTable<T extends Record<string, any>>({ rows, cols, limit, dense, caption, rowKey }:
-  { rows: T[]; cols: Col<T>[]; limit?: number; dense?: boolean; caption?: ReactNode; rowKey?: (r: T, i: number) => string }) {
+export function DataTable<T extends Record<string, any>>({ rows, cols, limit, dense, caption, rowKey, tone, rowClass }:
+  { rows: T[]; cols: Col<T>[]; limit?: number; dense?: boolean; caption?: ReactNode; rowKey?: (r: T, i: number) => string;
+    tone?: "rose" | "blue"; rowClass?: (r: T) => string | undefined }) {
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [asc, setAsc] = useState(true);
   const [all, setAll] = useState(false);
@@ -133,8 +160,8 @@ export function DataTable<T extends Record<string, any>>({ rows, cols, limit, de
   const shown = limit && !all ? sorted.slice(0, limit) : sorted;
   return (
     <div className="overflow-x-auto">
-      {caption && <div className="text-[12px] text-ink-3 mb-1">{caption}</div>}
-      <table className={`sci ${dense ? "text-[12px]" : ""}`}>
+      {caption && <div className="text-[12.5px] text-ink-2 mb-1">{caption}</div>}
+      <table className={`sci ${tone ?? ""} ${dense ? "text-[12px]" : ""}`}>
         <thead>
           <tr>
             {cols.map((c) => (
@@ -150,7 +177,7 @@ export function DataTable<T extends Record<string, any>>({ rows, cols, limit, de
         </thead>
         <tbody>
           {shown.map((r, i) => (
-            <tr key={rowKey ? rowKey(r, i) : i}>
+            <tr key={rowKey ? rowKey(r, i) : i} className={rowClass?.(r)}>
               {cols.map((c) => (
                 <td key={c.key} className={c.num ? "num" : ""}>
                   {c.render ? c.render(r) : c.num ? fmt(r[c.key], c.digits ?? 3) : (r[c.key] ?? NA)}
@@ -161,7 +188,7 @@ export function DataTable<T extends Record<string, any>>({ rows, cols, limit, de
         </tbody>
       </table>
       {limit && rows.length > limit && (
-        <button className="mt-1.5 text-[12px] text-sage-dark cursor-pointer" onClick={() => setAll(!all)}>
+        <button className="mt-1.5 text-[12.5px] text-sage-dark font-semibold cursor-pointer" onClick={() => setAll(!all)}>
           {all ? "Show fewer rows" : `Show all ${rows.length} rows`}
         </button>
       )}
@@ -175,16 +202,17 @@ export function KV({ items }: { items: [ReactNode, ReactNode][] }) {
     <dl className="grid grid-cols-[minmax(150px,max-content)_1fr] gap-x-5 gap-y-1 text-[13px]">
       {items.map(([k, v], i) => (
         <div key={i} className="contents">
-          <dt className="text-ink-3">{k}</dt><dd className="m-0">{v}</dd>
+          <dt className="text-ink-2">{k}</dt><dd className="m-0">{v}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-export function Swatch({ color, label }: { color: string; label: string }) {
-  return <span className="inline-flex items-center gap-1.5 text-[12px] text-ink-2">
-    <span className="inline-block w-2.5 h-2.5" style={{ background: color }} />{label}</span>;
+export function Swatch({ color, label, line, dashed }: { color: string; label: string; line?: boolean; dashed?: boolean }) {
+  return <span className="inline-flex items-center gap-1.5 text-[12.5px] text-ink-2">
+    {line ? <svg width="22" height="8"><line x1="1" y1="4" x2="21" y2="4" stroke={color} strokeWidth="2.5" strokeDasharray={dashed ? "4 3" : undefined} /></svg>
+      : <span className="inline-block w-3 h-3" style={{ background: color }} />}{label}</span>;
 }
 
 /** Segmented choice (e.g. theta = 5 / theta = 0). */
@@ -192,11 +220,11 @@ export function Segmented<T extends string | number>({ value, options, onChange,
   { value: T; options: { value: T; label: ReactNode }[]; onChange: (v: T) => void; label: string }) {
   return (
     <div className="inline-flex items-center gap-2 text-[13px]" role="radiogroup" aria-label={label}>
-      <span className="text-ink-3">{label}</span>
-      <div className="inline-flex border border-graphite-2">
+      <span className="text-ink-2 font-medium">{label}</span>
+      <div className="inline-flex border border-sage">
         {options.map((o) => (
           <button key={String(o.value)} role="radio" aria-checked={o.value === value} onClick={() => onChange(o.value)}
-            className={`px-3 py-1 cursor-pointer ${o.value === value ? "bg-sage text-white" : "bg-panel text-ink-2 hover:bg-nav"}`}>
+            className={`px-3 py-1 cursor-pointer ${o.value === value ? "bg-sage text-white font-semibold" : "bg-panel text-graphite hover:bg-nav"}`}>
             {o.label}
           </button>
         ))}
@@ -211,12 +239,12 @@ export function Grid({ cols = 2, children, className = "" }: { cols?: 2 | 3 | 4;
 }
 
 /** Small factual figure (not a KPI card): value, label and the scope it holds for. */
-export function Fact({ value, label, scope }: { value: ReactNode; label: ReactNode; scope?: ReactNode }) {
+export function Fact({ value, label, scope, tone = "graphite" }: { value: ReactNode; label: ReactNode; scope?: ReactNode; tone?: Hue }) {
   return (
-    <div className="border-l-2 border-line pl-3 py-0.5">
-      <div className="text-[19px] font-semibold text-graphite tabular-nums leading-tight">{value}</div>
-      <div className="text-[12.5px] text-ink-2 leading-snug">{label}</div>
-      {scope && <div className="text-[11.5px] text-ink-3 leading-snug">{scope}</div>}
+    <div className={`border-l-4 ${BAR[tone]} pl-3 py-0.5`}>
+      <div className="text-[22px] font-semibold text-graphite tabular-nums leading-tight">{value}</div>
+      <div className="text-[13px] text-ink leading-snug">{label}</div>
+      {scope && <div className="text-[12px] text-ink-2 leading-snug">{scope}</div>}
     </div>
   );
 }

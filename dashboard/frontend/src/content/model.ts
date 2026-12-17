@@ -51,17 +51,31 @@ export const OBJECTIVES = [
 
 export type Constraint = { id: string; cat: string; eqs: { n: string; t: string }[]; meaning: string; params?: string };
 
+/** The UI-1 constraint classification (same nine groups and the same members), with display names. */
 export const CATEGORIES = [
-  "Customer assignment and visit constraints",
-  "Truck routing and capacity constraints",
-  "Satellite flow and service constraints",
-  "Drone routing constraints",
-  "Pickup and delivery load balance",
-  "Battery and energy constraints",
-  "Time-window constraints",
-  "Vehicle synchronization",
-  "Feasibility definition",
+  "Customer Assignment & Visit",
+  "Truck Routing & Capacity",
+  "Satellite Operations",
+  "Drone Routing",
+  "Pickup & Delivery",
+  "Battery & Energy",
+  "Time Windows",
+  "Time Synchronization (Truck–Drone)",
+  "Feasibility Definition",
 ] as const;
+
+/** Short operational meaning of each group (summaries of the member constraints below). */
+export const CATEGORY_MEANING: Record<(typeof CATEGORIES)[number], string> = {
+  "Customer Assignment & Visit": "every customer is served exactly once, by one drone, launched from one satellite",
+  "Truck Routing & Capacity": "trucks run depot → satellites → depot tours without subtours and within K1",
+  "Satellite Operations": "satellites receive enough delivery load and recover drones at the nearest satellite",
+  "Drone Routing": "a sortie is satellite → customers → satellite, without subtours",
+  "Pickup & Delivery": "payload per leg stays within K2 and changes by each customer's delivery or pickup",
+  "Battery & Energy": "load-dependent power; flight and hovering energy stay within the battery E",
+  "Time Windows": "service starts inside [e_z, l_z]; an early drone hovers",
+  "Time Synchronization (Truck–Drone)": "a drone departs only after its truck arrived, was handled and parcels were prepared",
+  "Feasibility Definition": "a solution is feasible when the total violation is zero",
+};
 
 export const CONSTRAINTS: Constraint[] = [
   { id: "C10-13", cat: CATEGORIES[0], eqs: [

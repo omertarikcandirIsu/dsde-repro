@@ -1,7 +1,7 @@
 import { useApi, Row, Src } from "../lib/api";
-import { fmt, pct } from "../lib/format";
+import { feasSentence, fmt, pct } from "../lib/format";
 import { go } from "../lib/router";
-import { DataTable, Details, ErrorBox, Grid, KV, Loading, Note, PageHeader, Section, Sources, Tag } from "../components/ui";
+import { DataTable, Disclosure, ErrorBox, Fact, Grid, KV, Loading, Note, PageHeader, Section, Sources, Tag } from "../components/ui";
 import { SystemSchematic } from "../components/SolutionMap";
 import { COLORS } from "../components/Chart";
 
@@ -31,6 +31,8 @@ export function Overview() {
   if (!q.data) return <ErrorBox error={q.error} />;
   const d = q.data, sc = d.scope;
   const feas = d.headline.find((r) => r.metric === "feasible");
+  const f2 = d.headline.find((r) => r.metric === "f2"), rt = d.headline.find((r) => r.metric === "runtime_s");
+  const up = d.headline.find((r) => r.metric === "unique_pareto");
   return (
     <div>
       <PageHeader title="Project Overview"
@@ -38,34 +40,49 @@ export function Overview() {
           (2E-VRPLDTW): reproduction of the published DSDE algorithm and a hybrid local-search extension.</>}
         scope="Main study: θ = 5, protocol B (original time windows)" />
 
+      {feas && <Section title="Key results — group C (239 problems × seeds 7–9, verified)" tone="sage">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4 mb-3">
+          {f2 && <Fact tone="sage" value={pct(f2.pct_of_instance_means)} label="lower F2 operational cost (both-feasible pairs)"
+            scope={`W/T/L ${f2.wins}/${f2.ties}/${f2.losses}, Holm p = ${fmt(f2.p_holm, 3)}`} />}
+          {rt && <Fact tone="sage" value={pct(rt.pct_of_instance_means)} label="lower total runtime"
+            scope={`${fmt(rt.orig_mean_pairs, 1)} s → ${fmt(rt.prop_mean_pairs, 1)} s mean; ratio only (L11)`} />}
+          {up && <Fact tone="sage" value={pct(up.pct_of_instance_means)} label="more unique non-dominated feasible solutions"
+            scope={`${fmt(up.orig_mean_pairs, 2)} → ${fmt(up.prop_mean_pairs, 2)} per run, Holm significant`} />}
+          <Fact tone="rose" value="n.s." label="F1, HV and IGD+" scope="no significant difference (Holm)" />
+        </div>
+        <Note kind="limit" title="Feasibility">{feasSentence(feas)}</Note>
+      </Section>}
+
       <Grid cols={2}>
-        <div>
+        <Section title="The study at a glance">
           <KV items={[
-            ["Problem", <>Trucks carry delivery parcels from depots to satellites; drones launched at satellites serve delivery or
-              pickup customers in multi-customer sorties within hard time windows. Drone energy depends on the payload of each leg.
-              Two objectives: fixed activation cost <b>F1</b> and operational cost <b>F2</b> (truck distance + drone energy).</>],
+            ["Problem", <>Trucks carry delivery parcels from depots to satellites. Drones launched at satellites serve delivery or
+              pickup customers in multi-customer sorties within hard time windows; drone energy depends on the payload of each leg.</>],
+            ["Objectives", <>Fixed activation cost <b>F1</b> and operational cost <b>F2</b> (truck distance + drone energy).</>],
             ["Original method", <>DSDE — a constrained multi-objective differential evolution with decision-space diversity
               enhancement (Fan Yu et al., Transportation Research Part E 217, 2027). Reproduced from the authors' MATLAB code
               as a source-faithful Python port. <a href="#/dsde" onClick={(e) => { e.preventDefault(); go("dsde"); }}>Original DSDE</a></>],
             ["What we developed", <>DSDE + Extended Granular Ejection Chain Search (EGECS) + A1 route elimination + A2 load-aware
               order + V1 F2 order + Pareto-based Early Stopping, inside the same 2000-FE budget.
               {" "}<a href="#/proposed" onClick={(e) => { e.preventDefault(); go("proposed"); }}>Proposed Method</a></>],
-            ["Evaluation", <>Paired runs (same problem, same seed) of both methods; feasibility under the source evaluator with the
+            ["Evaluation", <>Paired runs (same problem, same seed) of both methods. Feasibility uses the source evaluator with the
               original windows (protocol B); per-instance Wilcoxon tests with Holm correction.</>],
             ["Main findings", <>On 239 problems (seeds 7–9) the Proposed Method lowers F2 and runtime and finds more non-dominated
-              feasible solutions; F1, HV, IGD+ and the feasibility rate show no significant difference.</>],
+              feasible solutions. F1, HV, IGD+ and the feasibility rate show no significant difference.</>],
           ]} />
-        </div>
-        <div>
+        </Section>
+        <Section title="Two-echelon system" tone="blue">
           <SystemSchematic />
-          <div className="text-[12px] text-ink-3 mt-1">Schematic of the two-echelon structure (not a computed solution).
+          <div className="text-[12.5px] text-ink-2 mt-1">Schematic of the two-echelon structure (not a computed solution). A sortie ends at the nearest satellite of its last customer (dashed when that is another satellite).
             A real decoded solution is shown in <a href="#/problem" onClick={(e) => { e.preventDefault(); go("problem"); }}>Problem Definition</a>.</div>
-        </div>
+        </Section>
       </Grid>
 
-      <Section title="Original DSDE and Proposed Method — the difference">
+      <Section title="Original DSDE and Proposed Method — the difference" tone="rose">
         <table className="sci">
-          <thead><tr><th style={{ width: 210 }}></th><th><span style={{ color: COLORS.original }}>■</span> Original DSDE</th><th><span style={{ color: COLORS.proposed }}>■</span> Proposed Method</th></tr></thead>
+          <thead><tr><th style={{ width: 200 }}>Step</th>
+            <th style={{ background: "#f4e6ec", borderBottomColor: COLORS.original }}><span style={{ color: COLORS.original }}>■</span> Original DSDE</th>
+            <th style={{ background: "#e4ede7", borderBottomColor: COLORS.proposed }}><span style={{ color: COLORS.proposed }}>■</span> Proposed Method</th></tr></thead>
           <tbody>
             <tr><td>Global search</td><td>DSDE, N = 20, 2000 FE</td><td>The same DSDE code, unchanged, 1000 FE</td></tr>
             <tr><td>Local search</td><td>Only the decoder's 1-0 relocate inside each sortie</td><td>A1 route elimination, then EGECS on the DSDE population (≤ 1000 FE, ≤ 500 per seed)</td></tr>
@@ -96,14 +113,14 @@ export function Overview() {
                 <span><b className="font-medium">{l.limitation}</b> <span className="text-ink-2">— {l.known_effect}</span></span></li>
             ))}
           </ul>
-          <Details summary={`All ${d.limitations.length} registered limitations`}>
+          <Disclosure title={`All ${d.limitations.length} registered limitations`} summary="category, known effect and reporting advice">
             <DataTable dense rows={d.limitations} cols={[{ key: "id", label: "ID" }, { key: "category", label: "Category" },
               { key: "limitation", label: "Limitation" }, { key: "known_effect", label: "Known effect" }, { key: "reporting_advice", label: "Reporting" }]} />
-          </Details>
+          </Disclosure>
         </Section>
       </Grid>
 
-      <Section title="Selected results — group C (239 problems × seeds 7–9, verified)" sources={d.sources}>
+      <Section title="All headline metrics — group C" sources={d.sources}>
         <DataTable rows={d.headline} cols={[
           { key: "label", label: "Metric" },
           { key: "feasibility_filter", label: "Runs", render: (r) => `${r.n_pairs_eligible} pairs / ${r.n_instances} inst. (${r.feasibility_filter})` },
@@ -114,14 +131,18 @@ export function Overview() {
           { key: "p_holm", label: "Holm p", num: true, render: (r) => fmt(r.p_holm, 3) },
           { key: "significant_holm", label: "Test", render: (r) => <Better r={r} /> },
         ]} />
-        <p className="mt-2 text-[12.5px] text-ink-2">Δ % sign: positive = Proposed better (lower cost / CV / FE / runtime, higher HV and
+        <p className="mt-2 text-[13px] text-ink"><b>Inference.</b> The local search pays off in operational cost, runtime and the number
+          of Pareto solutions; it does not change fixed cost, HV, IGD+ or how often a run is feasible.</p>
+        <Disclosure title="How to read this table" summary="Δ % sign, W/T/L, K2 versions, eligible pairs">
+        <p className="text-[12.5px] text-ink-2">Δ % sign: positive = Proposed better (lower cost / CV / FE / runtime, higher HV and
           Pareto count; IGD+ lower). W / T / L counts seed pairs (Proposed wins / ties / losses). Values are the verified post-K2 versions:
           the Pareto-count Δ is {pct(d.k2_versions.find((v) => v.version.startsWith("verified"))?.pct_of_instance_means)} (stored before the
           K2 exclusion: {pct(d.k2_versions.find((v) => v.version.startsWith("stored"))?.pct_of_instance_means)}).</p>
-        {feas && <Note kind="limit">The feasibility rate is not improved: {pct(100 * feas.orig_mean_pairs, 1)} of Original runs and{" "}
+        {feas && <p className="text-[12.5px] text-ink-2 mt-1">Feasibility: {pct(100 * feas.orig_mean_pairs, 1)} of Original runs and{" "}
           {pct(100 * feas.prop_mean_pairs, 1)} of Proposed runs are feasible (W/T/L {feas.wins}/{feas.ties}/{feas.losses},
-          {feas.significant_holm ? " significant" : " not significant"}). Both-feasible metrics (F1, F2, HV, IGD+) use only the {d.headline.find((r) => r.metric === "f2")?.n_pairs_eligible ?? "N/A"} pairs where both runs are feasible.
-          Runtimes were measured under parallel load (6 workers) and are compared as ratios only (L11).</Note>}
+          {feas.significant_holm ? " significant" : " not significant"}). Both-feasible metrics (F1, F2, HV, IGD+) use only the {f2?.n_pairs_eligible ?? "N/A"} pairs where both runs are feasible.
+          Runtimes were measured under parallel load (6 workers) and are compared as ratios only (L11).</p>}
+        </Disclosure>
       </Section>
 
       <Section title="Contributions">

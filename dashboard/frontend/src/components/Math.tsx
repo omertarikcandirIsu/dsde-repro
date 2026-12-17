@@ -12,7 +12,7 @@ export function Eq({ t, n, note }: { t: string; n?: string; note?: string }) {
   return (
     <div className="flex items-center gap-4 my-1">
       <div className="flex-1 min-w-0" dangerouslySetInnerHTML={{ __html: html }} />
-      {(n || note) && <div className="text-[12px] text-ink-3 whitespace-nowrap">{n ? `(${n})` : ""}{note ? ` ${note}` : ""}</div>}
+      {(n || note) && <div className="text-[12.5px] text-ink-2 whitespace-nowrap font-medium">{n ? `(${n})` : ""}{note ? ` ${note}` : ""}</div>}
     </div>
   );
 }

@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import api, decode_demo, index, paths
+from . import api, decode_demo, index, mechanisms, paths
 from .sources import clean_json
 
 app = FastAPI(title="2E-VRPLDTW Engineering Workbench API", version="0.1.0")
@@ -92,6 +92,25 @@ def decode(body: DecodeIn):
         return ok(decode_demo.decode(body.instance, body.x, body.theta))
     except ValueError as e:
         raise HTTPException(422, str(e))
+
+
+@app.get("/api/mechanisms/bases")
+def mechanism_bases():
+    return {"bases": mechanisms.bases(), "source": paths.rel(mechanisms.A1_RECORDS)}
+
+
+@app.get("/api/mechanisms/{kind}/{rid}")
+def mechanism(kind: str, rid: str, customer: int | None = None):
+    """Illustrative mechanism example (A1 / A2 / V1 / ES) on a stored A1 base solution."""
+    fns = {"a1": mechanisms.a1, "v1": mechanisms.v1, "es": mechanisms.es}
+    try:
+        if kind == "a2":
+            return ok(mechanisms.a2(rid, customer))
+        if kind not in fns:
+            raise HTTPException(404, f"unknown mechanism {kind}")
+        return ok(fns[kind](rid))
+    except KeyError as e:
+        raise HTTPException(404, f"unknown base or customer: {e}")
 
 
 @app.get("/api/index/status")

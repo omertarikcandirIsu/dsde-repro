@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useApi, Row, Src } from "../lib/api";
-import { fmt, frac, pct } from "../lib/format";
+import { feasSentence, fmt, frac, pct } from "../lib/format";
 import { go } from "../lib/router";
-import { DataTable, Details, ErrorBox, Grid, H3, KV, Loading, Note, PageHeader, Section, Sources, Tabs, Tag } from "../components/ui";
+import { DataTable, Disclosure, ErrorBox, Grid, H3, KV, Loading, Note, PageHeader, Section, Sources, Swatch, Tabs, Tag } from "../components/ui";
+import { A1View, A2View, ESView, V1View } from "./MechanismViews";
 import { Eq } from "../components/Math";
 import { Flow, FNode, FEdge } from "../components/Flow";
 import { Chart, COLORS, axis } from "../components/Chart";
@@ -25,7 +26,7 @@ type PData = {
   budget: Row; headline: Row[]; runtime_rows: Row[];
 };
 
-export function Proposed({ tab }: { tab?: string }) {
+export function Proposed({ tab, sub }: { tab?: string; sub?: string }) {
   const active = TABS.some((t) => t.id === tab) ? tab! : "architecture";
   const q = useApi<PData>("/api/proposed");
   return (
@@ -38,7 +39,7 @@ export function Proposed({ tab }: { tab?: string }) {
       {q.error && <ErrorBox error={q.error} />}
       {q.data && active === "architecture" && <Architecture d={q.data} />}
       {q.data && active === "egecs" && <EGECS d={q.data} />}
-      {q.data && active === "mechanisms" && <Mechanisms d={q.data} />}
+      {q.data && active === "mechanisms" && <Mechanisms d={q.data} sub={sub} />}
       {q.data && active === "stopping" && <Stopping d={q.data} />}
       {q.data && active === "feasibility" && <Feasibility d={q.data} />}
     </div>
@@ -48,14 +49,14 @@ export function Proposed({ tab }: { tab?: string }) {
 /* ------------------------------------------------------------------ architecture */
 const N: FNode[] = [
   { id: "dsde", col: 0, row: 0, kind: "phase", title: "Original DSDE (unchanged)", sub: "N = 20, 1000 FE, θ = 5" },
-  { id: "pool", col: 0, row: 1, title: "DSDE pool", sub: "population + archive routes, re-evaluated at original windows" },
+  { id: "pool", col: 0, row: 1, tone: "rose", title: "DSDE pool", sub: "population + archive routes, re-evaluated at original windows" },
   { id: "seeds", col: 0, row: 2, title: "Seed order: pareto_balanced", sub: "population routes; feasible first; FC / OC / trade-off turns" },
   { id: "next", col: 0, row: 3, kind: "decision", title: "Next seed and not stopped", sub: "sequential schedule" },
-  { id: "bud", col: 0, row: 4, title: "Seed FE share", sub: "min(500, ceil(remaining / seeds left))" },
+  { id: "bud", col: 0, row: 4, tone: "blue", title: "Seed FE share", sub: "min(500, ceil(remaining / seeds left))" },
   { id: "feas", col: 0, row: 5, kind: "decision", title: "Seed evaluator-feasible", sub: "CV = 0 at original windows" },
   { id: "a1", col: 1, row: 5, tone: "sage", title: "A1 route elimination phase", sub: "empty one sortie, re-place its customers" },
   { id: "eg", col: 0, row: 6, tone: "sage", title: "EGECS chain search", sub: "K = 5, depth ≤ 2; A2 + V1 order on feasible seeds" },
-  { id: "ev", col: 0, row: 7, title: "Evaluate candidate (1 FE)", sub: "evaluate_route2 + model check (report)" },
+  { id: "ev", col: 0, row: 7, tone: "blue", title: "Evaluate candidate (1 FE)", sub: "evaluate_route2 + model check (report)" },
   { id: "es", col: 0, row: 8, kind: "decision", tone: "sage", title: "Pareto-ES stop", sub: "3 local ND feasible, or local FE = 1000" },
   { id: "exh", col: 1, row: 3, kind: "io", title: "All seeds done", sub: "stop reason: exhausted" },
   { id: "fin", col: 0, row: 9, kind: "io", title: "Final Pareto set (protocol B)", sub: "DSDE pool + local candidates, evaluator-feasible, (F1, F2) ND" },
@@ -63,14 +64,14 @@ const N: FNode[] = [
 const E: FEdge[] = [
   { from: "dsde", to: "pool" }, { from: "pool", to: "seeds" }, { from: "seeds", to: "next" }, { from: "next", to: "bud", label: "yes" },
   { from: "next", to: "exh", label: "no" }, { from: "bud", to: "feas" }, { from: "feas", to: "a1", label: "yes" }, { from: "feas", to: "eg", label: "no" },
-  { from: "a1", to: "eg", label: "successes → ES" }, { from: "eg", to: "ev" }, { from: "ev", to: "es" }, { from: "es", to: "fin", label: "yes" },
-  { from: "es", to: "eg", via: "left", dashed: true, label: "no" }, { from: "exh", to: "fin", via: "right" },
+  { from: "a1", to: "eg", via: "right", label: "successes → ES" }, { from: "eg", to: "ev" }, { from: "ev", to: "es" }, { from: "es", to: "fin", label: "yes" },
+  { from: "es", to: "eg", via: "left", dashed: true, label: "no" }, { from: "exh", to: "fin", via: "right", off: 26 },
 ];
 
 function Architecture({ d }: { d: PData }) {
   return (
     <div>
-      <Grid cols={2}>
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-x-8">
         <Section title="Why start from DSDE">
           <KV items={[
             ["Observation", "DSDE explores through a 10-gene strategy vector; its only route-level search is a 1-0 relocate inside each sortie. Moves between sorties and satellites, and the removal of whole sorties, are left to the genotype."],
@@ -79,7 +80,7 @@ function Architecture({ d }: { d: PData }) {
             ["What stays the same", "Decoder, evaluator, constraints, θ = 5, protocol B and the final Pareto rule; DSDE code is called as is (baseline_py.run_dsde)."],
           ]} />
         </Section>
-        <Section title="Components and inputs" sources={[d.yaml_source]}>
+        <Section title="Components and inputs" tone="sage" sources={[d.yaml_source]}>
           <DataTable rows={[
             { c: "Original DSDE", in: "instance", out: "population + archive (N = 20)", st: "on, 1000 FE" },
             { c: "A1 route elimination", in: "evaluator-feasible seed", out: "solutions with one sortie fewer (F1 −3.36)", st: "on" },
@@ -89,20 +90,30 @@ function Architecture({ d }: { d: PData }) {
             { c: "Pareto-ES", in: "stream of evaluated candidates", out: "stop signal + local active set", st: "on, target 3" },
             { c: "A3 constraint-guided order", in: "–", out: "–", st: "off" },
             { c: "V2 intra-route F2", in: "–", out: "–", st: "not in the code" },
-          ]} cols={[{ key: "c", label: "Component" }, { key: "in", label: "Input" }, { key: "out", label: "Output" },
+          ]} rowClass={(r) => r.c === "Original DSDE" ? "" : undefined} cols={[{ key: "c", label: "Component", render: (r) => <b className="font-semibold whitespace-nowrap">{r.c}</b> }, { key: "in", label: "Input" }, { key: "out", label: "Output" },
             { key: "st", label: "Final status", render: (r) => r.st.startsWith("on") ? <Tag tone="sage">{r.st}</Tag> : <Tag>{r.st}</Tag> }]} />
         </Section>
-      </Grid>
-      <Section title="Call order (proposed_method/hybrid.py run_hybrid)" sources={[{ path: PM + "hybrid.py", note: "run_hybrid, _egecs_for_seed" }, { path: PM + "route_elimination.py" }, { path: PM + "pareto_es.py" }]}>
-        <Flow nodes={N} edges={E} colW={300} nodeW={262} rowH={72} nodeH={52}
+      </div>
+      <Section title="Call order (proposed_method/hybrid.py run_hybrid)" tone="sage" sources={[{ path: PM + "hybrid.py", note: "run_hybrid, _egecs_for_seed" }, { path: PM + "route_elimination.py" }, { path: PM + "pareto_es.py" }]}>
+        <Flow nodes={N} edges={E} colW={330} nodeW={280} rowH={70} nodeH={52}
           caption="The stopper is shared by all seeds; DSDE routes are registered first and never re-evaluated or counted. A route already seen is skipped without spending FE."
-          legend="sage outline = added by the Proposed Method" />
+          legend={<><Swatch color={COLORS.proposed} label="added by the Proposed Method" /><Swatch color={COLORS.original} label="from Original DSDE" /><Swatch color="#5f8fae" label="budget / evaluation" /></>} />
       </Section>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ EGECS */
+const EG_N: FNode[] = [
+  { id: "g", col: 0, row: 0, tone: "blue", title: "1 · Granular lists", sub: "K = 5 nearest customers; satellites by distance" },
+  { id: "s", col: 1, row: 0, kind: "io", title: "Seed routes", sub: "decoded DSDE solution (never modified)" },
+  { id: "e1", col: 2, row: 0, tone: "sage", title: "2 · Step 1: eject x₁", sub: "insert before / after a granular neighbour" },
+  { id: "e2", col: 3, row: 0, tone: "sage", title: "3 · Step 2 (depth 2)", sub: "eject y from the receiving sortie; insert or open a new sortie" },
+  { id: "o", col: 4, row: 0, tone: "sage", title: "Order (feasible seed)", sub: "A2 per ejected customer; V1 over depth 1" },
+  { id: "ev", col: 4, row: 1, tone: "blue", title: "4 · Evaluate prefix (1 FE)", sub: "new route copy; seen routes skipped" },
+  { id: "es", col: 3, row: 1, kind: "io", title: "5 · Offer to Pareto-ES", sub: "accept / reject; stop signal" },
+];
+const EG_E: FEdge[] = [{ from: "g", to: "s" }, { from: "s", to: "e1" }, { from: "e1", to: "e2" }, { from: "e2", to: "o" }, { from: "o", to: "ev" }, { from: "ev", to: "es" }];
 function EGECS({ d }: { d: PData }) {
   const eg = d.effective.egecs ?? {};
   return (
@@ -110,8 +121,12 @@ function EGECS({ d }: { d: PData }) {
       <Note>Granular neighbourhoods (Toth & Vigo, 2003) restrict moves to a short candidate list of nearby nodes; ejection chains (Glover, 1996)
         build compound moves in which an inserted element pushes out another. EGECS uses both ideas for drone sorties; it is this project's
         own implementation, not a transfer of either method.</Note>
+      <Section title="EGECS in five steps" tone="sage" sources={[{ path: PM + "egecs.py", note: "start_egecs" }, { path: PM + "ejection_chain.py", note: "ChainSearch.iter_moves, insertions, emit" }]}>
+        <Flow nodes={EG_N} edges={EG_E} colW={232} nodeW={206} rowH={84} nodeH={62}
+          caption="Steps as executed by ChainSearch for one seed. Granular lists are built once per instance; only step 4 spends FE." />
+      </Section>
       <Grid cols={2}>
-        <Section title="Granular neighbourhood" sources={[{ path: PM + "granular_search.py" }]}>
+        <Section title="Granular neighbourhood" tone="blue" sources={[{ path: PM + "granular_search.py" }]}>
           <Eq t="\mathcal{N}_K(i) = \{\,K \text{ customers } j \ne i \text{ with the smallest } d_{ij}\,\},\quad \text{ties: smaller id}" />
           <KV items={[
             ["Distances", "benchmark km distances of the decoder (Instance.dis_sc)"],
@@ -121,7 +136,7 @@ function EGECS({ d }: { d: PData }) {
             ["Reduction", "keeps K·|Z| of the |Z|(|Z|−1) directed customer pairs"],
           ]} />
         </Section>
-        <Section title="Chain moves" sources={[{ path: PM + "ejection_chain.py" }, { path: PM + "egecs.py" }]}>
+        <Section title="Chain moves" tone="sage" sources={[{ path: PM + "ejection_chain.py" }, { path: PM + "egecs.py" }]}>
           <ol className="text-[13px] pl-5 m-0 space-y-1">
             <li><b>Step 1</b>: eject a start customer x₁ from its sortie and insert it before or after one of its K granular neighbours (same sortie, another sortie of the same satellite, or a sortie of another satellite).</li>
             <li><b>Step 2</b> (depth 2): eject one customer y from the sortie that just received x₁ and insert it next to one of y's neighbours in another sortie. The last step may instead open a new sortie at one of y's nearest satellites.</li>
@@ -130,7 +145,7 @@ function EGECS({ d }: { d: PData }) {
           </ol>
         </Section>
       </Grid>
-      <Section title="Rules and limits of the final search">
+      <Section title="Rules and limits of the final search" tone="sage">
         <DataTable rows={[
           { r: "Chain depth", v: `${fmt(eg.max_depth)}`, n: "max_depth" },
           { r: "Ejections per step", v: `${fmt(eg.max_ejections_per_step)}`, n: "one customer leaves the receiving sortie" },
@@ -146,12 +161,12 @@ function EGECS({ d }: { d: PData }) {
         ]} cols={[{ key: "r", label: "Rule", width: "220px" }, { key: "v", label: "Final value", width: "140px" }, { key: "n", label: "Meaning" }]} />
         <Sources items={[d.yaml_source, { path: PM + "ejection_chain.py", note: "module docstring" }]} />
       </Section>
-      <Details summary="References for the underlying concepts (verified bibliographic data)">
+      <Disclosure title="References for the underlying concepts" summary="verified bibliographic data: Toth & Vigo (2003), Glover (1996)">
         <ul className="text-[12.5px] m-0 pl-5">
           <li>Toth, P., Vigo, D. (2003). The granular tabu search and its application to the vehicle-routing problem. <i>INFORMS Journal on Computing</i> 15(4), 333–346.</li>
           <li>Glover, F. (1996). Ejection chains, reference structures and alternating path methods for traveling salesman problems. <i>Discrete Applied Mathematics</i> 65, 223–253.</li>
         </ul>
-      </Details>
+      </Disclosure>
     </div>
   );
 }
@@ -189,41 +204,50 @@ const MECHS: Mech[] = [
   ] },
 ];
 
-function Mechanisms({ d }: { d: PData }) {
-  const [sel, setSel] = useState("A1");
+function Mechanisms({ d, sub }: { d: PData; sub?: string }) {
+  const sel = MECHS.some((x) => x.id === sub) ? sub! : "A1";
   const m = MECHS.find((x) => x.id === sel)!;
   const a1 = d.a1;
   return (
     <div>
-      <div className="flex gap-0 mb-3 border border-graphite-2 w-fit" role="radiogroup" aria-label="Mechanism">
-        {MECHS.map((x) => <button key={x.id} role="radio" aria-checked={sel === x.id} onClick={() => setSel(x.id)}
-          className={`px-4 py-1.5 text-[13px] cursor-pointer ${sel === x.id ? "bg-sage text-white" : "bg-panel hover:bg-nav"}`}>{x.name}</button>)}
+      <div className="flex gap-0 mb-4 border border-sage w-fit" role="radiogroup" aria-label="Mechanism">
+        {MECHS.map((x) => <button key={x.id} role="radio" aria-checked={sel === x.id} onClick={() => go("proposed", "mechanisms", x.id)}
+          className={`px-4 py-1.5 text-[13.5px] cursor-pointer ${sel === x.id ? "bg-sage text-white font-semibold" : "bg-panel text-graphite hover:bg-nav"}`}>{x.name}</button>)}
       </div>
-      <Grid cols={2}>
-        <Section title={m.name} sources={[{ path: PM + (sel === "A1" ? "route_elimination.py" : "ejection_chain.py"), note: sel === "A1" ? "module docstring" : `rule ${sel === "A2" ? "B" : "D"}` }, { path: PM + "oc_estimate.py" }]}>
-          <KV items={m.rows} />
+      <p className="text-[13.5px] mb-2 max-w-[1050px]"><b>{m.name}.</b> {m.rows[0][1]}</p>
+      <Disclosure title={`${m.id} rules in detail`} summary={m.rows.slice(1).map((r) => r[0]).join(" · ")} tone="sage"
+        id={`rules-${m.id}`}>
+        <KV items={m.rows} />
+        <Sources items={[{ path: PM + (sel === "A1" ? "route_elimination.py" : "ejection_chain.py"), note: sel === "A1" ? "module docstring" : `rule ${sel === "A2" ? "B" : "D"}` }, { path: PM + "oc_estimate.py" }]} />
+      </Disclosure>
+      <div className="mt-4">
+        {sel === "A1" && <A1View />}
+        {sel === "A2" && <A2View />}
+        {sel === "V1" && <V1View />}
+      </div>
+      {sel === "A1" && <Grid cols={2}>
+        <Section title="A1 in the benchmark (group C, Proposed runs)" sources={[a1.source, d.a1_validation.source]}>
+          <DataTable rows={[
+            { k: "Elimination attempts (each = one target sortie)", v: fmt(a1.attempts) },
+            { k: "FE spent by the A1 phase", v: fmt(a1.elimination_fe) },
+            { k: "Successful eliminations", v: `${fmt(a1.successful_eliminations)} (${pct((100 * a1.successful_eliminations) / a1.attempts, 2)} of attempts)` },
+            { k: "Runs with ≥ 1 success", v: frac(a1.runs_with_success, a1.runs) },
+            { k: "Final Pareto points from an elimination", v: fmt(a1.points_from_elimination) },
+            { k: "… re-validated by D5 (evaluator + model)", v: `${fmt(d.a1_validation.pass_after)} / ${fmt(d.a1_validation.rows)} PASS` },
+          ]} cols={[{ key: "k", label: "Measure" }, { key: "v", label: "Value", num: true }]} />
         </Section>
-        <div>
-          {sel === "A1" && <Section title="A1 in the benchmark (group C, Proposed runs)" sources={[a1.source, d.a1_validation.source]}>
-            <DataTable rows={[
-              { k: "Elimination attempts (each = one target sortie)", v: fmt(a1.attempts) },
-              { k: "FE spent by the A1 phase", v: fmt(a1.elimination_fe) },
-              { k: "Successful eliminations", v: `${fmt(a1.successful_eliminations)} (${pct((100 * a1.successful_eliminations) / a1.attempts, 2)} of attempts)` },
-              { k: "Runs with ≥ 1 success", v: frac(a1.runs_with_success, a1.runs) },
-              { k: "Final Pareto points from an elimination", v: fmt(a1.points_from_elimination) },
-              { k: "… re-validated by D5 (evaluator + model)", v: `${fmt(d.a1_validation.pass_after)} / ${fmt(d.a1_validation.rows)} PASS` },
-            ]} cols={[{ key: "k", label: "Measure" }, { key: "v", label: "Value", num: true }]} />
-            <Note kind="warn">Attempts and successes are counted by the A1 phase. The chain-rule counter <code>routes_removed</code> of the EGECS statistics counts
-              sorties removed by any evaluated chain candidate, feasible or not, and is not a count of successful eliminations. The D2 records keep
-              only final solutions, so the before-solutions of these {fmt(a1.points_from_elimination)} points are not stored (DR26).</Note>
-          </Section>}
-          {sel !== "A1" && <Section title="Evidence available">
-            <Note kind="limit">No controlled experiment isolates the individual effect of {sel}: the final runs use A1, A2 and V1 together, and the
-              per-operation effect of the ordering is not stored (DR26). The development comparisons are summarised in Ablation Analysis (UI-2).
-              No individual gain is attributed to {sel} here.</Note>
-          </Section>}
-        </div>
-      </Grid>
+        <Section title="Counter meanings">
+          <Note kind="warn">Attempts and successes are counted by the A1 phase. The chain-rule counter <code>routes_removed</code> of the EGECS statistics counts
+            sorties removed by any evaluated chain candidate, feasible or not, and is not a count of successful eliminations. The D2 records keep
+            only final solutions, so the before-solutions of these {fmt(a1.points_from_elimination)} points are not stored (DR26); the 12 before / after
+            records above and below come from the seeds 1–6 development runs (D7/D8).</Note>
+        </Section>
+      </Grid>}
+      {sel !== "A1" && <Section title="Evidence available">
+        <Note kind="limit">There are no per-operation records and no controlled experiment for {sel}: the final runs use A1, A2 and V1 together,
+          and the effect of the ordering on individual operations is not stored (DR26). The example above is an Illustrative Example computed
+          on request, not an ablation. The development comparisons are summarised in Ablation Analysis (UI-2). No individual gain is attributed to {sel} here.</Note>
+      </Section>}
       {sel === "A1" && <A1Examples d={d} />}
     </div>
   );
@@ -245,7 +269,7 @@ function A1Examples({ d }: { d: PData }) {
     };
   }, [d]);
   return (
-    <Section title="Recorded before / after eliminations (seeds 1–6 development records)" sources={[d.a1_examples_source]}>
+    <Section title="Recorded before / after eliminations (seeds 1–6 development records)" tone="sage" sources={[d.a1_examples_source]}>
       <Grid cols={2}>
         <DataTable dense rows={d.a1_examples} cols={[
           { key: "a1_id", label: "ID" }, { key: "instance", label: "Instance" }, { key: "seed", label: "Seed", num: true },
@@ -255,7 +279,7 @@ function A1Examples({ d }: { d: PData }) {
           { key: "after_in_final_pareto", label: "After in final front", render: (r) => r.after_in_final_pareto ? "yes" : "no" }]} />
         <div>
           <Chart option={opt} height={300} label="A1 eliminations: before and after in objective space" />
-          <p className="text-[12px] text-ink-3">Each segment joins a base solution (right, higher F1) and its eliminated solution. F1 always falls by one
+          <p className="text-[12.5px] text-ink-2">Each segment joins a base solution (right, higher F1) and its eliminated solution. F1 always falls by one
             sortie's cost; F2 rises in {d.a1_examples.filter((r) => r.f2_after > r.f2_before).length} of {d.a1_examples.length} cases (trade-off, not a dominance gain).</p>
         </div>
       </Grid>
@@ -273,7 +297,7 @@ function Stopping({ d }: { d: PData }) {
     xAxis: { type: "value", max: 2000, ...axis("Function evaluations (FE)") },
     yAxis: { type: "category", data: ["Proposed (measured mean)", "Proposed (maximum)", "Original DSDE"], axisLabel: { color: COLORS.ink2 }, axisLine: { lineStyle: { color: "#9aa09c" } } },
     series: [
-      { name: "DSDE FE", type: "bar", stack: "fe", barWidth: 16, itemStyle: { color: COLORS.graphite }, data: [b.dsde_fe, b.dsde_fe, b.original_fe] },
+      { name: "DSDE FE", type: "bar", stack: "fe", barWidth: 16, itemStyle: { color: COLORS.original }, data: [b.dsde_fe, b.dsde_fe, b.original_fe] },
       { name: "Local FE", type: "bar", stack: "fe", barWidth: 16, itemStyle: { color: COLORS.proposed }, data: [b.measured_local_fe_mean, b.local_fe_budget, 0] },
     ],
   }), [b]);
@@ -281,7 +305,7 @@ function Stopping({ d }: { d: PData }) {
   return (
     <div>
       <Grid cols={2}>
-        <Section title="FE budget" sources={[d.yaml_source, es.source]}>
+        <Section title="FE budget" tone="blue" sources={[d.yaml_source, es.source]}>
           <DataTable rows={[
             { k: "Original DSDE", v: `${b.original_fe} FE`, n: "N = 20, 100 generations" },
             { k: "Proposed — DSDE phase", v: `${b.dsde_fe} FE`, n: "dsde_fraction 0.5 of the total" },
@@ -292,7 +316,7 @@ function Stopping({ d }: { d: PData }) {
           ]} cols={[{ key: "k", label: "Item" }, { key: "v", label: "Value", num: true }, { key: "n", label: "Note" }]} />
           <Chart option={bars} height={170} label="FE budget of the two methods" />
         </Section>
-        <Section title="Stopping rule (pareto_es.py)" sources={[{ path: PM + "pareto_es.py" }]}>
+        <Section title="Stopping rule (pareto_es.py)" tone="sage" sources={[{ path: PM + "pareto_es.py" }]}>
           <ol className="text-[13px] pl-5 m-0 space-y-1">
             <li>Same route as an earlier candidate → <i>duplicate_route</i>; not evaluated, no budget.</li>
             <li>Evaluate (one FE).</li>
@@ -307,7 +331,8 @@ function Stopping({ d }: { d: PData }) {
             set. Reaching the target is therefore not the same as adding 3 points to the final Pareto set.</Note>
         </Section>
       </Grid>
-      <Section title={`Stop reasons in the benchmark (group C, ${es.runs} Proposed runs)`} sources={[es.source]}>
+      <ESView />
+      <Section title={`Stop reasons in the benchmark (group C, ${es.runs} Proposed runs)`} tone="sage" sources={[es.source]}>
         <DataTable rows={Object.entries(es.by_reason).map(([k, v]) => ({ reason: k, ...v }) as Row)} cols={[
           { key: "reason", label: "Stop reason" }, { key: "runs", label: "Runs", render: (r) => frac(r.runs, es.runs) },
           { key: "local_fe_mean", label: "Mean local FE", num: true, digits: 1 }, { key: "total_fe_mean", label: "Mean total FE", num: true, digits: 1 },
@@ -358,7 +383,7 @@ function Feasibility({ d }: { d: PData }) {
           { key: "value", label: "Value", render: (r) => String(r.value) }, { key: "note", label: "Note" }]} />
       </Section>
       <Grid cols={2}>
-        <Section title="Strengths">
+        <Section title="Strengths" tone="sage">
           <ul className="text-[13px] m-0 pl-5 space-y-1">
             {f2 && <li>F2 lower in {f2.wins} of {f2.n_pairs_eligible} both-feasible seed pairs ({f2.ties} ties); significant after Holm correction (group C).</li>}
             <li>More non-dominated feasible solutions per run and lower minimum CV (significant).</li>
@@ -366,9 +391,9 @@ function Feasibility({ d }: { d: PData }) {
             <li>DSDE, evaluator and feasibility rule unchanged; every accepted solution re-validated against the model.</li>
           </ul>
         </Section>
-        <Section title="Limitations">
+        <Section title="Limitations" tone="rose">
           <ul className="text-[13px] m-0 pl-5 space-y-1">
-            {feas && <li>Feasibility rate not improved: {pct(100 * feas.orig_mean_pairs, 1)} vs {pct(100 * feas.prop_mean_pairs, 1)} of runs (not significant).</li>}
+            {feas && <li>{feasSentence(feas)}</li>}
             <li>F1, HV and IGD+ differences not significant; A1 lowers F1 but often raises F2.</li>
             <li>A1, A2 and V1 act only on evaluator-feasible seeds; infeasible runs depend on the plain CV-reducing search.</li>
             <li>Individual effects of A2 and V1 are not isolated by a controlled experiment.</li>

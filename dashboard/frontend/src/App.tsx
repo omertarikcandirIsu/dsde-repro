@@ -21,7 +21,7 @@ export default function App() {
     case "overview": body = <Overview />; break;
     case "problem": body = <Problem tab={r.tab} />; break;
     case "dsde": body = <OriginalDSDE tab={r.tab} />; break;
-    case "proposed": body = <Proposed tab={r.tab} />; break;
+    case "proposed": body = <Proposed tab={r.tab} sub={r.sub} />; break;
     default: body = item ? <Planned item={item} /> : <PageHeader title="Page not found" />;
   }
   return <Shell page={r.page}><ErrorBoundary resetKey={`${r.page}/${r.tab ?? ""}`}><Suspense fallback={<Loading what="page" />}>{body}</Suspense></ErrorBoundary></Shell>;

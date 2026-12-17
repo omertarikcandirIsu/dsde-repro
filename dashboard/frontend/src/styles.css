@@ -2,19 +2,26 @@
 @import "katex/dist/katex.min.css";
 
 @theme {
+  /* UI-1 refinement palette */
   --color-graphite: #303634;
-  --color-graphite-2: #454c49;
-  --color-sage: #567b67;
-  --color-sage-dark: #44634f;
-  --color-rose: #c38d96;
-  --color-rose-dark: #a06b75;
-  --color-paper: #f5f3ed;
+  --color-graphite-2: #4a514e;
+  --color-sage: #3d7660;          /* Forest Sage: Proposed Method, active states */
+  --color-sage-dark: #2d5a49;
+  --color-sage-bg: #e4ede7;
+  --color-rose: #ba6d8b;          /* Dusty Rose: Original DSDE, comparisons */
+  --color-rose-dark: #8e4a66;     /* text-safe rose */
+  --color-rose-bg: #f4e6ec;
+  --color-blue: #a8c7db;          /* Baby Blue: auxiliary technical components */
+  --color-blue-dark: #2c5470;     /* text-safe blue */
+  --color-blue-bg: #e6eff5;
+  --color-paper: #f5f3ed;         /* Off White work area */
   --color-panel: #fbfaf6;
-  --color-nav: #e7e9e2;
-  --color-line: #d9d8cf;
-  --color-ink: #262b29;
-  --color-ink-2: #545b57;
-  --color-ink-3: #7c827e;
+  --color-nav: #dce6de;           /* Light Sage: left menu, light panels */
+  --color-nav-2: #c9d8cd;
+  --color-line: #d6d6cc;
+  --color-ink: #222725;
+  --color-ink-2: #474e4a;
+  --color-ink-3: #636a66;
   /* semantic states (never used for series identity) */
   --color-ok: #2f6b45;
   --color-ok-bg: #e3efe6;
@@ -37,7 +44,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { color: var(--color-graphite); font-weight: 600; margin: 0; }
+h1, h2, h3, h4 { color: var(--color-graphite); font-weight: 650; margin: 0; }
 p { margin: 0; }
 code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
 a { color: var(--color-sage-dark); }
@@ -45,18 +52,24 @@ a { color: var(--color-sage-dark); }
 
 table.sci { border-collapse: collapse; width: 100%; font-size: 13px; }
 table.sci th {
-  text-align: left; font-weight: 600; color: var(--color-ink-2);
-  border-bottom: 1px solid var(--color-graphite-2); padding: 5px 10px 5px 0; white-space: nowrap;
-  font-size: 12px;
+  text-align: left; font-weight: 600; color: var(--color-graphite);
+  background: var(--color-nav); border-bottom: 2px solid var(--color-sage);
+  padding: 6px 10px; white-space: nowrap; font-size: 12px;
 }
-table.sci td { border-bottom: 1px solid var(--color-line); padding: 5px 10px 5px 0; vertical-align: top; }
+table.sci.rose th { background: var(--color-rose-bg); border-bottom-color: var(--color-rose); }
+table.sci.blue th { background: var(--color-blue-bg); border-bottom-color: var(--color-blue); }
+table.sci td { border-bottom: 1px solid var(--color-line); padding: 5px 10px; vertical-align: top; }
 table.sci td.num, table.sci th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-table.sci tbody tr:hover td { background: #efeee7; }
+table.sci tbody tr:hover td { background: #eef2ec; }
+table.sci tr.sel td { background: var(--color-sage-bg); }
 
-details.tech > summary { cursor: pointer; list-style: none; }
-details.tech > summary::-webkit-details-marker { display: none; }
-details.tech > summary .chev { transition: transform 0.12s; display: inline-block; }
-details.tech[open] > summary .chev { transform: rotate(90deg); }
+details.tech > summary, details.disc > summary { cursor: pointer; list-style: none; }
+details.tech > summary::-webkit-details-marker, details.disc > summary::-webkit-details-marker { display: none; }
+details.tech > summary .chev, details.disc > summary .chev { transition: transform 0.12s; display: inline-block; }
+details.tech[open] > summary .chev, details.disc[open] > summary .chev { transform: rotate(90deg); }
+details.disc > summary:hover { filter: brightness(0.97); }
+details.disc > summary { overflow-x: auto; }
+.eq-scroll { overflow-x: auto; max-width: 100%; }
 
 .katex { font-size: 1.04em; }
 .katex-display { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }

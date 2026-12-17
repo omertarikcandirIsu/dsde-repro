@@ -6,7 +6,7 @@ import { SVGRenderer } from "echarts/renderers";
 
 echarts.use([BarChart, LineChart, ScatterChart, GridComponent, LegendComponent, TooltipComponent, MarkLineComponent, SVGRenderer]);
 
-export const COLORS = { proposed: "#567B67", original: "#C38D96", ink: "#262b29", ink2: "#545b57", grid: "#e2e1d9", graphite: "#303634" };
+export const COLORS = { proposed: "#3D7660", original: "#BA6D8B", blue: "#A8C7DB", blueDark: "#2C5470", ink: "#222725", ink2: "#474e4a", grid: "#e2e1d9", graphite: "#303634" };
 
 export const BASE = {
   textStyle: { fontFamily: "Inter, IBM Plex Sans, Segoe UI, system-ui, sans-serif", fontSize: 12, color: COLORS.ink2 },

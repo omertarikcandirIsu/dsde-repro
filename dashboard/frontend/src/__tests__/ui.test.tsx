@@ -51,3 +51,53 @@ describe("model content", () => {
     }
   });
 });
+
+/* ---------------------------------------------------------------- UI-1 refinement */
+import { fireEvent } from "@testing-library/react";
+import { Disclosure, Sources } from "../components/ui";
+import { feasSentence } from "../lib/format";
+import { parse } from "../lib/router";
+import { CATEGORY_MEANING } from "../content/model";
+
+describe("progressive disclosure", () => {
+  it("keeps the header and summary visible when closed and toggles with one click", () => {
+    render(<Disclosure title="Battery & energy" summary="E = 550 Wh"><p>full table</p></Disclosure>);
+    const det = screen.getByText("Battery & energy").closest("details")!;
+    expect(det.open).toBe(false);
+    expect(screen.getByText("E = 550 Wh")).toBeTruthy();
+    fireEvent.click(screen.getByText("Battery & energy").closest("summary")!);
+    expect(det.open).toBe(true);
+    expect(screen.getByText("full table")).toBeTruthy();
+  });
+  it("lets several panels be open at once and uses native, keyboard-focusable summaries", () => {
+    render(<>{["A", "B", "C"].map((t) => <Disclosure key={t} title={t} open><p>{t} body</p></Disclosure>)}</>);
+    const all = Array.from(document.querySelectorAll("details"));
+    expect(all.length).toBe(3);
+    expect(all.every((d) => d.open)).toBe(true);
+    expect(all.every((d) => d.querySelector(":scope > summary"))).toBe(true); // <summary> is focusable; Enter/Space toggle natively
+  });
+  it("puts source paths behind a collapsed Source details line", () => {
+    render(<Sources items={[{ path: "artifacts/x.csv" }, { path: "baseline_py/routing.py", note: "evaluate_route2" }]} />);
+    const det = screen.getByText("Source details").closest("details")!;
+    expect(det.open).toBe(false);
+    expect(screen.getByText("(2)")).toBeTruthy();
+  });
+});
+
+describe("refinement content", () => {
+  it("states the feasibility result with the required wording", () => {
+    expect(feasSentence({ orig_mean_pairs: 0.3905160390516039, prop_mean_pairs: 0.37796373779637377, significant_holm: false }))
+      .toBe("The overall feasibility rate decreased from 39.1% to 37.8%; the difference was not statistically significant.");
+  });
+  it("routes mechanism views by a third hash segment", () => {
+    expect(parse("#/proposed/mechanisms/A2")).toEqual({ page: "proposed", tab: "mechanisms", sub: "A2" });
+    expect(parse("#/overview")).toEqual({ page: "overview", tab: undefined, sub: undefined });
+  });
+  it("keeps all constraint groups, each with a meaning, and every constraint assigned", () => {
+    expect(CATEGORIES.length).toBe(9);
+    for (const c of CATEGORIES) expect(CATEGORY_MEANING[c].length).toBeGreaterThan(10);
+    expect(CONSTRAINTS.every((c) => (CATEGORIES as readonly string[]).includes(c.cat))).toBe(true);
+    const eqs = new Set(CONSTRAINTS.flatMap((c) => c.eqs.map((e) => e.n)));
+    expect(eqs.size).toBeGreaterThanOrEqual(CONSTRAINTS.length);
+  });
+});

@@ -1,7 +1,7 @@
-# Content source map — UI-1
+# Content source map — UI-1 (with UI-1 Refinement)
 
 Which file backs which part of each page. Paths are repository-relative. Every page section also shows its sources
-in a "SOURCE" line under the section.
+in a collapsed "Source details" line under the section (UI-1 Refinement; the paths are unchanged).
 
 Kinds of content:
 - **record**: a stored experiment / validation value, shown as stored.
@@ -84,6 +84,11 @@ Kinds of content:
 | A1 D5 validation | `D5_constraint_validation/final_d2/a1_elimination_validation.csv` | record |
 | A1 before / after examples | `D8_technical_visualizations/final_extended/technical_data/a1_technical.csv` (seeds 1–6 records) | record |
 | A2 / V1 evidence | DR26 (`discrepancy_register.csv`): no per-mechanism effect stored | record |
+| EGECS five-step flow | `proposed_method/egecs.py` (`start_egecs`), `ejection_chain.py` (`ChainSearch.iter_moves`, `insertions`, `emit`) | code |
+| A1 before / after map and attempts (`#/proposed/mechanisms/A1`) | `backend/app/mechanisms.py::a1` runs `RouteEliminator.run` (final configuration from `final_config.yaml`) on a stored before-solution of `D7_route_simulation/figure_data/a1_records.json`; geometry from D7 `instances.json.gz`. Replay equals the stored after-solution for all 12 records (test) | illustrative |
+| A2 candidate ranking (`…/A2`) | `mechanisms.py::a2`: `ChainSearch.insertions` places, `_load_energy_order` key, `sortie_max_load`, `route_validation.load_profile`, `oc_estimate` flag / ΔF2; places within K2 evaluated once with `evaluate_route_candidate` for comparison | illustrative |
+| V1 global order (`…/V1`) | `mechanisms.py::v1`: depth-1 level of `ChainSearch` ordered by `_f2_key`; first 12 of the plain and the V1 order evaluated once each | illustrative |
+| Pareto-ES replay (`#/proposed/stopping`) | `mechanisms.py::es`: per-seed flow of `run_hybrid` (A1 phase, `start_egecs` with A2 + V1) into a real `ParetoEarlyStopper` (final ES settings); only the base route registered as known; capped at 500 FE | illustrative |
 | FE budget | `final_config.yaml`; measured means from D2 summaries | code / derived |
 | Stopping rule | `proposed_method/pareto_es.py` | code |
 | Stop reasons by reason / level | D2 run summaries (`es_stop_reason`, `local_fe`, `unused_fe`, final points from local search) | derived |
@@ -92,3 +97,17 @@ Kinds of content:
 | K2 exception | `D5_constraint_validation/addendum_k2_exclusion/summary.md`, `before_after_summary.csv` (changed rows only) | record |
 | Final configuration table | `D9_research_closure/tables/final_configuration.csv` | record |
 | Strengths / limitations | `master_results.csv` (values inserted from data); `limitations_register.csv`; DR26 | record |
+
+## UI-1 Refinement — what changed in presentation only
+
+- Palette: Graphite `#303634` (top bar, headings), Forest Sage `#3D7660` (Proposed Method, active states),
+  Dusty Rose `#BA6D8B` (Original DSDE, comparisons), Baby Blue `#A8C7DB` (technical components, decisions, satellites),
+  Off White `#F5F3ED` (work area), Light Sage `#DCE6DE` (navigation, light panels).
+- Progressive disclosure (`components/ui.tsx::Disclosure`, native `<details>`): notation, parameter groups, each
+  constraint, each DSDE mechanism, algorithm-parameter groups, source paths, long notes. Nothing was removed; closed
+  headers show a summary of key values.
+- Physical parameters regrouped (Vehicle capacities, Vehicle speeds, Battery & energy, Time & loading, Cost parameters,
+  Other) with a `purpose` column (`backend/app/params.py`); values and paper / code distinction unchanged.
+- Constraint groups renamed for display with a one-line operational meaning (`content/model.ts::CATEGORY_MEANING`); the
+  same nine groups and the same members as in UI-1, all of Eq. 1–44 kept.
+- Overview: key-result facts and the exact feasibility sentence; the same tables behind disclosures.

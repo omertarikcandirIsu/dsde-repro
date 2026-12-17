@@ -22,3 +22,11 @@ export function pct(v: unknown, digits = 2): string {
 export function frac(n: number, d: number): string {
   return d ? `${n}/${d} (${((100 * n) / d).toFixed(1)} %)` : NA;
 }
+
+/** Exact wording required for the headline feasibility result (values from the D6 verified comparison). */
+export function feasSentence(r: Record<string, any>) {
+  const a = (Math.round(1000 * r.orig_mean_pairs) / 10).toFixed(1), b = (Math.round(1000 * r.prop_mean_pairs) / 10).toFixed(1);
+  const dir = r.prop_mean_pairs < r.orig_mean_pairs ? "decreased" : "increased";
+  return `The overall feasibility rate ${dir} from ${a}% to ${b}%; the difference was ${r.significant_holm ? "" : "not "}statistically significant.`;
+}
+

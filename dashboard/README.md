@@ -51,7 +51,8 @@ dashboard/
     content/model.ts          paper notation, Eq. (1)–(44) in LaTeX
     pages/                    Overview, Problem, OriginalDSDE, Proposed, Planned
     __tests__/ui.test.tsx     frontend tests (vitest)
-  docs/screenshots/           browser screenshots of the UI-1 pages
+  docs/screenshots/           browser screenshots of the UI-1 pages (refinement/: 1440 × 900 set)
+  scripts/screenshots.mjs     dev-only screenshot script (headless Chrome)
   content_source_map.md       which file backs which part of each page
 ```
 
@@ -67,6 +68,8 @@ dashboard/
 | `GET /api/tables/{name}` | one D9 table (`master_results`, `discrepancy_register`, `model_code_mapping`, …) |
 | `GET /api/solutions/{id}` | one D7 solution (routes, sorties, metrics) + instance geometry |
 | `GET /api/decode/instances`, `POST /api/decode` | illustrative decode of a genotype (15-customer instances only) |
+| `GET /api/mechanisms/bases` | the 12 stored A1 before-solutions used as bases for the mechanism examples |
+| `GET /api/mechanisms/{a1,a2,v1,es}/{A1-n}` | Illustrative Example computed with the real `proposed_method` code (A1 replay, A2 order of one ejected customer `?customer=`, V1 order, Pareto-ES replay); ≈ 10–300 ms, cached |
 | `GET /api/index/status` | D2 index state |
 
 ## Data sources
@@ -129,11 +132,23 @@ The backend tests check:
 - A1 attempts and successes stay distinct;
 - ES stop reasons add up to the number of runs;
 - θ = 0 is read from the branch;
-- decode demo inputs are validated.
+- decode demo inputs are validated;
+- (refinement, `test_mechanisms.py`) the A1 replay reproduces all 12 stored after-solutions, the A2 and V1 orders equal the
+  code's sort keys, places over K2 are never evaluated, the Pareto-ES replay follows the stopper rules, and parameters
+  carry their group and purpose.
 
 The frontend tests check:
 - N/A formatting;
 - the fixed navigation order;
 - that exactly the four UI-1 sections are built;
 - that the table renders N/A cells;
-- that every constraint parses in KaTeX.
+- that every constraint parses in KaTeX;
+- (refinement) disclosure panels: closed headers keep their summary, one click opens, several stay open, native
+  `<summary>` (keyboard), sources collapsed; the exact feasibility sentence; `#/page/tab/sub` routing; the nine
+  constraint groups with meanings.
+
+Real-resolution screenshots (1440 × 900, headless Chrome over the DevTools protocol, no npm dependency):
+
+```bash
+node dashboard/scripts/screenshots.mjs dashboard/docs/screenshots/refinement
+```

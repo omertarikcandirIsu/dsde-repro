@@ -11,9 +11,9 @@ function NavLink({ item, active, collapsed }: { item: NavItem; active: boolean; 
     <button onClick={() => go(item.id)} title={planned ? `${item.label} — planned for UI-${item.stage}` : item.label}
       aria-current={active ? "page" : undefined}
       className={`w-full text-left flex items-center justify-between gap-2 px-4 py-[5px] text-[13px] cursor-pointer border-l-[3px] ${
-        active ? "border-sage bg-[#dadfd6] text-graphite font-semibold" : "border-transparent hover:bg-[#dde0d8]"} ${planned ? "text-ink-3" : "text-ink"}`}>
+        active ? "border-graphite bg-sage text-white font-semibold" : "border-transparent hover:bg-nav-2"} ${active ? "" : planned ? "text-ink-3" : "text-ink"}`}>
       <span className="truncate">{collapsed ? item.label.split(" ").map((w) => w[0]).join("") : item.label}</span>
-      {!collapsed && planned && <span className="text-[10px] text-ink-3">UI-{item.stage}</span>}
+      {!collapsed && planned && <span className={`text-[10px] ${active ? "text-white" : "text-ink-3"}`}>UI-{item.stage}</span>}
     </button>
   );
 }
@@ -46,11 +46,11 @@ export function Shell({ page, children }: { page: string; children: ReactNode })
           className="text-[12px] text-[#d9d8cf] hover:text-white cursor-pointer border border-graphite-2 px-2 py-0.5">{full ? "Exit full screen" : "Full screen"}</button>
       </header>
       <div className="flex-1 flex min-h-0">
-        <aside className={`${collapsed ? "w-14" : "w-60"} shrink-0 bg-nav border-r border-line flex flex-col overflow-y-auto transition-[width] duration-100`}>
+        <aside className={`${collapsed ? "w-14" : "w-60"} shrink-0 bg-nav border-r border-nav-2 flex flex-col overflow-y-auto transition-[width] duration-100`}>
           <nav className="flex-1 py-2" aria-label="Main">
             {NAV.map((g) => (
               <div key={g.label} className="mb-2">
-                {!collapsed && <div className="px-4 pt-2 pb-1 text-[10.5px] tracking-[0.08em] uppercase text-ink-3 font-semibold">{g.label}</div>}
+                {!collapsed && <div className="px-4 pt-2 pb-1 text-[10.5px] tracking-[0.08em] uppercase text-sage-dark font-bold">{g.label}</div>}
                 {collapsed && <div className="mx-3 my-1.5 border-t border-line" />}
                 {g.items.map((it) => <NavLink key={it.id} item={it} active={page === it.id} collapsed={collapsed} />)}
               </div>
