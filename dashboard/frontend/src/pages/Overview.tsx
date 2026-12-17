@@ -46,7 +46,7 @@ export function Overview() {
           (2E-VRPLDTW): reproduction of the published DSDE algorithm and a hybrid local-search extension.</>}
         scope="Main study: θ = 5, protocol B (original time windows)" />
 
-      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-4 text-[13.5px]">
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-5 px-4 py-2.5 border border-line rounded bg-white text-[13.5px]">
         <span className="font-medium">ENS001 · Team 5</span>
         {TEAM.map(([name, dept]) => (
           <span key={name}><span className="font-medium">{name}</span> <span className="text-ink-2">— {dept}</span></span>
