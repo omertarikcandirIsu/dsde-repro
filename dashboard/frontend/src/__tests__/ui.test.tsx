@@ -3,7 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { fmt, frac, pct, NA } from "../lib/format";
 import { NAV, FOOTER_NAV, BUILT_STAGE } from "../lib/nav";
 import { DataTable } from "../components/ui";
-import { CONSTRAINTS, CATEGORIES } from "../content/model";
+import { CONSTRAINTS, CATEGORIES, OBJECTIVES } from "../content/model";
 import katex from "katex";
 
 afterEach(cleanup);
@@ -49,6 +49,14 @@ describe("model content", () => {
       expect(CATEGORIES).toContain(c.cat);
       for (const e of c.eqs) expect(() => katex.renderToString(e.t, { throwOnError: true })).not.toThrow();
     }
+  });
+  it("shows every paper equation 1–44 exactly once", () => {
+    const nums: number[] = [];
+    for (const e of [...OBJECTIVES, ...CONSTRAINTS.flatMap((c) => c.eqs)]) {
+      const [a, b] = e.n.split("–").map(Number);
+      for (let i = a; i <= (b ?? a); i++) nums.push(i);
+    }
+    expect([...nums].sort((x, y) => x - y)).toEqual(Array.from({ length: 44 }, (_, i) => i + 1));
   });
 });
 

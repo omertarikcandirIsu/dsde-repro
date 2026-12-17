@@ -1,6 +1,6 @@
 /**
  * Mathematical model of 2E-VRPLDTW as stated in Article_2 (Fan Yu et al., TRE 217, 2027), Section 3,
- * Tables 2–3 and Eq. (1)–(41), transcribed to LaTeX. Constraint ids follow
+ * Tables 2–3 and Eq. (1)–(41), plus the CMOP form and feasibility definition of §4, Eq. (42)–(44), transcribed to LaTeX. Constraint ids follow
  * artifacts/stage_d/D5_constraint_validation/mathematical_constraint_inventory.csv, which the page joins
  * with the D9 model–code mapping at run time.
  */
@@ -134,6 +134,8 @@ export const CONSTRAINTS: Constraint[] = [
     meaning: "Truck leave and arrival times along the first-echelon path.", params: "f_v, \\sigma_i" },
   { id: "C25", cat: CATEGORIES[7], eqs: [{ n: "25", t: "t^{u,L}_s \\ge t^{v,A}_s + \\sigma_s + \\theta\\sum_{z\\in Z_d} n^u_z - M_T\\Big(2 - m^v_s - \\sum_{z} q^u_{sz}\\Big)" }],
     meaning: "A drone leaves its launch satellite only after the truck has arrived, been handled and the drone's delivery parcels are prepared.", params: "\\theta, \\sigma_s" },
+  { id: "CMOP42", cat: CATEGORIES[8], eqs: [{ n: "42", t: "\\min\\ \\mathbf{F}(\\mathbf{x}) = \\big(f_1(\\mathbf{x}), \\dots, f_M(\\mathbf{x})\\big)^{T},\\ \\mathbf{x}\\in\\Omega,\\qquad \\text{s.t.}\\ \\begin{cases} g_i(\\mathbf{x}) \\le 0, & i = 1,\\dots,p\\\\ h_j(\\mathbf{x}) = 0, & j = 1,\\dots,q\\\\ L_k \\le x_k \\le U_k, & k = 1,\\dots,D \\end{cases}" }],
+    meaning: "The model is handled as a general constrained multi-objective problem (§4): objectives, inequality, equality and bound constraints. A definition, not a checked constraint (no D5 row)." },
   { id: "CV43-44", cat: CATEGORIES[8], eqs: [
     { n: "43", t: "CV(\\mathbf{x}) = \\sum_{i=1}^{p}\\max(g_i(\\mathbf{x}),0) + \\sum_{j=1}^{q}\\max(0, |h_j(\\mathbf{x})| - \\delta)" },
     { n: "44", t: "\\mathbb{FR} = \\{\\mathbf{x} \\mid CV(\\mathbf{x}) = 0\\}" }],

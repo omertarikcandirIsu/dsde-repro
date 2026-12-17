@@ -38,7 +38,7 @@ Kinds of content:
 | Stored solution map | `D7 …/simulation_data/solutions.json.gz` + `instances.json.gz`, id `Ca1-2,3,30\|s7\|orig\|pareto1` | record |
 | Sets, variables (Table 3), Eq. (1)–(2) | `Article_2.pdf` §3.2; `frontend/src/content/model.ts` | paper |
 | Physical parameters, paper vs code | paper: Table 2; code: `baseline_py/routing.py`, `baseline_py/instance.py` constants read live; MATLAB line refs (`mfirst.m:23,27`, `msecond.m:53,140,142,156`, `extractdata.m:103,112–114,145,162,186,187`, `Ca*_TW.m:47`, `time_violate.m:24–25`) — `backend/app/params.py` | paper / code |
-| Constraint categories, Eq. (3)–(44) | `Article_2.pdf` §3.2.2–3.3; `content/model.ts` | paper |
+| Constraint categories, Eq. (3)–(44) | `Article_2.pdf` §3.2.2–3.3 and §4 (Eq. 42–44, p. 10–11); `content/model.ts` | paper |
 | Source evaluator per constraint, known difference | `D9_research_closure/tables/model_code_mapping.csv` | record |
 | D5 model check per constraint, assumptions | `D5_constraint_validation/mathematical_constraint_inventory.csv` | record |
 | Evaluator terms c1..c5 | `baseline_py/routing.py` `evaluate_route2` (`aimFcn6.m:296-299`) | code |
@@ -109,5 +109,6 @@ Kinds of content:
 - Physical parameters regrouped (Vehicle capacities, Vehicle speeds, Battery & energy, Time & loading, Cost parameters,
   Other) with a `purpose` column (`backend/app/params.py`); values and paper / code distinction unchanged.
 - Constraint groups renamed for display with a one-line operational meaning (`content/model.ts::CATEGORY_MEANING`); the
-  same nine groups and the same members as in UI-1, all of Eq. 1–44 kept.
+  same nine groups and the same members as in UI-1. Eq. 42 (general CMOP form, §4) was missing in UI-1 and was
+  added to the constraint-handling group after the closing audit, so Eq. 1–44 are now all shown.
 - Overview: key-result facts and the exact feasibility sentence; the same tables behind disclosures.
