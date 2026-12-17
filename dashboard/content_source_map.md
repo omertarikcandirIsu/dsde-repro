@@ -1,0 +1,94 @@
+# Content source map — UI-1
+
+Which file backs which part of each page. Paths are repository-relative. Every page section also shows its sources
+in a "SOURCE" line under the section.
+
+Kinds of content:
+- **record**: a stored experiment / validation value, shown as stored.
+- **derived**: aggregated by the dashboard from records, with no new computation of results.
+- **code**: read from source code (constants, call order, rules).
+- **paper**: transcribed from `Article_2.pdf`.
+- **illustrative**: computed on request in the browser or backend, labelled as such, never presented as a result.
+
+## Shell (all pages)
+
+| Element | Source | Kind |
+|---|---|---|
+| Branch @ commit, tag refs, θ=0 ref check | `git rev-parse` (read-only), `/api/meta` | code |
+| Navigation order and planned phases | `dashboard/frontend/src/lib/nav.ts` (fixed by the UI-1 brief) | — |
+
+## Project Overview (`#/overview`)
+
+| Section | Source | Kind |
+|---|---|---|
+| Problem / method / evaluation text | `Article_2.pdf` §1–3; `artifacts/stage_d/D9_research_closure/final_research_audit.md` | paper |
+| Two-echelon schematic | conceptual drawing (`SystemSchematic`), states it is not a computed solution | — |
+| Original vs Proposed difference | `artifacts/stage_B/final_config.yaml`; `proposed_method/hybrid.py` | code |
+| Benchmark & experiment scope | `artifacts/stage_d/D2_benchmark_evaluation/benchmark_inventory.csv`, `d2_stats.json`; `D7_route_simulation/final_extended/simulation_data/run_index.csv`; `D9_research_closure/validation/d9_stats.json` | record / derived |
+| Key limitations (+ full register) | `D9_research_closure/tables/limitations_register.csv` | record |
+| Selected results (group C, verified) | `D9_research_closure/tables/master_results.csv` (group C, total); `D6_visualizations/final_extended/data/verified_d3_comparisons.csv` | record |
+| Feasibility limitation note | `feasible` row of the same table (values inserted from data) | record |
+| Contributions | `D9_research_closure/final_research_audit.md` | record |
+
+## Problem Definition (`#/problem/...`)
+
+| Section | Source | Kind |
+|---|---|---|
+| Logistics system elements | `Article_2.pdf` §3.1, assumptions (1)–(12), Fig. 2 | paper |
+| Stored solution map | `D7 …/simulation_data/solutions.json.gz` + `instances.json.gz`, id `Ca1-2,3,30\|s7\|orig\|pareto1` | record |
+| Sets, variables (Table 3), Eq. (1)–(2) | `Article_2.pdf` §3.2; `frontend/src/content/model.ts` | paper |
+| Physical parameters, paper vs code | paper: Table 2; code: `baseline_py/routing.py`, `baseline_py/instance.py` constants read live; MATLAB line refs (`mfirst.m:23,27`, `msecond.m:53,140,142,156`, `extractdata.m:103,112–114,145,162,186,187`, `Ca*_TW.m:47`, `time_violate.m:24–25`) — `backend/app/params.py` | paper / code |
+| Constraint categories, Eq. (3)–(44) | `Article_2.pdf` §3.2.2–3.3; `content/model.ts` | paper |
+| Source evaluator per constraint, known difference | `D9_research_closure/tables/model_code_mapping.csv` | record |
+| D5 model check per constraint, assumptions | `D5_constraint_validation/mathematical_constraint_inventory.csv` | record |
+| Evaluator terms c1..c5 | `baseline_py/routing.py` `evaluate_route2` (`aimFcn6.m:296-299`) | code |
+| Model–code differences | `D9_research_closure/tables/discrepancy_register.csv` (DR03/04/05/12/16/19/21/24/25) | record |
+| Energy equations | Eq. (37), (40)–(41); `baseline_py/routing.py:20–26` | paper / code |
+| Power-by-payload curve, one-leg calculator | code formula with live constants | illustrative |
+| Worked sortie example | D7 `leg_load_kg`, `leg_km`, `energy_Wh_msecond`; flight energy recomputed with the code formula. Check: the solution's recomputed flight energy equals the stored `flight_Wh`, and the difference equals `hover_Wh` | record + derived |
+| Time model and θ | `baseline_py/routing.py` (`_eval_with_loading_queue`, msecond); D7 `SCHEMA.md` timing views; DR03, DR19, DR25 | code / record |
+
+## Original DSDE (`#/dsde/...`)
+
+| Section | Source | Kind |
+|---|---|---|
+| Purpose, basis, cited literature | `Article_2.pdf` §4, Algorithm 1, reference list | paper |
+| Inputs / outputs | `DSDE.m`, `baseline_py/dsde.py`, `baseline_py/problem.py`; DR07, DR12 | code |
+| Algorithm flow | `DSDE-2EVRPLDTW-main/…/DSDE/DSDE.m` main loop; `baseline_py/dsde.py` `run_dsde` | code |
+| Genotype, features, decoder steps | `aimFcn6.m`; `baseline_py/decoder.py` (`customer_scores`, `construct_routes`, `local_search`) | code |
+| Interactive decode | `POST /api/decode` → `backend/app/decode_demo.py` → `baseline_py` decoder + evaluator (original windows) | illustrative |
+| Stored decoded solution | D7 `solutions.json.gz` (`Ca1-2,3,30\|s7\|orig\|pareto1`) | record |
+| Mechanisms table | `DSDE.m`, `Ca*_TW.m` Evaluation, `EnvironmentalSelection_M.m`, `ArchiveUpdate.m`, `OperatorDE.m`; `baseline_py/{dsde,problem,selection,operators,sorting}.py` | code |
+| y / β / η schedule curves | formulas of `Ca*_TW.m` Evaluation at maxFE = 2000 | illustrative |
+| Paper vs code (Eq. 49–54) | DR04, DR06, DR12, DR13, DR15 in `discrepancy_register.csv` | record |
+| Algorithm parameters | `baseline_py/config.py`, `DSDE.m`, `Ca*_TW.m`, `aimFcn6.m` | code |
+| Effective configuration | `D9_research_closure/tables/final_configuration.csv` | record |
+| θ = 5 results, group C by level | D2 run summaries (`D2_benchmark_evaluation/experiment/runs/*/summary.json`) via the dashboard index; means over runs, F1/F2 over feasible runs | derived |
+| θ = 5 results, group B by level | `master_results.csv` (B, customers) | record |
+| θ = 5 example solutions | D7 `solution_index.csv` / `solutions.json.gz` (min-F1 Original, Ca1-2,3) | record |
+| θ = 0 configuration and scope | branch `experiment/theta0-transition` @ `7f945be`: `artifacts/theta0_transition/theta0_basic_config.yaml`, `artifacts/theta0_final/theta0_final_config.yaml` (via `git show`) | record |
+| θ = 0 T5 results and feasible runs | same commit: `artifacts/theta0_transition/runs.csv` (Original DSDE rows, `pareto_points`) | record / derived |
+| θ = 0 historical Ca1-2,3,100 | `master_results.csv` (θ = 0 historical rows; labels translated to English) | record |
+| MATLAB → Python reproduction summary | `master_results.csv` parity rows; `D9_research_closure/master_results.md` | record |
+
+## Proposed Method (`#/proposed/...`)
+
+| Section | Source | Kind |
+|---|---|---|
+| Rationale and components | `artifacts/stage_B/final_config.yaml`; `proposed_method/*.py` module docstrings | code |
+| Call order flow | `proposed_method/hybrid.py` (`run_hybrid`, `_egecs_for_seed`), `route_elimination.py`, `pareto_es.py` | code |
+| EGECS neighbourhood, chain moves, rules | `proposed_method/granular_search.py`, `ejection_chain.py`, `egecs.py`; values from `final_config.yaml` (`effective`) | code |
+| Literature (Toth & Vigo 2003; Glover 1996) | bibliographic data verified online (INFORMS J. Computing 15(4):333–346; Discrete Applied Mathematics 65:223–253); conceptual basis only | — |
+| A1 / A2 / V1 panels | `proposed_method/route_elimination.py`, `ejection_chain.py` (rules B, D), `oc_estimate.py` | code |
+| A1 benchmark counts | D2 run summaries (`a1_*` fields, Proposed, seeds 7–9) via the index | derived |
+| A1 D5 validation | `D5_constraint_validation/final_d2/a1_elimination_validation.csv` | record |
+| A1 before / after examples | `D8_technical_visualizations/final_extended/technical_data/a1_technical.csv` (seeds 1–6 records) | record |
+| A2 / V1 evidence | DR26 (`discrepancy_register.csv`): no per-mechanism effect stored | record |
+| FE budget | `final_config.yaml`; measured means from D2 summaries | code / derived |
+| Stopping rule | `proposed_method/pareto_es.py` | code |
+| Stop reasons by reason / level | D2 run summaries (`es_stop_reason`, `local_fe`, `unused_fe`, final points from local search) | derived |
+| Runtime note | `master_results.csv` (group C total: `runtime_s`, `dsde_time_s`); L11 | record |
+| Feasibility and acceptance | `proposed_method/hybrid.py`, `pareto_es.py`, `route_validation.py` | code |
+| K2 exception | `D5_constraint_validation/addendum_k2_exclusion/summary.md`, `before_after_summary.csv` (changed rows only) | record |
+| Final configuration table | `D9_research_closure/tables/final_configuration.csv` | record |
+| Strengths / limitations | `master_results.csv` (values inserted from data); `limitations_register.csv`; DR26 | record |

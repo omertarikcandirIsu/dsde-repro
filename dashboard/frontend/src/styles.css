@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --color-graphite: #303634;
+  --color-graphite-2: #454c49;
+  --color-sage: #567b67;
+  --color-sage-dark: #44634f;
+  --color-rose: #c38d96;
+  --color-rose-dark: #a06b75;
+  --color-paper: #f5f3ed;
+  --color-panel: #fbfaf6;
+  --color-nav: #e7e9e2;
+  --color-line: #d9d8cf;
+  --color-ink: #262b29;
+  --color-ink-2: #545b57;
+  --color-ink-3: #7c827e;
+  /* semantic states (never used for series identity) */
+  --color-ok: #2f6b45;
+  --color-ok-bg: #e3efe6;
+  --color-warn: #8a5a00;
+  --color-warn-bg: #f6ecd6;
+  --color-bad: #9b2c2c;
+  --color-bad-bg: #f5e1df;
+  --color-info-bg: #e9ece9;
+  --font-sans: "Inter", "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { color: var(--color-graphite); font-weight: 600; margin: 0; }
+p { margin: 0; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+a { color: var(--color-sage-dark); }
+:focus-visible { outline: 2px solid var(--color-sage); outline-offset: 2px; }
+
+table.sci { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.sci th {
+  text-align: left; font-weight: 600; color: var(--color-ink-2);
+  border-bottom: 1px solid var(--color-graphite-2); padding: 5px 10px 5px 0; white-space: nowrap;
+  font-size: 12px;
+}
+table.sci td { border-bottom: 1px solid var(--color-line); padding: 5px 10px 5px 0; vertical-align: top; }
+table.sci td.num, table.sci th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.sci tbody tr:hover td { background: #efeee7; }
+
+details.tech > summary { cursor: pointer; list-style: none; }
+details.tech > summary::-webkit-details-marker { display: none; }
+details.tech > summary .chev { transition: transform 0.12s; display: inline-block; }
+details.tech[open] > summary .chev { transform: rotate(90deg); }
+
+.katex { font-size: 1.04em; }
+.katex-display { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+@media (min-width: 1800px) { body { font-size: 15px; } }
+@media print { aside, header { display: none !important; } }
+
+/* Tailwind preflight removes list markers; restore them for content lists (lists with list-none keep none). */
+#main ol:not(.list-none) { list-style: decimal; }
+#main ul:not(.list-none) { list-style: disc; }

@@ -1,0 +1,28 @@
+import { lazy, Suspense, useEffect } from "react";
+import { Shell } from "./components/Shell";
+import { findItem } from "./lib/nav";
+import { useRoute } from "./lib/router";
+import { Planned } from "./pages/Planned";
+import { Loading, PageHeader } from "./components/ui";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+
+// Each page is its own chunk, so KaTeX, ECharts and page code load only when a page is opened.
+const Overview = lazy(() => import("./pages/Overview").then((m) => ({ default: m.Overview })));
+const Problem = lazy(() => import("./pages/Problem").then((m) => ({ default: m.Problem })));
+const OriginalDSDE = lazy(() => import("./pages/OriginalDSDE").then((m) => ({ default: m.OriginalDSDE })));
+const Proposed = lazy(() => import("./pages/Proposed").then((m) => ({ default: m.Proposed })));
+
+export default function App() {
+  const r = useRoute();
+  const item = findItem(r.page);
+  useEffect(() => { document.getElementById("main")?.scrollTo(0, 0); }, [r.page, r.tab]);
+  let body;
+  switch (r.page) {
+    case "overview": body = <Overview />; break;
+    case "problem": body = <Problem tab={r.tab} />; break;
+    case "dsde": body = <OriginalDSDE tab={r.tab} />; break;
+    case "proposed": body = <Proposed tab={r.tab} />; break;
+    default: body = item ? <Planned item={item} /> : <PageHeader title="Page not found" />;
+  }
+  return <Shell page={r.page}><ErrorBoundary resetKey={`${r.page}/${r.tab ?? ""}`}><Suspense fallback={<Loading what="page" />}>{body}</Suspense></ErrorBoundary></Shell>;
+}

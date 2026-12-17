@@ -1,0 +1,117 @@
+"""FastAPI app: /api/* (read-only research data) and the built frontend (dashboard/frontend/dist)."""
+from __future__ import annotations
+
+import time
+
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from . import api, decode_demo, index, paths
+from .sources import clean_json
+
+app = FastAPI(title="2E-VRPLDTW Engineering Workbench API", version="0.1.0")
+app.add_middleware(GZipMiddleware, minimum_size=1024)
+
+
+@app.middleware("http")
+async def timing(request: Request, call_next):
+    t0 = time.perf_counter()
+    response = await call_next(request)
+    response.headers["Server-Timing"] = f"app;dur={(time.perf_counter() - t0) * 1000:.1f}"
+    return response
+
+
+def ok(data):
+    return JSONResponse(clean_json(data))
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/api/meta")
+def meta():
+    return ok(api.meta())
+
+
+@app.get("/api/overview")
+def overview():
+    return ok(api.overview())
+
+
+@app.get("/api/problem")
+def problem():
+    return ok(api.problem())
+
+
+@app.get("/api/dsde/theta/{theta}")
+def dsde(theta: int):
+    if theta not in (0, 5):
+        raise HTTPException(404, "theta must be 0 or 5")
+    return ok(api.dsde(theta))
+
+
+@app.get("/api/proposed")
+def proposed():
+    return ok(api.proposed())
+
+
+@app.get("/api/tables/{name}")
+def table(name: str):
+    if name not in api.D9_TABLES:
+        raise HTTPException(404, f"unknown table {name}")
+    return ok(api.d9_table(name))
+
+
+@app.get("/api/solutions/{sid:path}")
+def solution(sid: str):
+    try:
+        return ok(api.solution(sid))
+    except KeyError:
+        raise HTTPException(404, f"no verified feasible solution {sid}")
+
+
+@app.get("/api/decode/instances")
+def decode_instances():
+    return {"instances": list(decode_demo.DEMO_INSTANCES)}
+
+
+class DecodeIn(BaseModel):
+    instance: str = "Ca1-2,3,15"
+    x: list[float] = Field(min_length=10, max_length=10)
+    theta: float = 5.0
+
+
+@app.post("/api/decode")
+def decode(body: DecodeIn):
+    try:
+        return ok(decode_demo.decode(body.instance, body.x, body.theta))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+
+
+@app.get("/api/index/status")
+def index_status():
+    d = index.d2_index()
+    return {"d2_key": d["key"], "d2_runs": len(d["runs"]), "built_s": d.get("built_s"), "source": d["source"]}
+
+
+@app.get("/api/{rest:path}")
+def api_404(rest: str):
+    raise HTTPException(404, f"unknown endpoint /api/{rest}")
+
+
+if paths.FRONTEND_DIST.exists():
+    app.mount("/assets", StaticFiles(directory=paths.FRONTEND_DIST / "assets"), name="assets")
+
+    @app.get("/{rest:path}")
+    def spa(rest: str):
+        root = paths.FRONTEND_DIST.resolve()
+        f = (root / rest).resolve()
+        if rest and f.is_relative_to(root) and f.is_file():
+            return FileResponse(f)
+        return FileResponse(paths.FRONTEND_DIST / "index.html", headers={"Cache-Control": "no-cache"})
