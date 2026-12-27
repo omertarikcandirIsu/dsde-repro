@@ -52,7 +52,13 @@ def problem():
 def dsde(theta: int):
     if theta not in (0, 5):
         raise HTTPException(404, "theta must be 0 or 5")
-    return ok(api.dsde(theta))
+    try:
+        return ok(api.dsde(theta))
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            503,
+            "theta=0 branch artifact unavailable in server git clone (experiment/theta0-transition)",
+        ) from exc
 
 
 @app.get("/api/proposed")
