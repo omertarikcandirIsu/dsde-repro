@@ -1,0 +1,148 @@
+# ENS001 theta = 0 basic configuration (written by proposed_method.theta0_config; do not edit)
+stage: ENS001 theta = 0 transition, basic configuration (T1)
+theta: 0.0
+theta_source: Article_2 §5.2.2 p.17 (standard benchmark theta = 0; 1..5 only sensitivity);
+  MATLAB time_violate.m:23-25 hard-codes tau_load = 5 (get_theta_value, default 0,
+  commented out)
+methods:
+  Original DSDE: Original DSDE
+  DSDE + EGECS: DSDE + EGECS
+  DSDE + EGECS + Pareto-ES: Proposed Method
+proposed_method:
+  seed_order: pareto_balanced
+  seed_schedule: sequential
+  seed_source: population
+  k: 5
+  max_depth: 2
+  es_mode: local
+fixed:
+  headline_feasibility: evaluator
+  total_fe: 2000
+  dsde_fraction: 0.5
+  max_evals_per_seed: 500
+  target_count: 3
+  route_elimination: false
+  load_aware: false
+  constraint_guided: false
+  f2_order: false
+  shared_cache: false
+  N: 20
+  theta: 0.0
+not_carried_over: 'ENS001 v1 final (A1 + A2 + V1, theta 5): artifacts/stage_B/final_config.yaml,
+  historical'
+effective:
+  original_dsde:
+    N: 20
+    max_fe: 2000
+    D: 10
+    M: 2
+    de_params: random
+    CR: 1.0
+    F: 0.5
+    proM: 1.0
+    disM: 20.0
+    theta: 0.0
+    neighbor_size: 10
+    cp: 2.0
+    tc_ratio: 0.8
+    epsilon_condition: source
+    t1_row_fix: false
+    algorithm_name: DSDE
+  hybrid_dsde:
+    N: 20
+    max_fe: 1000
+    D: 10
+    M: 2
+    de_params: random
+    CR: 1.0
+    F: 0.5
+    proM: 1.0
+    disM: 20.0
+    theta: 0.0
+    neighbor_size: 10
+    cp: 2.0
+    tc_ratio: 0.8
+    epsilon_condition: source
+    t1_row_fix: false
+    algorithm_name: DSDE
+  budget:
+    total_fe: 2000
+    dsde_fraction: 0.5
+    dsde_fe: 1000
+    local_fe_budget: 1000
+    max_evals_per_seed: 500
+  shared_cache: false
+  variants:
+    Original DSDE:
+      benchmark_variant: Original DSDE
+      local_search: null
+    DSDE + EGECS:
+      benchmark_variant: DSDE + EGECS
+      hybrid:
+        seed_order: pareto_balanced
+        seed_schedule: sequential
+        seed_source: population
+        include_seed_in_pareto: false
+        seed_cv_band: 0.0
+        max_seeds: null
+        feasible_seeds_only: false
+        local_budget: 1000
+      egecs:
+        k: 5
+        max_depth: 2
+        max_evals: 500
+        sat_k: null
+        max_starts: null
+        max_neighbors: null
+        positions:
+        - before
+        - after
+        max_ejections_per_step: 1
+        allow_new_sortie: true
+        new_sortie_sat_k: null
+        route_elimination: false
+        load_aware: false
+        constraint_guided: false
+        f2_order: false
+      pareto_es:
+        target_count: 1000000000
+        max_evals: null
+        feasibility: evaluator
+        obj_tol: 1.0e-09
+        mode: local
+      es_never_stops: true
+    DSDE + EGECS + Pareto-ES:
+      benchmark_variant: Proposed Method
+      hybrid:
+        seed_order: pareto_balanced
+        seed_schedule: sequential
+        seed_source: population
+        include_seed_in_pareto: false
+        seed_cv_band: 0.0
+        max_seeds: null
+        feasible_seeds_only: false
+        local_budget: 1000
+      egecs:
+        k: 5
+        max_depth: 2
+        max_evals: 500
+        sat_k: null
+        max_starts: null
+        max_neighbors: null
+        positions:
+        - before
+        - after
+        max_ejections_per_step: 1
+        allow_new_sortie: true
+        new_sortie_sat_k: null
+        route_elimination: false
+        load_aware: false
+        constraint_guided: false
+        f2_order: false
+      pareto_es:
+        target_count: 3
+        max_evals: null
+        feasibility: evaluator
+        obj_tol: 1.0e-09
+        mode: local
+      es_never_stops: false

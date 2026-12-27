@@ -120,11 +120,24 @@ def git_show(commit: str, path: str) -> str:
     return text
 
 
+def _theta0_local_fallback(path: str) -> str | None:
+    local = Path(__file__).resolve().parents[1] / "theta0_data" / path
+    if local.exists():
+        return local.read_text()
+    return None
+
+
 def theta0_csv(path: str) -> list[dict]:
+    local_text = _theta0_local_fallback(path)
+    if local_text is not None:
+        return read_csv_text(local_text)
     return read_csv_text(git_show(paths.THETA0_COMMIT, path))
 
 
 def theta0_yaml(path: str):
+    local_text = _theta0_local_fallback(path)
+    if local_text is not None:
+        return yaml.safe_load(local_text)
     return yaml.safe_load(git_show(paths.THETA0_COMMIT, path))
 
 
