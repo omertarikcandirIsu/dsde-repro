@@ -107,7 +107,14 @@ def git_show(commit: str, path: str) -> str:
     cached = paths.CACHE / "git" / commit / path
     if cached.exists():
         return cached.read_text()
-    text = git("show", f"{commit}:{path}")
+    try:
+        text = git("show", f"{commit}:{path}")
+    except Exception:
+        try:
+            git("fetch", "--depth=1", "origin", paths.THETA0_BRANCH)
+            text = git("show", f"{commit}:{path}")
+        except Exception as exc:
+            raise FileNotFoundError(f"git object not available: {commit}:{path}") from exc
     cached.parent.mkdir(parents=True, exist_ok=True)
     cached.write_text(text)
     return text
